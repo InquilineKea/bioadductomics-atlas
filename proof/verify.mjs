@@ -85,11 +85,44 @@ try{
       const crossings=a.reduce((n,v,i)=>n+(v>0&&a[i-1]<=0),0);
       return {peak:Math.max(...a),hz:crossings*node.context.sampleRate/a.length,state:node.context.state};
     };
+    // Observe inputs to the real renderer, without changing its camera or timing.
+    const render=moleculeView;
+    moleculeView=(canvas,...args)=>{
+      const view=render(canvas,...args),{move,mode}=view;
+      view.mode=(vectors,d)=>{canvas.vectors=vectors;canvas.samples=[];mode(vectors,d);};
+      view.move=d=>{
+        if(canvas.samples&&audioProbes.length&&canvas.samples.length<150){
+          canvas.samples.push([audioProbes.at(-1).context.currentTime,d]);
+        }
+        move(d);
+      };
+      return view;
+    };
+    window.sameVector=(selector,id,n,rotation)=>{
+      const m=structures[id],u=m.modes[n-1].u,actual=$(selector).vectors;
+      const expected=m.mass.map((mass,i)=>{
+        const p=u.slice(i*3,i*3+3).map(x=>x/10000/Math.sqrt(mass));
+        return rotation?rotatePoint(rotation,p):p;
+      });
+      return [1,-1].some(sign=>expected.every((p,i)=>p.every((v,j)=>Math.abs(actual[i][j]-sign*v)<1e-10)));
+    };
   })()`);
   const checkPitch=async expected=>{
     await wait(300);
     const sample=await run('signal()');
     assert(sample.state==='running'&&sample.peak>.001&&Math.abs(sample.hz-expected)<16,JSON.stringify({sample,expected}));
+  };
+  // Fit the measured displacements to a sine at the expected display rate.
+  // Let phase vary: switching eigenvectors must not force a return to rest.
+  const checkMotion=async(selector,rate,amplitude)=>{
+    const samples=await run(`$(${JSON.stringify(selector)}).samples`);
+    assert(samples.length>=4,`${selector}: insufficient motion samples`);
+    const [start]=samples[0];
+    const residuals=Array.from({length:360},(_,p)=>Math.sqrt(samples.reduce((sum,[t,d])=>{
+      const prediction=amplitude*Math.sin(2*Math.PI*((t-start)*rate+p/360));
+      return sum+(d-prediction)**2;
+    },0)/samples.length));
+    assert(Math.min(...residuals)<.015,`${selector}: expected ${rate} cycles/s, error ${Math.min(...residuals)} A: ${JSON.stringify(samples.filter((_,i)=>i%5===0))}`);
   };
   const studioKeys=await run('Object.keys(studioTools)');
   assert.equal(studioKeys.length,10);
@@ -119,9 +152,21 @@ try{
       await run(`$('#band1').value=37;$('#band1').onchange();$('#listenMode').click()`,true);
       await checkPitch(1024.42);
       assert(await run(`audioProbes.length===2&&signal(audioProbes[0]).peak>.001`));
+      assert(await run(`sameVector('#side0','lysine',52)&&sameVector('#side1','butyryl',38,alignModels('butyryl').rotation)`));
+      await wait(370);
+      await checkMotion('#side0',1864.35/1024,.24);
+      await checkMotion('#side1',1024.42/1024,.24);
       await run(`$('#toneSide').value='1';$('#toneSide').onchange()`);
       await checkPitch(1024.42);
       assert.equal(await run(`$('#toneHz').value`),'1024.42 Hz');
+      await run(`$('#plot1 [data-band="84"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`);
+      await checkPitch(2668.12);
+      assert(await run(`$('#band1').value==='84'&&sameVector('#side1','butyryl',85,alignModels('butyryl').rotation)&&$('#modeStrip1 input').value==='85'`));
+      await run(`$('#modeStrip0 input').value=16;$('#modeStrip0 input').dispatchEvent(new Event('input'));$('#toneSide').value='0';$('#toneSide').onchange()`);
+      await checkPitch(529.98);
+      assert(await run(`sameVector('#side0','lysine',16)&&$('#side0').parentElement.querySelector('a').hash.endsWith('mode=16')`));
+      await run(`$('#matchMode').click();$('#toneSide').value='both';$('#toneSide').onchange()`);
+      await checkPitch(await run(`structures.butyryl.modes[+$('#band1').value].f`));
       await run(`$('#listenMode').scrollIntoView({block:'center'})`);
       await shot('pair-audio');
     }
@@ -176,8 +221,31 @@ try{
   await shot('mode-audio');
   await run(`$('#nextMode').click()`);
   await checkPitch(1035.92);
+  assert(await run(`sameVector('.modelStage canvas','propionyl',35)`));
   await run(`$('#toneScale').value='octaves';$('#toneScale').onchange()`);
   await checkPitch(1035.92*29979245800/2**35);
+  await run(`$('#modeSpeed').value='.5';$('#modeSpeed').onchange();$('#modeStrip0 input').value=90;$('#modeStrip0 input').dispatchEvent(new Event('input'))`);
+  const pitch=2825.89*29979245800/2**35;
+  await checkPitch(pitch);
+  assert(await run(`sameVector('.modelStage canvas','propionyl',90)&&$('#modeSelect').value==='89'&&$('#frequency').textContent==='2825.89'`));
+  await wait(450);
+  await checkMotion('.modelStage canvas',pitch/2048,.2);
+  await run(`$('#toneScale').value='number';$('#toneScale').onchange();$('#modeSpeed').value=1;$('#modeSpeed').onchange();
+    $('#modePlot [data-band="33"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`);
+  await checkPitch(995.76);
+  const pulse=await run(`(async()=>{
+    const levels=[];
+    for(let i=0;i<24;i++){
+      await new Promise(r=>setTimeout(r,50));
+      levels.push([$('.modelStage canvas').samples.at(-1)[1],signal().peak]);
+    }
+    const extremes=levels.sort((a,b)=>a[0]-b[0]);
+    $('#pulseMode').click();
+    return [extremes[0],extremes.at(-1)];
+  })()`);
+  assert(pulse[1][1]>1.6*pulse[0][1],JSON.stringify(pulse));
+  await checkPitch(995.76);
+  await checkMotion('.modelStage canvas',995.76/1024,.2);
   await run(`$('#playMode').click()`);
   await wait(230);
   assert.equal(await run(`signal().peak`),0);
@@ -186,7 +254,7 @@ try{
   await run(`$('#listenMode').click();$('[data-model="butyryl"]').click()`,true);
   await wait(230);
   assert(await run(`signal().peak===0&&$('#playMode').getAttribute('aria-pressed')==='false'`));
-  console.log('Offline Web Audio: mapped pitch, octave shift, retuning, comparison, pause, mute, change and disposal checked.');
+  console.log('Offline Web Audio: pitch, active eigenvectors, scaled motion, synchronized pulse, comparison and audio lifecycle checked.');
   await visit('molecules');await wait(200);await shot('3d-lab');
   const rendered=await run(`(()=>{
     const canvas=$('.modelStage canvas'),rect=canvas.getBoundingClientRect();
@@ -379,9 +447,16 @@ try{
   await send('Emulation.setTouchEmulationEnabled',{enabled:false});
   await visit('molecules?id=butyryl&mode=1');
   assert.equal(await run(`$('#toneHz').value`),'108.40 Hz (+3 oct)');
-  await run(`$('#listenMode').scrollIntoView({block:'center'});$('#listenMode').click()`,true);
+  await run(`$('#modeStrip0').scrollIntoView({block:'center'});$('#bigSound').click()`,true);
   await checkPitch(108.4);await shot('phone-audio');
-  assert(await run(`$('.modeAudio').scrollWidth<=$('.modeAudio').clientWidth+1`));
+  assert(await run(`[$('.modeAudio'),$('#modeStrip0')].every(el=>el.scrollWidth<=el.clientWidth+1)`));
+  await run(`$('#maxModel').click();$('#modeStrip0 input').value=38;$('#modeStrip0 input').dispatchEvent(new Event('input'));$('#modeStrip0 input').dispatchEvent(new Event('change'))`);
+  await checkPitch(1024.42);
+  assert(await run(`sameVector('.modelStage canvas','butyryl',38)&&$('#bigPlay').textContent.includes('1024.42')&&$('#modeStrip0 input').offsetWidth>100&&location.hash.endsWith('&mode=38')`));
+  await shot('phone-expanded');
+  await run(`$('#maxModel').click();$('#restMode').click()`);
+  await wait(200);
+  assert(await run(`signal().peak===0&&$('#modePhase').value==='0'`));
   for(const k of ['home','index','map','plates','dna','scheck','rare','sources','links?group=lox&id=des','omics?mass=58.00548','omics?mode=energy']){
     await visit(k);
     if(k.startsWith('links'))assert(await run(`$('.linkChoices').scrollWidth<=$('.linkChoices').clientWidth+1`));
@@ -395,6 +470,14 @@ try{
   await run(`$('[data-lesion="spiro"]').click()`);await wait(100);await shot('phone-base-card');
   assert.deepEqual(await run(checkBases),[]);
   await metrics(340,720);await visit('bases?id=ih');await visit('molecules?id=cml');
+  await visit('molecules?id=butyryl&mode=1');
+  assert(await run(`$('#modeStrip0').scrollWidth<=$('#modeStrip0').clientWidth+1&&$('#modeStrip0 input').offsetWidth>200`));
+  await visit('studio?tool=compare&id=butyryl');
+  assert(await run(`[...document.querySelectorAll('.modeStrip')].every(el=>{
+    el.querySelector('input').value=1;el.querySelector('input').dispatchEvent(new Event('input'));
+    return el.scrollWidth<=el.clientWidth+1&&el.querySelector('input').offsetWidth>200;
+  })`));
+  await run(`$('.pairStrips').scrollIntoView({block:'center'})`);await shot('narrow-pair');
   await visit('home');await run('makeBook()');
   await metrics(794,1123);
   await send('Emulation.setEmulatedMedia',{media:'print'});

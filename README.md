@@ -16,17 +16,29 @@ use, open [the HTML file on GitHub](Protein%20Damage%20Atlas.html), choose
 
 Open [propionyllysine, mode 34](https://inquilinekea.github.io/bioadductomics-atlas/#molecules?id=propionyl&mode=34)
 and select **Hear mode**. The calculated 995.76 cm⁻¹ vibration corresponds to
-29.852 THz. The default mapping plays it as a 995.76 Hz sine tone. Select a
-different mode or spectral stick to retune it. **Mute** keeps the animation
-running; **Pause** stops both. No sound plays without opting in.
+29.852 THz. The default mapping plays it as a 995.76 Hz sine tone. Move
+the slider under the molecule, choose a mode or click a spectral stick.
+The same selection changes the tone and the atomic displacement vectors.
+**Mute** keeps the animation running; **Pause** stops both. No sound plays
+without opting in.
+
+The animation follows the audio clock while sound is playing. At 1x,
+every 1,024 cycles of the mapped tone correspond to one visible cycle
+(about 0.97 cycles/s in this example). **Pulse with motion** swells the
+tone at the positive peak of each displayed cycle. Uncheck it for a steady
+tone. The sign of a normal mode is arbitrary; the pulse is a timing cue,
+not an intensity measurement. Changing visual speed changes the slowdown
+and pulse rate, not the pitch.
 
 **Down 35 octaves** instead starts from the physical frequency in Hz
 (wavenumber in cm⁻¹ times 29,979,245,800 cm/s), divided by 2³⁵. In either
 mapping, pitches below 80 Hz are raised by whole octaves, displayed beside
 the pitch. This makes soft modes easier to hear but can change pitch ordering.
-These are synthesized tones, not recorded sound, IR intensity or the speed
-of the animation. Web Audio works offline. In [lysine vs. n-butyryllysine](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=compare&id=butyryl),
+Motion follows the displayed pitch including any octave lift, not the
+physical vibration rate. Web Audio works offline. In [lysine vs. n-butyryllysine](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=compare&id=butyryl),
 select **Hear modes** to listen to the before model, the after model or both.
+Each side follows its own mode and rate. Click a molecule's name to open
+the selected mode in the full 3D lab.
 
 ## Metabolite chemistry
 

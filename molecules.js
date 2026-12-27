@@ -40,7 +40,7 @@ function molecularFormula(m){
     .map(k=>k+(counts[k]===1?'':`<sub>${counts[k]}</sub>`)).join('');
 }
 const methodText='OpenMOPAC · PM7 harmonic analysis of one optimized, isolated neutral geometry per entry. Wavenumbers are unscaled predictions, not experimental bands. A soft mode can be sensitive to the conformer. These are free molecules or base pairs, not intact DNA or proteins.';
-const modeText='Each mode is a collective motion. The simulation divides the mass-weighted eigenvector by the square root of each atom’s mass, then scales the largest displacement for visibility. Playback is slowed independently of physical frequency. The sticks show relative transition dipole, not calibrated absorption.';
+const modeText='Each mode is a collective motion. Divide the mass-weighted eigenvector by the square root of each atom’s mass, then scale the largest displacement for visibility. At 1×, one visible cycle spans 1,024 tone cycles. Sticks show relative transition dipole, not calibrated absorption.';
 const mopacPaper='https://doi.org/10.21105/joss.08025';
 function modelPage(){
   return `<section class="wrap moleculeLab">
@@ -62,12 +62,12 @@ function modelPage(){
             <div class="camera"><button data-scale="1.25" aria-label="Zoom in">+</button><output id="zoomRead"></output><button data-scale="0.8" aria-label="Zoom out">−</button><button id="fitModel" aria-label="Fit and recenter" title="Fit and recenter">↺</button></div>
           </div>
           <div id="modelLegend"></div>
+          ${modeStrip()}
           <div class="modelDisplay">
             <select id="modelStyle" aria-label="Rendering style"><option value="ball">Ball & stick</option><option value="space">Space filling</option><option value="stick">Sticks</option></select>
             <label><input type="checkbox" id="modelH" checked> Hydrogen</label>
             <label><input type="checkbox" id="atomLabels"> Labels</label>
             <label><input type="checkbox" id="vectorArrows"> Vectors</label>
-            <button id="bigSound" aria-pressed="false">Hear mode</button>
           </div>
         </div>
         <div class="measureAtoms"><select id="pickAtom" aria-label="Inspect an atom"></select><span id="pickedAtoms" role="status"></span><button id="focusAtom" hidden>Center</button><button id="clearAtoms" hidden>Clear</button></div>
@@ -80,7 +80,7 @@ function modelPage(){
           <div class="modeControls"><button id="prevMode" aria-label="Previous vibration">←</button><select id="modeSelect" aria-label="Vibrational mode"></select><button id="nextMode" aria-label="Next vibration">→</button></div>
           <div id="modePlot"></div>
           <div class="spectrumTools"><small>Relative transition dipole</small><div><button id="lessDetail" aria-label="Zoom out of spectrum">−</button><button id="allBands">Fit</button><button id="moreDetail" aria-label="Zoom in on selected frequency">+</button></div></div>
-          <div class="playLine"><button class="playMode" id="playMode">▶ Play</button><input aria-label="Vibrational phase" id="modePhase" type="range" min="0" max="360" value="0"><select id="modeSpeed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+          <div class="playLine"><button class="playMode" id="playMode">▶ Play</button><input aria-label="Vibrational phase" id="modePhase" type="range" min="0" max="360" value="0"><select id="modeSpeed" aria-label="Visual speed" title="Slow-motion speed; does not detune the sound"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
           ${soundControls()}
           <label class="modeAmp">Amplitude <input id="modeAmp" type="range" step=".01" min="0" max=".45" value=".2"><output id="ampRead">0.20 Å</output></label>
           <div class="modeAtoms"><div class="modeHeading"><b>Largest motions</b><button id="restMode">Equilibrium</button></div><div id="atomRanks"></div></div>
@@ -155,20 +155,29 @@ function frequencyPlot(model,index,detail){
   const bars=modes.map((m,i)=>{
     if(m.f<lo||m.f>lo+span)return '';
     const top=115-m.dip/peak*99;
-    return `<g><title>Mode ${i+1} · ${m.f.toFixed(2)} cm⁻¹</title>${line(x(m.f),119,x(m.f),top,i===index?'#b84828':'#247d70',i===index?3.7:2.1)}</g>`;
+    return `<g data-band="${i}"><title>Mode ${i+1} · ${m.f.toFixed(2)} cm⁻¹</title>${line(x(m.f),119,x(m.f),top,i===index?'#b84828':'#247d70',i===index?3.7:2.1)}</g>`;
   });
   return svg(400,144,`Calculated modes, ${lo.toFixed(1)} to ${(lo+span).toFixed(1)} inverse centimeters`,
     marks+line(14,119,386,119,'#78958b',1)+`<rect x="${x(current.f)-6}" y="5" width="12" height="116" fill="#edb06d" opacity=".38"/>`+
     bars.join('')+bars[index]+dot(x(current.f),115-current.dip/peak*99,4.6,'#b84828'));
 }
+function pickBand(event,model,current,detail=1){
+  const bar=event.target.closest('[data-band]');
+  if(bar)return +bar.dataset.band;
+  const rect=event.currentTarget.querySelector('svg').getBoundingClientRect();
+  const max=Math.ceil(model.modes.at(-1).f/500)*500,span=max/detail;
+  const lo=Math.max(0,Math.min(max-span,model.modes[current].f-span/2));
+  const f=lo+span*((event.clientX-rect.left)/rect.width*400-14)/372;
+  return model.modes.reduce((best,v,i)=>Math.abs(v.f-f)<Math.abs(model.modes[best].f-f)?i:best,0);
+}
 let disposeModel;
 function initModel(params){
-  let key,model,index=-1,detail=1,phase=0,frame=0,playing=false,last=0,picks=[];
+  let key,model,index=-1,detail=1,picks=[];
   const choice=$('#modelChoice'),modeSelect=$('#modeSelect'),atomSelect=$('#pickAtom'),plot=$('#modePlot');
-  const play=$('#playMode'),amp=$('#modeAmp'),slider=$('#modePhase'),speed=$('#modeSpeed');
+  const play=$('#playMode'),amp=$('#modeAmp'),slider=$('#modePhase');
   const canvas=$('.modelStage canvas'),panel=$('#modePanel'),modelH=$('#modelH');
   const view=moleculeView(canvas,inspect,z=>$('#zoomRead').textContent=Math.round(100*z)+'%');
-  const audio=modeAudio(playback);
+  const player=modePlayer([view],playback);
   function inspect(indices){
     picks=indices;
     atomSelect.value=picks.at(-1)??'';
@@ -181,45 +190,34 @@ function initModel(params){
   function options(){
     view.options($('#modelStyle').value,modelH.checked,$('#atomLabels').checked,$('#vectorArrows').checked);
   }
-  function animate(t){
-    if(!playing)return;
-    if(last)phase=(phase+Math.min(t-last,100)*.36*Number(speed.value))%360;
-    last=t;updateMotion();frame=requestAnimationFrame(animate);
-  }
-  function updateMotion(){
-    slider.value=phase;
-    view.move(Number(amp.value)*Math.sin(phase*Math.PI/180));
-  }
-  function playback(value){
-    playing=value;last=0;cancelAnimationFrame(frame);
-    audio.playback(value);
+  function playback(playing){
     play.textContent=playing?'Ⅱ Pause':'▶ Play';play.setAttribute('aria-pressed',playing);
     $('#bigPlay').textContent=play.textContent+' · '+$('#frequency').textContent+' cm⁻¹';
-    if(playing)frame=requestAnimationFrame(animate);
   }
   function graph(){
     plot.innerHTML=frequencyPlot(model,index,detail);
     $('#lessDetail').disabled=detail===1;$('#moreDetail').disabled=detail===64;
   }
-  function mode(i){
-    index=i;phase=0;slider.value='0';last=0;
-    const n=model.modes.length,v=modeVectors(model,i),items=v.map((p,j)=>({j,len:vNorm(p)})).sort((a,b)=>b.len-a.len);
-    const f=model.modes[i].f;
+  const saveMode=()=>history.replaceState(null,'',`#molecules?id=${key}&mode=${index+1}`);
+  function mode(i,save=true){
+    index=i;
+    const selected=selectedMode(model,i),f=selected.mode.f;
+    const items=selected.vectors.map((p,j)=>({j,len:vNorm(p)})).sort((a,b)=>b.len-a.len);
     modeSelect.value=i;
-    $('#modeNumber').textContent=`${i+1} / ${n}`;
+    $('#modeNumber').textContent=`${i+1} / ${selected.count}`;
     $('#frequency').textContent=f.toFixed(2);
     $('#terahertz').textContent=(physicalHz(f)/1e12).toFixed(3)+' THz';
     $('#bigPlay').textContent=play.textContent+' · '+f.toFixed(2)+' cm⁻¹';
-    audio.select(f);
+    player.select(selected);
     $('#atomRanks').innerHTML=items.slice(0,3).map(({j,len})=>{
       const percent=Math.round(100*len/items[0].len);
       return `<button data-atom="${j}"><span>${atomCode(model,j)}</span><i><i style="width:${percent}%"></i></i><span>${percent}%</span></button>`;
     }).join('');
-    view.mode(v);graph();
-    history.replaceState(null,'',`#molecules?id=${key}&mode=${i+1}`);
+    graph();
+    if(save)saveMode();
   }
   function load(id,number,local){
-    playback(false);detail=1;key=id;model=local||structures[id];index=-1;
+    player.clear();detail=1;key=id;model=local||structures[id];index=-1;
     const title=local?local.file:molecularNames[id];
     if(local){
       $('#localOption')?.remove();
@@ -235,7 +233,7 @@ function initModel(params){
     for(const btn of page.querySelectorAll('[data-model]'))btn.setAttribute('aria-pressed',btn.dataset.model===id);
     atomSelect.innerHTML='<option value="">Select atom</option>'+model.atoms.map((el,i)=>`<option value="${i}">${atomCode(model,i)} · ${atomStyle[el][0]}</option>`).join('');
     $('#modelError').textContent='';
-    panel.hidden=$('#bigPlay').hidden=$('#bigSound').hidden=$('#saveModes').hidden=$('#saveMotion').hidden=$('#vectorArrows').disabled=!!local;
+    panel.hidden=$('#bigPlay').hidden=$('#modeStrip0').hidden=$('#saveModes').hidden=$('#saveMotion').hidden=$('#vectorArrows').disabled=!!local;
     $('#localModel').hidden=!local;
     $('#saveXYZ').textContent=local?'Coordinates XYZ ↓':'Equilibrium XYZ ↓';
     modelH.checked=true;
@@ -289,22 +287,19 @@ function initModel(params){
     if(b.dataset.atom)chooseAtom(Number(b.dataset.atom));
   };
   modeSelect.onchange=()=>mode(Number(modeSelect.value));
+  // Retune on every input, but avoid browser history rate limits during a sweep.
+  $('#modeStrip0 input').oninput=e=>mode(+e.target.value-1,false);
+  $('#modeStrip0 input').onchange=saveMode;
   $('#prevMode').onclick=()=>mode((index+model.modes.length-1)%model.modes.length);
   $('#nextMode').onclick=()=>mode((index+1)%model.modes.length);
   $('#lessDetail').onclick=()=>{detail/=2;graph();};
   $('#moreDetail').onclick=()=>{detail*=2;graph();};
   $('#allBands').onclick=()=>{detail=1;graph();};
-  plot.onclick=ev=>{
-    const rect=plot.querySelector('svg').getBoundingClientRect();
-    const max=Math.ceil(model.modes.at(-1).f/500)*500,span=max/detail;
-    const lo=Math.max(0,Math.min(max-span,model.modes[index].f-span/2));
-    const f=lo+span*((ev.clientX-rect.left)/rect.width*400-14)/372;
-    mode(model.modes.reduce((best,v,i)=>Math.abs(v.f-f)<Math.abs(model.modes[best].f-f)?i:best,0));
-  };
-  $('#bigPlay').onclick=play.onclick=()=>playback(!playing);
-  $('#restMode').onclick=()=>{playback(false);phase=0;updateMotion();};
-  slider.oninput=()=>{playback(false);phase=Number(slider.value);updateMotion();};
-  amp.oninput=()=>{$('#ampRead').textContent=Number(amp.value).toFixed(2)+' Å';updateMotion();};
+  plot.onclick=ev=>mode(pickBand(ev,model,index,detail));
+  $('#bigPlay').onclick=play.onclick=player.toggle;
+  $('#restMode').onclick=()=>player.seek(0);
+  slider.oninput=()=>player.seek(Number(slider.value));
+  amp.oninput=()=>{$('#ampRead').textContent=Number(amp.value).toFixed(2)+' Å';player.draw();};
   $('#saveXYZ').onclick=()=>exportStructure(key+'.xyz',moleculeTrajectory(model,-1,0));
   $('#saveMotion').onclick=()=>exportStructure(`${key}-mode-${index+1}.xyz`,moleculeTrajectory(model,index,Number(amp.value)));
   $('#saveModes').onclick=()=>exportStructure(key+'-modes.json',JSON.stringify({
@@ -312,7 +307,7 @@ function initModel(params){
     atoms:model.atoms,xyz:model.xyz,mass_amu:model.mass,pubchem:model.cids,bonds_zero_based:model.bonds,contacts_zero_based:model.contacts,
     modes:model.modes.map(v=>({frequency:v.f,transition_dipole_e:v.dip,mass_weighted_xyz:v.u.map(x=>x/10000)}))
   }));
-  disposeModel=()=>{cancelAnimationFrame(frame);audio.dispose();view.dispose();};
+  disposeModel=()=>{player.dispose();view.dispose();};
   load(modelIds.includes(params.get('id'))?params.get('id'):'gc',Number(params.get('mode')));
 }
 

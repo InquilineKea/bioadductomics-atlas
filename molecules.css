@@ -48,9 +48,24 @@
 .modelDisplay select{color:#eaf5eb;min-height:34px;background:var(--night);border-color:#4e736f;padding-inline:8px;font-size:.87rem}
 .modelDisplay label{font-size:.86rem;display:flex;align-items:center;gap:6px;cursor:pointer}
 .modelDisplay input{accent-color:#9ce6c8;width:15px;height:15px;margin:0}
-#bigPlay,#bigSound{display:none}
+#bigPlay{display:none}
 .expandedModel #bigPlay{display:block;position:absolute;bottom:18px;left:50%;transform:translateX(-50%);padding:8px 14px;white-space:nowrap;background:#0b282cdd;color:#c3ede4;border:1px solid #92c3b555;border-radius:22px}
-.expandedModel #bigSound{display:block;color:var(--mint);border:1px solid currentColor;border-radius:24px;padding:6px 14px}
+.modeStrip{display:flex;gap:15px;align-items:center;background:#082328ba;color:#a6dfcc;font:.75rem/1.5 var(--code);padding:13px 20px;border-top:1px solid #81b1a73d}
+.modeStrip b{color:#fffbed;font-weight:600}
+.modeStrip>span{white-space:nowrap}
+.modeStrip>span span{display:block}
+.stripRates{text-align:right}
+.stripRates b{color:#ffce87}
+.modeStrip input[type=range],.studio .modeStrip input[type=range]{min-width:0;flex:1;margin:0;accent-color:#9de5c9;cursor:pointer;min-height:32px}
+#bigSound{color:var(--mint);border:1px solid #92c3b588;border-radius:24px;padding:7px 14px;white-space:nowrap;font:600 .88rem var(--body)}
+#bigSound:hover,#bigSound[aria-pressed=true]{background:var(--mint);color:#0e383b}
+.pairStrips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:-12px 0 14px}
+.pairStrips .modeStrip{border-radius:10px;background:#10353a;gap:10px}
+.compareSound .modeAudio{max-width:none;display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.compareSound .modeAudio .soundRow{margin:0}
+.compareSound .soundRow:nth-child(2){flex:1 1 340px}
+.compareSound #toneHz{margin-left:6px}
+#plot0,#plot1{cursor:crosshair}
 .measureAtoms{margin:15px 0 8px;flex-wrap:wrap;font-size:.9rem}
 .measureAtoms select{min-height:36px;width:132px;font-size:.85rem;padding-inline:6px}
 .measureAtoms button,.modeAtoms button,.modelDownloads button{font-weight:600;color:var(--green)}
@@ -85,12 +100,15 @@
 .soundRow #listenMode{display:flex;align-items:center;gap:8px;padding:7px 13px;font-size:.88rem;font-weight:600;border:1px solid #73a695;color:var(--green);background:#fffefa;border-radius:22px}
 .soundRow #listenMode:before{content:"";width:18px;height:16px;--bar:linear-gradient(currentColor,currentColor);
   background:var(--bar) left center/2px 5px,var(--bar) 4px center/2px 11px,var(--bar) center/2px 16px,var(--bar) 12px center/2px 9px,var(--bar) right center/2px 5px;background-repeat:no-repeat}
-.soundRow #listenMode[aria-pressed=true],.expandedModel #bigSound[aria-pressed=true]{background:#154943;color:#edfff2}
+.soundRow #listenMode[aria-pressed=true]{background:#154943;color:#edfff2}
 .soundRow #listenMode:disabled{opacity:.5;cursor:default}
 #toneHz{margin-left:auto;font:600 .88rem/1.4 var(--code);color:#205e54;text-align:right}
 .modeAudio .soundRow select,.studio .modeAudio .soundRow select{font-size:.81rem;min-height:33px;width:auto;max-width:100%;margin:0;padding:4px 6px}
 .modeAudio .soundRow label,.studio .modeAudio .soundRow label{flex:1;display:flex;flex-wrap:nowrap;min-width:120px;font-size:.8rem;color:var(--sub);margin:0}
 .modeAudio .soundRow input[type=range]{flex:1;min-width:0;width:100%;cursor:pointer;accent-color:var(--green)}
+.modeAudio .pulseRow label,.studio .modeAudio .pulseRow label{gap:6px;flex:none;cursor:pointer;color:#205e54}
+.pulseRow input{margin:0;accent-color:var(--green)}
+#motionRatio{margin-left:auto;color:var(--sub);font-size:.78rem}
 #toneNotice:not(:empty){display:block;margin-top:7px;font-size:.8rem;color:var(--rust)}
 .modeSide input[type=range]{min-width:0;flex:1;cursor:pointer;accent-color:var(--green)}
 .modeAmp{font-size:.9rem}
@@ -106,7 +124,7 @@
 .moleculeLab .baseHelp{margin-bottom:32px}
 .modelLinks a,.modelDownloads button{font-size:.94rem}
 .moleculeLab [hidden]{display:none!important}
-.expandedModel .modelFrame{position:fixed;inset:0;z-index:8;border-radius:0;display:grid;grid-template-rows:auto 1fr auto auto}
+.expandedModel .modelFrame{position:fixed;inset:0;z-index:8;border-radius:0;display:grid;grid-template-rows:auto 1fr auto auto auto}
 .expandedModel .modelStage{min-height:0;height:auto}
 .expandedModel .modelStage canvas{position:absolute}
 .expandedModel .modelDisplay{justify-content:center;gap:14px}
@@ -118,6 +136,12 @@ body:has(.expandedModel){overflow:hidden}
   .modelTools{width:100%}
   .modelTools select{flex:1;min-width:0}
   .modelStage{height:clamp(315px,48vh,485px)}
+  .pairStrips .modeStrip{padding:9px 12px;font-size:.7rem}
+  .compareSound .modeAudio{display:block}
+  .compareSound .modeAudio .soundRow+.soundRow{margin-top:9px}
+}
+@media(max-width:660px){
+  .pairStrips{grid-template-columns:minmax(0,1fr);gap:5px}
 }
 @media(max-width:590px){
   .molHead{margin:19px 0 12px}
@@ -138,6 +162,11 @@ body:has(.expandedModel){overflow:hidden}
   .camera button,#maxModel{width:34px;height:32px;font-size:1rem}
   .camera #fitModel{border-top:none;border-left:1px solid #92c3b555}
   #modelLegend{padding-bottom:9px;gap:4px 10px;font-size:.72rem}
+  .modelFrame .modeStrip,.pairStrips .modeStrip{display:grid;grid-template-columns:1fr 1fr auto;gap:2px 8px;padding:10px 13px 4px;font-size:clamp(.6rem,3.15vw,.72rem)}
+  .pairStrips .modeStrip{grid-template-columns:1fr 1fr}
+  .modeStrip input{grid-column:1/-1;grid-row:2;width:100%;min-width:0}
+  .modelFrame .stripRates{text-align:left}
+  #bigSound{font-size:.81rem;padding:7px 11px}
   .modelDisplay{padding:10px 13px;display:grid;grid-template-columns:1.25fr 1fr}
   .modelDisplay label{font-size:.82rem}
   .modelDisplay select{font-size:.8rem;max-width:144px}
@@ -150,6 +179,10 @@ body:has(.expandedModel){overflow:hidden}
   .freqRow small{font-size:.76rem}
   .spectrumTools small{font-size:.76rem}
   .modeAmp{gap:5px}
+}
+@media(max-width:380px){
+  .modelFrame .modeStrip{column-gap:5px;padding-inline:9px}
+  #bigSound{font-size:.76rem;padding-inline:7px}
 }
 @media print{
   .toc a{padding-block:1.36mm}

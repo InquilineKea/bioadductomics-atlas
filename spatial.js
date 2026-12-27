@@ -100,6 +100,10 @@ function comparisonLab(params){
     <button id="alignReset">Fit both</button><label><input type="checkbox" id="superpose"> Overlay</label>
     <label><input type="checkbox" id="tintMotion"> Color by displacement</label><label id="blendBox" hidden>Blend <input type="range" min="0" max="100" value="50" id="blend"></label></div>
     <div class="compareStage">${panel(a,0,start)}${panel(b,1,id)}</div>
+    <div class="pairStrips">${modeStrip(0,'Before')}${modeStrip(1,'After')}</div>
+    <div class="labControls compareButtons"><button id="comparePlay">Play both</button><button id="matchMode">Match by motion</button>
+      <span id="correspondence"></span></div>
+    <div class="compareSound">${soundControls(true)}</div>
     <div class="labControls"><b>${pairs.length} shared heavy atoms · RMSD ${rms.toFixed(3)} Å</b><span>Drag or zoom either view. Gold rings mark changed connectivity.</span></div>
     <div class="twoLab"><div class="labPaper"><h3>What changed?</h3><p>${note}</p>
     <small>Absent or reordered in the product</small><p>${bondText(a,lost)}</p><small>New or reordered in the product</small><p>${bondText(b,gained)}</p>
@@ -107,31 +111,35 @@ function comparisonLab(params){
     <div class="labPaper"><h3>Measure the shared frame</h3><p>Select up to four mapped atoms for position, distance, angle or torsion. Coordinates refer to the aligned, resting models.</p>
     <div id="mapping" class="labChips">${pairs.map(([i,j],k)=>`<button data-map="${k}" title="Displacement ${delta[k].toFixed(3)} Å">${atomCode(a,i)} / ${atomCode(b,j)}</button>`).join('')}</div>
     <p id="geometry" role="status"></p></div></div>
-    <div class="labPaper"><div class="labControls"><h3>Compare vibrations</h3><button id="comparePlay">Play both</button><button id="matchMode">Match by motion</button></div>
-    <div class="twoLab">${frequency(a,0,start)}${frequency(b,1,id)}</div><p id="correspondence"></p>
-    ${soundControls(true)}<p class="labNote">Pitches are shown before / after. ${soundNote}</p></div>
-    <p class="labNote">Rigid least-squares alignment uses the mapped heavy atoms only. Blue to orange spans zero to maximum displacement within this pair. Gold rings include changes in formal bond order and unmatched partner atoms. The overlay blends two endpoints, not a reaction path. Mode similarity is the absolute cosine of Cartesian displacements on the mapped atoms, not proof of common assignment. Playback uses equal display speeds.</p>`;
+    <div class="labPaper"><h3>Compare vibrations</h3>
+    <div class="twoLab">${frequency(a,0,start)}${frequency(b,1,id)}</div>
+    <p class="labNote">Select a stick to change that molecule’s mode. Pitches are shown before / after. ${soundNote}</p></div>
+    <p class="labNote">Rigid least-squares alignment uses the mapped heavy atoms only. Blue to orange spans zero to maximum displacement within this pair. Gold rings include changes in formal bond order and unmatched partner atoms. The overlay blends two endpoints, not a reaction path. Mode similarity is the absolute cosine of Cartesian displacements on the mapped atoms, not proof of common assignment. Each model moves at its own scaled rate.</p>`;
   const views=[],models=[a,b],buttons=[...page.querySelectorAll('[data-map]')];
-  let chosen=[],playing=false,frame,relativeSign=1;
-  const audio=modeAudio(playback);
+  let chosen=[];
+  const player=modePlayer(views,playing=>$('#comparePlay').textContent=playing?'Pause both':'Play both');
   function measure(k){
     if(k>=0)chosen=chosen.includes(k)?chosen.filter(n=>n!==k):[...chosen.slice(-3),k];
     buttons.forEach((el,n)=>el.setAttribute('aria-pressed',chosen.includes(n)));
     $('#geometry').textContent=chosen.length?models.map((m,i)=>chosen.map(k=>atomCode(m,pairs[k][i])).join('–')+' : '+geometryValue(chosen.map(k=>m.xyz[pairs[k][i]]))).join('   →   '):'Choose a mapped atom.';
   }
   function modes(match=false){
-    const left=modeVectors(a,+$('#band0').value);
-    const v=normalized(pairs.flatMap(([i])=>left[i]));
-    const right=k=>modeVectors(b,k).map(p=>rotatePoint(rotation,p));
-    const similarity=k=>vDot(v,normalized(pairs.flatMap(([,j])=>rightVectors[k][j])));
-    const rightVectors=b.modes.map((_,k)=>right(k));
-    if(match)$('#band1').value=b.modes.reduce((n,_,k)=>Math.abs(similarity(k))>Math.abs(similarity(n))?k:n,0);
-    const k=+$('#band1').value,s=similarity(k);
-    relativeSign=s<0?-1:1;
-    views[0].mode(left);views[1].mode(rightVectors[k]);
-    audio.select(a.modes[+$('#band0').value].f,b.modes[k].f);
-    for(let i=0;i<2;i++)$('#plot'+i).innerHTML=frequencyPlot(models[i],+$('#band'+i).value,1);
-    $('#correspondence').textContent=`Motion similarity ${Math.abs(s).toFixed(3)} · Selected difference ${(b.modes[k].f-a.modes[+$('#band0').value].f).toFixed(2)} cm⁻¹`;
+    const left=selectedMode(a,+$('#band0').value);
+    const v=normalized(pairs.flatMap(([i])=>left.vectors[i]));
+    const similarity=mode=>vDot(v,normalized(pairs.flatMap(([,j])=>mode.vectors[j])));
+    const right=match?b.modes.map((_,k)=>selectedMode(b,k,rotation))
+      .reduce((best,m)=>Math.abs(similarity(m))>Math.abs(similarity(best))?m:best):
+      selectedMode(b,+$('#band1').value,rotation);
+    const s=similarity(right);
+    // The sign of an eigenvector is arbitrary. Align the positive directions.
+    if(s<0)right.vectors=right.vectors.map(p=>vScale(p,-1));
+    player.select(left,right);
+    for(const [i,track] of [left,right].entries()){
+      $('#band'+i).value=track.index;
+      $('#plot'+i).innerHTML=frequencyPlot(models[i],track.index,1);
+      $('#side'+i).parentElement.querySelector('a').href=`#molecules?id=${i?id:start}&mode=${track.index+1}`;
+    }
+    $('#correspondence').textContent=`Motion similarity ${Math.abs(s).toFixed(3)} · Selected difference ${(right.mode.f-left.mode.f).toFixed(2)} cm⁻¹`;
   }
   function load(){
     models.forEach((m,i)=>{
@@ -146,7 +154,10 @@ function comparisonLab(params){
   }
   for(let i=0;i<2;i++){
     views.push(moleculeView($('#side'+i),indices=>measure(pairs.findIndex(p=>p[i]===indices.at(-1))),undefined,state=>views[1-i]?.camera(state)));
-    $('#band'+i).onchange=()=>modes();
+    const band=$('#band'+i);
+    band.onchange=()=>modes();
+    $('#modeStrip'+i+' input').oninput=e=>{band.value=+e.target.value-1;modes();};
+    $('#plot'+i).onclick=e=>{band.value=pickBand(e,models[i],+band.value);modes();};
   }
   load();
   buttons.forEach((el,k)=>el.onclick=()=>measure(k));
@@ -163,19 +174,8 @@ function comparisonLab(params){
     $('#blendBox').hidden=!e.target.checked;$('#blend').oninput();
   };
   $('#matchMode').onclick=()=>modes(true);
-  function animate(t){
-    const s=.24*Math.sin(t*.005);
-    views[0].move(s);views[1].move(s*relativeSign);
-    frame=requestAnimationFrame(animate);
-  }
-  function playback(value){
-    playing=value;$('#comparePlay').textContent=playing?'Stop both':'Play both';
-    audio.playback(playing);
-    if(playing)frame=requestAnimationFrame(animate);
-    else{cancelAnimationFrame(frame);views.forEach(v=>v.move(0));}
-  }
-  $('#comparePlay').onclick=()=>playback(!playing);
-  return ()=>{cancelAnimationFrame(frame);audio.dispose();views.forEach(v=>v.dispose());};
+  $('#comparePlay').onclick=player.toggle;
+  return ()=>{player.dispose();views.forEach(v=>v.dispose());};
 }
 
 // Sample a real Slater basis in the FORCE coordinate frame. NDDO coefficients

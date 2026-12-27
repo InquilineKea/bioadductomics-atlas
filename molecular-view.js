@@ -268,9 +268,9 @@ function moleculeView(canvas,onPick=()=>{},onZoom=()=>{},sync){
       surface=null;highlights=m.highlights||[];
       vectors=modeVectors(m,-1);colors=m.atoms.map((el,i)=>rgbColor(m.colors?.[i]||atomStyle[el][1]));reset();
     },
-    mode(v){
+    mode(v,distance=0){
       const peak=Math.max(...v.map(vNorm))||1;
-      vectors=v.map(p=>vScale(p,1/peak));motion=0;render();
+      vectors=v.map(p=>vScale(p,1/peak));motion=distance;render();
     },
     move(distance){motion=distance;render();},
     options(s,h,l,a){
