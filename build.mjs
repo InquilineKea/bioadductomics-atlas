@@ -99,7 +99,8 @@ const data = JSON.stringify({rows,lab,stories,refs,shifts,experiments,lesions,st
 const html = read('layout.html').replace('/*STYLES*/',()=>['atlas.css','bonds.css','lesions.css','molecules.css'].map(read).join('\n'))
   .replace('/*DATA*/',()=>`const {rows,lab,stories,refs,shifts,experiments,lesions,structures}=${data};`)
   .replace('/*ART*/',()=>['illustrations.js','bonds.js','omics.js','lesions.js','molecular-view.js','molecules.js'].map(read).join('\n')).replace('/*APP*/',()=>read('atlas.js'));
-fs.writeFileSync('Protein Damage Atlas.html',html);
+// GitHub Pages serves index.html; keep the named download identical.
+for(const file of ['index.html','Protein Damage Atlas.html'])fs.writeFileSync(file,html);
 console.log(`${rows.length} entries, ${ids.size} sources, ${lab.length} group publications`);
 console.log(`${lesions.length} DNA records, ${lesions.filter(l=>l.formula).length} neutral shifts, ${new Set(lesions.flatMap(l=>l.refs)).size} DNA references`);
 console.log(`${shifts.length} mass assignments, ${experiments.length} kinetic entries, ${experiments.filter(e=>e.equilibrium).length} free energies`);

@@ -1,9 +1,16 @@
 # Bioadductomics Atlas
 
-**Residua** is an illustrated, offline reference to protein and DNA damage.
-Open [Protein Damage Atlas.html](Protein%20Damage%20Atlas.html) locally in a
-modern browser. The [PDF edition](Protein%20Damage%20Atlas.pdf) is designed
-for reading and printing. Neither edition needs a server or an account.
+**[Launch the interactive atlas](https://inquilinekea.github.io/bioadductomics-atlas/)**
+
+[Explore 3D molecules](https://inquilinekea.github.io/bioadductomics-atlas/#molecules) ·
+[Explore DNA damage](https://inquilinekea.github.io/bioadductomics-atlas/#bases) ·
+[Open adductomics](https://inquilinekea.github.io/bioadductomics-atlas/#omics) ·
+[Download PDF](https://github.com/InquilineKea/bioadductomics-atlas/raw/refs/heads/main/Protein%20Damage%20Atlas.pdf)
+
+**Residua** is an illustrated reference to protein and DNA damage. The live
+atlas runs in your browser without an account or installation. For offline
+use, open [the HTML file on GitHub](Protein%20Damage%20Atlas.html), choose
+**Download raw file**, then open the downloaded file in a modern browser.
 
 ## Explore
 
@@ -57,7 +64,9 @@ and positive internal frequencies do not prove a global energy minimum.
 ## Build and check
 
 Use Node.js 23.6 or a compatible newer version. No package installation is
-required. `node build.mjs` rebuilds the HTML offline from the included files.
+required. `node build.mjs` rebuilds both `index.html` and the identical
+`Protein Damage Atlas.html` offline. Commit both files to `main` to update
+the GitHub Pages site and the offline download together.
 `node proof/verify.mjs` on Windows uses installed Microsoft Edge and
 `pdftotext` on PATH to test navigation, the renderer, mouse and touch input,
 data, print overflow and text order, and regenerate the PDF. Browser state
