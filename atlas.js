@@ -38,7 +38,7 @@ const contacts={
 };
 const dnaSites=Object.fromEntries(Object.entries(contacts).map(([k,[name]])=>[k,name]));
 const matchesDNA=(r,d)=>contacts[d]?.[1].split(' ').includes(r.id);
-const tabs={home:'Overview',index:'Index',molecules:'3D lab',links:'Crosslinks',omics:'Adductomics',bases:'DNA damage',plates:'Plates',map:'Residues',dna:'DNA–protein',scheck:'Scheck lab',rare:'Rare cases',sources:'Sources'};
+const tabs={home:'Overview',index:'Index',studio:'Research lab',molecules:'3D lab',links:'Crosslinks',omics:'Adductomics',bases:'DNA damage',plates:'Plates',map:'Residues',dna:'DNA–protein',scheck:'Scheck lab',rare:'Rare cases',sources:'Sources'};
 const rareIds=['4pm','tg2','serotonin','midal','mica','dcil','nos','sonos','kyn','ccr','cbd','ffi'];
 const base='https://sites.tufts.edu/scheckresearchgroup/publications/';
 const outbound=(url,text)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text} ↗</a>`;
@@ -47,16 +47,16 @@ const linkTo=(id,label)=>`<button class="text" data-entry="${id}">${label||byId(
 const formatted=(ref,compact=false)=>`<div class="reference"><span>${pad(ref.number)}</span><div>${outbound(ref.url,esc(ref.title))}<small>${esc(ref.author)} &nbsp;·&nbsp; ${esc(ref.journal)} &nbsp;·&nbsp; ${ref.year}${!compact?' &nbsp;·&nbsp; '+(ref.url.includes('doi.org')?esc(ref.url.split('doi.org/')[1]):'Source link'):''}${!compact&&ref.pmid?' &nbsp; '+outbound('https://pubmed.ncbi.nlm.nih.gov/'+ref.pmid+'/','PubMed'):''}</small></div></div>`;
 const head=(k,title,deck)=>`<div class="intro"><div class="eyebrow">${k}</div><h1>${title}</h1><p>${deck}</p></div>`;
 const jump=(label,href)=>`<a class="jump" href="${href}">${label} <span>→</span></a>`;
-const overview=`Explore damage to proteins and DNA, from an oxidized side chain to a base that changes how the genome is copied.`;
-const countText=`${rows.length} protein records &nbsp; / &nbsp; ${lesions.length} DNA records &nbsp; / &nbsp; ${allRefs.length} sources`;
+const overview=`Explore damage to proteins, DNA and RNA. Follow a chemical change from a single bond to its effects on a molecule, a cell or an aging tissue.`;
+const countText=`${rows.length} protein records &nbsp; / &nbsp; ${lesions.length} DNA &nbsp; / &nbsp; ${rnaRecords.length} RNA &nbsp; / &nbsp; ${allRefs.length} sources`;
 
 function home(){
   return `<div class="hero"><div class="wrap spread"><div class="heroCopy">
     <div class="eyebrow">A molecular field guide</div>
     <h1>The Protein<br><em>Damage</em> Atlas</h1><p>${overview}</p>
-    <div class="actions"><a class="primary" href="#molecules">Open 3D lab <span>→</span></a>${jump('Crosslinks','#links')}${jump('Adductomics','#omics')}</div>
+    <div class="actions"><a class="primary" href="#molecules">Open 3D lab <span>→</span></a>${jump('Research lab','#studio')}${jump('Adductomics','#omics')}</div>
     </div><a class="cover" href="#dna" aria-label="Open the DNA–protein chapter">${cover('main')}<div class="fig"><b>Fig. 01</b> &nbsp; Protein–DNA crosslink &nbsp; ↗</div></a></div></div>
-    <section class="wrap chapters">${dnaInvitation()}<div class="sectionHead"><h2>Browse by chemistry</h2><small>${countText}</small></div>
+    <section class="wrap chapters">${labDirectory()}${dnaInvitation()}<div class="sectionHead"><h2>Browse by chemistry</h2><small>${countText}</small></div>
     <div class="plates">${core.map((k,i)=>`<a href="${k==='D'?'#dna':'#index?f='+k}" class="plate" ${tone(k)}>
       <div class="drawing"><span>${pad(i+1)}</span>${molecule(k,'tile'+k)}<span>↗</span></div>
       <div class="plateLabel"><h3>${families[k][0]}</h3><small>${subset(k).length} records</small></div><p>${families[k][1]}</p></a>`).join('')}</div>
@@ -169,7 +169,7 @@ function comparison(){
 function rarePage(){
   return `<section class="wrap">${head('Unusual chemistry &nbsp; / &nbsp; Evidence check','One attachment or <em>two?</em>',rareIntro)}
   ${probePlate()}${comparison()}${notes(rareNotes)}<p class="note">${older}</p>
-  <div class="sectionHead"><h2>Rare cases &amp; comparators</h2></div><div class="records">${rareIds.map(id=>card(byId(id))).join('')}</div></section>`;
+  <div class="sectionHead"><h2>Rare cases &amp; comparators</h2>${jump('Expanded collection',labHref('unusual'))}</div><div class="records">${rareIds.map(id=>card(byId(id))).join('')}</div></section>`;
 }
 
 const levelKey={
@@ -203,6 +203,7 @@ function openRecord(id) {
   ${junctions[id]?viewer(r):`<div class="sketch">${fig}<small>${caption}</small></div>`}<div class="chem">${r.motif}</div><p>${r.text}</p>
   ${measurementSummary(r)}
   ${modelLinks(r.id)}
+  ${researchLinks(r.id)}
   ${r.family==='D'?baseCompanions(r.id):''}
   <dl><dt>Origin</dt><dd>${r.driver}</dd><dt>Category</dt><dd>${capType(r)}</dd><dt>Sites</dt><dd>${[...new Set(r.target)].map(k=>`<a href="#index?a=${encodeURIComponent(k)}">${long(k)} ↗</a>`).join(' · ')}</dd><dt>Evidence</dt><dd>${levelKey[r.level]}</dd></dl>
   <h3>Read the evidence</h3>${r.refs.map(key=>formatted(refs[key],true)).join('')}
@@ -258,6 +259,7 @@ function filterIndex(isDNA,update=true){
 }
 function route(){
   if(disposeModel){disposeModel();disposeModel=null;}
+  if(disposeStudio){disposeStudio();disposeStudio=null;}
   const [key,query]=location.hash.slice(1).split('?');
   const k=Object.hasOwn(tabs,key)?key:'home';
   const params=new URLSearchParams(query);
@@ -265,7 +267,8 @@ function route(){
   $('nav').innerHTML=Object.entries(tabs).map(([id,t])=>`<a href="#${id}" ${k===id?'aria-current="page"':''}>${t}</a>`).join('');
   document.title=tabs[k]+' · The Protein Damage Atlas';
   const dna=k==='dna';
-  if(k==='index'||dna){
+  if(k==='studio')openStudio(params);
+  else if(k==='index'||dna){
     page.innerHTML=indexPage(dna,params);
     $('#query').value=params.get('q')||'';
     filterIndex(dna,false);
@@ -336,6 +339,8 @@ function makeBook(){
   }
   add('measurements','Adductomics · masses, rates & free energies');
   printMeasurements(leaf);
+  add('lab-guide','Research lab · structures, aging, RNA & analysis');
+  printStudio(leaf);
   for(const k of keys){
     const list=subset(k),n=Math.ceil(list.length/6);
     add('print'+k,families[k][0]+' · '+list.length+' records');

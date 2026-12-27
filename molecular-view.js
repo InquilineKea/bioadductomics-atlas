@@ -47,11 +47,12 @@ function modeVectors(m,index){
   // Convert the mass-weighted eigenvector, not the frequency, to Cartesian motion.
   return m.mass.map((mass,i)=>vScale(mode.u.slice(3*i,3*i+3),.0001/Math.sqrt(mass)));
 }
-function moleculeView(canvas,onPick,onZoom){
+function moleculeView(canvas,onPick=()=>{},onZoom=()=>{},sync){
   const ctx=canvas.getContext('2d');
   let width=0,height=0,pixels,depth,owners,dpr;
   let model,center,fit,colors,rotation,zoom,pan,selected=[],pointers=new Map(),press;
   let vectors=[],motion=0,style='ball',labels=false,hydrogens=true,arrows=false;
+  let surface,highlights=[];
   const render=()=>{
     if(!model||!width)return;
     depth.fill(-Infinity);owners.fill(-1);pixels.data.fill(0);
@@ -62,7 +63,7 @@ function moleculeView(canvas,onPick,onZoom){
     };
     const pos=model.xyz.map((v,i)=>project(vAdd(v,vScale(vectors[i],motion))));
     const visible=i=>hydrogens||model.atoms[i]!=='H';
-    const radius=model.atoms.map(el=>size*(style==='space'?atomStyle[el][2]:style==='stick'?.125:el==='H'?.225:atomStyle[el][2]*.21));
+    const radius=model.atoms.map((el,i)=>size*(model.trace?(highlights.includes(i)?1.9:.59):style==='space'?atomStyle[el][2]:style==='stick'?.125:el==='H'?.225:atomStyle[el][2]*.21));
     // At each pixel intersect a viewing ray with the front of a capsule.
     function paintObject(a,b,r,color,owner){
       const [ax,ay,az]=a,dx=b[0]-ax,dy=b[1]-ay,dz=b[2]-az;
@@ -99,11 +100,33 @@ function moleculeView(canvas,onPick,onZoom){
         const offset=(k-(order-1)/2)*.178*size/len;
         const shift=[-y*offset,x*offset,0];
         const a=vAdd(pos[i],shift),b=vAdd(pos[j],shift),mid=vScale(vAdd(a,b),.5);
-        const r=size*(order>1?.066:style==='stick'?.118:.093);
+        const r=size*(model.trace?.57:order>1?.066:style==='stick'?.118:.093);
         paintObject(a,mid,r,colors[i],-1);paintObject(b,mid,r,colors[j],-1);
       }
     }
     for(let i=0;i<pos.length;i++)if(visible(i))paintObject(pos[i],pos[i],radius[i],colors[i],i);
+    if(surface){
+      // Each sample is a small, depth-tested patch of the implicit surface.
+      const layer=new Uint8ClampedArray(pixels.data);
+      const r=Math.max(1,size*surface.radius),bytes=pixels.data;
+      for(const [p,normal,color] of surface.points){
+        const [x,y,z]=project(p);
+        if(x<-r||y<-r||x>width+r||y>height+r)continue;
+        const [nx,ny,nz]=rotatePoint(rotation,normal);
+        const shade=.42+.58*Math.max(0,-.38*nx+.53*ny+.75*nz);
+        for(let j=Math.max(0,Math.ceil(y-r));j<=Math.min(height-1,y+r);j++){
+          const w=Math.sqrt(r*r-(j-y)**2);
+          for(let i=Math.max(0,Math.ceil(x-w));i<=Math.min(width-1,x+w);i++){
+            const t=j*width+i;
+            if(z<=depth[t])continue;
+            depth[t]=z;
+            const a=layer[4*t+3]?surface.opacity:1;
+            for(let k=0;k<3;k++)bytes[4*t+k]=a*shade*color[k]+(1-a)*layer[4*t+k];
+            bytes[4*t+3]=255;
+          }
+        }
+      }
+    }
     ctx.putImageData(pixels,0,0);
     ctx.save();
     ctx.font=`600 ${13*dpr}px Calibri, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
@@ -128,8 +151,8 @@ function moleculeView(canvas,onPick,onZoom){
     for(let i=0;i<pos.length;i++){
       if(!visible(i))continue;
       const [x,y]=pos[i],picked=selected.includes(i);
-      if(picked){
-        ctx.lineWidth=2*dpr;ctx.strokeStyle='#ffd387';ctx.beginPath();ctx.arc(x,y,radius[i]+4*dpr,0,Math.PI*2);ctx.stroke();
+      if(picked||highlights.includes(i)){
+        ctx.lineWidth=2*dpr;ctx.strokeStyle=picked?'#fff':'#ffd387';ctx.beginPath();ctx.arc(x,y,radius[i]+4*dpr,0,Math.PI*2);ctx.stroke();
       }
       if(picked||labels&&owners[Math.round(y)*width+Math.round(x)]===i)
         tag(x,y,atomCode(model,i),picked?'#ffd387':'#fff');
@@ -142,6 +165,11 @@ function moleculeView(canvas,onPick,onZoom){
       }
     }
     const leg=32*dpr,origin=[46*dpr,height-44*dpr];
+    if(surface?.arrow){
+      const [a,b]=surface.arrow.map(project);
+      stroke(a,b,'#112f30',5);stroke(a,b,'#ffe690',2.5);
+      tag(b[0],b[1],'μ','#ffe690');
+    }
     ['X','Y','Z'].forEach((s,i)=>{
       const color=['#ff9779','#a2ecc4','#93c5ff'][i];
       const dir=[rotation[0][i],-rotation[1][i]];
@@ -153,6 +181,10 @@ function moleculeView(canvas,onPick,onZoom){
     stroke([start,y],[end,y],'#c0dacf');ctx.fillStyle='#c0dacf';ctx.fillText(angstrom+' Å',(start+end)/2,y-12*dpr);
     ctx.restore();
   };
+  function updateCamera(){
+    render();
+    if(sync&&width)sync({rotation,zoom,pan:vScale(pan,1/dpr)});
+  }
   function resize(){
     const rect=canvas.getBoundingClientRect();
     if(!rect.width||!rect.height)return;
@@ -170,15 +202,16 @@ function moleculeView(canvas,onPick,onZoom){
     rotation=[row(a,c,x),row(b,z,y),row(z,b,-y)];
   }
   function reset(){
-    rotation=modelAxes(model.xyz);
+    const extent=model.frame||model.xyz;
+    rotation=modelAxes(extent);
     turn(-.18,.27);
-    const projected=model.xyz.map(p=>rotatePoint(rotation,p));
+    const projected=extent.map(p=>rotatePoint(rotation,p));
     const mid=modelCenter(projected);
     center=rotation.map((_,i)=>rotation.reduce((sum,row,j)=>sum+row[i]*mid[j],0));
-    fit=[0,1].map(k=>Math.max(...projected.map((p,i)=>Math.abs(p[k]-mid[k])+(style==='space'?atomStyle[model.atoms[i]][2]:.52))));
+    fit=[0,1].map(k=>Math.max(...projected.map((p,i)=>Math.abs(p[k]-mid[k])+(model.padding??(style==='space'?atomStyle[model.atoms[i]][2]:.52)))));
     // Leave room above and below for a moderately tilted molecule.
     fit[1]=Math.max(fit[1],fit[0]*.45);
-    pan=[0,0];zoom=1;onZoom(zoom);render();
+    pan=[0,0];zoom=1;onZoom(zoom);updateCamera();
   }
   function magnify(k,point=[width/2,height/2]){
     const old=zoom;
@@ -214,12 +247,12 @@ function moleculeView(canvas,onPick,onZoom){
       magnify(vNorm(vSub(p,anchor))/Math.max(1,vNorm(vSub(prev,anchor))),anchor);
     }else if(ev.shiftKey||ev.buttons===2)pan=vAdd(pan,d);
     else turn(d[0]/(126*dpr),-d[1]/(126*dpr));
-    pointers.set(ev.pointerId,p);render();
+    pointers.set(ev.pointerId,p);updateCamera();
   };
   canvas.onpointerup=ev=>{if(press&&pointers.has(ev.pointerId))pick(ev);pointers.delete(ev.pointerId);press=null;};
   canvas.onpointercancel=canvas.onlostpointercapture=ev=>{pointers.delete(ev.pointerId);press=null;};
   canvas.oncontextmenu=ev=>ev.preventDefault();
-  canvas.onwheel=ev=>{ev.preventDefault();magnify(Math.exp(-ev.deltaY*(ev.deltaMode?.05:.0016)),point(ev));render();};
+  canvas.onwheel=ev=>{ev.preventDefault();magnify(Math.exp(-ev.deltaY*(ev.deltaMode?.05:.0016)),point(ev));updateCamera();};
   canvas.ondblclick=reset;
   canvas.onkeydown=ev=>{
     const step={ArrowLeft:[-.17,0],ArrowRight:[.17,0],ArrowUp:[0,.17],ArrowDown:[0,-.17]}[ev.key];
@@ -227,12 +260,13 @@ function moleculeView(canvas,onPick,onZoom){
     else if('+-='.includes(ev.key))magnify(ev.key==='-'?.8:1.25);
     else if(ev.key==='Home')reset();
     else return;
-    ev.preventDefault();render();
+    ev.preventDefault();updateCamera();
   };
   return {
     load(m){
       model=m;selected=[];pointers.clear();press=null;motion=0;
-      vectors=modeVectors(m,-1);colors=m.atoms.map(el=>rgbColor(atomStyle[el][1]));reset();
+      surface=null;highlights=m.highlights||[];
+      vectors=modeVectors(m,-1);colors=m.atoms.map((el,i)=>rgbColor(m.colors?.[i]||atomStyle[el][1]));reset();
     },
     mode(v){
       const peak=Math.max(...v.map(vNorm))||1;
@@ -245,7 +279,9 @@ function moleculeView(canvas,onPick,onZoom){
       if(!h){selected=selected.filter(i=>model.atoms[i]!=='H');onPick(selected);}
       if(changed)reset();else render();
     },
-    reset,pickIndex,zoom(k){magnify(k);render();},
+    surface(value){surface=value;render();},
+    camera(state){rotation=state.rotation;zoom=state.zoom;pan=vScale(state.pan,dpr||1);onZoom(zoom);render();},
+    reset,pickIndex,zoom(k){magnify(k);updateCamera();},
     focus(i){center=model.xyz[i];pan=[0,0];zoom=Math.min(8,Math.max(zoom,fit[0]/2.4));onZoom(zoom);render();},
     clear(){selected=[];onPick(selected);render();},
     dispose(){observer.disconnect();}

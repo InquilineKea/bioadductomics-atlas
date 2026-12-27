@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
-import {shifts,experiments,delta} from './measurements.mjs';
+import {shifts,experiments,delta,mass as elementMass} from './measurements.mjs';
+import {rnaRecords,tissueStudies,pathways} from './field-data.mjs';
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const read = file => fs.readFileSync(file, 'utf8');
@@ -9,7 +10,7 @@ const read = file => fs.readFileSync(file, 'utf8');
 const dictionary = new Map(Object.entries(JSON.parse(read('sources/references.json'))));
 const clean = text => text.replaceAll('&lt;','<').replaceAll('&gt;','>')
   .replace(/<[^>]*>/g,'').replaceAll('&amp;', '&').replace(/\s+/g,' ').trim();
-for (const file of fs.readdirSync('sources').filter(n=>n.endsWith('.json')&&!['references.json','conformers.json','modes.json'].includes(n))) {
+for (const file of fs.readdirSync('sources').filter(n=>n.endsWith('.json')&&!['references.json','conformers.json','modes.json','electrons.json','pockets.json'].includes(n))) {
   const data = JSON.parse(read('sources/'+file));
   for (const p of data.resultList?.result || []) {
     if(dictionary.has(p.id))continue;
@@ -44,7 +45,7 @@ for (const line of read('records.txt').trim().split(/\r?\n/)) {
   const id=code.replace(/^\+/,'');
   const glycanLinks=['hsamine','avidinox','glucosidase','hcha','bikunin'];
   const type = family==='D' ? 'DNA link' : glycanLinks.includes(id) ? 'Glycan link' :
-    ['ssg','sscy','gshdha','cysdha','onegsh','onecar'].includes(id) ? 'Peptide or amino acid link' :
+    ['ssg','oxssg','sscy','gshdha','cysdha','onegsh','onecar'].includes(id) ? 'Peptide or amino acid link' :
     ['povpc','ponpc','oxplma','hoda','koda'].includes(id) ? 'Lipid tether' :
     code.startsWith('+')||id==='sulfenamide' ? 'Residue bridge' : 'Other change';
   assert(!rows.some(r=>r.id===id) && /^[A-Z*^?!~]+$/.test(target) && refs, id);
@@ -76,6 +77,20 @@ for(const line of read('lesions.txt').trim().split(/\r?\n/)){
     formula,da:formula?delta(formula):null,copy,related,unusual:code.endsWith('*'),number:lesions.length+1});
 }
 const ids=new Set([...lab,...rows.flatMap(r=>r.refs),'30894531','41414978','728225','42963374','32683310','42232114',...lesions.flatMap(l=>l.refs),'35692690']);
+const pockets=JSON.parse(read('sources/pockets.json'));
+const electrons=JSON.parse(read('sources/electrons.json'));
+const fieldKeys=new Set([...rows.map(r=>r.id),...lesions.map(r=>'d:'+r.id),...rnaRecords.map(r=>'r:'+r.id)]);
+assert.equal(fieldKeys.size,rows.length+lesions.length+rnaRecords.length);
+for(const r of [...rnaRecords,...tissueStudies]){
+  r.refs.forEach(id=>ids.add(id));
+  if(r.dna)assert(fieldKeys.has('d:'+r.dna),r.id);
+}
+for(const entry of [...pathways,...tissueStudies])assert(entry.links.every(k=>fieldKeys.has(k)),entry.id);
+for(const protein of Object.values(pockets))for(const site of protein.sites){
+  ids.add(site.ref);
+  assert(fieldKeys.has(site.record)&&site.atoms[site.focus][0]===`${protein.chain}:${site.res}${site.seq}`,protein.name);
+}
+console.log(`${rnaRecords.length} RNA records, ${tissueStudies.length} tissue panels, ${pathways.length} networks, ${Object.keys(pockets).length} protein structures`);
 const refs={};
 for(const [i,id] of [...ids].entries()){
   const entry=dictionary.get(id);
@@ -86,6 +101,9 @@ assert.equal(new Set(Object.values(refs).map(e=>e.url)).size,ids.size);
 const structures=JSON.parse(read('sources/modes.json'));
 for(const [key,m] of Object.entries(structures)){
   const n=m.atoms.length;
+  const el=electrons[key];
+  assert(el.charges.length===n&&Math.abs(el.charges.reduce((a,b)=>a+b))<.003,key);
+  assert(el.energies[0]<=el.energies[1]&&el.basis.every(([i,type,p,z,h,l])=>m.atoms[i]&&/^(S|PX|PY|PZ|X2|XZ|Z2|YZ|XY)$/.test(type)&&p>0&&z>0&&Number.isFinite(h+l)),key);
   assert(m.xyz.length===n&&m.mass.length===n&&m.gradient<.15&&m.modes.length===3*n-6,key);
   assert(m.xyz.every(p=>p.length===3&&p.every(Number.isFinite))&&m.mass.every(x=>x>0),key);
   for(const {u,f,dip} of m.modes){
@@ -95,10 +113,12 @@ for(const [key,m] of Object.entries(structures)){
   }
 }
 console.log(`${Object.keys(structures).length} structures, ${Object.values(structures).reduce((s,m)=>s+m.modes.length,0)} modes`);
-const data = JSON.stringify({rows,lab,stories,refs,shifts,experiments,lesions,structures}).replaceAll('<','\\u003c');
-const html = read('layout.html').replace('/*STYLES*/',()=>['atlas.css','bonds.css','lesions.css','molecules.css'].map(read).join('\n'))
-  .replace('/*DATA*/',()=>`const {rows,lab,stories,refs,shifts,experiments,lesions,structures}=${data};`)
-  .replace('/*ART*/',()=>['illustrations.js','bonds.js','omics.js','lesions.js','molecular-view.js','molecules.js'].map(read).join('\n')).replace('/*APP*/',()=>read('atlas.js'));
+const embedded={rows,lab,stories,refs,shifts,experiments,lesions,structures,electrons,pockets,rnaRecords,tissueStudies,pathways,elementMass};
+const data=JSON.stringify(embedded).replaceAll('<','\\u003c');
+const scripts=['illustrations','bonds','omics','lesions','molecular-view','molecules','spatial','field-guide','assays','peptides','studio'];
+const html = read('layout.html').replace('/*STYLES*/',()=>['atlas.css','bonds.css','lesions.css','molecules.css','studio.css'].map(read).join('\n'))
+  .replace('/*DATA*/',()=>`const {${Object.keys(embedded).join(',')}}=${data};`)
+  .replace('/*ART*/',()=>scripts.map(name=>read(name+'.js')).join('\n')).replace('/*APP*/',()=>read('atlas.js'));
 // GitHub Pages serves index.html; keep the named download identical.
 for(const file of ['index.html','Protein Damage Atlas.html'])fs.writeFileSync(file,html);
 console.log(`${rows.length} entries, ${ids.size} sources, ${lab.length} group publications`);

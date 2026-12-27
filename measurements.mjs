@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
 // Neutral monoisotopic mass differences, not the mass of a detached amino acid.
-const mass={C:12,H:1.00782503223,N:14.00307400443,O:15.99491461957,S:31.9720711744,
+export const mass={C:12,H:1.00782503223,N:14.00307400443,O:15.99491461957,S:31.9720711744,
   P:30.97376199842,Cl:34.968852682,Br:78.9183376};
 export function delta(formula){
   if(formula==='0')return 0;
@@ -114,6 +114,11 @@ shift('cman','C6H10O5','One mannose residue.');
 shift('siamove','0','Position change, not loss or gain of acetyl.');
 shift('sialact','-H2O','One lactone closure on an existing chain.');
 shift('hscl','Cl-H','Monochlorination of the free amino sugar only.');
+shift('xylonyl lyxonyl','C5H8O5','Pentonic acid amide, minus water; stereochemistry unresolved.');
+shift('thiosulfinate','O','Relative to the existing disulfide, not two reduced cysteines.');
+shift('crphsa isodityr','-H2','Across both reduced partners.');
+shift('trityr pulcher','-H4','Three free tyrosyl partners; two couplings.');
+shift('trpooh tyrooh','O2','Net oxygen uptake; a peroxide requires independent evidence.');
 
 // kd is a molar dissociation constant for the named reversible addition.
 // A rate, a percent endpoint or a half-life never supplies a missing equilibrium.
@@ -124,24 +129,31 @@ function measure(id,system,conditions,rate,ref,equilibrium=null,sites=''){
 const kd=(c,molar,source='reported Kd')=>({c,molar,source});
 measure('schiff','Glucose + albumin amine','37 °C, pH 7.4 · mean Schiff base formation, review §5',
   'kon 4.2×10⁻⁴ M⁻¹ s⁻¹ · koff 1.1×10⁻⁴ s⁻¹',23891854,kd(37,1/3.9,'1/Ka; Ka = 3.9 M⁻¹'));
+experiments.at(-1).kinetics={on:.00042,off:.00011};
 measure('fl','Albumin imine → Amadori product','37 °C, pH 7.4 · rearrangement, not initial binding','k ≈ 7.2×10⁻⁶ s⁻¹',23891854);
 measure('sscy','Albumin-SH + cystine ⇌ albumin-SSCys + Cys','Purified albumin · 37 °C, pH 7.4 · Tables 1–2',
   'kf 0.6 ± 0.1 · kr 6.6 ± 0.4 M⁻¹ s⁻¹',30028086,{c:37,K:0.6/6.6,source:'estimated kf/kr for exchange'});
 measure('ssg','Albumin-SH + GSSG','Purified albumin · 37 °C, pH 7.4 · Table 2','kox 0.10 ± 0.02 M⁻¹ s⁻¹',30028086);
 const gsh='GSH model · 20 °C, pH 7.4 · 66 mM phosphate · Table II';
 for(const [id,name,on,off,k] of [
-  ['acrolein','Acrolein',121,'1.76×10⁻⁶',1.40e-8],
-  ['crotonma','Crotonaldehyde',0.785,'3.01×10⁻⁵',4.16e-5],
-  ['hhe','4-Hydroxyhexenal',1.56,'4.10×10⁻⁷',2.63e-7],
-  ['hne','4-Hydroxynonenal',1.09,'9.60×10⁻⁷',8.85e-7]
-])measure(id,name+' + glutathione',gsh,`kon ${on} M⁻¹ s⁻¹ · koff ${off} s⁻¹`,241172,kd(20,k,'tabulated Kd'),'C');
+  ['acrolein','Acrolein',121,1.76e-6,1.40e-8],
+  ['crotonma','Crotonaldehyde',0.785,3.01e-5,4.16e-5],
+  ['hhe','4-Hydroxyhexenal',1.56,4.10e-7,2.63e-7],
+  ['hne','4-Hydroxynonenal',1.09,9.60e-7,8.85e-7]
+]){
+  measure(id,name+' + glutathione',gsh,`kon ${on} M⁻¹ s⁻¹ · koff ${off.toExponential(2)} s⁻¹`,241172,kd(20,k,'tabulated Kd'),'C');
+  experiments.at(-1).kinetics={on,off};
+}
 for(const [thiol,phase,on,off,k] of [
   ['Glutathione','β',34,'0.10',2.8e-3],['Glutathione','δ',3.5,'0.0003',9e-5],
   ['Cysteine','β',32.6,'0.196',6e-3],['Cysteine','δ',2.8,'0.0006',2e-4],
   ['Homocysteine','β',18.9,'0.03',2e-3],['Homocysteine','δ',1.4,'0.0001',1e-4],
   ['Cysteinylglycine','β',51,'0.28',5e-3],['Cysteinylglycine','δ',10,'0.001',1e-4]
-])measure('nitrolipid',`${thiol} + nitro-CLA · ${phase}`,'9/12 isomer mixture · 25 °C, pH 7.4 · Table 1',
-  `kon ${on} M⁻¹ s⁻¹ · koff ${off} s⁻¹`,27923813,kd(25,k,'kinetic Kd'));
+]){
+  measure('nitrolipid',`${thiol} + nitro-CLA · ${phase}`,'9/12 isomer mixture · 25 °C, pH 7.4 · Table 1',
+    `kon ${on} M⁻¹ s⁻¹ · koff ${off} s⁻¹`,27923813,kd(25,k,'kinetic Kd'));
+  experiments.at(-1).kinetics={on,off:Number(off)};
+}
 measure('hemithio','MGO + N-acetylcysteine','25 °C · pH 7.0 · NMR, Table 1','koff 0.153 ± 0.030 s⁻¹',37060572,kd(25,1.70e-3));
 measure('hemithio','MGO + N-acetylcysteine','35 °C · pH 7.0 · Table 1','koff 0.313 ± 0.042 s⁻¹',37060572);
 measure('hemithio','MGO + glutathione','37 °C · UV equilibrium fit; dilution relaxation','t½ ≈ 12 s after dilution, not intrinsic koff',31653696,kd(37,1/510,'1/Ka; Ka = 510 M⁻¹'));

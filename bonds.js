@@ -1,6 +1,12 @@
 // The site index includes precursors. These are the actual partners in a junction.
 // A slash denotes alternatives at ONE position; spaces add independent arms.
 const junctions={};
+annotate('thiosulfinate','C C','S(O)–S','One oxygen on the pre-existing disulfide; the two sulfur atoms remain joined.');
+annotate('crphsa','C Cys34','S–S','CRP Cys36 and the free albumin thiol form a reducible bridge in the reported plasma model.');
+annotate('isodityr','Y Y','Aryl ether','A phenolic oxygen joins the second aromatic ring.','aromatic');
+annotate('trityr','Y Y Y','Two C–C links','Three tyrosyl units. The central ring participates in two couplings.','aromatic');
+annotate('pulcher','Y Y Y','Ether + C–C','Mixed connectivity; a single core symbol collects two distinct linkages.','aromatic');
+annotate('oxssg','C GSH','S–S','Glutathione can replace a partner of the oxidized disulfide.');
 function annotate(ids,sites,center,detail,kind='bond'){
   for(const id of ids.split(' '))junctions[id]={arms:sites.split(' '),center,detail,kind};
 }

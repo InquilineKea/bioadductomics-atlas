@@ -7,10 +7,35 @@
 [Open adductomics](https://inquilinekea.github.io/bioadductomics-atlas/#omics) ·
 [Download PDF](https://github.com/InquilineKea/bioadductomics-atlas/raw/refs/heads/main/Protein%20Damage%20Atlas.pdf)
 
-**Residua** is an illustrated reference to protein and DNA damage. The live
+**Residua** is an illustrated reference to protein, DNA and RNA damage. The live
 atlas runs in your browser without an account or installation. For offline
 use, open [the HTML file on GitHub](Protein%20Damage%20Atlas.html), choose
 **Download raw file**, then open the downloaded file in a modern browser.
+
+## Research lab
+
+All ten tools ship inside the offline file too. No runtime API, plugin or
+package is needed. Try these starting points:
+
+| Tool | What to try |
+| --- | --- |
+| [Before and after](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=compare&id=ogc) | Align G-C and 8-oxoG-C, select shared atoms, blend the endpoints and match modes by motion. |
+| [Electronic surfaces](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=electrons&id=og) | Rotate the HOMO, LUMO and point-charge potential for any of 44 models. |
+| [Reaction map](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=network&id=glucose&node=fl) | Follow fructoselysine toward CML or glucosepane, or explore 21 other starting points. |
+| [Aging in tissue](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=aging) | Compare ten study panels in seven anatomical regions, with source-specific units. |
+| [Kinetics and equilibrium](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=kinetics&id=hne) | Start from one of 13 measured systems, change concentration or turnover and export a hypothetical curve. |
+| [Protein sites](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=protein&id=1AO6) | Inspect 18 mapped sites on five experimental structures, from albumin to histone H4. |
+| [RNA damage](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=rna&id=u2585) | Compare the effects of hydroxylating two 23S rRNA uridines or search all 27 RNA entries. |
+| [Peptide MS/MS](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=ms&id=cml) | Compare CML and GALA, change sites, calculate isotope clusters and match b/y ions. |
+| [IR spectroscopy](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=spectra&id=formaldehyde) | Compare gas-phase band centers for three carbonyls, or supply a local peak list for another model. |
+| [Uncommon chemistry](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=unusual) | Browse thiosulfinates, pulcherosine, dehydromethionine and other rare cases. |
+
+Peak lists are read locally. Use a two-column CSV or TSV with `mz,intensity`
+for MS/MS or `wavenumber,intensity` (inverse centimeters) for IR. The header
+is optional. Use positive positions and nonnegative intensities, at most
+10,000 rows and 1 MB. The precursor and fragments assume a linear peptide
+with free termini, one retained modification and positive protonation.
+Peak matches are exploratory, not validated identifications.
 
 ## Explore
 
@@ -57,9 +82,37 @@ and positive internal frequencies do not prove a global energy minimum.
   The renderer divides by the square root of each atom's mass before scaling
   the motion for visibility. Playback speed does not represent physical time.
 - `records.txt` and `lesions.txt` are the curated protein and DNA records.
+  `field-data.mjs` holds RNA records, tissue observations and pathway groups.
   `sources/references.json` is the portable metadata snapshot. The published
   source library is generated from the cited keys, not from search results.
   Evidence context does not establish clinical relevance, frequency or causation.
+- `sources/electrons.json` holds FORCE-job frontier coefficients, orbital
+  energies (eV), atomic charges and dipole vectors (D). `node electronic-data.mjs`
+  can refresh it when all matching local AUX files exist. It checks the frame,
+  atom order, charge sum and coefficient orthonormality. The displayed Slater
+  contours use the printed NDDO coefficients without overlap correction.
+  The van der Waals surface shows a partial-charge approximation, not a
+  quantum electrostatic potential. The orbital gap is not an optical energy.
+- `sources/pockets.json` contains excerpts of PDB entries
+  [1AO6](https://www.rcsb.org/structure/1AO6), [1UBQ](https://www.rcsb.org/structure/1UBQ),
+  [1HK0](https://www.rcsb.org/structure/1HK0), [2HHB](https://www.rcsb.org/structure/2HHB)
+  and [2CV5](https://www.rcsb.org/structure/2CV5). `node protein-data.mjs`
+  optionally refreshes these text data from RCSB PDB, checking deposited-file
+  hashes and anchor identities. The C-alpha traces and neighborhoods are
+  reference coordinates, **not** solved structures of the listed adducts.
+  Anchor accessibility is a 960-point estimate against deposited ATOM
+  records with a 1.4 angstrom probe. Sticks are inferred from distances.
+- The 14 structural comparisons fit mapped heavy atoms by a proper rigid
+  rotation. Motion matching uses the absolute normalized Cartesian dot
+  product on that subset only. Neither the blend nor the matched modes
+  describe a calculated reaction path. The IR tool gives band positions
+  from the NIST Chemistry WebBook (Shimanouchi), not measured intensities;
+  its nearest-frequency offsets are not assignments.
+- The simulator assumes constant free reactant and first-order removal.
+  A temperature change requires explicit hypothetical forward and reverse
+  activation energies; no activation barrier is inferred from equilibrium.
+  The tissue explorer shows cross-sectional contrasts and separately
+  labeled estimates, not interpolated longitudinal patient curves.
 
 ## Build and check
 

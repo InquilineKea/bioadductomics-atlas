@@ -6,6 +6,8 @@
 /sources/*
 !/sources/conformers.json
 !/sources/modes.json
+!/sources/electrons.json
+!/sources/pockets.json
 !/sources/references.json
 *.log
 *.tmp

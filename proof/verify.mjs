@@ -67,7 +67,65 @@ try{
   console.log(check);
   assert.deepEqual(check,{badSites:[],lab:27,refs:0});
   const count=await run('rows.length');
-  assert(count>=286);
+  assert(count>=301);
+  const studioKeys=await run('Object.keys(studioTools)');
+  assert.equal(studioKeys.length,10);
+  const studioCheck=async key=>{
+    await visit('studio?tool='+key);
+    const check=await run(`!!$('#workArea')?.childElementCount&&!$('#workArea').innerText.includes('undefined')`);
+    assert(check,`${key} failed: ${JSON.stringify(issues)}`);
+  };
+  for(const key of studioKeys){
+    await studioCheck(key);
+    await shot('lab-'+key);
+    if(key==='compare'){
+      assert(await run(`Object.keys(transformations).every(k=>{
+        const {a,b,pairs,rotation,delta}=alignModels(k);
+        return delta.every(Number.isFinite)&&pairs.every(([i,j])=>a.atoms[i]===b.atoms[j])&&
+          Math.abs(vDot(cross3(rotation[0],rotation[1]),rotation[2])-1)<1e-6&&
+          a.bonds.every(([i,j])=>{const mapping=Object.fromEntries(pairs);return !(i in mapping&&j in mapping)||b.bonds.some(([x,y])=>x===mapping[i]&&y===mapping[j]||y===mapping[i]&&x===mapping[j])})
+      })`));
+      assert(await run(`(()=>{
+        const before=['#side0','#side1'].map(id=>$(id).toDataURL());
+        $('#side0').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft'}));
+        return ['#side0','#side1'].every((id,i)=>$(id).toDataURL()!==before[i]);
+      })()`));
+      assert(await run(`$('#matchMode').click();$('#superpose').click();[...document.querySelectorAll('[data-map]')].slice(0,4).forEach(b=>b.click());$('#geometry').textContent.includes('°')&&!!$('.overlay')`));
+    }
+    if(key==='electrons'){
+      assert(await run(`(()=>{
+        const c=$('#orbView'),a=c.toDataURL();
+        $('#orbType').value='lumo';$('#orbType').onchange();const b=c.toDataURL();
+        $('#orbType').value='potential';$('#orbType').onchange();
+        return a!==b&&b!==c.toDataURL()&&$('#orbLegend').textContent.includes('e/Å')&&$('#chargeAtom').length===structures.og.atoms.length;
+      })()`));
+      await shot('lab-potential');
+    }
+    if(key==='network'){
+      assert(await run(`$('#branch').value='RNA';$('#branch').onchange();$('#web button').click();$('#edgeDetail').innerText.includes('Carboxyethylguanosine')&&[...document.querySelectorAll('[data-node]')].every(b=>b.dataset.node.startsWith('r:'))`));
+      assert(await run(`reactionSteps.every(([a,b])=>pathways.some(p=>p.links.includes(a)&&p.links.includes(b)))`));
+      await visit('studio?tool=network&id=glucose&node=fl');
+      assert(await run(`$('[data-follow="glucosepane"]').click();$('#edgeDetail h3').textContent==='Glucosepane'`));
+    }
+    if(key==='aging')assert(await run(`$('.tissueChart').textContent.includes('2000')&&document.querySelectorAll('.anatomy a').length===7`));
+    if(key==='kinetics')assert(await run(`(()=>{
+      const base={on:1,concentration:1,repair:0,halfLife:0,off:0};
+      $('#irreversible').click();$('#conc').value=0;$('#conc').dispatchEvent(new Event('input',{bubbles:true}));
+      return Math.abs(reactionModel(base).fraction(Math.LN2)-.5)<1e-12&&reactionModel({...base,off:1}).limit===.5&&$('#rateResults').innerText.includes('0.000%')&&$('#rateResults').innerText.includes('Not inferred')&&shiftedRate(1,50,20,30)>1&&shiftedRate(1,50,20,20)===1;
+    })()`));
+    if(key==='protein')assert(await run(`$('[data-neighbor]').click();$('#readSite1').textContent.includes('CYS34 SG')&&Object.values(pockets).every(p=>p.sites.every(s=>s.atoms[s.focus][0].endsWith(s.res+s.seq)&&s.area>=0))`));
+    if(key==='rna')assert(await run(`$('#rnaEvidence').value='Artifact';$('#rnaEvidence').dispatchEvent(new Event('input',{bubbles:true}));$('#rnaDetail').innerText.includes('thiouridines')&&document.querySelectorAll('[data-rna]').length===1`));
+    if(key==='ms')assert(await run(`(async()=>{
+      const seq='PEPTIDE',p=composition([...[...seq].map(c=>residueFormula[c]),'H2O']);
+      if(Math.abs(p.mass-799.359964)>1e-6||Math.abs(isotopeEnvelope(p,2)[0][1]-400.687258)>1e-6)return false;
+      const dt=new DataTransfer();dt.items.add(new File(['mz,intensity\\n98.06004,400\\n98.060045,350'],'ms.csv'));
+      $('#peakFile').files=dt.files;await $('#peakFile').onchange();
+      return document.querySelectorAll('.foundIon').length===1&&$('#precursorHits').textContent.includes('GALA')&&document.querySelectorAll('[data-localize]').length===2;
+    })()`));
+    if(key==='spectra')assert(await run(`$('[data-ir="1746.1"]').click();$('#bandComparison').textContent.includes('1841.02')&&$('#bandComparison').textContent.includes('94.92')`));
+    if(key==='unusual')assert(await run(`$('#query').value='pulcherosine';$('#query').dispatchEvent(new Event('input',{bubbles:true}));!!$('#rareList [data-entry="pulcher"]')`));
+  }
+  console.log('Research tools checked:',studioKeys.length,issues);
   await visit('molecules');await wait(200);await shot('3d-lab');
   const rendered=await run(`(()=>{
     const canvas=$('.modelStage canvas'),rect=canvas.getBoundingClientRect();
@@ -231,6 +289,10 @@ try{
   await visit('sources');assert.equal(await run(`page.querySelectorAll('.reference').length`),await run('allRefs.length'));
   await metrics(1024,800);await visit('molecules?id=oga');await shot('tablet-3d');await visit('links');await visit('omics');await visit('bases?id=ih');await shot('tablet-bases');
   await metrics(390,844);
+  for(const key of studioKeys){
+    await studioCheck(key);
+    if(['compare','kinetics','network','ms'].includes(key))await shot('phone-'+key);
+  }
   await visit('molecules?id=ogc');await wait(120);await shot('phone-3d');
   const touch=await run(`(()=>{const b=$('.modelStage canvas').getBoundingClientRect();return Math.round(b.top+b.height/2)})()`);
   await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
@@ -262,7 +324,8 @@ try{
   assert(await run(`document.querySelectorAll('.measurePaper .dataRow:not(.gridTitles)').length===shifts.length+experiments.length&&[...document.querySelectorAll('#book a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1)))`));
   const matrixPage=await run(`[...document.querySelectorAll('.leaf')].findIndex(p=>p.id==='printE')+1`);
   assert(await run(`document.querySelectorAll('.basePrintRow svg').length===lesions.length&&document.querySelectorAll('.bibliography .reference').length===allRefs.length`));
-  assert.equal(await run(`document.querySelectorAll('.modeTable tbody tr').length`),rendered.models);
+  assert.equal(await run(`document.querySelectorAll('.modeTable tbody tr').length`),2*rendered.models);
+  assert(await run(`document.querySelectorAll('.rnaPrint').length===rnaRecords.length`));
   for(const i of [1,2,3,9,10,11,12,29,33,37,38,39,40,43,53,matrixPage+2,matrixPage+3,book.pages-1]){
     await run(`document.querySelectorAll('.leaf')[${i-1}].scrollIntoView()`);await wait(50);await shot(`page-${i}`);
   }
@@ -275,7 +338,7 @@ try{
   assert.deepEqual(numbers,Array.from({length:count},(_,i)=>i+1));
   const dnaNumbers=[...pdf.matchAll(/\bD(\d{3})\s*·/g)].map(m=>Number(m[1]));
   assert.deepEqual(dnaNumbers,Array.from({length:dnaCount},(_,i)=>i+1));
-  assert(['58.005479','Rates & free energies','MIDAL','Merodesmosine','AvidinOX','LOXL2','Molecular vibrations','Calculated modes','1874.88'].every(value=>pdf.includes(value)));
+  assert(['58.005479','Rates & free energies','MIDAL','Merodesmosine','AvidinOX','LOXL2','Molecular vibrations','Calculated modes','1874.88','Frontier orbitals','Damage to RNA','K2P in the lens','Localizing a mass shift','Pulcherosine'].every(value=>pdf.includes(value)));
   console.log(`PDF verified: ${book.pages} pages, ${numbers.length} protein and ${dnaNumbers.length} DNA records in order.`);
 }finally{
   if(sock?.readyState===1){sessionId=undefined;sock.send(JSON.stringify({id:++seq,method:'Browser.close'}));await wait(400);sock.close();}

@@ -198,6 +198,7 @@ function dnaRecord(l,index,hits,stage){
         <div class="baseCite">${l.level} · ${cite(l.refs)} <details><summary>Study details</summary>${l.refs.map(k=>formatted(refs[k],true)).join('')}</details></div></div>
     </div>
     ${modelLinks(l.id)}
+    ${researchLinks('d:'+l.id)}
     ${related.length?`<div class="baseRel"><b>Compare</b>${related.map(id=>`<a href="#bases?id=${id}" title="${esc(lesionById(id).name)}">${lesionById(id).symbol} ↗</a>`).join('')}</div>`:''}
     ${l.related.length?`<div class="baseRel"><b>Protein links</b>${l.related.map(id=>linkTo(id)).join('')}</div>`:''}
     <a class="returnList" href="#baseChoices">↑ Back to matching records</a>`;

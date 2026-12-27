@@ -37,6 +37,7 @@ function measurementSummary(r){
 function omicsPage(){
   return `<section class="wrap omics">${head('Analytical field guide','Adductomics explorer','Match a mass difference to candidate modifications, or compare reaction rates and free energies in the systems where they were studied.')}
     <div class="tabs">${Object.entries(omicsModes).map(([k,v])=>`<button data-mode="${k}">${v} <span>${{mass:shifts,rates:experiments,energy:freeEnergies}[k].length}</span></button>`).join('')}<a class="text" id="dnaMassLink" href="#bases">DNA mass shifts ↗</a></div>
+    <div class="labChips">${jump('Simulate exposure',labHref('kinetics'))}${jump('Peptide MS/MS',labHref('ms'))}</div>
     <div class="workbench">
       <div class="measureFilters">${searchBox('Try HNE, glyoxal, albumin…')}
       ${select('mSite','All sites',Object.fromEntries(Object.keys(names).map(k=>[k,short(k)+' · '+long(k)])))}

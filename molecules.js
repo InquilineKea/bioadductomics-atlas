@@ -41,7 +41,7 @@ function modelPage(){
       </select><button id="openModel" title="Load a local XYZ, MOL or SDF structure">Open file</button><input type="file" id="modelFile" accept=".xyz,.mol,.sdf" hidden></div>
     </div>
     <div class="modelShortcuts" aria-label="Quick comparisons">${Object.entries({gc:'G · C',at:'A · T',ogc:'8-oxoG · C',oga:'8-oxoG · A',cml:'CML',ss:'Cystine',diTyr:'Dityrosine',glucosepane:'Glucosepane',mgo:'Methylglyoxal'}).filter(([id])=>structures[id]).map(([id,name])=>`<button data-model="${id}">${name}</button>`).join('')}</div>
-    <p id="modelError" role="alert"></p>
+    <div id="modelResearch" class="labChips"></div><p id="modelError" role="alert"></p>
     <div class="molecularGrid">
       <div class="modelLeft">
         <div class="modelFrame">
@@ -213,6 +213,8 @@ function initModel(params){
     }
     choice.value=id;
     $('#modelName').textContent=title;
+    const comparisonId=transformations[id]?id:Object.keys(transformations).find(k=>transformations[k][0]===id);
+    $('#modelResearch').innerHTML=local?'':`${comparisonId?jump('Compare structures',labHref('compare',comparisonId)):''}${jump('Orbitals & charges',labHref('electrons',id))}${jump('Compare IR',labHref('spectra',id))}`;
     $('#modelInfo').innerHTML=`${molecularFormula(model)} &nbsp; / &nbsp; ${model.atoms.length} atoms`+(model.contacts?` &nbsp; / &nbsp; ${model.contacts.length} H-bonds`:'');
     $('#modelLegend').innerHTML=[...new Set(model.atoms)].map(el=>`<span><i style="background:${atomStyle[el][1]}"></i>${atomStyle[el][0]}</span>`).join('');
     for(const btn of page.querySelectorAll('[data-model]'))btn.setAttribute('aria-pressed',btn.dataset.model===id);
