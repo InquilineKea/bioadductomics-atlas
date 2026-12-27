@@ -1,0 +1,170 @@
+@media screen and (min-width:1171px){
+  .plates{grid-template-columns:repeat(5,minmax(0,1fr))}
+  nav{gap:clamp(12px,1.2vw,22px)}
+  nav a{font-size:.91rem}
+  .drawing svg{height:72%}
+}
+@media screen and (min-width:1011px) and (max-width:1170px){
+  nav{gap:12px}
+  nav a{font-size:.85rem}
+  .plates{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .drawing svg{height:60%}
+}
+@media screen and (min-width:1011px) and (max-width:1280px){
+  .wrap.mast{width:96%}
+  .print span{display:none}
+  .print{padding:9px}
+}
+.linksPage .intro,.omics .intro{padding-top:2.1rem;margin-bottom:1.45rem}
+.linksPage .intro h1,.omics .intro h1{font-size:clamp(2.35rem,4.1vw,3.7rem)}
+.linksPage .intro p,.omics .intro p{max-width:85ch;font-size:1.09rem;margin-top:13px}
+.linkTopics,.browseTop,.bondBar,.armOptions,.previewBond,.tabs,.measureHead,.quickRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.linkTopics button,.tabs button,.quickRow button,.bondBar button,.browseTop button,.measureHead button{
+  padding:7px 14px;border-radius:22px;font-size:.86rem;border:1px solid #b3c4ba;font-weight:600;background:#fffdf7;
+}
+.linkTopics button:hover,.tabs button:hover,.quickRow button:hover,.bondBar button:hover,.browseTop button:hover,.measureHead button:hover{border-color:var(--green)}
+.linkTopics [aria-pressed=true],.tabs [aria-pressed=true],.bondBar [aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.bondLayout{display:grid;grid-template-columns:minmax(260px,30%) 1fr;gap:4%;margin-top:25px;align-items:start}
+.linkList{background:#f0f2e9;padding:17px;border-radius:13px;min-width:0}
+.linkChoices{max-height:clamp(365px,57vh,760px);overflow:auto;position:relative;scrollbar-width:thin}
+.linkChoices button{width:100%;text-align:left;display:block;overflow-wrap:anywhere;padding:12px;border-bottom:1px solid #d5ded5}
+.linkChoices span{font-weight:600;display:block}
+.linkChoices button:hover,.linkChoices [aria-current]{background:#fffdf8;border-radius:7px;color:var(--green)}
+.linkChoices [aria-current]{box-shadow:inset 3px 0 var(--green)}
+.linkCount,.browseTop>div,.measureHead{font:.82rem var(--code);color:var(--sub)}
+.linkCount{padding:13px 10px}
+.browseTop,.bondBar,.previewBond,.measureHead{justify-content:space-between}
+.browseTop .eyebrow{margin:0}
+.browseTop button{font-size:1.05rem;padding:4px 11px}
+#focusPlate,.inside{min-width:0;overflow-wrap:anywhere}
+#focusPlate h2{margin:10px 0 18px}
+#focusPlate .actions{margin-top:15px}
+.bondView{border:1px solid color-mix(in srgb,var(--accent) 30%,white);border-radius:14px;overflow:hidden;margin:16px 0;
+  background:radial-gradient(#294f4522 .7px,transparent .9px) 0 0/14px 14px,linear-gradient(130deg,#fffefa,var(--tint))}
+.bondBar{padding:14px 18px 0;color:var(--accent)}
+.bondBar b{font:600 .76rem var(--code);letter-spacing:.07em;text-transform:uppercase}
+.bondCanvas{margin:0 auto;max-width:680px;padding:0 14px}
+.bondCanvas svg{width:100%}
+.armPath{fill:none;stroke:#5c8275;stroke-width:5;stroke-linecap:round}
+.possible .armPath,.metal .armPath{stroke-dasharray:5 8}
+.endpoint,.centerNode{cursor:pointer;color:var(--green)}
+.endpoint:nth-of-type(even){color:#285b85}
+.endpoint rect,.centerNode rect{fill:#fffef9;stroke:currentColor;stroke-width:2}
+.centerNode{color:var(--accent)}
+.centerNode rect{fill:var(--tint)}
+.bondCanvas [role=button]:is(:hover,:focus-visible,.selected) rect{stroke-width:4;stroke:#ad462e}
+.armPath.selected{stroke:#ad462e;stroke-width:7}
+.separate .armPath{opacity:0}
+.separate .centerNode{opacity:.4}
+.inspectNote{margin:0 14px;padding:14px 16px;background:#fffef9;border-radius:9px;font-size:.98rem;line-height:1.35}
+.inspectNote b{color:var(--accent)}
+.tap{display:block;margin:9px 18px 13px;color:#384d47}
+.armOptions{margin:0 14px 10px}
+.armOptions select{min-height:36px}
+.previewBond{width:100%;margin-bottom:12px;color:var(--accent)}
+.previewBond svg{width:62%;max-width:215px}
+.previewBond small{font-size:.78rem;color:var(--accent)}
+.matrix table{min-width:1150px}
+.observations{margin-top:18px;border-left:3px solid var(--accent);padding:14px 18px;background:#fffef9}
+.observations h3{margin-bottom:10px}
+.observations small,.dataRow small{display:block;margin-top:4px}
+.observations div+div{margin-top:12px}
+.observations a{color:var(--accent);font-weight:600}
+.observations>a{display:inline-block;margin:8px 15px 0 0;font-size:.95rem}
+.tabs button{font-size:1rem}
+.tabs span,.quickRow span{font:normal .85em var(--code);margin-left:5px}
+.workbench{padding:22px 25px;border-block:1px solid #bacdc1;background:linear-gradient(110deg,#ecf2e9,#eaf3ef);margin:20px 0}
+.workbench p{font-size:.94rem;max-width:120ch;margin-top:15px}
+.measureFilters,.massFields{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.workbench .search{max-width:510px}
+.massFields{align-items:end;margin-top:15px}
+.massFields label{display:grid;gap:4px;color:var(--green);font-weight:600;font-size:.87rem}
+.massFields input{color:var(--ink);border-radius:7px;background:#fffefa;border:1px solid #b2c2b9;width:178px;padding:10px;font:1rem var(--code)}
+#windowDa{width:133px}
+.quickRow{flex:1 1 300px;gap:7px}
+.quickRow button{padding:6px 12px}
+.quickRow span{font-size:.79rem}
+#massPlot{margin:15px auto 0;text-align:center}
+#massPlot svg{width:100%;max-width:1000px;margin:auto}
+#recordFilter:not(:empty){margin-top:16px}
+.measureHead{margin:16px 0}
+.measureHead button:disabled{opacity:.5;cursor:default}
+.dataRow{display:grid;align-items:center;gap:24px;border-bottom:1px solid var(--rule);padding:15px 16px;font-size:.95rem;overflow-wrap:anywhere}
+.dataRow:nth-child(even){background:#fffefa}
+.dataRow .text{color:var(--accent);text-align:left}
+.dataRow .number{font:600 .98rem var(--code);color:var(--accent)}
+.shiftRow{grid-template-columns:18% 31% 1fr}
+.rateRow{grid-template-columns:40% 1fr 19%}
+.gridTitles{background:#183f3c;color:#fffefa;font:600 .81rem var(--code)}
+.energyBar{position:relative;background:#e8ede3;height:7px;margin-top:10px;border-radius:3px}
+.energyBar:before{content:'';position:absolute;left:80%;height:15px;top:-4px;width:1px;background:var(--ink)}
+.energyBar i{position:absolute;height:100%;border-radius:2px}
+@media(prefers-reduced-motion:no-preference){
+  .armPath,.centerNode{transition:opacity .32s}
+  .bondCanvas svg{animation:enter .25s both}
+}
+@media screen and (max-width:850px){
+  .bondLayout{grid-template-columns:1fr;gap:22px}
+  .linkChoices{max-height:164px}
+  .linkChoices button{padding:8px 12px}
+  .linkChoices span,.linkChoices small{display:block;line-height:1.25}
+  .linkList{padding:12px}
+  .linkCount{padding:7px 10px}
+  .linkTopics,.tabs{gap:7px}
+  .linkTopics button,.tabs button{padding:6px 10px}
+  .bondBar{padding:12px 10px 0}
+  .bondBar b{font-size:.7rem}
+  .bondBar button{padding:6px 9px;font-size:.8rem}
+  .bondCanvas{padding:0}
+  .bondCanvas svg{min-height:125px}
+  .inspectNote{padding:11px 12px;margin:0 9px}
+  .inside .bondBar{gap:4px}
+  .browseTop .eyebrow{font-size:.64rem}
+  .browseTop .eyebrow:before{display:none}
+  .armOptions{gap:6px}
+  .workbench{padding:15px 13px}
+  .measureFilters,.massFields{gap:9px}
+  .measureFilters select{flex:1;max-width:100%;width:100%;min-width:115px;padding:0 5px}
+  .massFields label{flex:1;min-width:115px;font-size:.8rem}
+  .massFields input,#windowDa{width:100%}
+  .quickRow button{padding:5px 10px;font-size:.81rem}
+  .quickRow span{font-size:.75rem}
+  .tabs button{font-size:.85rem}
+  .dataRow{gap:10px;padding:15px 8px}
+  .dataRow .number{font-size:.88rem}
+  .shiftRow{grid-template-columns:36% 1fr}
+  .rateRow{grid-template-columns:56% 1fr}
+  .shiftRow>div:last-child,.rateRow>div:first-child{grid-column:1/-1}
+  .gridTitles{display:none}
+  .dataGrid{border-top:2px solid var(--green)}
+  #massPlot svg{min-height:48px}
+  #massPlot small{display:block;font-size:.76rem}
+  .omics .intro,.linksPage .intro{padding-top:1.25rem;margin-bottom:1rem}
+  .omics .intro p,.linksPage .intro p{font-size:1rem}
+  .omics .intro h1,.linksPage .intro h1{font-size:clamp(1.95rem,7.8vw,2.35rem)}
+  .quickRow{flex-basis:100%}
+  .quickRow span{display:none}
+  .workbench{margin:12px 0}
+  .workbench #guide{font-size:.85rem}
+  .measureHead{line-height:1.4}
+  .observations{padding:12px}
+}
+@media print{
+  .matrix table{min-width:0}
+  .matrix thead th{font-size:7.1pt}
+  .matrix td a,.matrix td span{padding:1.06mm 0}
+  .printrow svg{height:10mm;color:var(--accent)}
+  .printrow h3{font-size:12.3pt}
+  .printrow p{font-size:10.1pt}
+  .printrow{padding:1.6mm 0}
+  .toc a{padding:1.45mm 0}
+  .paper .measurePaper h1{font-size:25pt;margin-bottom:3mm}
+  .paper .measurePaper p{font-size:10.2pt;line-height:1.25;margin-bottom:3mm}
+  .dataRow{gap:3mm;line-height:1.2;padding:2mm;font-size:9.7pt;break-inside:avoid}
+  .shiftRow{grid-template-columns:21% 32% 1fr}
+  .rateRow{grid-template-columns:40% 1fr 20%}
+  .dataRow small{font-size:8.9pt;line-height:1.18;margin-top:.7mm}
+  .dataRow .number{font-size:9.1pt}
+  .gridTitles{font-size:8.7pt}
+  .matrix thead th{font-size:7pt;letter-spacing:-.02em}
+}

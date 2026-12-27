@@ -1,0 +1,13 @@
+# Keep browser state, test screenshots and raw quantum chemistry jobs local.
+/proof/*
+!/proof/verify.mjs
+
+# Only the portable datasets are needed. Exclude full papers and search results.
+/sources/*
+!/sources/conformers.json
+!/sources/modes.json
+!/sources/references.json
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

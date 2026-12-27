@@ -1,0 +1,283 @@
+import fs from 'node:fs';
+import {execFileSync,spawn} from 'node:child_process';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import {setTimeout as wait} from 'node:timers/promises';
+import assert from 'node:assert/strict';
+
+process.chdir(fileURLToPath(new URL('../',import.meta.url)));
+const profile=fileURLToPath(new URL('./viewer',import.meta.url));
+const edge=spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',[
+  '--headless','--disable-gpu','--no-first-run','--no-default-browser-check','--disable-extensions',
+  '--disable-sync','--disable-background-networking','--disable-component-update','--disable-breakpad',
+  '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost','--remote-debugging-port=0',
+  `--user-data-dir=${profile}`,'about:blank'
+],{stdio:['ignore','ignore','pipe']});
+let sock,seq=0,sessionId;
+const pending=new Map(),issues=[];
+function send(method,params={},target=sessionId){
+  return new Promise((resolve,reject)=>{
+    pending.set(++seq,{resolve,reject});
+    sock.send(JSON.stringify({id:seq,method,params,sessionId:target}));
+  });
+}
+async function run(expression){
+  const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
+  if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
+  return r.result.value;
+}
+async function shot(file){
+  const r=await send('Page.captureScreenshot',{format:'png'});
+  fs.writeFileSync('proof/'+file+'.png',Buffer.from(r.data,'base64'));
+}
+const metrics=(width,height)=>send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+async function visit(path){
+  await run(`location.hash=${JSON.stringify(path)}`);
+  await wait(80);
+  const state=await run(`[$('nav a[aria-current]').textContent,document.body.scrollWidth-innerWidth,document.querySelectorAll('.record').length]`);
+  if(state[1]>0)issues.push([path,state]);
+  return state;
+}
+try{
+  const url=await new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(Error('Browser startup timed out')),18000);
+    edge.stderr.on('data',chunk=>{
+      const address=chunk.toString().match(/DevTools listening on (ws:\/\/127\.0\.0\.1:\d+\/devtools\/browser\/[a-f0-9-]+)/i);
+      if(address){clearTimeout(timer);resolve(address[1]);}
+    });
+  });
+  sock=new WebSocket(url);
+  await new Promise(res=>sock.onopen=res);
+  sock.onmessage=ev=>{
+    const msg=JSON.parse(ev.data);
+    if(msg.method==='Runtime.exceptionThrown')issues.push(msg.params.exceptionDetails.exception?.description);
+    if(!pending.has(msg.id))return;
+    const task=pending.get(msg.id);pending.delete(msg.id);
+    if(msg.error)task.reject(Error(msg.error.message));else task.resolve(msg.result);
+  };
+  const {targetId}=await send('Target.createTarget',{url:'about:blank'});
+  sessionId=(await send('Target.attachToTarget',{targetId,flatten:true})).sessionId;
+  await send('Page.enable');await send('Runtime.enable');
+  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+  await metrics(1440,1000);
+  await send('Page.navigate',{url:pathToFileURL('Protein Damage Atlas.html').href});
+  await wait(500);
+  console.log('Loaded:',await run('document.title'),issues);
+  await shot('home');
+  const check=await run(`({badSites:rows.filter(r=>[...r.target].some(c=>!names[c])),lab:lab.length,refs:allRefs.filter(r=>!r.title||!r.journal||!r.year||r.title.includes('&lt;')).length})`);
+  console.log(check);
+  assert.deepEqual(check,{badSites:[],lab:27,refs:0});
+  const count=await run('rows.length');
+  assert(count>=286);
+  await visit('molecules');await wait(200);await shot('3d-lab');
+  const rendered=await run(`(()=>{
+    const canvas=$('.modelStage canvas'),rect=canvas.getBoundingClientRect();
+    const img=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height);
+    const filled=img.data.filter((v,i)=>i%4===3&&v>0).length;
+    return {filled,x:Math.round(rect.x+rect.width/2),y:Math.round(rect.y+rect.height/2),modes:totalModes,models:modelIds.length}
+  })()`);
+  console.log('3D viewer:',rendered);
+  assert(rendered.filled>8000&&rendered.models===44&&rendered.modes===2448);
+  const {x,y}=rendered;
+  const canvasHash=`(()=>{const c=$('.modelStage canvas');const a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let h=7;for(let i=0;i<a.length;i+=44)h=(h*31+a[i])|0;return h})()`;
+  const rest=await run(canvasHash);
+  await send('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',clickCount:1,buttons:1});
+  await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:x+74,y:y+51,buttons:1});
+  await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:x+74,y:y+51,button:'left',buttons:0});
+  assert.notEqual(await run(canvasHash),rest);
+  await send('Input.dispatchMouseEvent',{type:'mouseWheel',x,y,deltaX:0,deltaY:-145});
+  await wait(150);
+  assert(await run(`parseInt($('#zoomRead').textContent)>100`));
+  assert(await run(`$('#fitModel').click();$('#zoomRead').textContent==='100%'`));
+  assert.equal(await run(canvasHash),rest);
+  assert(await run(`$('#pickAtom').value=2;$('#pickAtom').dispatchEvent(new Event('change'));$('#pickAtom').value=17;$('#pickAtom').dispatchEvent(new Event('change'));$('#pickedAtoms').textContent.includes('2.989')`));
+  assert(await run(`$('#clearAtoms').click();$('#nextMode').click();$('#moreDetail').click();$('#modePlot svg').getAttribute('aria-label').includes('inverse centimeters')&&!$('#lessDetail').disabled`));
+  await run(`$('#vectorArrows').click();$('#modePhase').value=90;$('#modePhase').dispatchEvent(new Event('input'))`);
+  await shot('3d-motion');
+  await run(`$('#playMode').click()`);await wait(200);
+  assert(await run(`Number($('#modePhase').value)!==90`));
+  assert(await run(`$('#restMode').click();$('#vectorArrows').click();$('#modePhase').value==='0'`));
+  assert.deepEqual(await run(`(()=>{
+    const bad=[];
+    for(const id of modelIds){
+      const m=structures[id],n=m.atoms.length;
+      const s=$('#modelChoice');s.value=id;s.dispatchEvent(new Event('change'));
+      if(!$('#modelName').textContent||$('#modeSelect').length!==3*n-6||!$('#modelContext').textContent.includes('Starting geometry'))bad.push(id);
+      for(const {u} of m.modes){
+        const moment=[0,0,0];
+        for(let i=0;i<n;i++)for(let j=0;j<3;j++){
+          const a=(j+1)%3,b=(j+2)%3;
+          moment[j]+=(m.xyz[i][a]*u[3*i+b]-m.xyz[i][b]*u[3*i+a])*Math.sqrt(m.mass[i])/10000;
+        }
+        if(Math.hypot(...moment)>.025)bad.push(id);
+      }
+    }
+    return [...new Set(bad)];
+  })()`),[]);
+  await visit('molecules?id=glucosepane&mode=10');await shot('3d-glucosepane');
+  assert(await run(`$('#modeSelect').value==='9'&&moleculeTrajectory(structures.gc,1,.2).trim().split('\\n').length===32*31`));
+  assert(await run(`(async()=>{const dt=new DataTransfer();dt.items.add(new File([moleculeTrajectory(structures.og,-1,0)],'og.xyz'));$('#modelFile').files=dt.files;await $('#modelFile').onchange({target:$('#modelFile')});return !$('#localModel').hidden&&$('#modePanel').hidden&&$('#pickAtom').length===18})()`));
+  assert(await run(`$('#modelStyle').value='space';$('#modelStyle').dispatchEvent(new Event('change'));$('#maxModel').click();!!$('.expandedModel')`));
+  await run(`$('#maxModel').click()`);
+  assert(await run(`rows.every(r=>r.refs.every(id=>refs[id]?.url.startsWith('https://'))&&(!isJunction(r)||junctions[r.id]))&&Object.keys(junctions).every(id=>byId(id))`));
+  console.log('Diagrams:',await run(`[Object.keys(junctions).length,rows.filter(isJunction).length,rows.filter(r=>r.type==='Residue bridge').length]`));
+  console.log('Catalogue:',await visit('index'));
+  assert.equal(await run(`document.querySelectorAll('.record').length`),count);
+  assert.equal(await run(`$('#query').value='mescaline';$('#query').dispatchEvent(new Event('input',{bubbles:true}));$('.record').dataset.entry`),'4pm');
+  await run(`$('.record').click()`);assert(await run(`dialog.open&&dialog.innerText.includes('astrocytes')`));
+  await shot('case');
+  await run(`$('.close').click();$('#clear').click()`);
+  assert.equal(await run(`document.querySelectorAll('.record').length`),count);
+  assert.deepEqual(await run(`(()=>{
+    const bad=[];
+    for(const r of rows){
+      openRecord(r.id);
+      if(!dialog.open||$('#detailTitle').textContent!==r.name||dialog.textContent.includes('undefined')||dialog.scrollWidth>dialog.clientWidth+1)bad.push(r.id);
+      const view=dialog.querySelector('.bondView');
+      if(!view)continue;
+      if(view.querySelectorAll('[data-focus]').length!==junctions[r.id].arms.length+1)bad.push(r.id);
+      for(const el of view.querySelectorAll('[data-focus]')){
+        el.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+        if(!el.classList.contains('selected')||view.textContent.includes('undefined'))bad.push(r.id);
+      }
+    }
+    dialog.close();
+    return bad;
+  })()`),[]);
+  await visit('map');await shot('matrix');
+  await run(`$('.matrix tbody td a').click()`);await wait(150);
+  assert(await run(`$('#site').value==='K'&&$('#family').value==='G'&&document.querySelectorAll('.record').length>1`));
+  await shot('index');
+  await visit('plates');await shot('plates');
+  assert.equal(await run(`page.querySelectorAll('.outcomes button').length`),30);
+  await visit('links?group=lox&id=des');await shot('links');
+  assert.equal(await run(`page.querySelectorAll('.endpoint').length`),4);
+  assert(await run(`$('.bondBar button').click();$('.bondView').classList.contains('separate')`));
+  assert(await run(`$('.bondBar button').click();!$('.bondView').classList.contains('separate')`));
+  assert(await run(`Object.keys(bondGroups).every(k=>{page.querySelector('[data-topic="'+k+'"]').click();return !!$('#focusPlate h2')})`));
+  await visit('links?group=glycan&id=avidinox');await shot('glycan');
+  assert(await run(`$('[data-choice]').selectedIndex=1;$('[data-choice]').dispatchEvent(new Event('change',{bubbles:true}));$('.bondCanvas').textContent.includes('N-term')`));
+  await visit('omics');await shot('omics');
+  assert(await run(`page.querySelectorAll('.dataRow:not(.gridTitles)').length===shifts.length`));
+  assert(await run(`$('[data-shift]').click();!!$('[data-entry="cml"]')&&!!$('[data-entry="ghdh"]')&&!!$('[data-entry="gala"]')`));
+  await shot('cml');
+  assert(await run(`$('#mSite').value='R';$('#mSite').dispatchEvent(new Event('input',{bubbles:true}));!$('[data-entry="cml"]')&&!!$('[data-entry="cma"]')&&!!$('[data-entry="ghdh"]')`));
+  assert(await run(`$('#mClear').click();$('#windowDa').value='-0.1';$('#windowDa').dispatchEvent(new Event('input',{bubbles:true}));$('#exportData').disabled`));
+  assert(await run(`$('#mClear').click();$('#obs').value='36';$('#obs').dispatchEvent(new Event('input',{bubbles:true}));!!$('[data-entry="mdax"]')&&!$('[data-entry="mda"]')`));
+  assert(await run(`$('#mClear').click();$('[data-mode="rates"]').click();page.querySelectorAll('.dataRow:not(.gridTitles)').length===experiments.length&&!!$('[data-entry="midal"]')`));
+  assert(await run(`$('#mSite').value='H';$('#mSite').dispatchEvent(new Event('input',{bubbles:true}));!!$('[data-entry="hne"]')&&!$('#measureList').textContent.includes('glutathione')`));
+  await run(`$('#mClear').click()`);
+  await shot('rates');
+  assert(await run(`$('[data-mode="energy"]').click();page.querySelectorAll('.energyBar').length===freeEnergies.length&&freeEnergies.every(e=>Number.isFinite(e.equilibrium.dg))&&Math.abs(freeEnergies.find(e=>e.id==='hne').equilibrium.dg+33.97)<0.01&&measurementCSV(freeEnergies,'energy').split('\\n').length===freeEnergies.length+1`));
+  await shot('energies');
+  await visit('bases');
+  const dnaCount=await run('lesions.length');
+  assert(dnaCount>=136);
+  assert(await run(`$('#baseChoices').children.length===lesions.length&&comparisonPaths.flat().every(id=>lesionById(id))&&Object.values(repairTopics).every(([,ids])=>ids.split(' ').every(id=>lesionById(id)))`));
+  await shot('base-explorer');
+  assert(await run(`$('[data-stage="copy"]').click();$('#duplexArt').textContent.includes('8-oxoG')&&$('figcaption').textContent.includes('Alternative insertion')`));
+  await shot('base-copying');
+  assert(await run(`$('[data-stage="before"]').click();!$('#duplexArt').textContent.includes('8-oxoG')`));
+  const checkBases=`(()=>{
+    const bad=[];
+    // Chromium throttles history writes during this artificial burst of clicks.
+    const replace=history.replaceState;
+    history.replaceState=()=>{};
+    try{for(const l of lesions){
+      page.querySelector('[data-lesion="'+l.id+'"]').click();
+      const record=$('#baseRecord');
+      if(record.querySelector('h2').textContent!==l.name||record.querySelectorAll('.reference').length!==l.refs.length||
+        record.textContent.includes('undefined')||record.scrollWidth>record.clientWidth+1||!levelKey[l.level])bad.push(l.id);
+      for(const stage of record.querySelectorAll('[data-stage]')){
+        stage.click();
+        const art=$('#duplexArt svg'),box=art.getBBox();
+        if(stage.getAttribute('aria-pressed')!=='true'||box.x<0||box.y<-4||box.x+box.width>401||box.y+box.height>257)bad.push([l.id,stage.dataset.stage]);
+      }
+    }}finally{history.replaceState=replace}
+    return bad;
+  })()`;
+  const badDNA=await run(checkBases);
+  console.log('DNA records checked:',dnaCount,'exceptions',badDNA.slice(0,4));
+  assert.deepEqual(badDNA,[]);
+  assert(await run(`$('#baseReset').click();$('[data-site="AT"]').click();!!$('[data-lesion="oa"]')&&!$('[data-lesion="og"]')&&!!$('[data-lesion="gt8"]')`));
+  assert(await run(`$('#dnaRoute').value='Oxidized purines';$('#dnaRoute').dispatchEvent(new Event('input',{bubbles:true}));$('#baseChoices').children.length===4`));
+  assert(await run(`$('#baseReset').click();$('#query').value='+15.994915';$('#query').dispatchEvent(new Event('input',{bubbles:true}));$('#dnaTol').value=0;$('#dnaTol').dispatchEvent(new Event('input',{bubbles:true}));!!$('[data-lesion="og"]')&&!!$('[data-lesion="oa"]')&&!$('[data-lesion="fapyg"]')`));
+  assert(await run(`$('#dnaTol').value=-1;$('#dnaTol').dispatchEvent(new Event('input',{bubbles:true}));$('#dnaExport').disabled`));
+  assert(await run(`$('#baseReset').click();$('#dnaShow').value='unusual';$('#dnaShow').dispatchEvent(new Event('input',{bubbles:true}));$('#baseChoices').children.length===lesions.filter(l=>l.unusual).length&&!!$('[data-lesion="ia"]')`));
+  assert(await run(`$('#baseReset').click();$('#dnaRepair').value='direct';$('#dnaRepair').dispatchEvent(new Event('input',{bubbles:true}));!!$('[data-lesion="spore"]')&&!$('[data-lesion="og"]')`));
+  assert(await run(`$('#baseReset').click();$('#dnaEvidence').value='Artifact';$('#dnaEvidence').dispatchEvent(new Event('input',{bubbles:true}));!!$('[data-lesion="ogprep"]')&&!$('[data-lesion="og"]')`));
+  assert(await run(`$('#baseReset').click();$('#query').value='hydantoin';$('#query').dispatchEvent(new Event('input',{bubbles:true}));!!$('[data-lesion="spiro"]')&&!!$('[data-lesion="gh"]')&&!$('[data-lesion="tt"]')`));
+  assert(await run(`dnaCSV(lesions).split('\\r\\n').length===lesions.length+1&&dnaCSV(lesions).includes('15.994915')`));
+  await visit('bases?id=gct');await shot('base-loop');
+  await visit('bases?id=apad');await shot('base-link');
+  assert(await run(`$('#baseRecord [data-entry="ap"]').click();dialog.open&&!!dialog.querySelector('a[href="#bases?id=apad"]')`));
+  await run('dialog.close()');
+  await visit('omics?mode=energy');
+  assert(await run(`freeEnergies.find(e=>e.id==='sscy').equilibrium.dg>6&&measurementCSV(shifts,'mass').includes('58.005479')`));
+  assert(await run(`(async()=>{
+    let csv='';
+    const save=HTMLAnchorElement.prototype.click,create=URL.createObjectURL;
+    URL.createObjectURL=blob=>{csv=blob.text();return create(blob)};
+    HTMLAnchorElement.prototype.click=function(){if(this.download!=='Residua-energy.csv')throw Error('Wrong export type')};
+    try{$('#exportData').click();return (await csv).includes('Calculated_dG_standard_kJ_mol');}
+    finally{HTMLAnchorElement.prototype.click=save;URL.createObjectURL=create;}
+  })()`));
+  console.log('DNA:',await visit('dna'));await shot('dna');
+  assert.equal(await run(`document.querySelectorAll('.record').length`),50);
+  assert(await run(`dnaRows.every(r=>Object.keys(contacts).some(d=>matchesDNA(r,d)))`));
+  assert(await run(`document.querySelector('[data-base="A"]').click();$('#site').value='H';filterIndex(true);page.querySelectorAll('.record').length===1&&$('.record').dataset.entry==='dahis'`));
+  await visit('scheck');await shot('scheck');
+  assert.equal(await run(`page.querySelectorAll('.reference').length`),27);
+  await visit('rare');await shot('rare');
+  await visit('sources');assert.equal(await run(`page.querySelectorAll('.reference').length`),await run('allRefs.length'));
+  await metrics(1024,800);await visit('molecules?id=oga');await shot('tablet-3d');await visit('links');await visit('omics');await visit('bases?id=ih');await shot('tablet-bases');
+  await metrics(390,844);
+  await visit('molecules?id=ogc');await wait(120);await shot('phone-3d');
+  const touch=await run(`(()=>{const b=$('.modelStage canvas').getBoundingClientRect();return Math.round(b.top+b.height/2)})()`);
+  await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
+  for(const [type,dist] of [['touchStart',42],['touchMove',71],['touchEnd',0]]){
+    await send('Input.dispatchTouchEvent',{type,touchPoints:dist?[{id:1,x:180-dist,y:touch},{id:2,x:180+dist,y:touch}]:[]});
+  }
+  assert(await run(`parseInt($('#zoomRead').textContent)>125`));
+  await send('Emulation.setTouchEmulationEnabled',{enabled:false});
+  for(const k of ['home','index','map','plates','dna','scheck','rare','sources','links?group=lox&id=des','omics?mass=58.00548','omics?mode=energy']){
+    await visit(k);
+    if(k.startsWith('links'))assert(await run(`$('.linkChoices').scrollWidth<=$('.linkChoices').clientWidth+1`));
+    if(['home','index','rare'].includes(k))await shot('phone-'+k);
+    if(k.includes('?'))await shot('phone-'+k.split('?')[0]+(k.includes('energy')?'-energy':''));
+  }
+  await visit('links?group=bridge&id=midal');await run(`$('#focusPlate [data-entry]').click()`);await shot('phone-bond');
+  assert(await run('dialog.open&&dialog.scrollWidth<=dialog.clientWidth+1'));
+  assert.deepEqual(await run(`rows.filter(r=>{openRecord(r.id);return dialog.scrollWidth>dialog.clientWidth+1}).map(r=>r.id)`),[]);
+  await visit('bases?id=spiro');await shot('phone-bases');
+  await run(`$('[data-lesion="spiro"]').click()`);await wait(100);await shot('phone-base-card');
+  assert.deepEqual(await run(checkBases),[]);
+  await metrics(340,720);await visit('bases?id=ih');await visit('molecules?id=cml');
+  await visit('home');await run('makeBook()');
+  await metrics(794,1123);
+  await send('Emulation.setEmulatedMedia',{media:'print'});
+  await run('document.fonts.ready.then(()=>true)');
+  await wait(150);
+  const book=await run(`(()=>{const pages=[...document.querySelectorAll('.leaf')];return {pages:pages.length,entries:document.querySelectorAll('.printrow').length,over:pages.flatMap((p,i)=>{let foot=p.querySelector('.end').getBoundingClientRect().top;const nodes=[...p.querySelectorAll('.paper *')];let delta=Math.max(...nodes.map(n=>n.getBoundingClientRect().bottom-foot));return delta>-4?[[i+1,delta]]:[]})}})()`);
+  console.log('Print',book,'Issues',issues);
+  assert(await run(`document.querySelectorAll('.measurePaper .dataRow:not(.gridTitles)').length===shifts.length+experiments.length&&[...document.querySelectorAll('#book a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1)))`));
+  const matrixPage=await run(`[...document.querySelectorAll('.leaf')].findIndex(p=>p.id==='printE')+1`);
+  assert(await run(`document.querySelectorAll('.basePrintRow svg').length===lesions.length&&document.querySelectorAll('.bibliography .reference').length===allRefs.length`));
+  assert.equal(await run(`document.querySelectorAll('.modeTable tbody tr').length`),rendered.models);
+  for(const i of [1,2,3,9,10,11,12,29,33,37,38,39,40,43,53,matrixPage+2,matrixPage+3,book.pages-1]){
+    await run(`document.querySelectorAll('.leaf')[${i-1}].scrollIntoView()`);await wait(50);await shot(`page-${i}`);
+  }
+  if(book.over.length||issues.length||book.entries!==count)throw Error('Check proof');
+  const {data}=await send('Page.printToPDF',{printBackground:true,preferCSSPageSize:true,generateTaggedPDF:true,generateDocumentOutline:true});
+  fs.writeFileSync('Protein Damage Atlas.pdf',Buffer.from(data,'base64'));
+  const pdf=execFileSync('pdftotext',['-layout','-enc','UTF-8','Protein Damage Atlas.pdf','-'],{encoding:'utf8'});
+  assert.equal(pdf.split('\f').filter(s=>s.trim()).length,book.pages);
+  const numbers=[...pdf.matchAll(/№\s*(\d+)/g)].map(m=>Number(m[1]));
+  assert.deepEqual(numbers,Array.from({length:count},(_,i)=>i+1));
+  const dnaNumbers=[...pdf.matchAll(/\bD(\d{3})\s*·/g)].map(m=>Number(m[1]));
+  assert.deepEqual(dnaNumbers,Array.from({length:dnaCount},(_,i)=>i+1));
+  assert(['58.005479','Rates & free energies','MIDAL','Merodesmosine','AvidinOX','LOXL2','Molecular vibrations','Calculated modes','1874.88'].every(value=>pdf.includes(value)));
+  console.log(`PDF verified: ${book.pages} pages, ${numbers.length} protein and ${dnaNumbers.length} DNA records in order.`);
+}finally{
+  if(sock?.readyState===1){sessionId=undefined;sock.send(JSON.stringify({id:++seq,method:'Browser.close'}));await wait(400);sock.close();}
+  else edge.kill();
+}

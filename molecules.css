@@ -1,0 +1,153 @@
+@media screen and (min-width:1011px) and (max-width:1490px){
+  .mast nav{gap:clamp(9px,1.02vw,16px)}
+  .mast nav a{font-size:clamp(.75rem,1.17vw,.94rem)}
+  .wrap.mast{width:96%;gap:12px}
+}
+.moleculeLab{--night:#0f2c31;--mint:#a6dfcc}
+.molHead,.modelTools,.modelHeadline,.modelShortcuts,.modelDisplay,#modelLegend,#modelLegend span,.measureAtoms,
+.modeHeading,.freqRow,.spectrumTools,.spectrumTools div,.playLine,.modeAmp,.modeControls,.modelDownloads{
+  display:flex;align-items:center;gap:12px
+}
+.molHead,.modelHeadline,.modeHeading,.modeAmp,.spectrumTools{justify-content:space-between}
+.molHead{margin:34px 0 21px;align-items:flex-end;flex-wrap:wrap}
+.molHead h1{font-size:clamp(2.1rem,4vw,3.4rem)}
+.molHead .eyebrow{margin-bottom:10px}
+.modelTools select{width:min(330px,40vw)}
+.modelTools button,.modeControls button,.spectrumTools button,.modelShortcuts button{
+  border:1px solid #bdcac2;border-radius:7px;padding:9px 15px;font-weight:600;color:var(--green);background:#fffcf6
+}
+.modelTools button:hover,.modeControls button:hover,.modelShortcuts button:hover,.spectrumTools button:hover{border-color:var(--green)}
+.modelShortcuts{gap:8px;flex-wrap:wrap;margin-bottom:17px}
+.modelShortcuts button{border-radius:24px;padding:6px 15px;font-size:.88rem;background:transparent}
+.modelShortcuts [aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+#modelError:not(:empty){padding:12px;color:var(--rust)}
+.molecularGrid{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(350px,1fr);gap:clamp(18px,2.2vw,38px);align-items:start}
+.modelLeft{min-width:0}
+.modelFrame{
+  position:relative;overflow:hidden;isolation:isolate;border-radius:16px;color:white;background:
+    radial-gradient(#95c1b51c .8px,transparent .95px) 0 0 / 19px 19px,
+    radial-gradient(ellipse at 50% 48%,#214348 0%,#0b292e 79%);box-shadow:0 8px 22px #0c35340c
+}
+.modelHeadline{align-items:start;padding:23px 26px 0;overflow-wrap:anywhere}
+.modelHeadline h2{font-size:clamp(1.6rem,2.25vw,2.1rem);color:#fffcf2}
+#modelInfo{color:var(--mint);font:.82rem var(--code);margin-top:7px}
+.modelStage{height:clamp(340px,42vh,540px);position:relative}
+.modelStage canvas{display:block;height:100%;width:100%;cursor:grab;touch-action:none;outline-offset:-3px}
+.modelStage canvas:active{cursor:grabbing}
+.modelStage canvas:focus-visible{outline:2px solid var(--mint)}
+.camera,#maxModel{border:1px solid #92c3b555;color:#e5f7f3;background:#0d292ec4;border-radius:9px}
+.camera{position:absolute;right:20px;top:50%;transform:translateY(-50%);display:grid;text-align:center;overflow:hidden}
+.camera button,#maxModel{width:45px;height:39px;font-size:1.27rem;line-height:1}
+.camera button:hover,#maxModel:hover{color:#fff;background:#37615e}
+.camera #fitModel{border-top:1px solid #92c3b555}
+#zoomRead{font:.72rem var(--code);color:var(--mint);padding:3px 0}
+#modelLegend{justify-content:center;gap:5px 15px;flex-wrap:wrap;color:#c3d6d3;font-size:.8rem;padding:7px 12px 14px}
+#modelLegend span{gap:5px}
+#modelLegend i{width:9px;height:9px;border-radius:50%}
+.modelDisplay{padding:13px 20px;border-top:1px solid #81b1a73d;background:#081e2277;justify-content:space-between;gap:7px 12px;flex-wrap:wrap}
+.modelDisplay select{color:#eaf5eb;min-height:34px;background:var(--night);border-color:#4e736f;padding-inline:8px;font-size:.87rem}
+.modelDisplay label{font-size:.86rem;display:flex;align-items:center;gap:6px;cursor:pointer}
+.modelDisplay input{accent-color:#9ce6c8;width:15px;height:15px;margin:0}
+#bigPlay{display:none}
+.expandedModel #bigPlay{display:block;position:absolute;bottom:18px;left:50%;transform:translateX(-50%);padding:8px 14px;white-space:nowrap;background:#0b282cdd;color:#c3ede4;border:1px solid #92c3b555;border-radius:22px}
+.measureAtoms{margin:15px 0 8px;flex-wrap:wrap;font-size:.9rem}
+.measureAtoms select{min-height:36px;width:132px;font-size:.85rem;padding-inline:6px}
+.measureAtoms button,.modeAtoms button,.modelDownloads button{font-weight:600;color:var(--green)}
+.measureAtoms button:hover,.modeAtoms button:hover,.modelDownloads button:hover{color:var(--rust)}
+.gestureNote,.measureAtoms span{color:var(--sub)}
+.gestureNote{font-size:.84rem}
+.modeSide{padding:22px clamp(17px,1.7vw,28px);border:1px solid #d1d9ce;border-radius:16px;background:linear-gradient(#fffefa 30%,#f2f5ec)}
+.modeSide h2{font-size:1.68rem}
+#modeNumber,.modeAtoms b{font:600 .82rem var(--code);color:var(--sub)}
+.freqRow{margin:12px 0 16px;gap:9px;align-items:baseline}
+.freqRow strong{font:clamp(2rem,3.15vw,2.9rem)/1 var(--title);letter-spacing:-.05em;color:var(--rust)}
+.freqRow small{margin-left:auto}
+.freqRow span{color:var(--rust)}
+.modeControls{gap:6px}
+.modeControls select{min-width:0;flex:1;font-size:.88rem;padding:0 7px}
+.modeControls button,.modeControls select{min-height:39px}
+.modeControls button{padding:4px 11px}
+#modePlot{margin:15px 0 6px;cursor:crosshair}
+#modePlot svg{width:100%;color:#526763}
+.spectrumTools{padding-bottom:17px;border-bottom:1px solid var(--rule)}
+.spectrumTools small{font-size:.81rem}
+.spectrumTools div{gap:5px}
+.spectrumTools button{padding:2px 9px;font-size:.84rem}
+.spectrumTools button:disabled{opacity:.4;cursor:default}
+.playLine{margin:17px 0}
+.playMode{padding:8px 11px;background:var(--green);border-radius:22px;color:white;min-width:87px;font-size:.92rem;font-weight:600}
+.playMode:hover{background:#104f46}
+.playLine select{font-size:.84rem;padding:0 5px;min-height:33px}
+.modeSide input[type=range]{min-width:0;flex:1;cursor:pointer;accent-color:var(--green)}
+.modeAmp{font-size:.9rem}
+.modeAmp output{font:.84rem var(--code)}
+.modeAtoms{border-top:1px solid var(--rule);margin-top:18px;padding-top:13px}
+.modeAtoms .modeHeading{margin-bottom:8px}
+.modeAtoms button{font-size:.86rem}
+#atomRanks button{display:grid;grid-template-columns:40px auto 48px;align-items:center;width:100%;padding:5px 0;font:.82rem var(--code);text-align:left}
+#atomRanks span:last-child{text-align:right}
+#atomRanks i{display:block;height:6px;background:#dce6dc;border-radius:6px}
+#atomRanks i i{background:linear-gradient(90deg,#246d60,#63ac96)}
+#localModel p{margin-top:16px}
+.moleculeLab .baseHelp{margin-bottom:32px}
+.modelLinks a,.modelDownloads button{font-size:.94rem}
+.moleculeLab [hidden]{display:none!important}
+.expandedModel .modelFrame{position:fixed;inset:0;z-index:8;border-radius:0;display:grid;grid-template-rows:auto 1fr auto auto}
+.expandedModel .modelStage{min-height:0;height:auto}
+.expandedModel .modelStage canvas{position:absolute}
+.expandedModel .modelDisplay{justify-content:center;gap:14px}
+body:has(.expandedModel){overflow:hidden}
+@media(max-width:950px){
+  .molecularGrid{grid-template-columns:minmax(0,1fr)}
+  .modeSide{padding:23px}
+  #modePlot{max-width:510px;margin-inline:auto}
+  .modelTools{width:100%}
+  .modelTools select{flex:1;min-width:0}
+  .modelStage{height:clamp(315px,48vh,485px)}
+}
+@media(max-width:590px){
+  .molHead{margin:19px 0 12px}
+  .molHead h1{font-size:clamp(1.78rem,8.6vw,2.4rem)}
+  .molHead .eyebrow{font-size:.69rem;margin-bottom:6px}
+  .modelTools{gap:8px}
+  .modelTools select,.modelTools button{font-size:.86rem;padding-inline:7px;min-height:40px}
+  .modelShortcuts{flex-wrap:nowrap;overflow-x:auto;padding:4px 1px 7px;gap:6px;margin-bottom:7px;scrollbar-width:thin}
+  .modelShortcuts button{white-space:nowrap;padding:6px 11px;font-size:.8rem}
+  .modelHeadline{padding:16px 16px 0;gap:6px}
+  .modelHeadline h2{font-size:1.42rem}
+  #modelInfo{font-size:.66rem}
+  .modelHeadline{position:relative}
+  .modelHeadline h2{padding-right:34px}
+  #maxModel{position:absolute;right:10px;top:12px}
+  .modelStage{height:clamp(254px,35vh,360px)}
+  .camera{display:flex;align-items:center;top:10px;right:10px;transform:none}
+  .camera button,#maxModel{width:34px;height:32px;font-size:1rem}
+  .camera #fitModel{border-top:none;border-left:1px solid #92c3b555}
+  #modelLegend{padding-bottom:9px;gap:4px 10px;font-size:.72rem}
+  .modelDisplay{padding:10px 13px;display:grid;grid-template-columns:1.25fr 1fr}
+  .modelDisplay label{font-size:.82rem}
+  .modelDisplay select{font-size:.8rem;max-width:144px}
+  .measureAtoms{gap:8px;margin-top:10px;font-size:.84rem}
+  .measureAtoms select{width:116px}
+  #pickedAtoms{flex:1 1 140px}
+  .gestureNote{font-size:.78rem}
+  .modeSide{padding:16px}
+  .modeControls select{font-size:.8rem}
+  .freqRow small{font-size:.76rem}
+  .spectrumTools small{font-size:.76rem}
+  .modeAmp{gap:5px}
+}
+@media print{
+  .toc a{padding-block:1.36mm}
+  .modelPrint{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:4mm 0}
+  .modelPrint>div{text-align:center;border:1px solid var(--rule);border-radius:2mm;padding:3mm}
+  .modelPrint h3{font-size:14.2pt}
+  .modelPrint svg{height:38mm;margin-inline:auto}
+  .modelPrint svg+svg{height:23mm}
+  .modelPrint small{font:8pt var(--code);color:var(--green)}
+  .modeTable{border-collapse:collapse;margin-block:4mm;font-size:9.2pt;width:100%}
+  .modeTable th,.modeTable td{background:none;border-bottom:1px solid var(--rule);text-align:right;font-weight:400;padding:1.4mm 1mm}
+  .modeTable tr>:first-child{width:56mm;text-align:left;font-weight:600}
+  .modeTable td a{display:inline;color:var(--green);font-size:8pt;padding:0}
+  .modeTable th{font-size:9.5pt;font-weight:bold}
+}
