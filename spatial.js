@@ -12,6 +12,25 @@ const transformations={
   cacy:['fcy',[2,3,4,5,6,7,8,9,10,11],'Further oxidation forms a carboxyl group. The neutral model is not the dominant ionization state at physiological pH.'],
   meto:['met',[1,2,4,5,6,7,8,9,10],'Sulfur acquires oxygen. Only one stereochemical realization of the sulfoxide is shown.'],
   cml:['lysine',[1,2,6,5,7,8,9,10,11,12],'Carboxymethylation extends the terminal nitrogen. One lysine is modified; there is no second protein partner.'],
+  kme1:['lysine',[1,2,4,3,5,6,7,8,9,10],'The first methyl group replaces one hydrogen on the lysine side-chain nitrogen.'],
+  kme2:['lysine',[1,2,4,3,5,7,6,9,8,12],'Both methyl groups occupy the same side-chain nitrogen.'],
+  kme3:['lysine',[1,2,4,3,7,11,6,12,5,13],'Three methyl groups give a quaternary ammonium. The free model has a carboxylate countercharge, unlike the uncharged starting lysine model.'],
+  rme1:['arginine',[1,2,4,3,5,6,7,8,9,10,11,12],'One terminal guanidino nitrogen gains a methyl. Formal double-bond placement depends on the neutral tautomer shown.'],
+  adma:['arginine',[1,2,3,4,5,6,7,8,9,10,11,12],'Both methyls occupy a single terminal nitrogen. Compare the same mass distributed across two nitrogens in SDMA.'],
+  sdma:['arginine',[1,2,4,3,5,6,7,8,9,10,11,12],'Each terminal nitrogen gains one methyl. Formal guanidino bond orders also reflect the selected tautomer.'],
+  cysme:['cysteine',[1,2,3,4,5,6,7],'The thiol becomes a methyl thioether. This is a free analogue, not the whole lens crystallin.'],
+  his3me:['histidine',[1,2,3,4,5,6,7,8,11,9,10],'Nπ is the ring nitrogen closer to the side chain. Proximity labels avoid conflicting numeric names for methylhistidines.'],
+  his1me:['histidine',[1,2,4,5,3,6,7,8,11,9,10],'Nτ is the ring nitrogen farther from the side chain. Ring bond orders also reflect the choice of tautomer.'],
+  acetyl:['lysine',[1,2,5,4,6,7,8,9,10,11],'The two-carbon acetyl group forms a side-chain amide. A different carbonyl carbon belongs to the free amino acid backbone.'],
+  propionyl:['lysine',[1,2,5,4,6,7,8,9,10,11],'Propionylation joins the three-carbon group directly through its carbonyl carbon. Acrolein addition gives the same mass with different bonds.'],
+  butyryl:['lysine',[1,3,5,4,6,8,7,10,9,13],'The four-carbon chain is unbranched. Compare isobutyryllysine at identical mass.'],
+  isobutyryl:['lysine',[2,3,5,4,6,8,7,10,9,13],'The carbon next to the amide carbonyl carries two methyl groups, unlike n-butyryllysine.'],
+  crotonyl:['lysine',[1,2,5,4,6,7,8,9,10,11],'A trans double bond distinguishes the crotonyl side chain from a saturated butyryl group.'],
+  bhb:['lysine',[3,4,6,5,7,9,8,11,10,15],'This β-hydroxybutyryl model has an R center at the carbon bearing the hydroxyl.'],
+  malonyl:['lysine',[1,2,7,6,8,9,10,11,12,13],'One methylene separates the amide carbonyl and the added carboxyl. The model shows the neutral acid.'],
+  succinyl:['lysine',[1,2,7,6,8,9,10,11,12,13],'An amide joins a four-carbon group to lysine. The terminal carboxyl is shown protonated. Compare cysteine succination, a thioether.'],
+  glutaryl:['lysine',[1,3,7,6,8,10,9,12,11,16],'Three methylenes separate the carbonyls, one more than in succinyllysine. The model shows the neutral acid.'],
+  succination:['cysteine',[1,3,6,8,11,10,14],'Fumarate addition gives a thioether with both carboxyl groups retained. Only one geometry of the new stereocenter is shown.'],
   ss:['cysteine',[1,3,5,7,9,11,13],'The reference is one free cysteine. The product includes a second cysteine joined through a disulfide.'],
   diTyr:['tyrosine',[3,1,5,7,13,17,11,15,21,25,9,23,19],'One tyrosine is aligned to its counterpart in the dimer. Coupling joins two ring carbons.'],
   glucosepane:['lysine',[3,4,11,7,22,23,20,24,19,28],'Align the lysine arm of the product. The added portion includes a sugar-derived core and an arginine partner.']
@@ -89,10 +108,12 @@ function comparisonLab(params){
     <div id="mapping" class="labChips">${pairs.map(([i,j],k)=>`<button data-map="${k}" title="Displacement ${delta[k].toFixed(3)} Å">${atomCode(a,i)} / ${atomCode(b,j)}</button>`).join('')}</div>
     <p id="geometry" role="status"></p></div></div>
     <div class="labPaper"><div class="labControls"><h3>Compare vibrations</h3><button id="comparePlay">Play both</button><button id="matchMode">Match by motion</button></div>
-    <div class="twoLab">${frequency(a,0,start)}${frequency(b,1,id)}</div><p id="correspondence"></p></div>
+    <div class="twoLab">${frequency(a,0,start)}${frequency(b,1,id)}</div><p id="correspondence"></p>
+    ${soundControls(true)}<p class="labNote">Pitches are shown before / after. ${soundNote}</p></div>
     <p class="labNote">Rigid least-squares alignment uses the mapped heavy atoms only. Blue to orange spans zero to maximum displacement within this pair. Gold rings include changes in formal bond order and unmatched partner atoms. The overlay blends two endpoints, not a reaction path. Mode similarity is the absolute cosine of Cartesian displacements on the mapped atoms, not proof of common assignment. Playback uses equal display speeds.</p>`;
   const views=[],models=[a,b],buttons=[...page.querySelectorAll('[data-map]')];
   let chosen=[],playing=false,frame,relativeSign=1;
+  const audio=modeAudio(playback);
   function measure(k){
     if(k>=0)chosen=chosen.includes(k)?chosen.filter(n=>n!==k):[...chosen.slice(-3),k];
     buttons.forEach((el,n)=>el.setAttribute('aria-pressed',chosen.includes(n)));
@@ -108,6 +129,7 @@ function comparisonLab(params){
     const k=+$('#band1').value,s=similarity(k);
     relativeSign=s<0?-1:1;
     views[0].mode(left);views[1].mode(rightVectors[k]);
+    audio.select(a.modes[+$('#band0').value].f,b.modes[k].f);
     for(let i=0;i<2;i++)$('#plot'+i).innerHTML=frequencyPlot(models[i],+$('#band'+i).value,1);
     $('#correspondence').textContent=`Motion similarity ${Math.abs(s).toFixed(3)} · Selected difference ${(b.modes[k].f-a.modes[+$('#band0').value].f).toFixed(2)} cm⁻¹`;
   }
@@ -146,12 +168,14 @@ function comparisonLab(params){
     views[0].move(s);views[1].move(s*relativeSign);
     frame=requestAnimationFrame(animate);
   }
-  $('#comparePlay').onclick=e=>{
-    playing=!playing;e.target.textContent=playing?'Stop both':'Play both';
+  function playback(value){
+    playing=value;$('#comparePlay').textContent=playing?'Stop both':'Play both';
+    audio.playback(playing);
     if(playing)frame=requestAnimationFrame(animate);
     else{cancelAnimationFrame(frame);views.forEach(v=>v.move(0));}
-  };
-  return ()=>{cancelAnimationFrame(frame);views.forEach(v=>v.dispose());};
+  }
+  $('#comparePlay').onclick=()=>playback(!playing);
+  return ()=>{cancelAnimationFrame(frame);audio.dispose();views.forEach(v=>v.dispose());};
 }
 
 // Sample a real Slater basis in the FORCE coordinate frame. NDDO coefficients
@@ -294,13 +318,16 @@ function proteinLab(params){
   const neighbors=site.atoms.map(([key,atom,,...p],i)=>({key,i,atom,d:vNorm(vSub(p,site.atoms[site.focus].slice(3)))}))
     .filter(a=>a.key!==site.atoms[site.focus][0]).sort((a,b)=>a.d-b.d);
   const closest=neighbors.filter((v,i)=>neighbors.findIndex(n=>n.key===v.key)===i);
-  $('#workArea').innerHTML=`<div class="labControls">${labSelect('pdbId','Structure',Object.entries(pockets).map(([k,p])=>[k,p.name+' · '+k]),id)}
+  const records=[site.record,...(site.related||[])];
+  const models=[...new Set(records.flatMap(linksToModel))];
+  $('#workArea').innerHTML=`<div class="labControls">${labSelect('pdbId','Structure',Object.entries(pockets).map(([k,p])=>[k,p.name+' · '+p.pdb]),id)}
     ${labSelect('pdbSite','Anchor',protein.sites.map(s=>[s.seq,name(s)+' / '+s.atoms[s.focus][1]]),site.seq)}
-    <button id="pdbFit">Fit both</button>${outbound('https://www.rcsb.org/structure/'+id,`${id} · ${protein.resolution.toFixed(2)} Å`)}</div>
+    <button id="pdbFit">Fit both</button>${outbound('https://www.rcsb.org/structure/'+protein.pdb,`${protein.pdb} · ${protein.resolution.toFixed(2)} Å`)}</div>
     <div class="twoLab">${['Chain '+protein.chain+' · Cα trace',name(site)+' · 7 Å neighborhood'].map((label,i)=>`<div class="labStage"><div class="stageCaption"><small>0${i+1} / ${i?'Site':'Fold'}</small><b>${label}</b></div>
     ${labCanvas('protein'+i,label)}<p id="readSite${i}">${i?'Pick two atoms to measure · Amber carbon: selected residue':'Gold: selected site · Coral: other mapped sites'}</p></div>`).join('')}</div>
     <div class="twoLab"><div class="labPaper"><small>Reference coordinates · not an adduct structure</small><h3>${protein.name} / ${name(site)}</h3>
-    <p>${site.note} ${cite([site.ref])}</p><div class="labChips">${linkTo(site.record)}${site.record==='mgh1'?jump('Scheck lab','#scheck'):''}${id==='1AO6'?jump('HNE network',labHref('network','hne')):''}</div>
+    <p>${site.note} ${cite(site.related?byId(site.record).refs:[site.ref])}</p><div class="labChips">${records.map(k=>linkTo(k)).join('')}${site.record==='mgh1'?jump('Scheck lab','#scheck'):''}${id==='1AO6'?jump('HNE network',labHref('network','hne')):''}</div>
+    ${models.length?`<small>Hear modes of isolated molecules, not the protein</small><div class="labChips">${models.map(k=>jump(molecularNames[k],'#molecules?id='+k)).join('')}</div>`:''}
     <p><b>${site.area.toFixed(2)} Å²</b> estimated solvent-accessible area of ${site.atoms[site.focus][1]} alone. A buried anchor can become exposed in other conformations.</p></div>
     <div class="labPaper"><small>Nearest heavy atom per neighboring residue</small><h3>Distances from ${site.atoms[site.focus][1]}</h3>
     <div class="labChips">${closest.slice(0,12).map(a=>`<button data-neighbor="${a.i}">${a.key} ${a.atom} · ${a.d.toFixed(2)} Å</button>`).join('')}</div></div></div>

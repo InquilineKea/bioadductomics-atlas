@@ -12,6 +12,36 @@ atlas runs in your browser without an account or installation. For offline
 use, open [the HTML file on GitHub](Protein%20Damage%20Atlas.html), choose
 **Download raw file**, then open the downloaded file in a modern browser.
 
+## Hear a molecular vibration
+
+Open [propionyllysine, mode 34](https://inquilinekea.github.io/bioadductomics-atlas/#molecules?id=propionyl&mode=34)
+and select **Hear mode**. The calculated 995.76 cm⁻¹ vibration corresponds to
+29.852 THz. The default mapping plays it as a 995.76 Hz sine tone. Select a
+different mode or spectral stick to retune it. **Mute** keeps the animation
+running; **Pause** stops both. No sound plays without opting in.
+
+**Down 35 octaves** instead starts from the physical frequency in Hz
+(wavenumber in cm⁻¹ times 29,979,245,800 cm/s), divided by 2³⁵. In either
+mapping, pitches below 80 Hz are raised by whole octaves, displayed beside
+the pitch. This makes soft modes easier to hear but can change pitch ordering.
+These are synthesized tones, not recorded sound, IR intensity or the speed
+of the animation. Web Audio works offline. In [lysine vs. n-butyryllysine](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=compare&id=butyryl),
+select **Hear modes** to listen to the before model, the after model or both.
+
+## Metabolite chemistry
+
+- [Protein methylation](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=network&id=sam):
+  distinguish enzyme-directed lysine, arginine and histidine marks from
+  possible spontaneous methylation of long-lived lens proteins.
+- [Short-chain acylation](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=network&id=scfa):
+  propionate and butyrate can supply activated donors. Neither exposure
+  nor mass alone proves a pathway. Compare propionylation with acrolein
+  addition at [the same mass](https://inquilinekea.github.io/bioadductomics-atlas/#omics?mass=56.026215).
+- [TCA cycle](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=network&id=tca):
+  separate direct fumarate capture at cysteine from succinyl-CoA transfer
+  to lysine, downstream metabolites and citrate buffer artifacts. This is
+  selected evidence, not an assertion that every intermediate forms an adduct.
+
 ## Research lab
 
 All ten tools ship inside the offline file too. No runtime API, plugin or
@@ -20,11 +50,11 @@ package is needed. Try these starting points:
 | Tool | What to try |
 | --- | --- |
 | [Before and after](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=compare&id=ogc) | Align G-C and 8-oxoG-C, select shared atoms, blend the endpoints and match modes by motion. |
-| [Electronic surfaces](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=electrons&id=og) | Rotate the HOMO, LUMO and point-charge potential for any of 44 models. |
-| [Reaction map](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=network&id=glucose&node=fl) | Follow fructoselysine toward CML or glucosepane, or explore 21 other starting points. |
+| [Electronic surfaces](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=electrons&id=og) | Rotate the HOMO, LUMO and point-charge potential for any of 65 models. |
+| [Reaction map](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=network&id=glucose&node=fl) | Follow fructoselysine toward CML or glucosepane, or explore 25 other starting points. |
 | [Aging in tissue](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=aging) | Compare ten study panels in seven anatomical regions, with source-specific units. |
 | [Kinetics and equilibrium](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=kinetics&id=hne) | Start from one of 13 measured systems, change concentration or turnover and export a hypothetical curve. |
-| [Protein sites](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=protein&id=1AO6) | Inspect 18 mapped sites on five experimental structures, from albumin to histone H4. |
+| [Protein sites](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=protein&id=1AO6) | Inspect 20 mapped sites on five experimental structures, including histones H3 and H4. |
 | [RNA damage](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=rna&id=u2585) | Compare the effects of hydroxylating two 23S rRNA uridines or search all 27 RNA entries. |
 | [Peptide MS/MS](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=ms&id=cml) | Compare CML and GALA, change sites, calculate isotope clusters and match b/y ions. |
 | [IR spectroscopy](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=spectra&id=formaldehyde) | Compare gas-phase band centers for three carbonyls, or supply a local peak list for another model. |
@@ -60,8 +90,8 @@ Peak matches are exploratory, not validated identifications.
 
 ## What is calculated
 
-The 44 built-in models include four isolated base pairs, free bases,
-amino acids, crosslink products and reactive carbonyls. All 2,448 internal
+The 65 built-in models include four isolated base pairs, free bases,
+amino acids, crosslink products and reactive carbonyls. All 4,191 internal
 modes come from [OpenMOPAC](https://doi.org/10.21105/joss.08025) PM7
 geometry optimizations followed by harmonic FORCE calculations. These are
 unscaled semiempirical predictions for single neutral gas-phase structures,
@@ -70,8 +100,10 @@ Low-frequency motions are particularly conformer-sensitive. A small gradient
 and positive internal frequencies do not prove a global energy minimum.
 
 - `sources/conformers.json` preserves the PubChem 3D starting structures,
-  indexed by CID within each record. Proton relocations for selected
-  tautomers and the starting pair alignments are in `normal-modes.mjs`.
+  indexed by CID within each record. Where the default rotamer did not
+  converge reliably, the file also specifies the chosen PubChem conformer ID.
+  `normal-modes.mjs` records the alternative starts optimized by eigenvector
+  following, proton relocations for selected tautomers and pair alignments.
   The optimizer is unconstrained. Contact dashes mark selected donor-acceptor
   pairs, not new covalent bonds. Atom numbers follow array order, not locants.
 - `sources/modes.json` stores optimized coordinates (angstroms) in the FORCE
@@ -102,7 +134,7 @@ and positive internal frequencies do not prove a global energy minimum.
   reference coordinates, **not** solved structures of the listed adducts.
   Anchor accessibility is a 960-point estimate against deposited ATOM
   records with a 1.4 angstrom probe. Sticks are inferred from distances.
-- The 14 structural comparisons fit mapped heavy atoms by a proper rigid
+- The 33 structural comparisons fit mapped heavy atoms by a proper rigid
   rotation. Motion matching uses the absolute normalized Cartesian dot
   product on that subset only. Neither the blend nor the matched modes
   describe a calculated reaction path. The IR tool gives band positions
@@ -122,7 +154,9 @@ required. `node build.mjs` rebuilds both `index.html` and the identical
 the GitHub Pages site and the offline download together.
 `node proof/verify.mjs` on Windows uses installed Microsoft Edge and
 `pdftotext` on PATH to test navigation, the renderer, mouse and touch input,
-data, print overflow and text order, and regenerate the PDF. Browser state
+Web Audio pitch and playback, data, print overflow and text order, and
+regenerate the PDF. The check samples the audio signal before the browser's
+muted output; it does not require listening through speakers. Browser state
 under `proof/viewer/` and screenshots under `proof/` are not build inputs.
 The browser's Print atlas command also prints the full reference.
 

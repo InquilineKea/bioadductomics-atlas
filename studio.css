@@ -188,6 +188,7 @@
   .printPair>div{text-align:center}
   .labIndex{gap:0 5mm;margin-bottom:7mm}
   .labIndex>div{padding:2mm 0;border-bottom:1px solid var(--rule);font:10pt var(--body)}
+  .pairedIndex>div{padding:1.2mm 0;font-size:9.5pt}
   .labPrintRow{border-top:1px solid var(--rule);padding:2.6mm 0;font:10.5pt/1.34 var(--body)}
   .labPrintRow p{font:10.6pt/1.32 var(--body);margin:1.4mm 0}
   .labPrintRow h3{font-size:14.8pt}

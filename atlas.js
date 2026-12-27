@@ -16,7 +16,7 @@ const families={
   D:['DNA–protein links','Bases & strand ends','#ad462e','#f9dfd3','Trace a crosslink to its DNA partner: a base, an exposed sugar or a strand end.'],
   A:['Molecular aging','Time & water','#435f91','#e2e9f9','A chain can change handedness, length or connectivity without acquiring a new molecule.'],
   L:['Lipoxidation','Lipid fragments','#8f4f61','#f4e0e3','Lipid fragments can leave behind a second reactive group after they attach.'],
-  M:['Metabolite marks','Acyl groups & thiols','#576e2a','#e9efd2','Activated metabolic intermediates can modify the proteins that produce or consume them.'],
+  M:['Metabolite marks','Methylation, acylation & TCA adducts','#576e2a','#e9efd2','Compare spontaneous capture of metabolites with enzyme-directed methylation and acylation. A product need not be damage.'],
   N:['Nitrogen & halogens','Nitrosation to chlorination','#2c6783','#daedf3','Aromatic substitutions and short-lived thiol or amine adducts record different oxidants.'],
   X:['Exposures','Drugs & environmental agents','#73518b','#eee4f2','Some covalent marks record a past exposure more clearly than a biological effect.'],
   E:['Matrix & LOX','Collagen & elastin','#92502c','#f9e3d4','Lysyl oxidases make aldehydes. Spontaneous condensation can then join two, three or four sites in normal matrix maturation.'],
@@ -249,7 +249,7 @@ function filterIndex(isDNA,update=true){
   for(const fam of keys){
     const found=matches.filter(r=>r.family===fam);
     if(!found.length)continue;
-    const collection={E:'lox',Y:'glycan',L:'lipid',G:'ages'}[fam];
+    const collection={E:'lox',Y:'glycan',L:'lipid',G:'ages',M:'metabolic'}[fam];
     if(!isDNA)output+=`<div class="band" ${tone(fam)}><h2>${families[fam][0]}</h2><p>${families[fam][4]} ${collection?`<a href="#links?group=${collection}">Compare diagrams ↗</a>`:''}</p></div>`;
     for(const g of new Set(found.map(r=>r.group))){
       output+=`<h3 class="group">${g}</h3><div class="records">${found.filter(r=>r.group===g).map(card).join('')}</div>`;

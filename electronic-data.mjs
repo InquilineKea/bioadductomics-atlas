@@ -10,6 +10,7 @@ const output={};
 for(const [id,m] of Object.entries(models)){
   for(const file of files.filter(s=>s.startsWith(id+'-'))){
     const text=fs.readFileSync('proof/mopac/'+file,'utf8').split('START OF MOPAC FILE').at(-1);
+    if(!text.includes('ATOM_X_FORCE:ANGSTROMS'))continue;
     function field(name,numeric=true){
       const match=text.match(new RegExp(`\\n ${name}\\[(\\d+)\\]=([^=]+?)\\n (?:[A-Z_]+(?:=|:|\\[)|#)`));
       assert(match,`${file} ${name}`);

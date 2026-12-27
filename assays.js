@@ -168,7 +168,7 @@ function spectraLab(params){
     $('#bandGraph').innerHTML=bandPlot(m,obs,index,scale,!!peaks);
     $('#bandComparison').innerHTML=`<h3>${freq.toFixed(2)} cm⁻¹ ${scale===1?'':'· scaled'}</h3>
       <p>${obs.length?`Closest reference: ${closest} cm⁻¹ · calculated minus observed: ${(freq-closest).toFixed(2)} cm⁻¹`:'Calculation only. Import a peak list or choose one of the three IR examples.'}</p>
-      ${jump('Animate this mode',`#molecules?id=${id}&mode=${index+1}`)}`;
+      ${jump('Animate & hear the unscaled mode',`#molecules?id=${id}&mode=${index+1}`)}`;
     const list=peaks?peaks.map(([f,i])=>[f,displayNumber(i)]).sort((a,b)=>Math.abs(a[0]-freq)-Math.abs(b[0]-freq)).slice(0,24):standard?.[1]||[];
     $('#irLines').innerHTML=`<div class="labChips">${list.map(([f,label])=>`<button data-ir="${f}" aria-pressed="${f===closest}">${f} · ${label}</button>`).join('')}</div>
       <p>${peaks?'Nearest imported peaks · position and intensity':standard?outbound(irSource(id),'NIST Chemistry WebBook · Shimanouchi'):'No bundled measurement for this model.'}</p>`;

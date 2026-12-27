@@ -88,7 +88,20 @@ shift('mdax','C3','MDA minus two waters across two amines.','','20378541');
 shift('nitrolipid','C18H31NO4','Addition of one nitro-conjugated linoleic acid.');
 shift('cyPG','C20H28O3','Intact 15-deoxy-Δ¹²,¹⁴-PGJ₂ addition only.');
 shift('acetyl aspirin','C2H2O','Acetyl transfer; chemical source unresolved.');
-shift('succinyl','C4H4O3','Lysine amide; distinct from cysteine succination.');
+shift('kme1 rme1 cysme lenshis his1me his3me','CH2','One methyl substitution; localize the site and distinguish ring isomers.');
+shift('kme2 adma sdma','C2H4','Two methyl substitutions. ADMA and SDMA share this shift.');
+shift('kme3','C3H6','Neutral peptide convention; 0.0364 Da above acetylation.');
+shift('propionyl','C3H4O','Lysine amide; isobaric with acrolein addition.','K','30369833');
+shift('butyryl isobutyryl','C4H6O','Straight or branched lysine amide; also fits crotonaldehyde addition.');
+shift('crotonyl','C4H4O','Unsaturated lysine amide, not cysteine crotonation.');
+shift('bhb','C4H6O2','Hydroxybutyryl transfer. The shift does not specify stereochemistry.');
+shift('succinyl h3succ','C4H4O3','Lysine amide; distinct from cysteine succination.');
+shift('methylmalonyl','C4H4O3','Branched lysine amide; isobaric with succinylation.');
+shift('acetonyl','C3H4O','Acetonyl substitution from citrate photochemistry, not the aldimine.');
+shift('d2hg l2hg','C5H6O4','Net esterification; enantiomer unresolved. Also fits itaconation.');
+shift('hmg','C6H8O4','HMG transfer onto one lysine; not an Arg–Arg bridge.');
+shift('mgc','C6H6O3','Unsaturated methylglutaconyl group, net of water.');
+shift('mgl','C6H8O3','Saturated methylglutaryl transfer.');
 shift('glutaryl','C5H6O3','Lysine amide.');
 shift('malonyl','C3H2O3','Lysine amide.');
 shift('formyl','CO','Formylation.');
@@ -96,7 +109,7 @@ shift('carb','CHNO','Addition of isocyanic acid.');
 shift('co2','CO2','Neutral carbamic acid convention; labile.');
 shift('homocys','C4H7NOS','Homocysteine thiolactone addition.');
 shift('pyrophos','HPO3','Addition to phosphoserine, not to bare Ser.');
-shift('succination','C4H4O4','Fumarate addition to thiol.');
+shift('succination aco2sc keap2sc','C4H4O4','Fumarate addition to one thiol; not an acyl transfer.');
 shift('ita','C5H6O4','Free itaconate, not an ester probe.');
 shift('nitro nitrow nitrohf snitro','NO2-H','Replacement of one H by NO₂.');
 shift('nitro2','N2O4-H2','Replacement of two H by two nitro groups.');
@@ -127,6 +140,7 @@ function measure(id,system,conditions,rate,ref,equilibrium=null,sites=''){
   experiments.push({id,system,conditions,rate,ref:String(ref),equilibrium,sites});
 }
 const kd=(c,molar,source='reported Kd')=>({c,molar,source});
+measure('kme1','Lysine + SAM · uncatalyzed','25 °C · solution benchmark, not a protein-site rate','Reported t½ ≈ 7 weeks',33667085);
 measure('schiff','Glucose + albumin amine','37 °C, pH 7.4 · mean Schiff base formation, review §5',
   'kon 4.2×10⁻⁴ M⁻¹ s⁻¹ · koff 1.1×10⁻⁴ s⁻¹',23891854,kd(37,1/3.9,'1/Ka; Ka = 3.9 M⁻¹'));
 experiments.at(-1).kinetics={on:.00042,off:.00011};

@@ -27,7 +27,7 @@ function researchLinks(key){
   const rna=rnaRecords.find(r=>'d:'+r.dna===key);
   if(rna)add('RNA comparison','rna',rna.id);
   for(const [k,p] of Object.entries(pockets)){
-    const s=p.sites.find(s=>s.record===key);
+    const s=p.sites.find(s=>s.record===key||s.related?.includes(key));
     if(s)add(p.name,'protein',k,'&site='+s.seq);
   }
   const i=kineticSystems.findIndex(s=>s.id===key);
@@ -72,7 +72,7 @@ function printStudio(leaf){
   });
   leaf('Research lab · 01',`<h1>Before &amp; after</h1><div class="printPair">${[a,b].map((m,i)=>`<div><h3>${i?'8-oxoG · C':'G · C'}</h3>${projectedModel(m)}</div>`).join('')}</div>
     <p>${transformations[pair][2]} Gold marks changes in heavy-atom connectivity or bond order. Shared-atom RMSD after rigid fitting: ${(Math.hypot(...delta)/Math.sqrt(delta.length)).toFixed(3)} Å. These endpoints are not a reaction trajectory.</p>
-    <h3>Comparison index</h3><div class="labIndex">${Object.entries(transformations).map(([k,[start]])=>`<div>${molecularNames[start]} → ${molecularNames[k]}</div>`).join('')}</div>
+    <h3>Comparison index</h3><div class="labIndex pairedIndex">${Object.entries(transformations).map(([k,[start]])=>`<div>${molecularNames[start]} → ${molecularNames[k]}</div>`).join('')}</div>
     <p>For dimers and glucosepane only one starting arm is aligned. In the 8-oxoG partner comparison, the second base is exchanged, not chemically converted. RMSD describes the mapped subset of these gas-phase models only.</p>`,'lab-guide');
   for(let i=0;i<energyRows.length;i+=22)leaf('Research lab · 02',`<h1>Frontier orbitals</h1><p>PM7 orbital energies and gap in eV; molecular dipole magnitude in debye. The gap is not an optical transition energy.</p>
     <table class="modeTable"><thead><tr><th>Model</th><th>HOMO</th><th>LUMO</th><th>Gap</th><th>Dipole</th></tr></thead><tbody>${energyRows.slice(i,i+22).join('')}</tbody></table>
@@ -85,7 +85,7 @@ function printStudio(leaf){
     <p>Illustrative constant exposure to 10 µM free aldehyde. The dashed curve uses association and dissociation alone; green adds a hypothetical 12-hour replacement half-life. The curves are calculations, not observations.</p>
     <p>For an initially unmodified population, f(t) = a(1 − exp(−λt))/λ. Here a = kₒₙ[B], and λ = a + kₒff + repair + replacement. Zero total rate gives f(t) = 0. The apparent standard reaction energy, ${e.equilibrium.dg.toFixed(2)} kJ/mol, uses the reported dissociation constant, not the replacement rate.</p>`);
   for(const [id,p] of Object.entries(pockets)){
-    leaf('Research lab · 06',`<h1>${p.name}</h1><p>${outbound('https://www.rcsb.org/structure/'+id,id)} · ${p.resolution.toFixed(2)} Å · Chain ${p.chain} · X-ray reference, not a damaged structure.</p>
+    leaf('Research lab · 06',`<h1>${p.name}</h1><p>${outbound('https://www.rcsb.org/structure/'+p.pdb,p.pdb)} · ${p.resolution.toFixed(2)} Å · Chain ${p.chain} · X-ray reference, not a damaged structure.</p>
       <div class="printPair">${[true,false].map(t=>projectedModel(proteinModel(p,p.sites[0],t))).join('')}</div>
       <p>Left: Cα trace. Right: local 7 Å environment. Gold marks ${p.sites[0].res}${p.sites[0].seq}. Area estimates use a 1.4 Å solvent probe on the indicated anchor, not the whole residue. Waters and ligands excluded.</p>
       ${p.sites.map(s=>`<div class="labPrintRow"><b>${s.res}${s.seq} · ${s.atoms[s.focus][1]} · ${s.area} Å²</b> ${s.note} ${cite([s.ref])}</div>`).join('')}`);

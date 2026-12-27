@@ -767,6 +767,14 @@
     "url": "https://doi.org/10.1093/nar/gkl1101",
     "pmid": "17264133"
   },
+  "17267393": {
+    "title": "Lysine propionylation and butyrylation are novel post-translational modifications in histones.",
+    "author": "Chen Y et al.",
+    "journal": "Mol Cell Proteomics",
+    "year": "2007",
+    "url": "https://doi.org/10.1074/mcp.m700021-mcp200",
+    "pmid": "17267393"
+  },
   "17355123": {
     "title": "Characterization of DNA--protein cross-links induced by oxanine: cellular damage derived from nitric oxide and nitrous acid.",
     "author": "Chen HJ et al.",
@@ -1087,6 +1095,14 @@
     "url": "https://doi.org/10.1021/tx1001767",
     "pmid": "20799743"
   },
+  "20836085": {
+    "title": "Photochemical degradation of citrate buffers leads to covalent acetonation of recombinant protein therapeutics.",
+    "author": "Valliere-Douglass JF et al.",
+    "journal": "Protein Sci",
+    "year": "2010",
+    "url": "https://doi.org/10.1002/pro.495",
+    "pmid": "20836085"
+  },
   "21067189": {
     "title": "Identification of highly reactive sequences for PLP-mediated bioconjugation using a combinatorial peptide library.",
     "author": "Witus LS et al.",
@@ -1215,6 +1231,22 @@
     "url": "https://doi.org/10.1039/c1pp05181d",
     "pmid": "21912792"
   },
+  "21925322": {
+    "title": "Identification of 67 histone marks and histone lysine crotonylation as a new type of histone modification.",
+    "author": "Tan M et al.",
+    "journal": "Cell",
+    "year": "2011",
+    "url": "https://doi.org/10.1016/j.cell.2011.08.008",
+    "pmid": "21925322"
+  },
+  "22014577": {
+    "title": "Renal cyst formation in Fh1-deficient mice is independent of the Hif/Phd pathway: roles for fumarate in KEAP1 succination and Nrf2 signaling.",
+    "author": "Adam J et al.",
+    "journal": "Cancer Cell",
+    "year": "2011",
+    "url": "https://doi.org/10.1016/j.ccr.2011.09.006",
+    "pmid": "22014577"
+  },
   "22106817": {
     "title": "Control of oxidative posttranslational cysteine modifications: from intricate chemistry to widespread biological and medical applications.",
     "author": "Jacob C et al.",
@@ -1254,6 +1286,14 @@
     "year": "2012",
     "url": "https://doi.org/10.1016/j.jprot.2012.03.050",
     "pmid": "22513219"
+  },
+  "22542751": {
+    "title": "Is protein methylation in the human lens a result of non-enzymatic methylation by S-adenosylmethionine?",
+    "author": "Truscott RJ et al.",
+    "journal": "Exp Eye Res",
+    "year": "2012",
+    "url": "https://doi.org/10.1016/j.exer.2012.04.002",
+    "pmid": "22542751"
   },
   "22591136": {
     "title": "Exploring post-translational arginine modification using chemically synthesized methylglyoxal hydroimidazolones.",
@@ -1351,6 +1391,14 @@
     "url": "https://doi.org/10.1021/bi3010076",
     "pmid": "23480734"
   },
+  "23499446": {
+    "title": "Inhibition of mitochondrial aconitase by succination in fumarate hydratase deficiency.",
+    "author": "Ternette N et al.",
+    "journal": "Cell Rep",
+    "year": "2013",
+    "url": "https://doi.org/10.1016/j.celrep.2013.02.013",
+    "pmid": "23499446"
+  },
   "23531104": {
     "title": "Histone modification via rapid cleavage of C4'-oxidized abasic sites in nucleosome core particles.",
     "author": "Zhou C et al.",
@@ -1390,6 +1438,14 @@
     "year": "2013",
     "url": "https://doi.org/10.1016/j.cca.2013.07.013",
     "pmid": "23891854"
+  },
+  "23892396": {
+    "title": "Adipocyte protein modification by Krebs cycle intermediates and fumarate ester-derived succination.",
+    "author": "Manuel AM & Frizzell N",
+    "journal": "Amino Acids",
+    "year": "2013",
+    "url": "https://doi.org/10.1007/s00726-013-1568-z",
+    "pmid": "23892396"
   },
   "23908237": {
     "title": "Functional lysine modification by an intrinsically reactive primary glycolytic metabolite.",
@@ -1527,6 +1583,14 @@
     "url": "https://doi.org/10.1021/bi5013194",
     "pmid": "25849437"
   },
+  "25921540": {
+    "title": "Degree of recruitment of DOT1L to MLL-AF9 defines level of H3K79 Di- and tri-methylation on target genes and transformation potential.",
+    "author": "Kuntimaddi A et al.",
+    "journal": "Cell Rep",
+    "year": "2015",
+    "url": "https://doi.org/10.1016/j.celrep.2015.04.004",
+    "pmid": "25921540"
+  },
   "25988947": {
     "title": "Structural Basis for Error-Free Bypass of the 5-N-Methylformamidopyrimidine-dG Lesion by Human DNA Polymerase η and Sulfolobus solfataricus P2 Polymerase IV.",
     "author": "Patra A et al.",
@@ -1655,6 +1719,14 @@
     "url": "https://doi.org/10.1021/acs.analchem.6b00124",
     "pmid": "27043225"
   },
+  "27105115": {
+    "title": "Metabolic Regulation of Gene Expression by Histone Lysine β-Hydroxybutyrylation.",
+    "author": "Xie Z et al.",
+    "journal": "Mol Cell",
+    "year": "2016",
+    "url": "https://doi.org/10.1016/j.molcel.2016.03.036",
+    "pmid": "27105115"
+  },
   "27135973": {
     "title": "Oxidative release of natural glycans for functional glycomics.",
     "author": "Song X et al.",
@@ -1775,6 +1847,14 @@
     "url": "https://doi.org/10.1016/j.freeradbiomed.2017.03.030",
     "pmid": "28363603"
   },
+  "28380375": {
+    "title": "A Class of Reactive Acyl-CoA Species Reveals the Non-enzymatic Origins of Protein Acylation.",
+    "author": "Wagner GR et al.",
+    "journal": "Cell Metab",
+    "year": "2017",
+    "url": "https://doi.org/10.1016/j.cmet.2017.03.006",
+    "pmid": "28380375"
+  },
   "28412346": {
     "title": "Superoxide is the critical driver of DOPAL autoxidation, lysyl adduct formation, and crosslinking of α-synuclein.",
     "author": "Werner-Allen JW et al.",
@@ -1863,6 +1943,14 @@
     "url": "https://doi.org/10.1007/s00216-017-0754-3",
     "pmid": "29167933"
   },
+  "29211711": {
+    "title": "KAT2A coupled with the α-KGDH complex acts as a histone H3 succinyltransferase.",
+    "author": "Wang Y et al.",
+    "journal": "Nature",
+    "year": "2017",
+    "url": "https://doi.org/10.1038/nature25003",
+    "pmid": "29211711"
+  },
   "29309687": {
     "title": "Oxidative stress damages rRNA inside the ribosome and differentially affects the catalytic center.",
     "author": "Willi J et al.",
@@ -1942,6 +2030,14 @@
     "year": "2018",
     "url": "https://doi.org/10.1021/acs.biochem.8b00534",
     "pmid": "29792689"
+  },
+  "29927582": {
+    "title": "Chemical and Biochemical Perspectives of Protein Lysine Methylation.",
+    "author": "Luo M",
+    "journal": "Chem Rev",
+    "year": "2018",
+    "url": "https://doi.org/10.1021/acs.chemrev.8b00008",
+    "pmid": "29927582"
   },
   "30021840": {
     "title": "Iron-dependent cleavage of ribosomal RNA during oxidative stress in the yeast Saccharomyces cerevisiae.",
@@ -2031,6 +2127,14 @@
     "url": "https://doi.org/10.1038/s41557-018-0149-x",
     "pmid": "30349137"
   },
+  "30369833": {
+    "title": "Utilizing Ion Mobility to Identify Isobaric Post-Translational Modifications: Resolving Acrolein and Propionyl Lysine Adducts by TIMS Mass Spectrometry.",
+    "author": "Gomez JD et al.",
+    "journal": "Int J Ion Mobil Spectrom",
+    "year": "2018",
+    "url": "https://doi.org/10.1007/s12127-018-0237-z",
+    "pmid": "30369833"
+  },
   "30412392": {
     "title": "Oxidation of 8-Oxo-7,8-dihydro-2'-deoxyguanosine Leads to Substantial DNA-Histone Cross-Links within Nucleosome Core Particles.",
     "author": "Bai J et al.",
@@ -2062,6 +2166,14 @@
     "year": "2019",
     "url": "https://doi.org/10.1016/j.redox.2018.101066",
     "pmid": "30579928"
+  },
+  "30626964": {
+    "title": "SETD3 is an actin histidine methyltransferase that prevents primary dystocia.",
+    "author": "Wilkinson AW et al.",
+    "journal": "Nature",
+    "year": "2019",
+    "url": "https://doi.org/10.1038/s41586-018-0821-8",
+    "pmid": "30626964"
   },
   "30679737": {
     "title": "Acetaldehyde forms covalent GG intrastrand crosslinks in DNA.",
@@ -2247,6 +2359,14 @@
     "url": "https://doi.org/10.1002/anie.202003631",
     "pmid": "32196905"
   },
+  "32199817": {
+    "title": "Compartmentalised acyl-CoA metabolism and roles in chromatin regulation.",
+    "author": "Trefely S et al.",
+    "journal": "Mol Metab",
+    "year": "2020",
+    "url": "https://doi.org/10.1016/j.molmet.2020.01.005",
+    "pmid": "32199817"
+  },
   "32282906": {
     "title": "Mutagenesis mechanism of the major oxidative adenine lesion 7,8-dihydro-8-oxoadenine.",
     "author": "Koag MC et al.",
@@ -2343,6 +2463,14 @@
     "url": "https://doi.org/10.1016/j.freeradbiomed.2020.10.024",
     "pmid": "33099003"
   },
+  "33313896": {
+    "title": "Identification of lysine isobutyrylation as a new histone modification mark.",
+    "author": "Zhu Z et al.",
+    "journal": "Nucleic Acids Res",
+    "year": "2021",
+    "url": "https://doi.org/10.1093/nar/gkaa1176",
+    "pmid": "33313896"
+  },
   "33345277": {
     "title": "Spontaneous protein-protein crosslinking at glutamine and glutamic acid residues in long-lived proteins.",
     "author": "Friedrich MG et al.",
@@ -2374,6 +2502,14 @@
     "year": "2021",
     "url": "https://doi.org/10.1016/j.redox.2021.101888",
     "pmid": "33602616"
+  },
+  "33667085": {
+    "title": "The Burden Borne by Protein Methyltransferases: Rates and Equilibria of Non-enzymatic Methylation of Amino Acid Side Chains by SAM in Water.",
+    "author": "Lewis CA & Wolfenden R",
+    "journal": "Biochemistry",
+    "year": "2021",
+    "url": "https://doi.org/10.1021/acs.biochem.1c00028",
+    "pmid": "33667085"
   },
   "33669164": {
     "title": "Protein Lipoxidation: Basic Concepts and Emerging Roles.",
@@ -2471,6 +2607,14 @@
     "url": "https://doi.org/10.3390/molecules26175258",
     "pmid": "34500691"
   },
+  "34562450": {
+    "title": "siRNA screening identifies METTL9 as a histidine Nπ-methyltransferase that targets the proinflammatory protein S100A9.",
+    "author": "Daitoku H et al.",
+    "journal": "J Biol Chem",
+    "year": "2021",
+    "url": "https://doi.org/10.1016/j.jbc.2021.101230",
+    "pmid": "34562450"
+  },
   "34581579": {
     "title": "Methylglyoxal Forms Diverse Mercaptomethylimidazole Crosslinks with Thiol and Guanidine Pairs in Endogenous Metabolites and Proteins.",
     "author": "Coukos JS & Moellering RE",
@@ -2478,6 +2622,22 @@
     "year": "2021",
     "url": "https://doi.org/10.1021/acschembio.1c00553",
     "pmid": "34581579"
+  },
+  "34677127": {
+    "title": "Short-chain fatty acids activate acetyltransferase p300.",
+    "author": "Thomas SP & Denu JM",
+    "journal": "Elife",
+    "year": "2021",
+    "url": "https://doi.org/10.7554/elife.72171",
+    "pmid": "34677127"
+  },
+  "34685411": {
+    "title": "The Structure, Activity, and Function of the SETD3 Protein Histidine Methyltransferase.",
+    "author": "Witecka A et al.",
+    "journal": "Life (Basel)",
+    "year": "2021",
+    "url": "https://doi.org/10.3390/life11101040",
+    "pmid": "34685411"
   },
   "34704056": {
     "title": "Members of the Legionella pneumophila Sde family target tyrosine residues for phosphoribosyl-linked ubiquitination.",
@@ -2607,6 +2767,14 @@
     "url": "https://doi.org/10.1371/journal.pone.0273509",
     "pmid": "36037209"
   },
+  "36044572": {
+    "title": "Operation of a TCA cycle subnetwork in the mammalian nucleus.",
+    "author": "Kafkia E et al.",
+    "journal": "Sci Adv",
+    "year": "2022",
+    "url": "https://doi.org/10.1126/sciadv.abq5206",
+    "pmid": "36044572"
+  },
   "36197742": {
     "title": "Methylglyoxal and Its Adducts: Induction, Repair, and Association with Disease.",
     "author": "Lai SWT et al.",
@@ -2646,6 +2814,14 @@
     "year": "2023",
     "url": "https://doi.org/10.1021/acs.chemrestox.3c00038",
     "pmid": "36999736"
+  },
+  "37013969": {
+    "title": "Effectors and effects of arginine methylation.",
+    "author": "Wang Y & Bedford MT",
+    "journal": "Biochem Soc Trans",
+    "year": "2023",
+    "url": "https://doi.org/10.1042/bst20221147",
+    "pmid": "37013969"
   },
   "37060572": {
     "title": "Kinetic evidence in favor of glyoxalase III and against deglycase activity of DJ-1.",
@@ -2702,6 +2878,14 @@
     "year": "2024",
     "url": "https://doi.org/10.1021/acs.chemrestox.3c00377",
     "pmid": "38232149"
+  },
+  "38271099": {
+    "title": "Lipodystrophy in methylmalonic acidemia associated with elevated FGF21 and abnormal methylmalonylation.",
+    "author": "Manoli I et al.",
+    "journal": "JCI Insight",
+    "year": "2024",
+    "url": "https://doi.org/10.1172/jci.insight.174097",
+    "pmid": "38271099"
   },
   "38279342": {
     "title": "8-Oxoadenine: A «New» Player of the Oxidative Stress in Mammals?",
@@ -2910,6 +3094,14 @@
     "year": "2026",
     "url": "https://doi.org/10.1021/acs.joc.5c03246",
     "pmid": "41774816"
+  },
+  "41844803": {
+    "title": "Discovery of chirally dependent protein modifications by D- and L-2-hydroxyglutarates.",
+    "author": "Zhang Z et al.",
+    "journal": "Nat Chem",
+    "year": "2026",
+    "url": "https://doi.org/10.1038/s41557-026-02093-x",
+    "pmid": "41844803"
   },
   "41921972": {
     "title": "Strand Structure Controls Photoinduced Self-Repair of RNA Uracil Dimers.",

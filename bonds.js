@@ -124,7 +124,7 @@ for(const spec of [
   ['hmces','AP','N-Cys','Thiazolidine','ring'],['lyase','AP','N-Pro','C1′ imine']
 ])dnaBond(...spec);
 
-const michaelIds=new Set('hne hnec hneh hnek hnex hpdpi hhe one onex onegsh onecar crotonma acrma acrolein oxplma hoda koda aia aib aiv aiie nitrolipid cyPG gstpg lal lan hal gshdha cysdha ita succination aa hhmd'.split(' '));
+const michaelIds=new Set('hne hnec hneh hnek hnex hpdpi hhe one onex onegsh onecar crotonma acrma acrolein oxplma hoda koda aia aib aiv aiie nitrolipid cyPG gstpg lal lan hal gshdha cysdha ita succination aco2sc keap2sc aa hhmd'.split(' '));
 function adduct(ids,sites,center,detail,kind='mark'){
   annotate(ids,sites,center,detail,kind);
 }
@@ -146,7 +146,15 @@ adduct('ponpc','K PONPC','N=CH · C₉','A terminal imine connects an amine to t
 adduct('cep cpp chp','K Lipid','Pyrrole','The protein retains a carboxyalkylpyrrole remnant. The original phospholipid head group is no longer part of that remnant.');
 adduct('nitrolipid','C Nitro-CLA','C–S','A reversible addition to a nitroalkene is not the same as noncovalent albumin binding.');
 adduct('cyPG','C CyPG','C–S','The thiol captures an electrophilic prostaglandin. A single encounter is not proof of oligomerization.');
-adduct('ita succination','C Carbon','C–S','A dicarboxylic electrophile modifies one cysteine. The product is a thioether, not an acylated lysine.');
+adduct('ita succination aco2sc keap2sc','C Carbon','C–S','A dicarboxylic electrophile modifies one cysteine. The product is a thioether, not an acylated lysine.');
+adduct('kme1 kme2 kme3','K Methyl','N–CH₃','Count the methyl groups on one ε-nitrogen, not the number of lysines.');
+adduct('rme1 adma sdma','R Methyl','N–CH₃','One or both terminal guanidino nitrogens can carry the methyl groups. Compare their positions in 3D.');
+adduct('cysme','C Methyl','S–CH₃','Thiol methylation gives a thioether without adding a second protein partner.');
+adduct('lenshis his1me his3me','H Methyl','N–CH₃','The two ring nitrogens give distinct isomers. A mass increment alone cannot localize the methyl.');
+adduct('acetyl propionyl butyryl isobutyryl crotonyl bhb','K Acyl','NH–C(O)','The carbonyl carbon bonds directly to the ε-nitrogen. The donor and its cellular effects are separate questions.');
+adduct('malonyl succinyl h3succ methylmalonyl glutaryl hmg mgc mgl','K Acyl','NH–C(O)','An acidic acyl group modifies one lysine. The distal carboxyl is not a second covalent link.');
+adduct('d2hg l2hg','S/T/Y Acyl','O–C(O)','Esterification of a side-chain hydroxyl. The mass alone cannot distinguish D from L.');
+adduct('acetonyl','K/Nterm Carbon','N–CH₂–C(O)','A methylene separates nitrogen and carbonyl. Compare the isobaric propionyl amide.');
 adduct('aa','Val1 Acrylamide','N–Cβ','The terminal nitrogen, not the valine side chain, adds to the alkene.');
 adduct('lox loxl1 loxl2el loxl3','K Aldehyde','Deamination','The enzyme converts an amine into an aldehyde on one site. No second protein has yet been captured.','change');
 adduct('hyald','Hyl Hylald','Deamination','Hydroxylation precedes oxidative deamination. The hydroxylysine aldehyde can participate in subsequent matrix crosslinks.','change');
@@ -165,6 +173,8 @@ for(const [id,a,b,c] of [
 ])adduct(id,a+' '+b,c,'These labels compare glycan states, not a new protein–protein bond.','change');
 
 const siteInfo={
+  Methyl:['Methyl','Each transfer replaces a hydrogen with a methyl group in the neutral mass convention.'],
+  Acyl:['Acyl','The retained group includes a carbonyl. A free acid is not equivalent to its activated thioester.'],
   K:['Lys','The ε-amino group is at the end of the lysine side chain. Its nitrogen can be retained or removed by deamination.'],
   R:['Arg','The guanidino group has several nitrogen atoms. A residue assignment need not specify one nitrogen.'],
   C:['Cys','The thiol side chain provides sulfur. A C–S link has different redox chemistry from S–S.'],
@@ -216,7 +226,7 @@ function armType(r,a,i){
   if(r.family==='D'&&!i)return 'DNA';
   if(r.family==='Y'&&(junctions[r.id].kind==='change'||['anMan','Glycan','Avidin','GlcNAc','GalNAc','Mannose','Bikunin'].includes(a)))return 'Glycan';
   if(r.family==='L'&&i===1&&r.type!=='Residue bridge'&&r.type!=='Peptide or amino acid link')return 'Lipid';
-  if(['Carbon','Aldehyde','Amine','Acrylamide'].includes(a))return 'Group';
+  if(['Carbon','Aldehyde','Amine','Acrylamide','Methyl','Acyl'].includes(a))return 'Group';
   if(['GSH','Carnosine'].includes(a))return 'Peptide';
   return a.startsWith('Free')?'Free amino acid':'Protein';
 }
@@ -348,6 +358,7 @@ const bondGroups={
   cml:['CML',r=>r.id.startsWith('cml')],
   lipid:['Lipid chemistry',r=>r.family==='L'],
   michael:['Michael routes',r=>michaelIds.has(r.id)],
+  metabolic:['Metabolites',r=>r.family==='M'],
   lox:['Matrix & LOX',r=>r.family==='E'],
   glycan:['Glycans',r=>r.family==='Y'],
   dna:['DNA links',r=>r.family==='D'],

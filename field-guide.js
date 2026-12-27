@@ -18,6 +18,8 @@ function fieldLink(key){
 // Only connect successive products where the chemistry supports a route.
 // Co-occurrence in a pathway or a shared elemental formula is not an edge.
 const reactionSteps=[
+  ['kme1','kme2','Second methyl transfer'],['kme2','kme3','Third methyl transfer'],
+  ['rme1','adma','Methylate the same nitrogen'],['rme1','sdma','Methylate the other terminal nitrogen'],
   ['schiff','fl','Amadori rearrangement'],['fl','cmlfl','Oxidative cleavage'],
   ['fl','glucosepane','Further sugar chemistry and arginine capture'],
   ['soh','so2','Further oxidation'],['so2','so3','Further oxidation'],

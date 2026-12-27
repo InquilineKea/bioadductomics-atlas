@@ -88,9 +88,10 @@ for(const r of [...rnaRecords,...tissueStudies]){
 for(const entry of [...pathways,...tissueStudies])assert(entry.links.every(k=>fieldKeys.has(k)),entry.id);
 for(const protein of Object.values(pockets))for(const site of protein.sites){
   ids.add(site.ref);
+  assert((site.related||[]).every(k=>fieldKeys.has(k)),site.record);
   assert(fieldKeys.has(site.record)&&site.atoms[site.focus][0]===`${protein.chain}:${site.res}${site.seq}`,protein.name);
 }
-console.log(`${rnaRecords.length} RNA records, ${tissueStudies.length} tissue panels, ${pathways.length} networks, ${Object.keys(pockets).length} protein structures`);
+console.log(`${rnaRecords.length} RNA records, ${tissueStudies.length} tissue panels, ${pathways.length} networks, ${new Set(Object.values(pockets).map(p=>p.pdb)).size} protein structures`);
 const refs={};
 for(const [i,id] of [...ids].entries()){
   const entry=dictionary.get(id);
@@ -115,7 +116,7 @@ for(const [key,m] of Object.entries(structures)){
 console.log(`${Object.keys(structures).length} structures, ${Object.values(structures).reduce((s,m)=>s+m.modes.length,0)} modes`);
 const embedded={rows,lab,stories,refs,shifts,experiments,lesions,structures,electrons,pockets,rnaRecords,tissueStudies,pathways,elementMass};
 const data=JSON.stringify(embedded).replaceAll('<','\\u003c');
-const scripts=['illustrations','bonds','omics','lesions','molecular-view','molecules','spatial','field-guide','assays','peptides','studio'];
+const scripts=['illustrations','bonds','omics','lesions','molecular-view','mode-audio','molecules','spatial','field-guide','assays','peptides','studio'];
 const html = read('layout.html').replace('/*STYLES*/',()=>['atlas.css','bonds.css','lesions.css','molecules.css','studio.css'].map(read).join('\n'))
   .replace('/*DATA*/',()=>`const {${Object.keys(embedded).join(',')}}=${data};`)
   .replace('/*ART*/',()=>scripts.map(name=>read(name+'.js')).join('\n')).replace('/*APP*/',()=>read('atlas.js'));

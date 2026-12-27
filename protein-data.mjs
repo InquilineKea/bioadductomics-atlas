@@ -16,9 +16,13 @@ const targets=[
     [1,'MET','SD','dhmet','35580773','The N-terminal methionine can form dehydromethionine in oxidized ubiquitin.'],
     ...[42,54,72,74].map(i=>[i,'ARG','CZ','mgh1','40827554','Scheck lab · dialAGE. '+(i===42?'Substitutions around R42 modulated glycation.':i===54?'R54 served as a comparatively stable site in the R42 series.':'R72 and R74 were quantified together in the R42 series; these coordinates separate them, the measurement does not.')+' The product link gives an MGO example, not a unique isomer assignment.'])
   ]],
-  ['1HK0','Lens γD-crystallin','X',[54,143].map(i=>[i,'GLN','CD','gln','16891314','Interdomain glutamine investigated with deamidation mimics. A substitution is not a measured lesion in this crystal.'])],
+  ['1HK0','Lens γD-crystallin','X',[
+    ...[54,143].map(i=>[i,'GLN','CD','gln','16891314','Interdomain glutamine investigated with deamidation mimics. A substitution is not a measured lesion in this crystal.']),
+    [111,'CYS','SG','cysme','22542751','Cys110 in the mature lens sequence maps to Cys111 here (the second Cys in DCSCL). This structure contains no S-methyl group at the mapped position.']
+  ]],
   ['2HHB','Deoxyhemoglobin β','B',[[1,'VAL','N','hba1c','19093874','The terminal amine is the HbA1c site, not the valine side chain. The heme is not displayed.']]],
-  ['2CV5','Nucleosome · H4','B',[[91,'LYS','NZ','cmlh4','34795246','Mouse heart and kidney study: H4 Lys92 is Lys91 in mature H4. The position is mapped onto a human nucleosome, not a mouse CML structure.']]]
+  ['2CV5','Nucleosome · H4','B',[[91,'LYS','NZ','cmlh4','34795246','Mouse heart and kidney study: H4 Lys92 is Lys91 in mature H4. The position is mapped onto a human nucleosome, not a mouse CML structure.']]],
+  ['2CV5','Nucleosome · H3','A',[[79,'LYS','NZ','h3succ','29211711','H3 Lys79 is a reported target of succinylation and DOT1L methylation. The free modified lysines are separate calculations, not modes of this histone.', ['kme2','kme3']]]]
 ];
 const radii={H:1.2,C:1.7,O:1.52,N:1.55,S:1.8,P:1.8};
 const dist=(a,b)=>Math.hypot(...a.xyz.map((x,k)=>x-b.xyz[k]));
@@ -35,6 +39,7 @@ function exposedArea(site,atoms){
 }
 const result={};
 for(const [id,name,chain,targetsForChain] of targets){
+  const key=result[id]?`${id}-${chain}`:id;
   const url=`https://files.rcsb.org/download/${id}.pdb`;
   const res=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(30000)});
   assert(res.ok,url);
@@ -49,14 +54,14 @@ for(const [id,name,chain,targetsForChain] of targets){
     return {atom,el,seq,res,chain:s[21],key:`${s[21]}:${res}${seq}${s[26].trim()}`,xyz};
   });
   const trace=atoms.filter(a=>a.atom==='CA'&&a.chain===chain).map(a=>[a.seq,a.res,...a.xyz]);
-  const sites=targetsForChain.map(([seq,res,anchor,record,ref,note])=>{
+  const sites=targetsForChain.map(([seq,res,anchor,record,ref,note,related])=>{
     const focus=atoms.find(a=>a.chain===chain&&a.seq===seq&&a.atom===anchor&&a.res===res);
     assert(focus&&trace.some(r=>r[0]===seq),`${id} ${seq}`);
     const near=atoms.filter(a=>a.key===focus.key||dist(a,focus)<=7);
     const area=exposedArea(focus,atoms);
-    return {seq,res,record,ref,note,area,focus:near.indexOf(focus),atoms:near.map(a=>[a.key,a.atom,a.el,...a.xyz])};
+    return {seq,res,record,related,ref,note,area,focus:near.indexOf(focus),atoms:near.map(a=>[a.key,a.atom,a.el,...a.xyz])};
   });
-  result[id]={name,chain,resolution,trace,sites,digest};
+  result[key]={pdb:id,name,chain,resolution,trace,sites,digest};
   console.log(id,trace.length,sites.length,sites.map(s=>s.area));
 }
 fs.writeFileSync(filename,JSON.stringify(result));

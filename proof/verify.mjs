@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
 const profile=fileURLToPath(new URL('./viewer',import.meta.url));
 const edge=spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',[
-  '--headless','--disable-gpu','--no-first-run','--no-default-browser-check','--disable-extensions',
+  '--headless','--mute-audio','--disable-gpu','--no-first-run','--no-default-browser-check','--disable-extensions',
   '--disable-sync','--disable-background-networking','--disable-component-update','--disable-breakpad',
   '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost','--remote-debugging-port=0',
   `--user-data-dir=${profile}`,'about:blank'
@@ -20,8 +20,8 @@ function send(method,params={},target=sessionId){
     sock.send(JSON.stringify({id:seq,method,params,sessionId:target}));
   });
 }
-async function run(expression){
-  const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
+async function run(expression,userGesture=false){
+  const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true,userGesture});
   if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
   return r.result.value;
 }
@@ -67,7 +67,30 @@ try{
   console.log(check);
   assert.deepEqual(check,{badSites:[],lab:27,refs:0});
   const count=await run('rows.length');
-  assert(count>=301);
+  assert(count>=326);
+  // Sample actual Web Audio output upstream of the muted browser's speakers.
+  await run(`(()=>{
+    window.audioProbes=[];
+    const connect=GainNode.prototype.connect;
+    GainNode.prototype.connect=function(dest,...args){
+      if(dest===this.context.destination){
+        const analyser=this.context.createAnalyser();
+        analyser.fftSize=4096;connect.call(this,analyser);audioProbes.push(analyser);
+      }
+      return connect.call(this,dest,...args);
+    };
+    window.signal=(node=audioProbes.at(-1))=>{
+      const a=new Float32Array(node.fftSize);
+      node.getFloatTimeDomainData(a);
+      const crossings=a.reduce((n,v,i)=>n+(v>0&&a[i-1]<=0),0);
+      return {peak:Math.max(...a),hz:crossings*node.context.sampleRate/a.length,state:node.context.state};
+    };
+  })()`);
+  const checkPitch=async expected=>{
+    await wait(300);
+    const sample=await run('signal()');
+    assert(sample.state==='running'&&sample.peak>.001&&Math.abs(sample.hz-expected)<16,JSON.stringify({sample,expected}));
+  };
   const studioKeys=await run('Object.keys(studioTools)');
   assert.equal(studioKeys.length,10);
   const studioCheck=async key=>{
@@ -91,6 +114,16 @@ try{
         return ['#side0','#side1'].every((id,i)=>$(id).toDataURL()!==before[i]);
       })()`));
       assert(await run(`$('#matchMode').click();$('#superpose').click();[...document.querySelectorAll('[data-map]')].slice(0,4).forEach(b=>b.click());$('#geometry').textContent.includes('°')&&!!$('.overlay')`));
+      await visit('studio?tool=compare&id=butyryl');
+      assert(await run(`!audioProbes.length&&$('#toneHz').value.includes(' / ')`));
+      await run(`$('#band1').value=37;$('#band1').onchange();$('#listenMode').click()`,true);
+      await checkPitch(1024.42);
+      assert(await run(`audioProbes.length===2&&signal(audioProbes[0]).peak>.001`));
+      await run(`$('#toneSide').value='1';$('#toneSide').onchange()`);
+      await checkPitch(1024.42);
+      assert.equal(await run(`$('#toneHz').value`),'1024.42 Hz');
+      await run(`$('#listenMode').scrollIntoView({block:'center'})`);
+      await shot('pair-audio');
     }
     if(key==='electrons'){
       assert(await run(`(()=>{
@@ -126,6 +159,34 @@ try{
     if(key==='unusual')assert(await run(`$('#query').value='pulcherosine';$('#query').dispatchEvent(new Event('input',{bubbles:true}));!!$('#rareList [data-entry="pulcher"]')`));
   }
   console.log('Research tools checked:',studioKeys.length,issues);
+  assert(await run(`audioProbes.every(p=>p.context.state==='closed')`));
+  await visit('studio?tool=protein&id=2CV5-A&site=79');
+  assert(await run(`['kme2','kme3','succinyl'].every(k=>$('#workArea a[href="#molecules?id='+k+'"]'))`));
+  await visit('studio?tool=protein&id=1HK0&site=111');
+  assert(await run(`$('#pdbSite').value==='111'&&!!$('#workArea a[href="#molecules?id=cysme"]')`));
+  await visit('studio?tool=network&id=tca&node=aco2sc');
+  assert(await run(`$('#edgeDetail h3').textContent.includes('Aconitase')`));
+  await visit('studio?tool=ms&id=propionyl');
+  assert(await run(`['propionyl','acetonyl','acrma'].every(k=>$('[data-ms="'+k+'"]'))`));
+  await visit('molecules?id=propionyl&mode=34');
+  assert(await run(`$('#toneHz').value==='995.76 Hz'&&$('#frequency').textContent==='995.76'&&
+    $('#terahertz').textContent==='29.852 THz'&&$('#listenMode').getAttribute('aria-pressed')==='false'`));
+  await run(`$('#listenMode').click()`,true);
+  await checkPitch(995.76);
+  await shot('mode-audio');
+  await run(`$('#nextMode').click()`);
+  await checkPitch(1035.92);
+  await run(`$('#toneScale').value='octaves';$('#toneScale').onchange()`);
+  await checkPitch(1035.92*29979245800/2**35);
+  await run(`$('#playMode').click()`);
+  await wait(230);
+  assert.equal(await run(`signal().peak`),0);
+  await run(`$('#playMode').click();$('#listenMode').click()`,true);
+  assert(await run(`$('#listenMode').getAttribute('aria-pressed')==='false'&&$('#playMode').getAttribute('aria-pressed')==='true'`));
+  await run(`$('#listenMode').click();$('[data-model="butyryl"]').click()`,true);
+  await wait(230);
+  assert(await run(`signal().peak===0&&$('#playMode').getAttribute('aria-pressed')==='false'`));
+  console.log('Offline Web Audio: mapped pitch, octave shift, retuning, comparison, pause, mute, change and disposal checked.');
   await visit('molecules');await wait(200);await shot('3d-lab');
   const rendered=await run(`(()=>{
     const canvas=$('.modelStage canvas'),rect=canvas.getBoundingClientRect();
@@ -134,7 +195,7 @@ try{
     return {filled,x:Math.round(rect.x+rect.width/2),y:Math.round(rect.y+rect.height/2),modes:totalModes,models:modelIds.length}
   })()`);
   console.log('3D viewer:',rendered);
-  assert(rendered.filled>8000&&rendered.models===44&&rendered.modes===2448);
+  assert(rendered.filled>8000&&rendered.models===65&&rendered.modes===4191);
   const {x,y}=rendered;
   const canvasHash=`(()=>{const c=$('.modelStage canvas');const a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let h=7;for(let i=0;i<a.length;i+=44)h=(h*31+a[i])|0;return h})()`;
   const rest=await run(canvasHash);
@@ -160,7 +221,16 @@ try{
       const m=structures[id],n=m.atoms.length;
       const s=$('#modelChoice');s.value=id;s.dispatchEvent(new Event('change'));
       if(!$('#modelName').textContent||$('#modeSelect').length!==3*n-6||!$('#modelContext').textContent.includes('Starting geometry'))bad.push(id);
-      for(const {u} of m.modes){
+      if(transformations[id]&&byId(id)?.family==='M'){
+        const original=structures[transformations[id][0]];
+        const delta=composition(m.atoms).mass-composition(original.atoms).mass;
+        if(Math.abs(delta-recordMass(byId(id))[0].da)>1e-8)bad.push(id);
+      }
+      for(const {u,f} of m.modes){
+        for(const scale of ['number','octaves']){
+          const {hz,lift}=audibleMode(f,scale);
+          if(!(hz>=80&&hz<4000)||Math.abs(hz/2**lift-(scale==='number'?f:f*29979245800/2**35))>1e-8)bad.push(id);
+        }
         const moment=[0,0,0];
         for(let i=0;i<n;i++)for(let j=0;j<3;j++){
           const a=(j+1)%3,b=(j+2)%3;
@@ -184,6 +254,12 @@ try{
   await run(`$('.record').click()`);assert(await run(`dialog.open&&dialog.innerText.includes('astrocytes')`));
   await shot('case');
   await run(`$('.close').click();$('#clear').click()`);
+  for(const [q,expected] of [['protein methylation','cysme kme1 kme2 kme3 rme1 adma sdma'],['butyrate','butyryl'],['propionate','propionyl'],['TCA cycle','succination succinyl h3succ ita d2hg l2hg']]){
+    await run(`$('#query').value=${JSON.stringify(q)};$('#query').dispatchEvent(new Event('input',{bubbles:true}))`);
+    const hits=await run(`[...page.querySelectorAll('.record')].map(b=>b.dataset.entry)`);
+    for(const key of expected.split(' '))assert(hits.includes(key),q+': '+key);
+  }
+  await run(`$('#clear').click()`);
   assert.equal(await run(`document.querySelectorAll('.record').length`),count);
   assert.deepEqual(await run(`(()=>{
     const bad=[];
@@ -301,6 +377,11 @@ try{
   }
   assert(await run(`parseInt($('#zoomRead').textContent)>125`));
   await send('Emulation.setTouchEmulationEnabled',{enabled:false});
+  await visit('molecules?id=butyryl&mode=1');
+  assert.equal(await run(`$('#toneHz').value`),'108.40 Hz (+3 oct)');
+  await run(`$('#listenMode').scrollIntoView({block:'center'});$('#listenMode').click()`,true);
+  await checkPitch(108.4);await shot('phone-audio');
+  assert(await run(`$('.modeAudio').scrollWidth<=$('.modeAudio').clientWidth+1`));
   for(const k of ['home','index','map','plates','dna','scheck','rare','sources','links?group=lox&id=des','omics?mass=58.00548','omics?mode=energy']){
     await visit(k);
     if(k.startsWith('links'))assert(await run(`$('.linkChoices').scrollWidth<=$('.linkChoices').clientWidth+1`));
@@ -334,6 +415,7 @@ try{
   fs.writeFileSync('Protein Damage Atlas.pdf',Buffer.from(data,'base64'));
   const pdf=execFileSync('pdftotext',['-layout','-enc','UTF-8','Protein Damage Atlas.pdf','-'],{encoding:'utf8'});
   assert.equal(pdf.split('\f').filter(s=>s.trim()).length,book.pages);
+  assert(['Monomethyllysine','propionylation','n-butyrylation','Aconitase succination','56.026215','70.041865','116.010959','35 octaves'].every(value=>pdf.includes(value)));
   const numbers=[...pdf.matchAll(/№\s*(\d+)/g)].map(m=>Number(m[1]));
   assert.deepEqual(numbers,Array.from({length:count},(_,i)=>i+1));
   const dnaNumbers=[...pdf.matchAll(/\bD(\d{3})\s*·/g)].map(m=>Number(m[1]));

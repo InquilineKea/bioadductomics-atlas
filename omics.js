@@ -46,7 +46,7 @@ function omicsPage(){
       <div id="massInputs">
         <div class="massFields"><label>Observed ΔM (Da)<input id="obs" inputmode="text" placeholder="e.g. +58.00548" autocomplete="off"></label>
         <label>Tolerance (± Da)<input id="windowDa" inputmode="decimal" value="0.005" autocomplete="off"></label>
-        <div class="quickRow"><small>Try a shift</small>${[['+58.00548','CML'],['+144.04226','MIDAL'],['+156.11503','HNE'],['+36','MDA link'],['−2.01565','−2H']].map(([m,label])=>`<button data-shift="${m}">${label} <span>${m}</span></button>`).join('')}</div></div>
+        <div class="quickRow"><small>Try a shift</small>${[['+58.00548','CML'],['+144.04226','MIDAL'],['+156.11503','HNE'],['+36','MDA link'],['−2.01565','−2H'],['+14.01565','Methyl'],['+56.02621','Propionyl'],['+70.04186','Butyryl'],['+100.01604','Succinyl'],['+116.01096','2SC']].map(([m,label])=>`<button data-shift="${m}">${label} <span>${m}</span></button>`).join('')}</div></div>
         <div id="massPlot"></div>
       </div>
       <div id="recordFilter"></div>

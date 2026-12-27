@@ -13,7 +13,11 @@ const isotopes={
   O:[[.99757,0,0],[.00038,1,1.004217137],[.00205,2,2.004244993]],
   S:[[.9499,0,0],[.0075,1,.999387735],[.0425,2,1.99579583],[.0001,4,3.9950095]]
 };
-const peptideShifts=shifts.filter(s=>'fl cml gala cma ghdh cel gh1 mgh1 mgh2 mgh3 thp apy soh so2 so3 meto meto2 dopa nfk oxohis oxindole ssg persulfide deam gln hne acrolein fdp mda acetyl succinyl glutaryl malonyl formyl nitro sno succination ita trpooh tyrooh xylonyl lyxonyl'.split(' ').includes(s.id));
+const peptideIds=new Set(`fl cml gala cma ghdh cel gh1 mgh1 mgh2 mgh3 thp apy soh so2 so3 meto meto2 dopa nfk oxohis oxindole
+  ssg persulfide deam gln hne acrolein acrma crotonma fdp mda acetyl succinyl glutaryl malonyl formyl nitro sno succination
+  ita trpooh tyrooh xylonyl lyxonyl kme1 kme2 kme3 rme1 adma sdma cysme his1me his3me propionyl butyryl isobutyryl
+  crotonyl bhb methylmalonyl hmg mgc mgl d2hg l2hg acetonyl`.split(/\s+/));
+const peptideShifts=shifts.filter(s=>peptideIds.has(s.id));
 function composition(formulas){
   const counts={};
   for(const formula of formulas){

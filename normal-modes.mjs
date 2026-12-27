@@ -24,7 +24,17 @@ const targets={
   fu:[304590],tgly:[18058],gh:[45071972],ea:[104994,[2,12,5]],
   formaldehyde:[712],acrolein:[7847],mda:[10964],mgo:[880],glyoxal:[7860],hne:[5283344],
   lysine:[5962],cml:[123800],cysteine:[5862],ss:[67678],met:[6137],meto:[158980],
-  lan:[98504],lal:[29269],tyrosine:[6057],diTyr:[107904],pentosidine:[119593],glucosepane:[135565852]
+  lan:[98504],lal:[29269],tyrosine:[6057],diTyr:[107904],pentosidine:[119593],glucosepane:[135565852],
+  kme1:[164795],kme2:[193344],kme3:[440120],arginine:[6322],rme1:[132862],adma:[123831],sdma:[169148],
+  cysme:[24417],histidine:[6274],his1me:[92105],his3me:[64969],
+  acetyl:[92832],propionyl:[6451345],butyryl:[49866729],isobutyryl:[131852761],crotonyl:[91811002],
+  bhb:[155487381],malonyl:[89403503],succinyl:[46947876],glutaryl:[122689848],succination:[25060473]
+};
+// The first PubChem rotamer did not converge reliably for these side chains.
+const alternate={
+  acetyl:'00016AA000000048',propionyl:'0062709100000033',butyryl:'02F8E7E90000002F',
+  isobutyryl:'07DBE9D90000002C',crotonyl:'0578ECBA0000000C',malonyl:'0554306F00000072',
+  glutaryl:'07501938000000A1',sdma:'000294BC00000095'
 };
 const plus=(a,b)=>a.map((v,i)=>v+b[i]);
 const minus=(a,b)=>a.map((v,i)=>v-b[i]);
@@ -41,8 +51,10 @@ const other=(bond,index)=>bond[0]===index?bond[1]:bond[0];
 async function archive(){
   const data=fs.existsSync(dataFile)?read(dataFile):{};
   for(const [id,[cid]] of Object.entries(targets)){
-    if(data[id]?.cid===cid)continue;
-    const res=await fetch(`https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${cid}/record/JSON?record_type=3d`,{signal:AbortSignal.timeout(20000)});
+    const conformer=alternate[id];
+    if(data[id]?.cid===cid&&data[id].conformer===conformer)continue;
+    const record=conformer?`conformers/${conformer}/JSON`:`compound/cid/${cid}/record/JSON?record_type=3d`;
+    const res=await fetch(`https://pubchem.ncbi.nlm.nih.gov/rest/pug/${record}`,{signal:AbortSignal.timeout(20000)});
     assert(res.ok,`${id}: PubChem ${res.status}`);
     const p=(await res.json()).PC_Compounds[0],c=p.coords[0],v=c.conformers[0];
     assert(p.id.id.cid===cid&&!p.charge&&p.atoms.element.length<100&&p.atoms.element.every(n=>elements[n]));
@@ -50,7 +62,7 @@ async function archive(){
     const xyz=c.aid.map((_,i)=>[v.x[i],v.y[i],v.z[i]]);
     const bonds=p.bonds.aid1.map((n,i)=>[n-1,p.bonds.aid2[i]-1,p.bonds.order[i]]);
     assert(xyz.flat().every(Number.isFinite)&&bonds.every(([a,b,k])=>xyz[a]&&xyz[b]&&[1,2,3].includes(k)));
-    data[id]={cid,atoms:p.atoms.element.map(n=>elements[n]),bonds,xyz};
+    data[id]={cid,conformer,atoms:p.atoms.element.map(n=>elements[n]),bonds,xyz};
     fs.writeFileSync(dataFile,JSON.stringify(data));
     console.log('Archived',id,cid);
     await new Promise(resolve=>setTimeout(resolve,300));
@@ -60,7 +72,7 @@ async function archive(){
 function prepare(id,data){
   const m=structuredClone(data[id]);
   const [cid,transfer]=targets[id];
-  assert(m.cid===cid);
+  assert(m.cid===cid&&m.conformer===alternate[id],`${id}: run --archive for the selected starting conformer`);
   if(transfer){
     const indices=transfer.map(n=>n-1),from=indices[0],to=indices.at(-1);
     const nh=bondsAt(m,from).find(b=>m.atoms[other(b,from)]==='H');
@@ -103,10 +115,11 @@ function arrayField(text,key){
   return values;
 }
 async function calculate(id,m,attempt=0){
-  const stem=`${id}-opt-${attempt}`;
+  const ef=alternate[id];
+  const stem=`${id}-${ef||'opt'}-${attempt}`;
   const filename=ext=>path.join(scratch,stem+'.'+ext);
   const coords=m.xyz.map((v,i)=>m.atoms[i]+' '+v.map(x=>x.toFixed(8)+' 1').join(' '));
-  const job=`PM7 PRECISE GNORM=0.01 XYZ AUX THREADS=1\n${id}\nIsolated neutral geometry\n${coords.join('\n')}\n\nPM7 FORCE PRECISE GEO_DAT="${stem}.arc" AUX THREADS=1\n${id}\nHarmonic analysis\n\n`;
+  const job=`PM7 ${ef?'EF ':''}PRECISE GNORM=0.01 XYZ AUX THREADS=1\n${id}\nIsolated neutral geometry\n${coords.join('\n')}\n\nPM7 FORCE PRECISE GEO_DAT="${stem}.arc" AUX THREADS=1\n${id}\nHarmonic analysis\n\n`;
   fs.writeFileSync(filename('mop'),job);
   await promisify(execFile)(program,[stem+'.mop'],{cwd:scratch,timeout:480000,env:{SystemRoot:process.env.SystemRoot,
     TEMP:scratch,TMP:scratch,OMP_NUM_THREADS:'1',MKL_NUM_THREADS:'1',PATH:path.dirname(program)}});
@@ -114,6 +127,7 @@ async function calculate(id,m,attempt=0){
   const out=fs.readFileSync(filename('out'),'utf8');
   assert(out.includes('JOB ENDED NORMALLY')&&aux.includes('MOPAC_VERSION=23.2.0'),id);
   const gradient=Number([...out.matchAll(/GRADIENT NORM\s*=\s*([\d.]+)/g)].at(-1)?.[1]);
+  assert(aux.includes('ATOM_X_FORCE:'),`${id}: missing FORCE geometry (gradient ${gradient})`);
   const dim=3*m.atoms.length,xyz=triples(arrayField(aux,'ATOM_X_FORCE:')),mass=arrayField(aux,'ISOTOPIC_MASSES');
   const freq=arrayField(aux,'VIB._FREQ:'),vectors=arrayField(aux,'NORMAL_MODES['),dipoles=arrayField(aux,'VIB._T_DIP:');
   assert(xyz.length===m.atoms.length&&mass.length===xyz.length&&vectors.length===dim*dim&&freq.length===dim);

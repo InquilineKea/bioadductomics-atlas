@@ -48,8 +48,9 @@
 .modelDisplay select{color:#eaf5eb;min-height:34px;background:var(--night);border-color:#4e736f;padding-inline:8px;font-size:.87rem}
 .modelDisplay label{font-size:.86rem;display:flex;align-items:center;gap:6px;cursor:pointer}
 .modelDisplay input{accent-color:#9ce6c8;width:15px;height:15px;margin:0}
-#bigPlay{display:none}
+#bigPlay,#bigSound{display:none}
 .expandedModel #bigPlay{display:block;position:absolute;bottom:18px;left:50%;transform:translateX(-50%);padding:8px 14px;white-space:nowrap;background:#0b282cdd;color:#c3ede4;border:1px solid #92c3b555;border-radius:22px}
+.expandedModel #bigSound{display:block;color:var(--mint);border:1px solid currentColor;border-radius:24px;padding:6px 14px}
 .measureAtoms{margin:15px 0 8px;flex-wrap:wrap;font-size:.9rem}
 .measureAtoms select{min-height:36px;width:132px;font-size:.85rem;padding-inline:6px}
 .measureAtoms button,.modeAtoms button,.modelDownloads button{font-weight:600;color:var(--green)}
@@ -78,6 +79,19 @@
 .playMode{padding:8px 11px;background:var(--green);border-radius:22px;color:white;min-width:87px;font-size:.92rem;font-weight:600}
 .playMode:hover{background:#104f46}
 .playLine select{font-size:.84rem;padding:0 5px;min-height:33px}
+.modeAudio{border:1px solid #c0d7c8;background:linear-gradient(112deg,#e5f3ea,#f5f7e9);padding:12px;border-radius:11px;margin:12px 0 16px;max-width:580px}
+.soundRow,.soundRow label{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.soundRow+.soundRow{margin-top:10px}
+.soundRow #listenMode{display:flex;align-items:center;gap:8px;padding:7px 13px;font-size:.88rem;font-weight:600;border:1px solid #73a695;color:var(--green);background:#fffefa;border-radius:22px}
+.soundRow #listenMode:before{content:"";width:18px;height:16px;--bar:linear-gradient(currentColor,currentColor);
+  background:var(--bar) left center/2px 5px,var(--bar) 4px center/2px 11px,var(--bar) center/2px 16px,var(--bar) 12px center/2px 9px,var(--bar) right center/2px 5px;background-repeat:no-repeat}
+.soundRow #listenMode[aria-pressed=true],.expandedModel #bigSound[aria-pressed=true]{background:#154943;color:#edfff2}
+.soundRow #listenMode:disabled{opacity:.5;cursor:default}
+#toneHz{margin-left:auto;font:600 .88rem/1.4 var(--code);color:#205e54;text-align:right}
+.modeAudio .soundRow select,.studio .modeAudio .soundRow select{font-size:.81rem;min-height:33px;width:auto;max-width:100%;margin:0;padding:4px 6px}
+.modeAudio .soundRow label,.studio .modeAudio .soundRow label{flex:1;display:flex;flex-wrap:nowrap;min-width:120px;font-size:.8rem;color:var(--sub);margin:0}
+.modeAudio .soundRow input[type=range]{flex:1;min-width:0;width:100%;cursor:pointer;accent-color:var(--green)}
+#toneNotice:not(:empty){display:block;margin-top:7px;font-size:.8rem;color:var(--rust)}
 .modeSide input[type=range]{min-width:0;flex:1;cursor:pointer;accent-color:var(--green)}
 .modeAmp{font-size:.9rem}
 .modeAmp output{font:.84rem var(--code)}

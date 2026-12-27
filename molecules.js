@@ -6,7 +6,13 @@ const moleculeGroups={
     ohc:'5-Hydroxycytosine',fu:'5-Formyluracil',clc:'5-Chlorocytosine',brc:'5-Bromocytosine',
     clg:'8-Chloroguanine',o6mg:'O6-Methylguanine',ea:'1,N⁶-Ethenoadenine'},
   'Amino acids & adducts':{lysine:'L-Lysine',cml:'Carboxymethyllysine · CML',cysteine:'L-Cysteine',met:'L-Methionine',
-    meto:'Methionine sulfoxide',tyrosine:'L-Tyrosine'},
+    meto:'Methionine sulfoxide',tyrosine:'L-Tyrosine',arginine:'L-Arginine',histidine:'L-Histidine'},
+  'Protein methylation':{kme1:'Monomethyllysine',kme2:'Dimethyllysine',kme3:'Trimethyllysine',rme1:'Monomethylarginine',
+    adma:'Asymmetric dimethylarginine',sdma:'Symmetric dimethylarginine',cysme:'S-Methylcysteine',
+    his3me:'Nπ-Methylhistidine',his1me:'Nτ-Methylhistidine'},
+  'Acylation & TCA adducts':{acetyl:'Acetyllysine',propionyl:'Propionyllysine',butyryl:'n-Butyryllysine',
+    isobutyryl:'Isobutyryllysine',crotonyl:'Crotonyllysine',bhb:'β-Hydroxybutyryllysine',malonyl:'Malonyllysine',
+    glutaryl:'Glutaryllysine',succinyl:'Succinyllysine',succination:'S-(2-Succino)cysteine'},
   'Crosslinks':{glucosepane:'Glucosepane',pentosidine:'Pentosidine',diTyr:'Dityrosine',ss:'L-Cystine',lan:'Lanthionine',lal:'Lysinoalanine'},
   'Reactive carbonyls':{formaldehyde:'Formaldehyde',acrolein:'Acrolein',mgo:'Methylglyoxal',glyoxal:'Glyoxal',mda:'Malondialdehyde',hne:'4-Hydroxynonenal'}
 };
@@ -15,10 +21,13 @@ const modelIds=Object.keys(molecularNames).filter(id=>structures[id]);
 const totalModes=modelIds.reduce((s,k)=>s+structures[k].modes.length,0);
 const modelCases={
   gc:['og','cu'],ogc:['og'],oga:['og'],at:['oa','tgly'],guanine:['og','xan'],cytosine:['cu','ohc'],adenine:['oa','hx'],thymine:['tgly','fu'],
-  lysine:['cml','glucosepane'],cysteine:['ss','lan'],met:['meto'],tyrosine:['diTyr'],mgo:['mgh1','midal','cedg'],
+  lysine:['cml','glucosepane','kme1','kme2','kme3','acetyl','propionyl','butyryl','succinyl'],
+  arginine:['rme1','adma','sdma'],cysteine:['ss','lan','cysme','succination'],histidine:['his1me','his3me'],
+  his1me:['his1me','lenshis'],his3me:['his3me','lenshis'],succinyl:['succinyl','h3succ'],
+  succination:['succination','aco2sc','keap2sc'],met:['meto'],tyrosine:['diTyr'],mgo:['mgh1','midal','cedg'],
   glyoxal:['gold','gola','cmdg'],formaldehyde:['dglys','faG'],acrolein:['acrolein','acrg'],hne:['hne','hneg'],mda:['mda','m1']
 };
-const linksToModel=id=>modelIds.filter(k=>k===id||modelCases[k]?.includes(id));
+const linksToModel=id=>[...modelIds.filter(k=>k===id),...modelIds.filter(k=>k!==id&&modelCases[k]?.includes(id))];
 function modelLinks(id){
   const keys=linksToModel(id.startsWith('cml')?'cml':id);
   return keys.length?`<div class="baseRel modelLinks"><b>Explore in 3D</b>${keys.map(k=>`<a href="#molecules?id=${k}">${molecularNames[k]} ↗</a>`).join('')}</div>`:'';
@@ -40,7 +49,7 @@ function modelPage(){
         ${Object.entries(moleculeGroups).map(([group,items])=>`<optgroup label="${esc(group)}">${Object.keys(items).filter(id=>structures[id]).map(id=>`<option value="${id}">${items[id]}</option>`).join('')}</optgroup>`).join('')}
       </select><button id="openModel" title="Load a local XYZ, MOL or SDF structure">Open file</button><input type="file" id="modelFile" accept=".xyz,.mol,.sdf" hidden></div>
     </div>
-    <div class="modelShortcuts" aria-label="Quick comparisons">${Object.entries({gc:'G · C',at:'A · T',ogc:'8-oxoG · C',oga:'8-oxoG · A',cml:'CML',ss:'Cystine',diTyr:'Dityrosine',glucosepane:'Glucosepane',mgo:'Methylglyoxal'}).filter(([id])=>structures[id]).map(([id,name])=>`<button data-model="${id}">${name}</button>`).join('')}</div>
+    <div class="modelShortcuts" aria-label="Quick comparisons">${Object.entries({gc:'G · C',at:'A · T',ogc:'8-oxoG · C',oga:'8-oxoG · A',cml:'CML',kme1:'Kme1',propionyl:'Kpr',butyryl:'Kbu',succinyl:'Ksucc',succination:'2SC',ss:'Cystine',diTyr:'Dityrosine',glucosepane:'Glucosepane',mgo:'Methylglyoxal'}).filter(([id])=>structures[id]).map(([id,name])=>`<button data-model="${id}" title="${molecularNames[id]}">${name}</button>`).join('')}</div>
     <div id="modelResearch" class="labChips"></div><p id="modelError" role="alert"></p>
     <div class="molecularGrid">
       <div class="modelLeft">
@@ -58,6 +67,7 @@ function modelPage(){
             <label><input type="checkbox" id="modelH" checked> Hydrogen</label>
             <label><input type="checkbox" id="atomLabels"> Labels</label>
             <label><input type="checkbox" id="vectorArrows"> Vectors</label>
+            <button id="bigSound" aria-pressed="false">Hear mode</button>
           </div>
         </div>
         <div class="measureAtoms"><select id="pickAtom" aria-label="Inspect an atom"></select><span id="pickedAtoms" role="status"></span><button id="focusAtom" hidden>Center</button><button id="clearAtoms" hidden>Clear</button></div>
@@ -71,6 +81,7 @@ function modelPage(){
           <div id="modePlot"></div>
           <div class="spectrumTools"><small>Relative transition dipole</small><div><button id="lessDetail" aria-label="Zoom out of spectrum">−</button><button id="allBands">Fit</button><button id="moreDetail" aria-label="Zoom in on selected frequency">+</button></div></div>
           <div class="playLine"><button class="playMode" id="playMode">▶ Play</button><input aria-label="Vibrational phase" id="modePhase" type="range" min="0" max="360" value="0"><select id="modeSpeed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+          ${soundControls()}
           <label class="modeAmp">Amplitude <input id="modeAmp" type="range" step=".01" min="0" max=".45" value=".2"><output id="ampRead">0.20 Å</output></label>
           <div class="modeAtoms"><div class="modeHeading"><b>Largest motions</b><button id="restMode">Equilibrium</button></div><div id="atomRanks"></div></div>
         </section>
@@ -80,7 +91,7 @@ function modelPage(){
     <div id="modelContext" class="baseRel"></div>
     <div class="baseRel modelDownloads"><b>Export</b><button id="saveXYZ">Equilibrium XYZ ↓</button><button id="saveMotion">Mode trajectory ↓</button><button id="saveModes">All eigenvectors ↓</button></div>
     <details class="baseHelp"><summary>How the structures and ${totalModes.toLocaleString('en-US')} vibrations were calculated</summary>
-      <p>${methodText} ${outbound(mopacPaper,'MOPAC methods')}</p><p>${modeText}</p>
+      <p>${methodText} ${outbound(mopacPaper,'MOPAC methods')}</p><p>${modeText}</p><p>${soundNote}</p>
       <p>Choose a spectral stick or step through every mode, including weak and silent modes. Zoom the spectrum around the selected mode. Gold arrows trace the positive direction of the eigenvector. The motion ranking is Cartesian displacement relative to the largest atom displacement in that mode.</p>
       <p>Atom numbers follow model order, not chemical locants. Picking two atoms measures their equilibrium separation. Dashed lines indicate selected hydrogen-bond contacts, not covalent bonds. These freely optimized pairs lack a sugar, backbone and solvent; the 8-oxoG · A model illustrates its Hoogsteen edge.</p>
       <p>Starting coordinates and connectivity come from the listed PubChem records, with selected proton positions adjusted before optimization. One tautomer and stereochemical realization is shown, not a claim about the most populated state in solution. Double bonds use a formal representation.</p>
@@ -157,6 +168,7 @@ function initModel(params){
   const play=$('#playMode'),amp=$('#modeAmp'),slider=$('#modePhase'),speed=$('#modeSpeed');
   const canvas=$('.modelStage canvas'),panel=$('#modePanel'),modelH=$('#modelH');
   const view=moleculeView(canvas,inspect,z=>$('#zoomRead').textContent=Math.round(100*z)+'%');
+  const audio=modeAudio(playback);
   function inspect(indices){
     picks=indices;
     atomSelect.value=picks.at(-1)??'';
@@ -180,6 +192,7 @@ function initModel(params){
   }
   function playback(value){
     playing=value;last=0;cancelAnimationFrame(frame);
+    audio.playback(value);
     play.textContent=playing?'Ⅱ Pause':'▶ Play';play.setAttribute('aria-pressed',playing);
     $('#bigPlay').textContent=play.textContent+' · '+$('#frequency').textContent+' cm⁻¹';
     if(playing)frame=requestAnimationFrame(animate);
@@ -195,7 +208,9 @@ function initModel(params){
     modeSelect.value=i;
     $('#modeNumber').textContent=`${i+1} / ${n}`;
     $('#frequency').textContent=f.toFixed(2);
-    $('#terahertz').textContent=(f*.0299792458).toFixed(2)+' THz';
+    $('#terahertz').textContent=(physicalHz(f)/1e12).toFixed(3)+' THz';
+    $('#bigPlay').textContent=play.textContent+' · '+f.toFixed(2)+' cm⁻¹';
+    audio.select(f);
     $('#atomRanks').innerHTML=items.slice(0,3).map(({j,len})=>{
       const percent=Math.round(100*len/items[0].len);
       return `<button data-atom="${j}"><span>${atomCode(model,j)}</span><i><i style="width:${percent}%"></i></i><span>${percent}%</span></button>`;
@@ -220,7 +235,7 @@ function initModel(params){
     for(const btn of page.querySelectorAll('[data-model]'))btn.setAttribute('aria-pressed',btn.dataset.model===id);
     atomSelect.innerHTML='<option value="">Select atom</option>'+model.atoms.map((el,i)=>`<option value="${i}">${atomCode(model,i)} · ${atomStyle[el][0]}</option>`).join('');
     $('#modelError').textContent='';
-    panel.hidden=$('#bigPlay').hidden=$('#saveModes').hidden=$('#saveMotion').hidden=$('#vectorArrows').disabled=!!local;
+    panel.hidden=$('#bigPlay').hidden=$('#bigSound').hidden=$('#saveModes').hidden=$('#saveMotion').hidden=$('#vectorArrows').disabled=!!local;
     $('#localModel').hidden=!local;
     $('#saveXYZ').textContent=local?'Coordinates XYZ ↓':'Equilibrium XYZ ↓';
     modelH.checked=true;
@@ -297,7 +312,7 @@ function initModel(params){
     atoms:model.atoms,xyz:model.xyz,mass_amu:model.mass,pubchem:model.cids,bonds_zero_based:model.bonds,contacts_zero_based:model.contacts,
     modes:model.modes.map(v=>({frequency:v.f,transition_dipole_e:v.dip,mass_weighted_xyz:v.u.map(x=>x/10000)}))
   }));
-  disposeModel=()=>{playback(false);view.dispose();};
+  disposeModel=()=>{cancelAnimationFrame(frame);audio.dispose();view.dispose();};
   load(modelIds.includes(params.get('id'))?params.get('id'):'gc',Number(params.get('mode')));
 }
 
@@ -316,7 +331,7 @@ function printModels(leaf){
   });
   leaf('3D lab · field plates',`<h1>Molecular vibrations</h1><p>${methodText}</p>
     <div class="modelPrint">${drawings.join('')}</div><p>Each orange stick marks the largest computed transition dipole in that model. Horizontal axis: wavenumber in cm⁻¹. Dashed lines are selected hydrogen bonds. Projections show connectivity, not bond order.</p>
-    <p>${outbound(mopacPaper,'OpenMOPAC methods')} · Select any of the ${totalModes.toLocaleString('en-US')} modes in the offline HTML edition to inspect its atomic displacements.</p>`,'mode-guide');
+    <p>${outbound(mopacPaper,'OpenMOPAC methods')} · Hear ${totalModes.toLocaleString('en-US')} modes in HTML: 1 Hz per cm⁻¹ or 35 octaves below the physical frequency. Whole octaves raise tones below 80 Hz. Not recorded sound.</p>`,'mode-guide');
   for(let i=0;i<modelIds.length;i+=22){
     const values=modelIds.slice(i,i+22).map(id=>{
       const m=structures[id];
