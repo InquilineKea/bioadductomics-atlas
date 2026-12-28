@@ -350,5 +350,14 @@ function competitionLab(params){
     $('#jumpMethyl').onclick=$('#tryMethyl').onclick;
   }
   $('#rateChoices').oninput=$('#contestTime').oninput=$('#contestLoss').oninput=update;setup();
+  const accession=params.get('protein'),pos=+params.get('pos');
+  const sequence=proteinEntries.has(accession)&&residueIndex.proteins[accession].seq;
+  if(!example&&sequence&&Number.isInteger(pos)&&pos>=1&&pos<=sequence.length){
+    const first=Math.max(1,pos-7),window=sequence.slice(first-1,pos+7);
+    $('#backbone').value=window;
+    $('#backbone').closest('.labControls').insertAdjacentHTML('beforebegin',
+      `<p>${jump(`${accession} · ${sequence[pos-1]}${pos}`,labHref('proteome',accession)+'&pos='+pos)}
+      corresponds to ${sequence[pos-1]}${pos-first+1} in the initial sequence window. This is not an observed peptide; the hazards above are illustrative.</p>`);
+  }
   if(example)methylExample();else form();
 }

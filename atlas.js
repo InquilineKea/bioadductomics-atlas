@@ -48,14 +48,15 @@ const formatted=(ref,compact=false)=>`<div class="reference"><span>${pad(ref.num
 const head=(k,title,deck)=>`<div class="intro"><div class="eyebrow">${k}</div><h1>${title}</h1><p>${deck}</p></div>`;
 const jump=(label,href)=>`<a class="jump" href="${href}">${label} <span>→</span></a>`;
 const overview=`Explore damage to proteins, DNA and RNA. Follow a chemical change from a single bond to its effects on a molecule, a cell or an aging tissue.`;
+const proteinCover=`<img src="${coverSrc}" width="700" height="460" alt="Two protein ribbons joined by a dityrosine crosslink. Gold highlights the carbon–carbon bond between the two tyrosine rings.">`;
 const countText=`${rows.length} protein records &nbsp; / &nbsp; ${lesions.length} DNA &nbsp; / &nbsp; ${rnaRecords.length} RNA &nbsp; / &nbsp; ${allRefs.length} sources`;
 
 function home(){
   return `<div class="hero"><div class="wrap spread"><div class="heroCopy">
-    <div class="eyebrow">An interactive molecular atlas</div>
+    <div class="eyebrow">Residua 2.8 &nbsp; / &nbsp; An interactive molecular atlas</div>
     <h1>The Protein<br><em>Damage</em> Atlas</h1><p>Explore damage to proteins, DNA and RNA. Zoom from knee cartilage to the atoms of a crosslink and hear a calculated vibration.</p>
-    <div class="actions"><a class="primary" href="${labHref('universe')}">Explore 11 scales <span>→</span></a>${jump('Open 3D lab','#molecules')}${jump('Research lab','#studio')}</div>
-    </div><a class="cover" href="#dna" aria-label="Open the DNA–protein chapter">${cover('main')}<div class="fig"><b>Fig. 01</b> &nbsp; Protein–DNA crosslink &nbsp; ↗</div></a></div></div>
+    <div class="actions"><a class="primary" href="${labHref('universe')}">Explore 11 scales <span>→</span></a>${jump('Human proteome',labHref('proteome'))}${jump('3D lab','#molecules')}</div>
+    </div><a class="cover" href="#links?group=bridge&id=diTyr">${proteinCover}<div class="fig"><b>Fig. 01</b> &nbsp; Explore the dityrosine crosslink &nbsp; ↗</div></a></div></div>
     <section class="wrap chapters">${labDirectory()}${dnaInvitation()}<div class="sectionHead"><h2>Browse by chemistry</h2><small>${countText}</small></div>
     <div class="plates">${core.map((k,i)=>`<a href="${k==='D'?'#dna':'#index?f='+k}" class="plate" ${tone(k)}>
       <div class="drawing"><span>${pad(i+1)}</span>${molecule(k,'tile'+k)}<span>↗</span></div>
@@ -266,7 +267,7 @@ function route(){
   const params=new URLSearchParams(query);
   if(dialog.open)dialog.close();
   $('nav').innerHTML=Object.entries(tabs).map(([id,t])=>`<a href="#${id}" ${k===id?'aria-current="page"':''}>${t}</a>`).join('');
-  document.title=tabs[k]+' · The Protein Damage Atlas';
+  document.title=tabs[k]+' · Residua 2.8 · The Protein Damage Atlas';
   const dna=k==='dna';
   if(k==='studio')openStudio(params);
   else if(k==='index'||dna){
@@ -318,7 +319,7 @@ function makeBook(){
     pages.push(`<section class="leaf" ${id?`id="${id}"`:''}><div class="folio"><b>Residua &nbsp; / &nbsp; ${section}</b><span>THE PROTEIN DAMAGE ATLAS</span></div><div class="paper">${body}</div><div class="folio end"><span>28 DEC 2026 &nbsp; / &nbsp; FIELD EDITION</span><b>${pad(pages.length+1)}</b></div></section>`);
   }
   function add(key,text){toc.push([key,text,pages.length+1]);}
-  leaf('Molecular field guide',`<div class="bookcover"><h1>The Protein<br><em>Damage</em> Atlas</h1><p>${overview}</p>${cover('bookplate')}<div class="fig"><b>Plate 01</b> &nbsp; A protein–DNA crosslink · schematic</div><small>${countText}</small></div>`);
+  leaf('Molecular field guide',`<div class="bookcover"><h1>The Protein<br><em>Damage</em> Atlas</h1><p>${overview}</p>${proteinCover}<div class="fig"><b>Plate 01</b> &nbsp; Dityrosine protein–protein crosslink · schematic</div><small>${countText}</small></div>`);
   leaf('Reader’s guide',`<h1>Contents</h1><div class="toc"></div><p class="note">${scope}</p><p>Read a record from its origin to the molecular change and its consequence. Site labels can include precursors or alternative partners. Numbers in brackets open primary literature and reviews listed in the source library.</p>`,'contents');
   add('sites','Residue map');
   leaf('Site directory',`<h1>Residue map</h1><p>${mapNote}</p>${matrix(true)}`,'sites');

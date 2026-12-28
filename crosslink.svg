@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 460" role="img" aria-labelledby="title description">
+  <title id="title">Dityrosine crosslink between two proteins</title>
+  <desc id="description">A tyrosine side chain extends from each protein ribbon. The gold carbon-carbon bond between the two aromatic rings joins the proteins. Schematic, not a measured conformation.</desc>
+  <defs>
+    <linearGradient id="teal">
+      <stop stop-color="#063f40"/><stop offset=".14" stop-color="#108678"/>
+      <stop offset=".37" stop-color="#6ec6aa"/><stop offset=".51" stop-color="#ace0be"/>
+      <stop offset=".74" stop-color="#299d8c"/><stop offset=".93" stop-color="#09675f"/><stop offset="1" stop-color="#053e41"/>
+    </linearGradient>
+    <linearGradient id="coral">
+      <stop stop-color="#852f25"/><stop offset=".12" stop-color="#c44527"/>
+      <stop offset=".35" stop-color="#f68149"/><stop offset=".52" stop-color="#ffce96"/>
+      <stop offset=".72" stop-color="#ff9960"/><stop offset=".94" stop-color="#c24b2c"/><stop offset="1" stop-color="#782e28"/>
+    </linearGradient>
+    <linearGradient id="shadow">
+      <stop stop-color="#102526" stop-opacity=".12"/><stop offset=".5" stop-color="#081e20" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#102526" stop-opacity=".18"/>
+    </linearGradient>
+    <radialGradient id="field">
+      <stop stop-color="#ffbd30" stop-opacity=".62"/><stop offset=".44" stop-color="#ffcf59" stop-opacity=".31"/>
+      <stop offset="1" stop-color="#ffe7a2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="carbonA" cx=".32" cy=".24" r=".78">
+      <stop stop-color="#d2f8e3"/><stop offset=".3" stop-color="#55b39e"/><stop offset=".75" stop-color="#12655d"/><stop offset="1" stop-color="#063636"/>
+    </radialGradient>
+    <radialGradient id="carbonB" cx=".68" cy=".76" r=".78">
+      <stop stop-color="#ffebc6"/><stop offset=".3" stop-color="#f39562"/><stop offset=".75" stop-color="#bb4a2e"/><stop offset="1" stop-color="#742b24"/>
+    </radialGradient>
+    <radialGradient id="oxygen" cx=".33" cy=".26" r=".75">
+      <stop stop-color="#ffdac9"/><stop offset=".36" stop-color="#fa6044"/><stop offset="1" stop-color="#991e1d"/>
+    </radialGradient>
+    <radialGradient id="hydrogen" cx=".33" cy=".26" r=".75">
+      <stop stop-color="white"/><stop offset=".65" stop-color="#f9f7ed"/><stop offset="1" stop-color="#9baea6"/>
+    </radialGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#cc720c"/><stop offset=".26" stop-color="#fff8b5"/><stop offset=".5" stop-color="#ffbe19"/><stop offset="1" stop-color="#c15808"/>
+    </linearGradient>
+
+    <!-- Rear half-turns sit behind the broad, illuminated ribbon faces. -->
+    <path id="back" d="M66 38C66 68-66 46-66 76V110C-66 81 66 103 66 72Z"/>
+    <g id="backs">
+      <path d="M-66-152C-66-188 27-193 52-155C32-170-66-159-66-118Z"/>
+      <use href="#back" y="-152"/><use href="#back" y="-76"/><use href="#back"/>
+      <path d="M66 114C66 155-25 141-42 175C-39 138 66 169 66 148Z"/>
+    </g>
+    <g id="turn">
+      <path d="M-66 0C-66 30 66 8 66 38V72C66 43-66 65-66 34Z"/>
+      <path d="M-65 3C-60 31 59 13 65 39" stroke="#fffde2" stroke-opacity=".56" stroke-width="2.4" fill="none"/>
+      <path d="M-65 32C-62 60 62 42 65 69" stroke="#17292a" stroke-opacity=".24" stroke-width="2.5" fill="none"/>
+    </g>
+    <g id="helix" transform="translate(104 239) rotate(7)">
+      <use href="#backs"/><use href="#backs" fill="url(#shadow)"/>
+      <use href="#turn" y="-152"/><use href="#turn" y="-76"/><use href="#turn"/><use href="#turn" y="76"/>
+    </g>
+
+    <!-- C-alpha, methylene, phenyl ring. OH is para to the methylene;
+         the crosslink leaves from the carbon ortho to OH. -->
+    <path id="bonds" d="M158 302L224 303 248 262 224 220 248 178 296 178 320 220 296 262 248 262M296 178L320 137 294 114"/>
+    <g id="tyrosine" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#bonds" fill="none" stroke="currentColor" stroke-width="10"/>
+      <use href="#bonds" fill="none" stroke="white" stroke-width="2.5" stroke-opacity=".49" transform="translate(0 -2)"/>
+      <path d="M254 250L290 250M235 219L253 188M292 190L309 219" stroke="currentColor" stroke-width="4" fill="none"/>
+      <circle cx="158" cy="302" r="16" stroke="#fff8dc" stroke-width="2"/>
+      <circle cx="224" cy="303" r="12"/>
+      <circle cx="248" cy="262" r="11"/><circle cx="224" cy="220" r="11"/>
+      <circle cx="248" cy="178" r="11"/><circle cx="296" cy="178" r="11"/>
+      <circle cx="296" cy="262" r="11"/>
+    </g>
+  </defs>
+
+  <g fill="none" stroke="#578a79" opacity=".28">
+    <circle cx="350" cy="220" r="185" stroke-dasharray="2 6"/>
+    <circle cx="350" cy="220" r="148"/>
+    <path d="M150 220H550M350 24V42M350 398V416M217 83v12m-6-6h12M483 345v12m-6-6h12"/>
+  </g>
+  <circle cx="350" cy="220" r="115" fill="url(#field)"/>
+  <use href="#helix" fill="url(#teal)"/>
+  <use href="#helix" transform="rotate(180 350 220)" fill="url(#coral)"/>
+  <use href="#tyrosine" fill="url(#carbonA)" color="#105952"/>
+  <use href="#tyrosine" transform="rotate(180 350 220)" fill="url(#carbonB)" color="#a34229"/>
+  <g fill="url(#oxygen)">
+    <circle cx="320" cy="137" r="13"/><circle cx="380" cy="303" r="13"/>
+  </g>
+  <g fill="url(#hydrogen)" stroke="#acb9ac">
+    <circle cx="294" cy="114" r="9"/><circle cx="406" cy="326" r="9"/>
+  </g>
+
+  <g id="crosslink">
+    <rect x="320" y="208" width="60" height="24" rx="8" fill="#ffa90a" opacity=".33"/>
+    <rect x="320" y="212" width="60" height="16" fill="url(#gold)" stroke="#aa530a" stroke-width="1.5"/>
+    <circle cx="320" cy="220" r="15" fill="url(#carbonA)"/>
+    <circle cx="380" cy="220" r="15" fill="url(#carbonB)"/>
+    <path d="M350 91V201" stroke="#a6580f" stroke-width="1.8"/>
+    <circle cx="350" cy="201" r="4" fill="#a6580f"/>
+  </g>
+  <g font-family="Calibri,Candara,Trebuchet MS,sans-serif" font-size="22" font-weight="bold" text-anchor="middle">
+    <text x="103" y="42" fill="#0b6158">Protein A</text>
+    <text x="597" y="423" fill="#aa4229">Protein B</text>
+    <text x="350" y="79" fill="#924513" font-size="24">Covalent crosslink</text>
+  </g>
+</svg>

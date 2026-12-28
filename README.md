@@ -1,7 +1,15 @@
-# Bioadductomics Atlas
+# Residua 2.8 — The Protein Damage Atlas
 
 **[Launch the interactive atlas](https://inquilinekea.github.io/bioadductomics-atlas/)**
 
+<p align="center">
+  <a href="https://inquilinekea.github.io/bioadductomics-atlas/#links?group=bridge&amp;id=diTyr">
+    <img src="crosslink.svg" width="560" alt="Dityrosine crosslink between two proteins. The gold bond connects the two tyrosine rings.">
+  </a>
+</p>
+
+[Explore the human proteome](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=proteome) ·
+[Find glycation overlaps](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=proteome&view=sites&chem=glycation&partner=functional&life=retained) ·
 [Explore 3D molecules](https://inquilinekea.github.io/bioadductomics-atlas/#molecules) ·
 [Explore DNA damage](https://inquilinekea.github.io/bioadductomics-atlas/#bases) ·
 [Open adductomics](https://inquilinekea.github.io/bioadductomics-atlas/#omics)
@@ -59,13 +67,55 @@ the selected mode in the full 3D lab.
 
 All 35 tools run in the offline file. No runtime API, plugin or package is
 needed. This edition contains 345 catalogue entries (including 50 DNA-protein
-records), 137 DNA records, 30 RNA records and 451 sources. Some entries are
+records), 137 DNA records, 30 RNA records and 470 bibliography entries. Some entries are
 comparators, alternate routes or artifacts, not unique damage products.
 
 **Read the labels first.** A reported result belongs to its cited sample or
 model system. A calculation is a derived quantity, not an observation.
 Scenarios use editable assumptions. A missing assignment is not a negative
 result.
+
+### Human proteome · damage by residue
+
+Open **Research lab → Human proteome**. All 20,414 reviewed human reference
+sequences (11,414,110 residues) are searchable offline. There are **532
+distinct positions on 244 proteins** in the experimental site search, not
+20,414 proteins with measured damage. Counts include cell and model systems
+and selected UniProt annotations with experimental citations. An empty track
+means no matching annotation in this snapshot.
+
+- **Sequence atlas** (`#studio?tool=proteome&id=P02511&pos=92`). Search by
+  gene, accession, PDB code, featured protein group or an exact substring
+  such as `pep:AHDGGR`. The first occurrence is selected. Choose a residue
+  or jump between annotated positions. Toggle modification, lysine PTM,
+  function, binding, accessibility, same-site, evidence, lifetime, tissue
+  protein and tissue RNA layers. The nine featured groups are crystallins,
+  collagen, elastin, albumin, hemoglobin, histones, aconitase, tubulin and
+  ubiquitin. Only the structure directory requires the network for external
+  entries; the selected coordinates and annotations are embedded.
+- **Find same-site marks** (`#studio?tool=proteome&view=sites&chem=glycation&partner=ptm`).
+  Of 390 glycation positions on 175 proteins, 56 positions on 46 proteins
+  also have a separately cited lysine PTM at the same accession and position.
+  This includes glycoxidation endpoints such as CML, not proof of origin
+  from a particular sugar. A reported accession does not guarantee that a
+  shared peptide distinguishes a single isoform.
+- **Which sites have a functional study and a long-lived tissue context?**
+  (`#studio?tool=proteome&view=sites&chem=glycation&grade=human&partner=functional&life=retained`).
+  One candidate here is αB-crystallin K92. [Glycation](https://pubmed.ncbi.nlm.nih.gov/25636230/)
+  and [acetylation](https://pubmed.ncbi.nlm.nih.gov/11369851/) were reported
+  in human lenses. A [separate experiment](https://pubmed.ncbi.nlm.nih.gov/24128140/)
+  tested an acetylation mimic. This does **not** show that the two marks
+  competed in a lens, or that glycation altered chaperone function. αA K166
+  and αB K166 do not join. The tissue filter refers to nuclear crystallins,
+  dermal collagen or lung elastin, not an individual molecule's lifetime.
+  The adjustable primary-cell half-life filter is a separate question.
+- **Export and revisit.** JSON includes site windows, studies, identifiers,
+  source URLs, methods and sample context. CSV has one row per matching
+  observation; a position may have multiple products. The position export
+  includes the full canonical sequence and hidden annotations. **Show link
+  fragment** selects the part beginning with `#studio` for use with another
+  copy of this edition. Positions are one-based canonical coordinates;
+  mature-chain and PDB author labels are shown separately.
 
 ### Connected visualizations (2.7)
 
@@ -213,7 +263,7 @@ not an independently executed ORCA job.
 - **Human proteome** (`#studio?tool=proteome&id=Q15109`). Search 20,414
   reviewed reference-proteome entries by gene, accession or PDB code;
   8,963 have at least one PDB link. The 76,610 distinct PDB IDs are a
-  directory, not downloaded models or evidence of modified sites. Eight
+  directory, not downloaded models or evidence of modified sites. Nine
   accessions have selected offline examples, including two human proteins
   recognizing damage on their binding partners.
 - **Scheck studies** (`#studio?tool=scheck&id=21`). Explore eight papers,
@@ -244,7 +294,7 @@ not an independently executed ORCA job.
 Use these fragments with the locally built HTML.
 
 - **Knowledge graph** (`#studio?tool=graph&id=glucosepane`). Navigate
-  1,147 nodes and 2,346 typed relationships. Compare the evidence through
+  1,168 nodes and 2,348 typed relationships. Compare the evidence through
   2005 with the latest snapshot; filter records by missing site, tissue,
   kinetic, repair or claim annotations. Years limit linked sources, not
   the modern interpretation or the node dictionary. Empty fields are
@@ -374,7 +424,7 @@ leaves with erythronic acid, so no labelled CML model is offered.
 | [Reaction map](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=network&id=glucose&node=fl) | Follow fructoselysine toward CML or glucosepane, or explore 25 other starting points. |
 | [Aging in tissue](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=aging) | Compare ten study panels in seven anatomical regions, with source-specific units. |
 | [Kinetics and equilibrium](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=kinetics&id=hne) | Start from one of 13 measured systems, change concentration or turnover and export a hypothetical curve. |
-| [Protein sites](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=protein&id=1AO6) | Inspect 20 mapped sites on five experimental structures, including histones H3 and H4. |
+| [Protein sites](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=protein&id=1AO6) | Inspect 21 mapped sites on six experimental structures, including histones H3 and H4 and the αB-crystallin domain. |
 | [RNA damage](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=rna&id=u2585) | Compare the effects of hydroxylating two 23S rRNA uridines or search all 30 RNA entries. |
 | [Peptide MS/MS](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=ms&id=cml) | Compare CML and GALA, change sites, calculate isotope clusters and match b/y ions. |
 | [IR spectroscopy](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=spectra&id=formaldehyde) | Compare gas-phase band centers for three carbonyls, or supply a local peak list for another model. |
@@ -456,7 +506,8 @@ and positive internal frequencies do not prove a global energy minimum.
   quantum electrostatic potential. The orbital gap is not an optical energy.
 - `sources/pockets.json` contains excerpts of PDB entries
   [1AO6](https://www.rcsb.org/structure/1AO6), [1UBQ](https://www.rcsb.org/structure/1UBQ),
-  [1HK0](https://www.rcsb.org/structure/1HK0), [2HHB](https://www.rcsb.org/structure/2HHB)
+  [1HK0](https://www.rcsb.org/structure/1HK0), [3L1G](https://www.rcsb.org/structure/3L1G),
+  [2HHB](https://www.rcsb.org/structure/2HHB)
   and [2CV5](https://www.rcsb.org/structure/2CV5). `node protein-data.mjs`
   optionally refreshes these text data from RCSB PDB, checking deposited-file
   hashes and anchor identities. The C-alpha traces and neighborhoods are
@@ -512,7 +563,39 @@ and positive internal frequencies do not prove a global energy minimum.
   URL, SHA-256, release, identifier, count and LINK checks. The offline
   build uses the checked-in excerpts. `studies.mjs` records the source
   tables, field units and evidence boundaries for the new study panels.
-- **Evidence → Atlas JSON** exports schema `residua/2.7` with source IDs,
+- `sources/residue-index.json` is a derived offline snapshot. The optional
+  `py compile_residue_index.py` refresh uses the Python standard library,
+  verifies SHA-256 digests before parsing data, and regenerates this file.
+  A changed source needs manual review. `residue-data.mjs` adds curated
+  observations, source-specific numbering, evidence classes and retention
+  contexts. `node build.mjs` checks residue identities and both HTML outputs
+  include the same snapshot (about 21.4 MB per standalone file).
+- [UniProt Consortium](https://www.uniprot.org/proteomes/UP000005640)
+  2026_04, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
+  sequences, versions and selected features on 7,538 entries. Feature rows
+  are `[start,end,layer,label,PMIDs]`. Only explicit ECO:0000269 or
+  ECO:0007744 PubMed links qualify for the experimental citation filter.
+  Site detection does not establish a non-enzymatic route. Uncertain
+  coordinates and inferred PTMs do not qualify for the overlap report.
+- [Di Sanzo et al., 2021](https://doi.org/10.1038/s41467-021-26982-6),
+  Supplementary Data 1, HUVEC sheet: 293 sequence-matched K positions on
+  166 accessions. Only explicit lysines are imported, not N-terminal calls.
+  Three bovine entries and two unmatched PI4KA coordinates are excluded
+  and listed in the snapshot. [Mathieson et al., 2018](https://doi.org/10.1038/s41467-018-03106-1),
+  Supplementary Data 2: 4,908 entries with paired half-life estimates, using
+  unique gene-symbol matches, two positive finite replicates and both R²
+  values above 0.85 within a human cell type. Mouse neurons are excluded.
+  Both tables are adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Human Protein Atlas v25.1](https://v25.proteinatlas.org/humanproteome/tissue/data)
+  ([Uhlén et al.](https://doi.org/10.1126/science.1260419),
+  [CC BY 4.0](https://www.proteinatlas.org/about/licence)): top three positive
+  values and ties per assay, matched by unambiguous gene symbol. The
+  [bulk MS](https://v25.proteinatlas.org/humanproteome/tissue/method/MS+based)
+  panel has 20 tissues from one donor and positive values for 12,495 matched
+  entries. Consensus RNA covers 51 tissues, with 18,981 gene matches and
+  18,695 positive profiles. These are independent contexts, not abundance
+  measurements of modified peptides. Neither panel samples the eye lens.
+- **Evidence → Atlas JSON** exports schema `residua/2.8` with source IDs,
   records, pathways, models, selected claims, notices and measurements.
   DNA and RNA keys in cross-domain lists use `d:` and `r:` prefixes.
   Product atom indices in `donorMap` are zero-based, unlike the viewer labels.

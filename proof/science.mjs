@@ -11,7 +11,7 @@ assert.equal(html,fs.readFileSync('Protein Damage Atlas.html','utf8'));
 const data=JSON.parse(html.slice(html.indexOf('={"rows":')+1,html.indexOf(';\nconst line')));
 const scripts=['molecular-view','mode-audio','molecules','spatial','field-guide','peptides','lab-math','resonance','quantum',
   'lifetimes','mechanics','mechanisms','landscape','histories','tracking','detective','evidence','connections','space','twins','coordinates',
-  'structural-tour','proteome','adduct-bench','force-matrix','knowledge','universe','assays','branch-clock','mass-splits'];
+  'structural-tour','residue-map','proteome','adduct-bench','force-matrix','knowledge','universe','assays','branch-clock','mass-splits'];
 const source=scripts.map(k=>fs.readFileSync(k+'.js','utf8')).join('\n');
 const api=runInNewContext(source+`\n({isotopeModel,modeVectors,symmetricModes,vibrationEnergy,transitionPairs,
   siteFraction,ageScenario,siteHistory,springAnalysis,springGeometry,ledger,mechanismPaths,reactiveFragment,
@@ -22,6 +22,7 @@ const api=runInNewContext(source+`\n({isotopeModel,modeVectors,symmetricModes,vi
   damageGraph,graphSlice,releaseWindow,localFingerprint,sharedEnvironments,similarityPoints,isotopeMixing,
   glideScore,noteCycles,beatPair,twinPreset,twinHistory,twinPopulation,twinSystems,proteinAccessions,
   parseCoordinates,traceNetwork,geometryScreen,proteinMatches,proteinCoverage,descriptorRanks,protonatedFraction,adductDeck,
+  siteObservations,filterObservations,residueFeatures,siteBundle,chainPosition,siteGrades,
   tourCases,helixModes,depositedDistances,ensembleContacts,tourModel,carrierTrace,replayState,hneExpected,
   forceAnchors,parseHessian,hessianModes,pairResponse,compareForceModes,historyChapters,stepEvidence,historyComparisons,
   knowledgeAxes,knowledgeScale,knowledgeFilters,knowledgeProfile,knowledgeBundle,knowledgeFindings,
@@ -29,6 +30,8 @@ const api=runInNewContext(source+`\n({isotopeModel,modeVectors,symmetricModes,vi
   branchTrajectory,forkKeys,markAgeSummary,massSplits,splitPlacements,proteoformIons,contextBranches})`,data);
 const near=(x,y,eps=1e-8)=>assert(Math.abs(x-y)<=eps,`${x} != ${y} within ${eps}`);
 const {structures,rows,lesions,rnaRecords,refs,shifts}=data;
+const previous=Object.keys(refs).sort((a,b)=>refs[a].number-refs[b].number).slice(0,451);
+assert.equal(createHash('sha256').update(previous.join(' ')).digest('hex'),'7142d2f427c56b937c341146b12afb4c6a656f743aa6b925290e9464d8d1e51b');
 const legacy=Object.keys(refs).sort((a,b)=>refs[a].number-refs[b].number).slice(0,438);
 assert.equal(createHash('sha256').update(legacy.join(' ')).digest('hex'),'abb24a1869245e0eb3ee233cfbd9483e2ec73d19845c201c6edc3873088032f9');
 const fixture=forceFixture(),parseForce=text=>api.parseHessian(text,structures.formaldehyde);
@@ -350,7 +353,77 @@ near(hydration.rows[0][5]-hydration.rows[1][5],.34);
 assert.equal(api.proteinCoverage().linked,8963);
 assert.equal(api.proteinMatches('1ebm','all')[0][0],'O15527');
 assert.equal(api.proteinMatches('ager','all')[0][0],'Q15109');
-assert.equal(api.proteinMatches('','local').length,8);
+assert.equal(api.proteinMatches('','local').length,9);
+assert.equal(api.proteinMatches('pep:ahdggr','all')[0][0],'P02452');
+const {proteins,landmarks,siteStudies,tissues,msTissues}=data.residueIndex;
+assert.equal(Object.keys(proteins).length,20414);
+assert.equal(new Set(Object.values(landmarks).map(p=>p.group)).size,9);
+assert.equal(tissues.length,51);
+assert.equal(msTissues.length,20);
+const observations=api.siteObservations(),sitesFor=f=>api.filterObservations(observations,f);
+assert.equal(new Set(observations.map(r=>r.id+':'+r.n)).size,observations.length);
+assert.equal(observations.length,532);
+assert.equal(api.proteinMatches('','observed').length,244);
+for(const [id,,length] of data.humanIndex.entries){
+  const {seq,rna,ms,version,hours,features=[],huvec=[]}=proteins[id];
+  assert.equal(seq.length,length,id);
+  assert(version>=1&&/^[ACDEFGHIKLMNPQRSTUVWY]+$/.test(seq),id);
+  for(const [n,end,kind,,sources] of features){
+    assert(1<=n&&n<=end&&end<=length&&sources.every(pmid=>/^\d+$/.test(pmid)),id);
+    if(kind==='ptm')assert(n===end&&seq[n-1]==='K',id);
+  }
+  for(const [n,row] of huvec)assert(row>=4&&seq[n-1]==='K',id);
+  if(ms&&rna)assert.equal(ms[0],rna[0],id);
+  for(const [panel,tissueNames] of [[rna,tissues],[ms,msTissues]])if(panel){
+    assert(/^ENSG\d+$/.test(panel[0]),id);
+    for(const [k,[i,v]] of panel[1].entries())assert(tissueNames[i]&&v>0&&(!k||v<=panel[1][k-1][1]),id);
+  }
+  if(hours)assert(hours.length===4&&hours.every(p=>!p||p.length===2&&p.every(h=>h>0&&Number.isFinite(h))),id);
+}
+for(const f of siteStudies){
+  assert(f.refs.length&&f.refs.every(k=>refs[k])&&api.siteGrades[f.grade],f.label);
+  assert.equal(proteins[f.id].seq.slice(f.start-1,f.end),f.peptide||f.aa,f.id);
+}
+for(const [id,p] of Object.entries(landmarks))assert(api.residueFeatures(id).some(f=>f.start===p.focus),id);
+assert.equal(proteins.P02511.seq.slice(90,103),'VKVLGDVIEVHGK');
+assert.equal(proteins.P02489.seq.slice(163,173),'EEKPTSAPSS');
+assert.equal(proteins.P02452.seq.slice(1208,1214),'AHDGGR');
+assert.equal(sitesFor({chem:'glycation',grade:'human'}).filter(r=>['P02452','P08123'].includes(r.id)).length,35);
+assert.equal(sitesFor({chem:'glycation',grade:'cells'}).filter(r=>proteins[r.id].huvec).length,293);
+assert.equal(sitesFor({chem:'glycation'}).length,390);
+assert.equal(sitesFor({chem:'glycation',partner:'ptm'}).length,56);
+const retained=sitesFor({chem:'glycation',grade:'human',partner:'functional',life:'retained'});
+assert.equal(retained.length,1);
+const candidate=retained[0];
+assert.equal(candidate.id+':'+candidate.site,'P02511:K92');
+assert.equal(candidate.marks.length,1);
+assert.equal(sitesFor({q:'CRYAB K92',proteinTissue:'kidney',tissue:'tongue'}).length,1);
+assert.equal(sitesFor({q:'CRYAB K92',tissue:'kidney'}).length,0);
+assert(candidate.marks[0].refs.includes('11369851')&&candidate.damage[0].refs.includes('25636230'));
+assert(candidate.context.some(f=>f.grade==='model'&&f.refs.includes('24128140')));
+assert(!sitesFor({chem:'glycation',partner:'ptm'}).some(r=>r.id==='P02489'&&r.n===166));
+assert.equal(sitesFor({chem:'glycation',partner:'functional',grade:'cells'}).map(r=>r.site).sort().join(','),'K80,K92');
+assert.equal(sitesFor({chem:'glycation',partner:'ptm',life:'cells',days:7}).length,43);
+assert.equal(sitesFor({q:'ACO2',grade:'human'}).length,0);
+assert.equal(sitesFor({q:'ACO2',grade:'model',life:'cells',cell:'Hepatocytes',days:7}).length,0);
+assert.equal(sitesFor({q:'ACO2',grade:'model',life:'cells',cell:'B cells',days:7}).length,3);
+assert.equal(sitesFor({q:'ALB K524',grade:'human'}).length,0);
+assert.equal(sitesFor({q:'ALB K524',grade:'model'}).length,1);
+assert(!observations.some(r=>r.id==='P0CG48'&&[680,682].includes(r.n)));
+assert.equal(sitesFor({q:'TUBB4B K324',chem:'glycation'})[0].id,'P68371');
+assert(!observations.some(r=>r.id==='P07437'&&r.n===324));
+assert.equal(api.chainPosition('P02768',223),'Mature · K199');
+assert.equal(api.chainPosition('P68871',2),'Mature · V1');
+assert.equal(api.chainPosition('P68431',80),'Mature · K79');
+assert.equal(api.chainPosition('P0CG48',650),'UBC repeat 9 · R42');
+const siteExport=api.siteBundle(observations,{});
+for(const {n,site,marks,damage,context,sequenceWindow,windowStart} of siteExport.sites){
+  assert.equal(sequenceWindow[n-windowStart],site[0]);
+  for(const f of [...damage,...marks,...context]){
+    assert(f.start<=n&&n<=f.end&&f.refs.every(pmid=>siteExport.sources[pmid].url),site);
+  }
+}
+console.log('Proteome:',Object.keys(proteins).length,'sequences;',observations.length,'observed positions;',candidate.id,candidate.site,'retained candidate');
 for(const [id,{models,pairs,ref}] of Object.entries(data.complexes)){
   assert(refs[ref]&&keys.has(api.tourCases[id].record));
   const ds=models.map(m=>api.depositedDistances(id,m));
@@ -417,7 +490,8 @@ const reordered={atoms:[...m.atoms].reverse(),bonds:m.bonds.map(([i,j,b])=>[3-j,
 near(api.sharedEnvironments(api.localFingerprint(m,2),api.localFingerprint(reordered,2)),1);
 for(const [id,p] of Object.entries(data.pockets)){
   const [acc,positions]=api.proteinAccessions[id];
-  assert(acc&&p.sites.every(s=>positions[s.seq]>0));
+  const letters={CYS:'C',HIS:'H',LYS:'K',MET:'M',ARG:'R',GLN:'Q',VAL:'V'};
+  for(const s of p.sites)assert.equal(proteins[acc].seq[positions[s.seq]-1],letters[s.res],`${id} ${s.seq}`);
 }
 for(const [id,p] of Object.entries(data.collagen)){
   const g=api.traceNetwork(api.parseCoordinates(p.coordinates));

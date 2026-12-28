@@ -331,13 +331,66 @@ try{
         return $('#forceOrigin').textContent.includes('PM7')&&sameVector('#forceView','formaldehyde',+$('#modeStrip0 input').value);`);
     }
     if(key==='proteome'){
+      await control('Residue tracks',`
+        if($('#positionName').textContent!=='K92'||!$('.seqScale .overlap')||!$('#residueCard a[href*="3L1G"]'))return false;
+        for(const toggle of document.querySelectorAll('.siteSwitches button')){
+          toggle.click();
+          if(toggle.getAttribute('aria-pressed')!=='false'||!location.hash.includes(toggle.dataset.layer))return false;
+          if(toggle.dataset.layer==='access'&&$('#residueCard a[href*="3L1G"]'))return false;
+          if(toggle.dataset.layer==='damage'&&$('#residueCard').textContent.includes('Fructosyllysine'))return false;
+          if(toggle.dataset.layer==='rna'&&$('.proteinContext').textContent.includes('nTPM'))return false;
+          if(toggle.dataset.layer==='ms'&&$('.proteinContext').textContent.includes('MS intensity'))return false;
+          toggle.click();
+        }
+        $('.seqScale button[data-res="166"]').click();
+        if(!location.hash.includes('pos=166')||$('.samePosition'))return false;
+        $('#seqGoto').value=92;$('#seqGoto').onchange();
+        $('#sharePosition').click();
+        return $('#investigationHash').value===location.hash&&!!$('.samePosition');`);
+      await captureExport('savePosition',`data.sequence.length===175&&data.sites[0].site==='K92'&&
+        data.sites[0].context.some(f=>f.pdb==='3L1G'&&f.atom==='NZ'&&f.area>0)&&data.sources['25636230'].url.includes('10.1007')`);
+      await run(`$('.siteSwitches').scrollIntoView({block:'start'})`);
+      await shot('sequence-map');
       await control(key,`
         const search=$('#proteinQuery');
+        search.value='pep:AHDGGR';search.oninput();
+        if($('#positionName').textContent!=='A1209'||document.querySelectorAll('.peptideHit').length!==6)return false;
+        $('#seqLetters [data-res="1211"]').click();
+        if(!$('#residueCard').innerText.includes('racemization'))return false;
         search.value='1ebm';search.oninput();
         if(!$('#humanFocus a[href*="1EBM"]')||!$('#humanFocus').textContent.includes('OGG1'))return false;
         search.value='ALB';search.oninput();
         return !!$('#humanFocus a[href*="site=34"]')&&$('#humanFocus').textContent.includes('P02768');`);
       await captureExport('proteinSave',`data.entries[0][0]==='P02768'&&data.license.includes('by/4.0')`);
+      await visit('studio?tool=proteome&view=sites&chem=glycation&partner=ptm&life=retained');
+      await control('Glycation overlap',`
+        if(!$('#siteFound a[href*="P02511&pos=92"]')||document.querySelectorAll('#siteFound article').length!==1)return false;
+        $('[data-preset="functional"]').click();$('#shareSites').click();
+        return $('#investigationHash').value.includes('partner=functional')&&$('#investigationHash').value.includes('life=retained')&&
+          $('#siteFound').innerText.includes('mimic')&&$('#siteFound').innerText.includes('acetyllysine');`);
+      await captureExport('siteSave',`data.sites.length===1&&data.sites[0].marks[0].refs.includes('11369851')&&
+        data.sites[0].time.tissue==='lens'&&data.sites[0].damage[0].record==='fl'&&data.sources['24128140'].url`);
+      await run(`$('#investigationHash').hidden=true;$('.residueTabs').scrollIntoView()`);await shot('glycation-overlap');
+      await control('Filtered site export and cell half-lives',`
+        let csv;
+        const save=downloadFile;
+        try{downloadFile=(name,text)=>{csv=text;};$('#siteCsv').click();}finally{downloadFile=save;}
+        if(csv.split('\\r\\n').length!==2||!csv.includes('P02511')||!csv.includes('10.1021/bi400638s'))return false;
+        $('[data-preset="cells"]').click();
+        if(!$('#siteCount').textContent.startsWith('43 '))return false;
+        $('#siteMore').click();
+        if(!$('#sitePage').textContent.startsWith('13'))return false;
+        $('[data-preset="all"]').click();
+        $('#rs-q').value='TUBB4B K58';$('#rs-q').dispatchEvent(new Event('input',{bubbles:true}));
+        if(!$('#siteFound a[href*="P68371&pos=58"]'))return false;
+        $('#rs-grade').value='human';$('#rs-grade').dispatchEvent(new Event('input',{bubbles:true}));
+        return $('#siteSave').disabled&&$('#siteCsv').disabled&&!$('#siteFound article');`);
+      await visit('studio?tool=proteome&id=P02511&pos=92&hide=binding,life');
+      assert(await run(`!$('.seqScale .binding')&&!$('.proteinContext a[href*="clock"]')&&$('#positionName').innerText==='K92'`));
+      await visit(await run(`$('#residueCard a[href*="competition"]').hash`));
+      assert(await run(`$('#backbone').value===residueIndex.proteins.P02511.seq.slice(84,99)&&$('#mark7').parentElement.textContent.includes('K8')`));
+      await visit('studio?tool=protein&id=3L1G&site=92');
+      assert(await run(`$('#pdbSite').value==='92'&&!!$('a[href*="P02511&pos=92"]')&&$('#workArea').innerText.includes('56.27')`));
     }
     if(key==='scheck'){
       await captureExport('studyDownload',`data.scheckData.dial.rows.length===3&&data.sources.every(r=>r.pmid)`);
@@ -684,7 +737,7 @@ try{
     if(key==='evidence')await control(key,`
       if(allFields().some(k=>recordPapers(k).some(id=>!refs[id])))return false;
       const db=JSON.parse(JSON.stringify(atlasDataset()));
-      if(db.schema!=='residua/2.7'||db.rows.length!==rows.length||db.lab.length!==27||!db.claimHistory.dgmgo||db.graph.edges.length<2100||
+      if(db.schema!=='residua/2.8'||db.rows.length!==rows.length||db.lab.length!==27||!db.claimHistory.dgmgo||db.graph.edges.length<2100||
         db.knowledge.profiles.length!==allFields().length||db.universe.length!==11||db.glucoseDensity.blocks.length!==62||
         Object.keys(db.forceAnchors).length!==6||!db.adductBench.hydration||
         db.complexes['2L7U'].models.length!==25||db.humanIndex.entries.length!==20414||!db.adductBench.rings)return false;
@@ -953,6 +1006,8 @@ try{
   await visit('rare');await shot('rare');
   await visit('sources');assert.equal(await run(`page.querySelectorAll('.reference').length`),await run('allRefs.length'));
   await metrics(1024,800);await visit('molecules?id=oga');await shot('tablet-3d');await visit('links');await visit('omics');await visit('bases?id=ih');await shot('tablet-bases');
+  await visit('studio?tool=proteome&id=P02452&pos=1211');
+  await run(`$('.siteSwitches').scrollIntoView()`);await shot('tablet-sequence');
   await metrics(390,844);
   for(const key of studioKeys){
     await studioCheck(key);
@@ -968,6 +1023,18 @@ try{
       assert(await run(`$('#auditGrid').scrollWidth<=$('#auditGrid').clientWidth+1`));
     }
     if(['compare','kinetics','network','ms','mechanism','periodic','sound','springs','evidence','accumulation','unknown','cell','repair','clock','secondary','graph','twins','space','scheck','tour','proteome','bench','fork','force'].includes(key))await shot('phone-'+key);
+    if(key==='proteome'){
+      await run(`$('.sequenceStage').scrollIntoView()`);await shot('phone-sequence');
+      await control('Phone sequence',`
+        for(const id of Object.keys(residueIndex.landmarks)){
+          $('#spotlight').value=id;$('#spotlight').dispatchEvent(new Event('change'));
+          if(document.body.scrollWidth>innerWidth||$('#seqSlide').clientWidth<200||$('#positionName').innerText.slice(1)!==String(residueIndex.landmarks[id].focus))return false;
+        }
+        return true;`);
+      await visit('studio?tool=proteome&view=sites&chem=glycation&partner=functional&life=retained');
+      await run(`$('#siteCount').scrollIntoView()`);await shot('phone-overlap');
+      assert(await run(`$('#siteFound').scrollWidth<=$('#siteFound').clientWidth+1&&$('#siteFound').innerText.includes('K92')`));
+    }
     if(key==='competition'){
       await visit('studio?tool=competition&example=methyl');
       await run(`$('#jumpMethyl').click()`);

@@ -99,7 +99,7 @@ function atlasDataset(){
     donorMap,transformations,competitionSites,physicalNotes,experimentalIR,cd2oReference,diagnosticIons,isobarTests,repairProfiles,historyEdges,residenceModels,
     formaldehydeS1:{source:'29140697',columns:['method','CO_A','CH_A','HCH_deg','out_of_plane_deg'],values:excitedFormaldehyde},
     structures,electrons,pockets,proteinAccessions,collagen,twinSystems,benchmarks,solution,literature,publisherCorrections,
-    humanIndex,complexes,adductBench,scheckData,forceAnchors,historyChapters,historyComparisons,stepEvidence,knowledge:knowledgeBundle(allFields().map(knowledgeProfile)),
+    humanIndex,residueIndex,complexes,adductBench,scheckData,forceAnchors,historyChapters,historyComparisons,stepEvidence,knowledge:knowledgeBundle(allFields().map(knowledgeProfile)),
     universe:universeScenes(0),glucoseDensity};
 }
 function paperGraph(id){

@@ -1,4 +1,4 @@
-const graphSchema='residua/2.7';
+const graphSchema='residua/2.8';
 const graphRecord=k=>'record:'+k;
 const yearOf=id=>parseInt(refs[id].year);
 const graphDimensions={source:'Record source',site:'Site anchor',rate:'Kinetics',repair:'Repair profile',

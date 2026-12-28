@@ -50,14 +50,14 @@ nav a[aria-current]::after{content:"";height:3px;background:currentColor;positio
 .jump,.text{color:var(--green)}
 .primary span,.jump span{font-size:1.32em;line-height:1}
 .cover{display:block;text-decoration:none;position:relative}
-.cover svg{overflow:visible}
-.cover .fig{position:absolute;bottom:1%;left:6%;font-size:.66rem}
+.cover img{display:block;width:100%;height:auto}
+.cover .fig{position:absolute;bottom:0;left:0;width:100%;text-align:center;font-size:.66rem}
 .fig{letter-spacing:.07em;color:#476660}
 .fig b{color:var(--rust)}
 .cover:hover .fig{color:var(--rust)}
-.cover .pin{transform-origin:434px 242px;transition:transform .3s}
-.cover:hover .pin{transform:scale(1.08)}
 @media (prefers-reduced-motion:no-preference){
+  .cover img{transition:transform .3s}
+  .cover:is(:hover,:focus-visible) img{transform:scale(1.025)}
   .heroCopy,.cover,.intro,.storyGrid{animation:enter .55s both}
   .cover{animation-delay:.08s}
   @keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -283,7 +283,7 @@ dd a{color:var(--green)}
   .bookcover{text-align:center;padding:8mm 0 0}
   .bookcover h1{font-size:63pt;line-height:1}
   .bookcover p{font-size:15pt;margin:7mm auto 2mm}
-  .bookcover svg{height:123mm;margin:auto}
+  .bookcover img{height:123mm;width:auto;max-width:100%;margin:auto}
   .bookcover small{display:block;margin-top:10mm;font:10pt var(--code)}
   .toc a{font:13pt var(--title);text-decoration:none;padding:1.9mm 0;border-bottom:.2mm solid var(--rule)}
   .toc b{font:10pt var(--code);color:var(--green)}

@@ -5,7 +5,7 @@ const studioTools={
   secondary:['Second generation','Damage after damage','Explore ten families of transformations. Separate changes to the original mark from neighboring reactions, analytical artifacts and enzyme comparators.',historyLab],
   fork:['Branch clock','Which marks outlast exposure?','Follow an early mark down two competing paths. Change its removal rate or replace the carrier and see which products persist.',branchClockLab],
   tour:['Structural cinema','A closer look','Move from the whole assembly to the atoms at the interface. Then switch from deposited coordinates to a model or an ensemble comparison.',tourLab],
-  proteome:['Human proteome','Find a structural context','Look up a human gene, UniProt accession or PDB identifier. Open a curated site or follow a database cross-reference.',proteomeLab],
+  proteome:['Human proteome','Damage by residue','Search 20,414 human sequences. See where a reported modification meets a binding site, a structural measurement or another mark.',proteomeLab],
   scheck:['Scheck studies','Reading a glycation experiment','Compare eight studies from the Scheck group. Change the readout and see which conclusions the evidence supports.',scheckLab],
   bench:['AdductBench','Do the rankings agree?','Compare published quantum descriptors with an assay readout, then separate MG-H ring energetics from measured titrations.',benchLab],
   force:['Force lab','What lets a bridge stretch?','Pull two atoms apart in a harmonic model. Find the vibrations that let the distance change, then play each motion and its pitch together.',forceLab],
@@ -85,6 +85,10 @@ function researchLinks(key){
 }
 function labDirectory(){
   const investigations=[
+    ['Where does glycation overlap a regulatory mark?',[
+      ['Find long-lived candidates','proteome&view=sites&chem=glycation&partner=functional&life=retained'],
+      ['Compare the evidence at αB-crystallin K92','proteome&id=P02511&pos=92'],
+      ['Inspect its 3D neighborhood','protein&id=3L1G&site=92'],['Model alternative marks','competition&id=K&protein=P02511&pos=92']]],
     ['What survives a drop in exposure?',[
       ['Date the carrier and its mark','clock'],['Let two products compete','fork&id=fl&exposure=0'],
       ['Compare their repair routes','repair&id=fl&against=cmlfl'],['Trace the later reactions','secondary&id=fl']]],
@@ -107,7 +111,7 @@ function labDirectory(){
 function openStudio(params){
   const keys=Object.keys(studioTools),tool=labChoice(params,'tool',keys);
   const [,title,description,open]=studioTools[tool];
-  document.title=title+' · Residua';
+  document.title=title+' · Residua 2.8';
   page.innerHTML=`<section class="wrap studio"><div class="studioMenu" aria-label="Research tools">
     ${keys.map(k=>`<a href="${labHref(k)}" ${k===tool?'aria-current="true"':''}>${studioTools[k][0]}</a>`).join('')}</div>
     <div class="studioHeading"><div>${labSelect('labJump','Research lab',keys.map((k,i)=>[k,pad(i+1)+' / '+studioTools[k][0]]),tool)}<h1>${title}</h1></div><p>${description}</p></div>

@@ -20,6 +20,7 @@ const targets=[
     ...[54,143].map(i=>[i,'GLN','CD','gln','16891314','Interdomain glutamine investigated with deamidation mimics. A substitution is not a measured lesion in this crystal.']),
     [111,'CYS','SG','cysme','22542751','Cys110 in the mature lens sequence maps to Cys111 here (the second Cys in DCSCL). This structure contains no S-methyl group at the mapped position.']
   ]],
+  ['3L1G','Lens αB-crystallin','A',[[92,'LYS','NZ','fl','25636230','Lens glycation maps to K92. The crystallized domain is a reference fragment, not the modified protein or a complete lens assembly.']]],
   ['2HHB','Deoxyhemoglobin β','B',[[1,'VAL','N','hba1c','19093874','The terminal amine is the HbA1c site, not the valine side chain. The heme is not displayed.']]],
   ['2CV5','Nucleosome · H4','B',[[91,'LYS','NZ','cmlh4','34795246','Mouse heart and kidney study: H4 Lys92 is Lys91 in mature H4. The position is mapped onto a human nucleosome, not a mouse CML structure.']]],
   ['2CV5','Nucleosome · H3','A',[[79,'LYS','NZ','h3succ','29211711','H3 Lys79 is a reported target of succinylation and DOT1L methylation. The free modified lysines are separate calculations, not modes of this histone.', ['kme2','kme3']]]]
@@ -44,6 +45,7 @@ for(const [id,name,chain,targetsForChain] of targets){
   const res=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(30000)});
   assert(res.ok,url);
   const text=await res.text(),digest=createHash('sha256').update(text).digest('hex');
+  if(id==='3L1G')assert.equal(digest,'da4e6461f67ab54243bf4b5b6abbbef00a8a852f1895735b36d3dae8865f61d0');
   if(prior[id])assert.equal(prior[id].digest,digest,`${id} deposited file changed; review before refreshing`);
   assert(text.slice(0,80).includes(id)&&text.includes('X-RAY DIFFRACTION'));
   const resolution=+text.match(/REMARK   2 RESOLUTION\.\s+([\d.]+) ANGSTROMS/)[1];
