@@ -1,11 +1,11 @@
-# Residua 3.0 — The Protein Damage Atlas
+# Adductome Atlas — The Molecular Damage Encyclopedia (Residua 3.0)
 
 **[The Chemical Lives of Amino Acids](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=lineage)** ·
 [Invisible damage](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=isomers) ·
 [Blood adducts](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=exposome&view=dark) ·
 [Site susceptibility](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=outcomes&view=access)
 
-**[Open the lightweight Adduct Encyclopedia](https://inquilinekea.github.io/bioadductomics-atlas/)** · [Launch the full interactive atlas directly](https://inquilinekea.github.io/bioadductomics-atlas/Protein%20Damage%20Atlas.html#home)
+**[Open the Adductome Atlas](https://inquilinekea.github.io/bioadductomics-atlas/)** · [Launch the full interactive atlas directly](https://inquilinekea.github.io/bioadductomics-atlas/Protein%20Damage%20Atlas.html#home)
 
 <p align="center">
   <a href="https://inquilinekea.github.io/bioadductomics-atlas/#links?group=bridge&amp;id=diTyr">
@@ -23,7 +23,7 @@
 [Open adductomics](https://inquilinekea.github.io/bioadductomics-atlas/#omics)
 
 **Residua** is an illustrated reference to protein, DNA and RNA damage. The live
-atlas runs in your browser without an account or installation. The landing page provides a static, searchable index of all protein catalogue records, source links, and three guided demonstrations without downloading the full 21 MB offline runtime. Original root hash links are forwarded to the identical standalone app. For offline
+atlas runs in your browser without an account or installation. The landing page provides a static, searchable index of all protein catalogue records, source links, a clickable chemistry-by-residue record matrix, a side-by-side source-record comparator, and three guided demonstrations without downloading the full 21 MB offline runtime. Original root hash links are forwarded to the identical standalone app. For offline
 use, open [the HTML file on GitHub](Protein%20Damage%20Atlas.html), choose
 **Download raw file**, then open the downloaded file in a modern browser.
 That one file contains the visualization, coordinate data, calculations,
