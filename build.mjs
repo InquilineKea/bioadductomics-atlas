@@ -188,8 +188,9 @@ const scripts=['illustrations','bonds','omics','lesions','molecular-view','mode-
 const html = read('layout.html').replace('/*STYLES*/',()=>['atlas.css','bonds.css','lesions.css','molecules.css','studio.css','research.css','proteome.css','chemical-lives.css'].map(read).join('\n'))
   .replace('/*DATA*/',()=>`const {${Object.keys(embedded).join(',')}}=${data};`)
   .replace('/*ART*/',()=>scripts.map(name=>read(name+'.js')).join('\n')).replace('/*APP*/',()=>`const coverSrc='${coverSrc}';\n`+read('atlas.js'));
-// GitHub Pages serves index.html; keep the named download identical.
-for(const file of ['index.html','Protein Damage Atlas.html'])fs.writeFileSync(file,html);
+// Preserve the full offline atlas; GitHub Pages serves the separate lightweight entrance.
+fs.writeFileSync('Protein Damage Atlas.html',html);
+await import('./build-entrance.mjs');
 console.log(`${rows.length} entries, ${ids.size} sources, ${lab.length} group publications`);
 console.log(`${lesions.length} DNA records, ${lesions.filter(l=>l.formula).length} neutral shifts, ${new Set(lesions.flatMap(l=>l.refs)).size} DNA references`);
 console.log(`${shifts.length} mass assignments, ${experiments.length} kinetic entries, ${experiments.filter(e=>e.equilibrium).length} free energies`);
