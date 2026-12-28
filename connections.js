@@ -1,8 +1,8 @@
-const graphSchema='residua/2.4';
+const graphSchema='residua/2.5';
 const graphRecord=k=>'record:'+k;
 const yearOf=id=>parseInt(refs[id].year);
 const graphDimensions={source:'Record source',site:'Site anchor',rate:'Kinetics',repair:'Repair profile',
-  tissue:'Tissue context',history:'Later step',claim:'Claim review'};
+  tissue:'Tissue context',history:'Later step',claim:'Claim review',structure:'Structure link'};
 // References date the supporting literature, not the existence of a mark or
 // the date a curator assigned it. Keep contextual associations directional.
 function damageGraph(){
@@ -41,6 +41,17 @@ function damageGraph(){
     edge(site,node('protein:'+id,'Protein',p.name,id),'Reference structure',[s.ref],p.pdb+' chain '+p.chain+' · reference coordinates, not an adduct structure');
   }
   for(const e of experiments)edge(graphRecord(e.id),'paper:'+e.ref,'Kinetic entry',[e.ref],e.system+' · '+e.rate+' · '+e.conditions,'rate');
+  for(const [id,info] of Object.entries(tourCases)){
+    const d=complexes[id],structure=node('structure:'+id,'Complex',id+' · '+info.label,id);
+    Object.assign(nodes.get(structure),{pdb:id,accession:info.accession,url:d.url,digest:d.digest});
+    edge(graphRecord(info.record),structure,id==='6VZX'?'Synthetic comparator':'Deposited example',[d.ref],info.story,'structure');
+    edge(structure,'paper:'+d.ref,'Primary structure study',[d.ref],info.method);
+  }
+  for(const [n,title,,key] of stories){
+    const study=node('study:'+lab[n-1],'Study',title,n);
+    edge(graphRecord(key),study,'Study context',[lab[n-1]],'Selected Scheck study · '+title);
+    edge(study,'paper:'+lab[n-1],'Group bibliography',[lab[n-1]],'Tufts list · #'+n);
+  }
   for(const e of historyEdges)edge(graphRecord(e.from),graphRecord(e.to),e.step,e.refs,e.grade+' · '+e.note,'history');
   for(const s of shifts)edge(graphRecord(s.id),node('shift:'+s.formula,'Mass shift',s.formula+' · '+fmtMass(s.da)+' Da',s.id),
     'Shares increment',[sourceFor(s)],'Calculated net formula · '+s.basis);
@@ -136,6 +147,7 @@ function graphLab(params){
       (focus.startsWith('record:')?`<div class="labChips">${fieldLink(center.key)}${labLink('evidence',center.key)}${labLink('repair',center.key)}</div>`:
         center.type==='Paper'&&yearOf(center.key)<=year()?formatted(refs[center.key],true):
         center.type==='Site'?jump('Inspect '+center.label,labHref('protein',center.key)+'&site='+center.position):
+        center.type==='Complex'?labLink('tour',center.key):center.type==='Study'?labLink('scheck',center.key):
         ['Tissue','Pathway','Protein','Mass shift'].includes(center.type)?labLink(({Tissue:'aging',Pathway:'network',Protein:'protein','Mass shift':'unknown'})[center.type],center.key):'')+
       `<div class="edgeRead">${rows.map(({neighbor,e})=>`<p><button class="text" data-graph="${esc(neighbor.id)}">${esc(neighbor.label)}</button> · ${esc(e.relation)}<br>${esc(e.scope)} ${cite(e.sources)}</p>`).join('')}</div>`;
   }
@@ -153,7 +165,7 @@ function graphLab(params){
   }
   function search(){
     const q=normalize($('#query').value);
-    const matches=graph.nodes.filter(n=>normalize([n.id,n.label,n.type,n.type==='Paper'?refs[n.key].title:''].join(' ')).includes(q));
+    const matches=graph.nodes.filter(n=>normalize([n.id,n.label,n.type,n.accession,n.type==='Paper'?refs[n.key].title:''].join(' ')).includes(q));
     const el=$('#nodeChoice');
     el.replaceChildren(...matches.map(n=>new Option(n.type+' · '+n.label,n.id)));
     el.disabled=!matches.length;

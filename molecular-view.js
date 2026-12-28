@@ -53,7 +53,7 @@ function modeVectors(m,index){
 function moleculeView(canvas,onPick=()=>{},onZoom=()=>{},sync){
   const ctx=canvas.getContext('2d');
   let width=0,height=0,pixels,depth,owners,dpr;
-  let model,center,fit,colors,rotation,zoom,pan,selected=[],pointers=new Map(),press;
+  let model,center,fit,colors,rotation,zoom,pan,selected=[],pointers=new Map(),press,opening;
   let vectors=[],motion=0,style='ball',labels=false,hydrogens=true,arrows=false;
   let surface,highlights=[];
   const render=()=>{
@@ -216,6 +216,7 @@ function moleculeView(canvas,onPick=()=>{},onZoom=()=>{},sync){
     fit=[0,1].map(k=>Math.max(...projected.map((p,i)=>Math.abs(p[k]-mid[k])+(model.padding??(style==='space'?atomStyle[model.atoms[i]][2]:.52)))));
     // Leave room above and below for a moderately tilted molecule.
     fit[1]=Math.max(fit[1],fit[0]*.45);
+    opening={center,rotation};
     pan=[0,0];zoom=1;onZoom(zoom);updateCamera();
   }
   function magnify(k,point=[width/2,height/2]){
@@ -280,6 +281,12 @@ function moleculeView(canvas,onPick=()=>{},onZoom=()=>{},sync){
       vectors=v.map(p=>vScale(p,1/peak));motion=distance;render();
     },
     move(distance){motion=distance;render();},
+    sweep(t){
+      const focus=highlights.length?modelCenter(highlights.map(i=>model.xyz[i])):opening.center;
+      center=vAdd(vScale(opening.center,1-t),vScale(focus,t));
+      rotation=opening.rotation;turn(.75*t,-.2*t);
+      zoom=1+.75*t;render();
+    },
     displace(offsets){vectors=offsets;motion=1;render();},
     options(s,h,l,a){
       const changed=s!==style;

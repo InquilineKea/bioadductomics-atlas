@@ -1,0 +1,70 @@
+export const studySources={
+  '35626991':{title:'Insight on a Competitive Nucleophilic Addition Reaction of Nε-(Carboxymethyl) Lysine or Different Amino Acids with 4-Methylbenzoquinone.',
+    author:'Zhang Z et al.',journal:'Foods',year:'2022',doi:'10.3390/foods11101421',pmc:'PMC9140783'},
+  '10706276':{title:'Structural basis for recognition and repair of the endogenous mutagen 8-oxoguanine in DNA.',
+    author:'Bruner SD et al.',journal:'Nature',year:'2000',doi:'10.1038/35002510'},
+  '32820897':{title:'Covalent Capture of Collagen Triple Helices Using Lysine-Aspartate and Lysine-Glutamate Pairs.',
+    author:'Hulgan SAH et al.',journal:'Biomacromolecules',year:'2020',doi:'10.1021/acs.biomac.0c00878'}
+};
+
+export const adductBench={
+  quinone:{
+    ref:'35626991',source:'Zhang et al., Tables 3 and 1, respectively',
+    method:'Gaussian 09 D.01 · B3LYP geometry (basis printed as 6-311G+(d,p)); M06-2X/def2-TZVP single points',
+    columns:['name','global nucleophilic index','global electrophilic index','fitted 4-MBQ response AUC'],
+    // Use the tabulated index scales, not an inferred unit conversion.
+    rows:[
+      ['Cys',.0910,.0249,6611.0294],['Pro',.0852,.0209,5613.1525],['His',.1143,.0177,5256.3847],
+      ['CML',.0639,.0293,4765.1886],['Val',.0657,.0258,3782.85],['Ile',.0713,.0237,3737.7741],
+      ['Met',.1103,.0238,3418.3037],['Arg',.1297,.0188,2763.1127],['Asn',.0546,.0286,2550.7153],
+      ['Lys',.0841,.0238,2446.4263],['Thr',.0700,.0239,2436.15446],['Gly',.0624,.0253,2389.0043],
+      ['Phe',.0720,.0276,2349.8997],['Asp',.0545,.0289,2214.9758],['Ala',.0647,.0252,2192.8232],
+      ['Trp',.1261,.0220,1848.3408],['Glu',.0553,.0284,1720.8173],['Leu',.0664,.0256,1639.2518],
+      ['Ser',.0665,.0244,1526.9632],['Gln',.0545,.0280,1518.9773],['Tyr',.1004,.0241,null],
+      ['CEL',.0665,.0366,null],['Pentosidine',.1510,.0320,null],['Pyrraline',.0914,.0346,null]
+    ],
+    marks:{CML:'cml',CEL:'cel',Pentosidine:'pentosidine',Pyrraline:'pyrr'}
+  },
+  rings:{
+    ref:'22591136',source:'Wang et al., Table 2 · R = Orn for NMR; R = Me for DFT',
+    method:'Gaussian 09 · B3LYP, water continuum · 6-31+G(d) geometry, 6-311++G(2df,2p) single points',
+    columns:['isomer','compound','NMR pKa','calculated pKa','C-H BDE (kcal/mol)','IE (kcal/mol)','oxidation free energy (kcal/mol)'],
+    rows:[
+      ['MG-H1',36,4.58,3.58,76.2,153.2,26],
+      ['MG-H2',37,4.68,3.81,76.5,150.6,22.3],
+      ['MG-H3',38,7.70,7.44,68.3,141,23.8],
+      ['MG-H3 protonated',39,null,null,76.4,186.9,null]
+    ]
+  }
+};
+
+export const scheckData={
+  dial:{
+    ref:'40827554',source:'Martin et al. · Fig. 2b, S4, S10',
+    columns:['variant','unmodified intact % at 24 h','unmodified intact % at 48 h',
+      'R42 +54 at 24 h','R42 +72 at 24 h','R42 +144 at 24 h'],
+    siteUnit:'% of AGEs at R42 [estimate, reported ±]; not site occupancy',
+    rows:[
+      ['WT',42.5,39.8,[73,1.1],[18.9,1.2],[8.1,1.5]],
+      ['Q49Y',30.7,27,[73.9,5.4],[19.2,4.3],[6.8,3]],
+      ['Q49E',56.3,48.5,[84.2,4.8],[12.7,3.9],[3.1,1.3]]
+    ]
+  },
+  peptide:{
+    ref:'34083524',source:'McEwen et al. · Ac-LESRHYA, Figs. 2–4 and Supplementary Figs. 8, 14–16',
+    columns:['series','hours within series','product','% modified','reported ±','qualifier'],
+    rows:[
+      ['Continuous',3,'mgdh',25.3,4.4,''],['Continuous',3,'mgh1',5.4,.9,''],
+      ['Continuous',48,'mgdh',1,null,'<'],['Continuous',48,'mgh1',19.3,.3,''],
+      ['Continuous',72,'pool',56.3,1.3,''],['Continuous',336,'mgh1',26.2,1.5,''],
+      ['Continuous',672,'pool',11.8,.8,''],
+      ['After dilution',3,'mgdh',13.3,4.8,''],['After dilution',3,'mgh1',13.88,1.22,'']
+    ]
+  },
+  bridge:{
+    ref:'41678812',source:'Jacob-Dolan et al. · peptide 3, Supplementary Figs. S11–12',
+    columns:['series','hours','percent','reported ±'],
+    rows:[['MGO present',24,40.2,4.8],['MGO present',48,20.3,3.1],['Purified · remaining',96,43.7,3]],
+    reportedHalfDays:3.3
+  }
+};

@@ -3,11 +3,16 @@ import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {shifts,experiments,delta,mass as elementMass} from './measurements.mjs';
 import {rnaRecords,tissueStudies,pathways} from './field-data.mjs';
+import {studySources,adductBench,scheckData} from './studies.mjs';
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const read = file => fs.readFileSync(file, 'utf8');
 // The portable checkout needs only the cited metadata, not local research downloads.
 const literature=JSON.parse(read('sources/literature.json'));
+for(const [pmid,{doi,pmc,...metadata}] of Object.entries(studySources)){
+  literature.added[pmid]={pmid,...metadata,url:'https://doi.org/'+doi};
+  literature.papers[pmid]={doi,pmc};
+}
 const benchmarks=JSON.parse(read('sources/benchmarks.json'));
 const solution=JSON.parse(read('sources/solution.json'));
 const dictionary = new Map(Object.entries({...JSON.parse(read('sources/references.json')),...literature.added}));
@@ -67,6 +72,7 @@ for(const line of read('lesions.txt').trim().split(/\r?\n/)){
 const ids=new Set([...lab,...rows.flatMap(r=>r.refs),'30894531','41414978','728225','42963374','32683310','42232114',...lesions.flatMap(l=>l.refs),'35692690']);
 const pockets=JSON.parse(read('sources/pockets.json'));
 const collagen=JSON.parse(read('sources/collagen.json'));
+const {complexes,humanIndex}=JSON.parse(read('sources/structure-atlas.json'));
 const electrons=JSON.parse(read('sources/electrons.json'));
 const fieldKeys=new Set([...rows.map(r=>r.id),...lesions.map(r=>'d:'+r.id),...rnaRecords.map(r=>'r:'+r.id)]);
 assert.equal(fieldKeys.size,rows.length+lesions.length+rnaRecords.length);
@@ -76,6 +82,8 @@ for(const r of [...rnaRecords,...tissueStudies]){
 }
 for(const entry of [...pathways,...tissueStudies])assert(entry.links.every(k=>fieldKeys.has(k)),entry.id);
 for(const id of Object.keys(literature.added))ids.add(id);
+for(const d of [...Object.values(adductBench),...Object.values(scheckData),...Object.values(complexes)])assert(ids.has(d.ref),d.ref);
+assert.equal(humanIndex.entries.length,20414);
 for(const protein of Object.values(pockets))for(const site of protein.sites){
   ids.add(site.ref);
   assert((site.related||[]).every(k=>fieldKeys.has(k)),site.record);
@@ -130,10 +138,11 @@ for(const [key,m] of Object.entries(structures)){
   }
 }
 console.log(`${Object.keys(structures).length} structures, ${Object.values(structures).reduce((s,m)=>s+m.modes.length,0)} modes`);
-const embedded={rows,lab,stories,refs,shifts,experiments,lesions,structures,electrons,pockets,rnaRecords,tissueStudies,pathways,elementMass,benchmarks,solution,literature,collagen};
+const embedded={rows,lab,stories,refs,shifts,experiments,lesions,structures,electrons,pockets,rnaRecords,tissueStudies,pathways,elementMass,benchmarks,solution,literature,collagen,adductBench,scheckData,complexes,humanIndex};
 const data=JSON.stringify(embedded).replaceAll('<','\\u003c');
 const scripts=['illustrations','bonds','omics','lesions','molecular-view','mode-audio','molecules','spatial','field-guide','assays','peptides',
-  'lab-math','tracking','resonance','quantum','mechanisms','lifetimes','twins','coordinates','mechanics','landscape','histories','detective','evidence','connections','space','studio'];
+  'lab-math','tracking','resonance','quantum','mechanisms','lifetimes','twins','coordinates','mechanics','landscape','histories','detective','evidence','connections','space',
+  'adduct-bench','scheck-lab','structural-tour','proteome','studio'];
 const html = read('layout.html').replace('/*STYLES*/',()=>['atlas.css','bonds.css','lesions.css','molecules.css','studio.css','research.css'].map(read).join('\n'))
   .replace('/*DATA*/',()=>`const {${Object.keys(embedded).join(',')}}=${data};`)
   .replace('/*ART*/',()=>scripts.map(name=>read(name+'.js')).join('\n')).replace('/*APP*/',()=>read('atlas.js'));

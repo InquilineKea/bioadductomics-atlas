@@ -52,7 +52,7 @@ function mechanicsLab(params){
   const models=[['fiber','Three idealized chains'],['fold','Ubiquitin · 1UBQ'],...Object.values(collagen).map(p=>[p.pdb,p.name+' · '+p.pdb])];
   $('#workArea').innerHTML=`<div class="labControls">${labSelect('networkType','Geometry',models,labChoice(params,'model',models.map(([k])=>k)))}
     ${labSelect('linkChem','Constraint analogy',choices.map(k=>[k,byId(k).name]),labChoice(params,'id',choices))}
-    ${ranges('spring','Added spring strength',.1,5,1,.1)}${scenario('Relative units')}</div>
+    ${ranges('spring','Added spring strength',.1,5,1,.1)}${scenario('Relative units')}${jump('Covalent helix · 3D mechanics',labHref('tour','6VZX')+'&scene=3')}</div>
     <details class="labPaper" id="localImport"><summary>Import local coordinates · PDB or AlphaFold</summary>
     <div class="labControls">${labSelect('importKind','File represents',[['prediction','AlphaFold prediction · B = pLDDT'],['other','Other PDB / mmCIF · no pLDDT']],'prediction')}
       <label>Local file<input type="file" id="structureFile" accept=".pdb,.ent,.cif,.mmcif"></label>

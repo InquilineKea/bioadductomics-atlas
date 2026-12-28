@@ -1,5 +1,9 @@
 const studioTools={
   compare:['Compare in 3D','Before & after','Align two structures, inspect changed bonds and match vibrations across their shared atoms.',comparisonLab],
+  tour:['Structural cinema','A closer look','Move from the whole assembly to the atoms at the interface. Then switch from deposited coordinates to a model or an ensemble comparison.',tourLab],
+  proteome:['Human proteome','Find a structural context','Look up a human gene, UniProt accession or PDB identifier. Open a curated site or follow a database cross-reference.',proteomeLab],
+  scheck:['Scheck studies','Reading a glycation experiment','Compare eight studies from the Scheck group. Change the readout and see which conclusions the evidence supports.',scheckLab],
+  bench:['AdductBench','Do the rankings agree?','Compare published quantum descriptors with an assay readout, then separate MG-H ring energetics from measured titrations.',benchLab],
   graph:['Knowledge graph','Evidence through time','Follow links from a mark to a paper, tissue or chemical pathway. Move the year back to see which links remain.',graphLab],
   electrons:['Orbitals','Electronic surfaces','Rotate a frontier orbital or inspect the charge potential on the molecular surface.',electronLab],
   network:['Reaction map','One origin, many products','Follow a precursor across protein, DNA and RNA targets. Choose a branch to inspect the evidence.',networkLab],
@@ -38,6 +42,9 @@ function researchLinks(key){
   const add=(title,tool,id,extra='')=>output.push(jump(title,labHref(tool,id)+extra));
   if(fieldRecord(key)){
     add('Evidence','evidence',key);add('Connections','graph',key);add('Repair','repair',key);
+    for(const [id,t] of Object.entries(tourCases))if(t.record===key)add('Explore '+id,'tour',id);
+    if(['mgh1','mgh2','mgh3',...Object.values(adductBench.quinone.marks)].includes(key))add('AdductBench','bench',key);
+    for(const [n,,,id] of stories)if(id===key)add('Scheck #'+n,'scheck',n);
     if(mechanismPaths[key])add('Trace atoms','mechanism',key);
     if(key==='ddo')add('Trace the dicarbonyl','mechanism','glucosepane','&step=ddo');
     if(['hne','hnec','hneh'].includes(key))add('Albumin site estimates','accumulation','1AO6','&rates=hne');
@@ -130,12 +137,61 @@ function printConnections(plate,prop,propD,tracks){
       ${anchorTable(screen)}<p>Scalar compliance between these nodes: ${before.compliance(i,j).toFixed(3)} → ${after.compliance(i,j).toFixed(3)} with a unit constraint. No physical units or fitted force constants.</p>`;
     }).join('')+`<p>1QSU C:LYS74 lacks NZ. No span is assigned for it. CZ is a marker for the Arg group. Areas sample a single atom with a 1.4 Å probe. pLDDT is not applicable to X-ray coordinates.</p>`);
 }
+function printStudies(plate){
+  const {quinone,rings}=adductBench,{dial,peptide,bridge}=scheckData;
+  plate('When rankings disagree',`<p>For 20 paired compounds, the global nucleophilic index and fitted 4-methylbenzoquinone response area have Spearman ρ = ${descriptorRanks(1).rho.toFixed(3)}. CML ranks 15th and 4th respectively. Missing areas are excluded. ${cite([quinone.ref])}</p>
+    ${descriptorChart(1,'CML')}<p>${quinone.method}. Original index scales, not kinetic constants. The global calculation can miss a reactive site.</p>
+    <h2>One mass, different rings</h2>${ringTable()}
+    <p>${rings.source}. ${rings.method}. Energies in kcal/mol. BDE = bond dissociation energy, IE = ionization energy. ΔG ox is not a barrier. ${cite([rings.ref])}</p>`);
+  plate('Counting different things',`<p>Ubiquitin · Scheck group. Intact protein measurements and product distributions answer different questions. ${dial.source}. ${cite([dial.ref])}</p>
+    ${dialPlot(24,1)}${finiteTable(['Variant','Intact · 48 h','R42 +54','R42 +72','R42 +144'],dial.rows.map(([v,,late,...bins])=>[
+      v,late.toFixed(1)+'%',...bins.map(([x,e])=>x.toFixed(1)+' ± '+e.toFixed(1))]))}
+    <p>Intact = percent unmodified. Each R42 column reports a percentage of AGEs at that site after 24 h, not percent site occupancy. A shift alone does not establish connectivity.</p>
+    <h2>A separate peptide clock</h2><p>Ac–LESRHYA. Selected LC-MS observations, not an interpolated trajectory. ${cite([peptide.ref])}</p>
+    ${finiteTable(['Series','Hours','Product','% modified'],peptide.rows.map(([s,t,k,v,e,sign])=>[s,t,k==='pool'?'+144 pool':byId(k).name,sign?'&lt;'+v:v+' ± '+e]))}
+    <p>Dilution restarts the clock after 3 h of exposure. The early +72 signal and later isobars need not have the same structure.</p>`);
+  const scope=proteinCoverage();
+  plate('The human structure index',`<p>Reviewed human entries in UniProt UP000005640 · release ${humanIndex.release}. ${scope.linked} of ${scope.total} entries carry PDB cross-references, covering ${scope.unique} distinct PDB IDs. A link can point to a fragment or a complex and does not establish a modification.</p>
+    <div class="accessions">${finiteTable(['UniProt','Gene','Length','Example','Interpretation'],humanIndex.entries.filter(([id])=>offlineProteins.has(id)).map(([id,gene,length])=>[
+      outbound('https://www.uniprot.org/uniprotkb/'+id+'/entry',id),esc(gene),length,
+      humanStructures[id]?.[0]||Object.keys(proteinAccessions).find(k=>proteinAccessions[k][0]===id).slice(0,4),
+      humanStructures[id]?'Bound partner':'Reference sites']))}</div>
+    <p>${outbound(humanIndex.url,'UniProt Consortium')} · ${outbound(humanIndex.license,'CC BY 4.0')} · selected fields reformatted. Length refers to the database entry, not the deposited chain.</p>
+    <h2>A bridge in a different model</h2><p>${bridge.source}. ${cite([bridge.ref])}</p>
+    ${finiteTable(['System','Time','Reported %'],bridge.rows.map(([s,h,v,e])=>[s,h+' h',v+' ± '+e]))}
+    <p>Do not fit one decay curve through these values. After isolation the denominator is purified MIDAL, not all products in the mixture. The authors report an approximate half-life of ${bridge.reportedHalfDays} days in this model.</p>`);
+  const s=twinPreset('hne'),population=twinPopulation(s),h=twinHistory(s,0);
+  plate('A history on albumin',`<p>Five positions in the human serum albumin trace, PDB 1AO6. Site-specific estimates from two studies drive a hypothetical ensemble of ${s.count} carriers. These are not measurements of occupancy in people. ${cite(['18324789','22689617'])}</p>
+    ${projectedModel(carrierTrace(s))}
+    <p>Assumed free 4-HNE: ${s.on} µM until hour ${s.change}, then ${s.factor*s.on} µM until hour ${s.time}. No replacement or removal. Each reported k₂ in M⁻¹ s⁻¹ is multiplied by the assumed molar concentration and 3,600 for an hourly hazard.</p>
+    ${hneComparison(s,population)}
+    <p>The first column of rates includes approximate early-time fits. His242/247 was not localized and His510 was excluded because the stated ordering and numeric rate conflict. The analytical and sampled columns solve the same model.</p>
+    <h2>Carrier 1 · seed ${s.seed}</h2>${finiteTable(['Hour','Site','State age at observation / h'],h.events.map(e=>[displayNumber(e.at),e.site,displayNumber(s.time-e.at)]))}
+    <p>Carrier age is not mark age. A single trajectory need not resemble a population mean. The interactive view replays chemical states on a fixed reference trace.</p>`);
+  plate('Inside a recognition pocket',['2L7U','1EBM'].map(id=>{
+    const {models,ref}=complexes[id],info=tourCases[id],ds=models.map(m=>depositedDistances(id,m)),pair=ds[0][0];
+    return `<h2>${id} · ${info.label}</h2><p>${info.method}. ${info.story} ${cite([ref])}</p>
+      <div class="pocketPlate">${[0,2].map(level=>projectedModel(tourModel(models[0],level,[[pair.a,pair.b]]))).join('')}</div>
+      <p>Model 1 · ${pair.a} to ${pair.b}: ${pair.d.toFixed(2)} Å. ${models.length>1?
+        'Models with a group contact within 4 Å: '+ensembleContacts(ds,4).slice(0,3).map(([k,v])=>k+' '+v+'/25').join(', ')+'. Counts are not occupancies.':
+        'The separate free-base PM7 model omits sugar, phosphate and the enzyme.'}</p>`;
+  }).join('')+'<p>Trace and nearest pair, independently oriented. Sticks are inferred; distance alone does not imply a bond.</p>');
+  const {models,pairs,ref}=complexes['6VZX'],sites=depositedDistances('6VZX',models[0]);
+  const before=helixModes(0,[]),after=helixModes(1,[0,1,2]);
+  plate('Three covalent restraints',`<p>6VZX · X-ray at 1.37 Å. Three interchain Lys–Glu isopeptide links hold a designed collagen mimetic. The deposited links are real; the spring weights are illustrative. ${cite([ref])}</p>
+    ${projectedModel(tourModel(models[0],0,pairs))}
+    ${finiteTable(['Deposited pair','NZ–CD / Å','Baseline','Restrained'],sites.map(({a,b,d},i)=>[a+' / '+b,d.toFixed(3),before.compliance[i].toFixed(4),after.compliance[i].toFixed(4)]))}
+    <p>Last two columns: directional Cα pair compliance in relative units. Trace of the inverse on the nonrigid subspace drops by ${(100*(1-after.fluctuation/before.fluctuation)).toFixed(2)}%. Baseline is the same geometry without the extra springs, not an unlinked crystal.</p>
+    <h2>Lowest collective modes</h2>${finiteTable(['Rank','Baseline eigenvalue','Restrained eigenvalue'],before.modes.slice(0,4).map((m,i)=>[i+1,m.value.toPrecision(5),after.modes[i].value.toPrecision(5)]))}
+    <p>72 Cα nodes. Central springs within 12 Å, unit backbone, 0.12 contacts, one additional unit per deposited pair. Six rigid modes removed. Rank does not track mode identity; no acoustic frequencies or tissue stiffness are assigned.</p>`);
+}
 function printResearch(leaf){
   const plate=(title,html)=>leaf('Research lab · field studies',`<div class="researchPrint"><h1>${title}</h1>${html}</div>`);
   const m=structures.formaldehyde,heavy=isotopeModel(m,new Set([2,3]));
   const prop=structures.propionyl,propD=isotopeModel(prop,new Set(prop.atoms.flatMap((s,i)=>s==='H'?[i]:[])));
   const tracks=modeTracking(prop,propD);
   printConnections(plate,prop,propD,tracks);
+  printStudies(plate);
   plate('Follow a vibration',`<p>Propionyllysine · all hydrogens replaced by deuterium. Same optimized PM7 geometry, reconstructed harmonic force matrix. The two vertical scales run from 0 to the indicated maximum in cm⁻¹.</p>
     ${correlationPlot(prop,propD,tracks,19,tracks.assigned[19])}
     <p>Green: one-to-one assignment maximizing summed squared overlap of normalized mass-weighted vectors. Rust: the partner of mode 20. Compare this with retaining rank 20.</p>

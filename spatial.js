@@ -332,7 +332,7 @@ function proteinLab(params){
   $('#workArea').innerHTML=`<div class="labControls">${labSelect('pdbId','Structure',Object.entries(pockets).map(([k,p])=>[k,p.name+' · '+p.pdb]),id)}
     ${labSelect('pdbSite','Anchor',protein.sites.map(s=>[s.seq,name(s)+' / '+s.atoms[s.focus][1]]),site.seq)}
     <button id="pdbFit">Fit both</button>${outbound('https://www.rcsb.org/structure/'+protein.pdb,`${protein.pdb} · ${protein.resolution.toFixed(2)} Å`)}</div>
-    <p>${referenceLinks(id,site)}</p><div class="labChips">${twinSystems[id]?labLink('twins',id):''}${jump('Import coordinates',labHref('springs')+'&import=1')}${jump('Collagen · 1QSU',labHref('springs')+'&model=1QSU')}</div>
+    <p>${referenceLinks(id,site)}</p><div class="labChips">${labLink('proteome',proteinAccessions[id][0])}${twinSystems[id]?labLink('twins',id):''}${jump('Import coordinates',labHref('springs')+'&import=1')}${jump('Collagen · 1QSU',labHref('springs')+'&model=1QSU')}</div>
     <div class="twoLab">${['Chain '+protein.chain+' · Cα trace',name(site)+' · 7 Å neighborhood'].map((label,i)=>`<div class="labStage"><div class="stageCaption"><small>0${i+1} / ${i?'Site':'Fold'}</small><b>${label}</b></div>
     ${labCanvas('protein'+i,label)}<p id="readSite${i}">${i?'Pick two atoms to measure · Amber carbon: selected residue':'Gold: selected site · Coral: other mapped sites'}</p></div>`).join('')}</div>
     <div class="twoLab"><div class="labPaper"><small>Reference coordinates · not an adduct structure</small><h3>${protein.name} / ${name(site)}</h3>

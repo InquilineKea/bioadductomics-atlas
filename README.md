@@ -56,9 +56,9 @@ the selected mode in the full 3D lab.
 
 ## Research lab
 
-All 27 tools run in the offline file. No runtime API, plugin or package is
+All 31 tools run in the offline file. No runtime API, plugin or package is
 needed. This edition contains 339 catalogue entries (including 50 DNA-protein
-records), 137 DNA records, 27 RNA records and 434 sources. Some entries are
+records), 137 DNA records, 27 RNA records and 437 sources. Some entries are
 comparators, alternate routes or artifacts, not unique damage products.
 
 **Read the labels first.** A reported result belongs to its cited sample or
@@ -66,13 +66,64 @@ model system. A calculation is a derived quantity, not an observation.
 Scenarios use editable assumptions. A missing assignment is not a negative
 result. The PDF contains selected worked examples, not interactive controls.
 
+### Bound structures and study data (2.5)
+
+- **Structural cinema** (`#studio?tool=tour&id=2L7U`). Inspect the
+  [CEL peptide and RAGE](https://www.rcsb.org/structure/2L7U) complex.
+  Move among all 25 deposited NMR models, compare the closest heavy atoms
+  and count models with a contact within an editable cutoff. Each receptor
+  residue counts at most once per model. The NMR models are not frames in
+  a trajectory. Select [1EBM](https://www.rcsb.org/structure/1EBM) to
+  follow 8-oxoG from the engineered OGG1 complex to the separate, isolated
+  PM7 base with synchronized motion and optional sound. View changes are
+  camera moves and cuts, not a simulated chemical transformation.
+- **Directional mechanics** (`#studio?tool=tour&id=6VZX&scene=3`).
+  [6VZX](https://www.rcsb.org/structure/6VZX) is a covalently captured
+  synthetic triple helix. Toggle extra Cα springs at its three deposited
+  Lys–Glu isopeptide pairs. The model uses identical masses, 12 Å contact
+  cutoff, unit backbone weight and 0.12 for other contacts. Each central
+  spring contributes a rank-one stiffness along its rest direction. The
+  pseudoinverse excludes six rigid-body modes; its trace is the total
+  fluctuation proxy and projecting it onto an equal-and-opposite unit load
+  gives pair compliance. No physical units, inferred AGE chemistry, or
+  measured mechanical effects are implied. The baseline keeps the bound
+  geometry. The ten displayed modes are ranked, not tracked across changes.
+- **Human proteome** (`#studio?tool=proteome&id=Q15109`). Search 20,414
+  reviewed reference-proteome entries by gene, accession or PDB code;
+  8,963 have at least one PDB link. The 76,610 distinct PDB IDs are a
+  directory, not downloaded models or evidence of modified sites. Eight
+  accessions have selected offline examples, including two human proteins
+  recognizing damage on their binding partners.
+- **Scheck studies** (`#studio?tool=scheck&id=21`). Explore eight papers,
+  including the provisional GH-DH report. The three downloadable datasets
+  separate intact unmodified protein from site-specific product shares,
+  continuous exposure from post-dilution time, and reaction-mixture
+  abundance from survival after isolation. No missing points are imputed.
+- **AdductBench** (`#studio?tool=bench&id=cml`). Compare Zhang et al.
+  [Tables 1 and 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC9140783/)
+  with average ranks for ties, using only the 20 paired entries. The
+  global electronic indices are on the authors' scale, not occupancies.
+  [Wang et al., Table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC3397831/)
+  compares different substituents in NMR and DFT. The pH slider is an
+  illustrative single equilibrium. ORCA input generation starts from a
+  PM7 geometry; no external job is executed. Published DFT descriptors
+  do not replace the PM7 eigenvectors.
+- **Replay an albumin carrier** (`#studio?tool=twins&id=hne`). The
+  five fitted 4-HNE site estimates feed a separate two-state scenario.
+  Compare exact marginal occupancies and a seeded sample. Select a
+  surviving carrier, step through events and compare each mark's current
+  age with its carrier's age. Site rates combine studies and early-time
+  fits; exposure, removal, replacement and joint proteoforms are scenarios.
+  The other five presets retain the earlier three-state model where
+  maturation is defined.
+
 ### Connected research tools (2.1–2.4)
 
 Use these fragments with the locally built HTML. Worked examples are on
-pages 94–98 of the 224-page print edition.
+pages 94–104 of the print edition.
 
 - **Knowledge graph** (`#studio?tool=graph&id=glucosepane`). Navigate
-  1,107 nodes and 2,080 typed relationships. Compare the evidence through
+  1,121 nodes and 2,112 typed relationships. Compare the evidence through
   2005 with the latest snapshot; filter records by missing site, tissue,
   kinetic, repair or claim annotations. Years limit linked sources, not
   the modern interpretation or the node dictionary. Empty fields are
@@ -331,7 +382,16 @@ and positive internal frequencies do not prove a global energy minimum.
   [PDBe SIFTS](https://www.ebi.ac.uk/pdbe/docs/sifts/) UniProt chain
   segments and PDBe residue listings. Do not assume a constant offset in
   author numbering. The 1UBQ mapping selects one polyubiquitin C repeat.
-- **Evidence → Atlas JSON** exports schema `residua/2.4` with source IDs,
+- `sources/structure-atlas.json` stores excerpts of three wwPDB entries
+  (Cα/C1′ traces and polymer heavy atoms of residues within 5 Å of the
+  indicated groups; blank/A alternatives) and a reformatted index from
+  [UniProt Consortium](https://www.uniprot.org/proteomes/UP000005640),
+  release 2026_04, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  `node structure-atlas.mjs` is an optional data-only refresh with source
+  URL, SHA-256, release, identifier, count and LINK checks. The offline
+  build uses the checked-in excerpts. `studies.mjs` records the source
+  tables, field units and evidence boundaries for the new study panels.
+- **Evidence → Atlas JSON** exports schema `residua/2.5` with source IDs,
   records, pathways, models, selected claims, notices and measurements.
   DNA and RNA keys in cross-domain lists use `d:` and `r:` prefixes.
   Product atom indices in `donorMap` are zero-based, unlike the viewer labels.

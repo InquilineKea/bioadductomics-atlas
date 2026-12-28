@@ -21,8 +21,15 @@ const claimHistory={
   cml:[
     ['3082871','Route','Oxidative cleavage of fructoselysine can yield CML and erythronic acid.'],
     ['8514858','Age association','Human skin collagen: a cross-sectional age contrast is not a formation rate.'],
-    ['34795246','Site and function','Tubulin and histone sites were mapped. A phenotype after glyoxal exposure does not isolate the effect of one CML site.']
+    ['34795246','Site and function','Tubulin and histone sites were mapped. A phenotype after glyoxal exposure does not isolate the effect of one CML site.'],
+    ['35626991','Assay and DFT','Global nucleophilicity ranks CML below lysine, unlike the fitted electrochemical response to 4-MBQ.']
   ],
+  cel:[['21565706','Bound peptide','Solution NMR of a CEL peptide with the RAGE V domain. Not a covalent link to the receptor.'],
+    ['35626991','DFT','Global indices were calculated; the paired response area was not tabulated.']],
+  pyrr:[['35626991','DFT','A calculated electronic descriptor, not an assay rate.']],
+  pentosidine:[['35626991','DFT','Global reactivity indices, not a measure of collagen stiffness.']],
+  'd:og':[['10706276','Structure','The engineered OGG1 complex contains an extrahelical damaged nucleotide. Recognition is not a DNA–protein crosslink.']],
+  glnlys:[['32820897','Synthetic comparator','An engineered Glu–Lys isopeptide network traps a collagen mimetic. Not evidence of spontaneous collagen aging.']],
   hemithio:[
     ['30894531','Initial interpretation','Histone experiments reported a deglycase role for DJ-1.'],
     ['31653696','Alternative','Loss of labile adducts can follow depletion of free methylglyoxal.'],
@@ -52,6 +59,9 @@ const claimHistory={
     ['34115837','Cells','A separate report studied MGMT-dependent repair in colon epithelial cells.']
   ]
 };
+for(const id of ['mgh1','mgh2','mgh3']){
+  (claimHistory[id]??=[]).unshift(['22591136','Titration and DFT','NMR pKₐ values and quantum energies refer to distinct substituents on the MG-H ring.']);
+}
 const recordClaims=k=>claimHistory[k==='cma'?'ghdh':k]||[];
 function recordPapers(k){
   return [...new Set([...fieldRecord(k).refs,...recordClaims(k).map(([id])=>id),...fateOf(k)[2],
@@ -85,7 +95,8 @@ function atlasDataset(){
     rows,lesions,rnaRecords,refs,lab,stories,evidenceNotes,claimHistory,shifts,experiments,tissueStudies,pathways,fateGroups,metabolicBranches,downstream,cellularZones,mechanismPaths,
     donorMap,transformations,competitionSites,physicalNotes,experimentalIR,cd2oReference,diagnosticIons,isobarTests,repairProfiles,historyEdges,residenceModels,
     formaldehydeS1:{source:'29140697',columns:['method','CO_A','CH_A','HCH_deg','out_of_plane_deg'],values:excitedFormaldehyde},
-    structures,electrons,pockets,proteinAccessions,collagen,twinSystems,benchmarks,solution,literature,publisherCorrections};
+    structures,electrons,pockets,proteinAccessions,collagen,twinSystems,benchmarks,solution,literature,publisherCorrections,
+    humanIndex,complexes,adductBench,scheckData};
 }
 function paperGraph(id){
   const papers=literature.papers;

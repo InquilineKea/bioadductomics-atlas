@@ -175,7 +175,7 @@ function accumulationLab(params){
   $('#workArea').innerHTML=`<div class="labControls">${labSelect('pool','Reference chain',Object.entries(pockets).map(([k,p])=>[k,p.name]),id)}
     ${jump(measured?'All sites · hypothetical':'Albumin · reported HNE fits',labHref('accumulation','1AO6')+(measured?'':'&rates=hne'))}
     ${labSelect('historyKind','Display',[['expected','Population mean'],['sample','One molecule']],'expected')}
-    <button id="reroll">New history</button>${labLink('clock')}${labLink('kinetics','schiff')}</div>
+    <button id="reroll">New history</button>${labLink('clock')}${labLink('kinetics','schiff')}${measured?labLink('twins','hne'):''}</div>
     <div class="labSplit"><div><div class="labStage"><div class="stageCaption"><small>${id} · Cα trace</small><b>${p.name}</b></div>
     ${labCanvas('damageView','Simulated site occupancy')}</div><p>${measured?calculated('Simulated from reported estimates'):scenario('Hypothetical rates')} Teal → gold → red: increasing occupancy. Gray: outside the model. Select a colored site.</p>
     <div class="labPaper" id="historyReport"></div></div><div class="labPaper labInputs">

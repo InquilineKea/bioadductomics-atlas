@@ -145,7 +145,7 @@ try{
     assert(Math.min(...residuals)<.015,`${selector}: expected ${rate} cycles/s, error ${Math.min(...residuals)} A: ${JSON.stringify(samples.filter((_,i)=>i%5===0))}`);
   };
   const studioKeys=await run('Object.keys(studioTools)');
-  assert.equal(studioKeys.length,27);
+  assert.equal(studioKeys.length,31);
   const control=async(key,expression)=>{
     const result=await run(`(async()=>{${expression}})()`,true);
     assert(result,`${key} failed: ${JSON.stringify(issues)}`);
@@ -171,6 +171,77 @@ try{
   for(const key of studioKeys){
     await studioCheck(key);
     await shot('lab-'+key);
+    if(key==='bench'){
+      await captureExport('benchSVG',`data.selected==='CML'&&data.points.length===20&&Math.abs(data.rho-.440767)<.00001`);
+      await control(key,`
+        $('#benchSubstrate').value='CEL';$('#benchSubstrate').onchange();
+        $('#ringPH').value=7.7;$('#ringPH').oninput();
+        $('#benchMedium').value='water';$('#benchMedium').onchange();
+        return $('#benchRead').textContent.includes('No paired AUC')&&$('#ringRead').innerText.includes('50.00%')&&
+          $('#deckPreview').textContent.includes('CPCM(Water)');`);
+    }
+    if(key==='proteome'){
+      await control(key,`
+        const search=$('#proteinQuery');
+        search.value='1ebm';search.oninput();
+        if(!$('#humanFocus a[href*="1EBM"]')||!$('#humanFocus').textContent.includes('OGG1'))return false;
+        search.value='ALB';search.oninput();
+        return !!$('#humanFocus a[href*="site=34"]')&&$('#humanFocus').textContent.includes('P02768');`);
+      await captureExport('proteinSave',`data.entries[0][0]==='P02768'&&data.license.includes('by/4.0')`);
+    }
+    if(key==='scheck'){
+      await captureExport('studyDownload',`data.scheckData.dial.rows.length===3&&data.sources.every(r=>r.pmid)`);
+      await control(key,`
+        $('#dialTime').value=48;$('#dialTime').onchange();
+        return $('#dialResult').innerText.includes('27.0%')&&$('#dialSite').innerText.includes('No 48 h');`);
+      for(const n of [11,14,16,20,23,24,25]){
+        await visit('studio?tool=scheck&id='+n);
+        await control('Scheck #'+n,`
+          if($('#studyPick').value!=='${n}')return false;
+          if(${n}===14){
+            $('#peptideClock').value='After dilution';$('#peptideClock').onchange();
+            return $('#peptideReport').innerText.includes('13.88')&&!$('#peptideReport').innerText.includes('25.3');
+          }
+          if(${n}===11)return $('#studyArea').innerText.includes('6.42');
+          if(${n}===25)return $('#survivalRead').innerText.includes('remaining');
+          const before=$('#studyFinding').innerText;
+          $('[data-reading="1"]').click();
+          return $('#studyFinding').innerText!==before;`);
+      }
+    }
+    if(key==='tour'){
+      await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+      await control('Camera sweep',`
+        $('#tourPlay').click();
+        const canvas=$('#tourCanvas'),frame=()=>canvas.toDataURL(),before=frame();
+        await new Promise(resolve=>setTimeout(resolve,500));
+        $('#tourPlay').click();
+        return before!==frame()&&$('#tourPlay').innerText==='Play tour';`);
+      await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+      await control('NMR ensemble',`
+        $('#nmrMember').value=25;$('#nmrMember').oninput({target:$('#nmrMember')});
+        $('[data-scene="3"]').click();
+        return $('#tourRead').innerText.includes('A:LYS90')&&$('#tourRead').innerText.includes('24');`);
+      await captureExport('tourSave',`data.id==='2L7U'&&data.model===25&&data.counts[0][1]===24`);
+      await visit('studio?tool=tour&id=6VZX&scene=3');
+      await shot('helix3D');
+      await captureExport('tourSave',`data.activeZeroBased.length===3&&data.result.fluctuation<data.base.fluctuation`);
+      await control('Helix mechanics',`
+        $('[data-lock="1"]').click();$('#helixMode').value=7;$('#helixMode').oninput();$('#helixPlay').click();
+        return $('#tourRead').textContent.includes('2 extra springs · mode 7')&&$('#tourCanvas').vectors.length===72;`);
+      await visit('studio?tool=tour&id=1EBM');
+      await control('OGG1 pair',`
+        $('[data-scene="2"]').click();
+        return $('#tourRead').textContent.includes('2.77 Å')&&$('#tourRead').textContent.includes('A:GLY42');`);
+      await shot('bound-oxoguanine');
+      await control('Free-base mode',`
+        $('[data-scene="3"]').click();$('#listenMode').click();const input=$('#modeStrip0 input');
+        input.value=21;input.oninput();
+        return sameVector('#tourCanvas','og',21);`);
+      await checkPitch(761.9);await checkMotion('#tourCanvas',761.9/1024,.24);
+      await run(`$('[data-scene="1"]').click()`);
+      assert(await run(`audioProbes.at(-1).context.state==='closed'`));
+    }
     if(key==='graph')await captureExport('saveGraph',`data.nodes.some(n=>n.id==='site:1AO6:34'&&n.uniprotPosition===58)&&data.nodes.some(n=>n.id==='paper:10976109'&&n.url===refs['10976109'].url)`);
     if(key==='space')await captureExport('spaceFigure',`data.scores.length===65&&data.selected==='propionyl'`);
     if(key==='twins')await captureExport('twinSave',`data.population.forms.reduce((n,[,v])=>n+v,0)===data.settings.count`);
@@ -193,11 +264,22 @@ try{
       return $('#spaceRead').textContent.includes('1.000 /')&&$('#spaceModel').value==='lysine';`);
     if(key==='twins')await control(key,`
       if(!$('#twinRead').innerText.includes('1000 simulated'))return false;
+      $('#nextMarked').click();$('#birthEvent').click();
+      if(!$('#eventState').innerText.includes('0000'))return false;
+      $('#lastEvent').click();
+      if(!$('#individual [data-event]'))return false;
       $('#hazardon').value=0;$('#hazardon').dispatchEvent(new Event('input',{bubbles:true}));
       if(!$('#twinSave').disabled)return false;
       $('#twinOptions').requestSubmit();
       return $('#twinRead h2').textContent.includes('0.00%')&&$('#individual').innerText.includes('No chemical events')&&
         $('#forms h3').innerText.includes('1 sampled')&&!$('#twinSave').disabled;`);
+    if(key==='twins'){
+      await visit('studio?tool=twins&id=hne');
+      await captureExport('twinSave',`data.settings.estimates.length===5&&data.expected[0]>.95&&data.individual.state[0]===1&&data.settings.sites.slice(1).every(([,k])=>k==='hne')`);
+      await control('Albumin history',`
+        $('#individual [data-event]').click();
+        return $('#carrierTime').textContent.includes('Step 1')&&$('#eventState').innerText.includes('10000')&&$('#twinRead').innerText.includes('95.81%');`);
+    }
     if(key==='compare'){
       assert(await run(`Object.keys(transformations).every(k=>{
         const {a,b,pairs,rotation,delta}=alignModels(k);
@@ -417,7 +499,8 @@ try{
     if(key==='evidence')await control(key,`
       if(allFields().some(k=>recordPapers(k).some(id=>!refs[id])))return false;
       const db=JSON.parse(JSON.stringify(atlasDataset()));
-      if(db.schema!=='residua/2.4'||db.rows.length!==rows.length||db.lab.length!==27||!db.claimHistory.dgmgo||db.graph.edges.length<2000)return false;
+      if(db.schema!=='residua/2.5'||db.rows.length!==rows.length||db.lab.length!==27||!db.claimHistory.dgmgo||db.graph.edges.length<2100||
+        db.complexes['2L7U'].models.length!==25||db.humanIndex.entries.length!==20414||!db.adductBench.rings)return false;
       $('#dossier').value='hemithio';$('#dossier').onchange();
       if(!$('#claimTrail').textContent.includes('SIRT2'))return false;
       $('#paperFilter').value='lab';$('#paperFilter').onchange();
@@ -686,7 +769,11 @@ try{
   await metrics(390,844);
   for(const key of studioKeys){
     await studioCheck(key);
-    if(['compare','kinetics','network','ms','mechanism','periodic','sound','springs','evidence','accumulation','unknown','cell','repair','clock','secondary','graph','twins','space'].includes(key))await shot('phone-'+key);
+    if(['compare','kinetics','network','ms','mechanism','periodic','sound','springs','evidence','accumulation','unknown','cell','repair','clock','secondary','graph','twins','space','scheck','tour','proteome','bench'].includes(key))await shot('phone-'+key);
+    if(key==='tour'){
+      await visit('studio?tool=tour&id=1EBM&scene=3');
+      assert(await run(`$('#modeStrip0 input').offsetWidth>200&&$('#modeStrip0').scrollWidth<=$('#modeStrip0').clientWidth+1`));
+    }
   }
   await visit('molecules?id=ogc');await wait(120);await shot('phone-3d');
   const touch=await run(`(()=>{const b=$('.modelStage canvas').getBoundingClientRect();return Math.round(b.top+b.height/2)})()`);
@@ -750,6 +837,7 @@ try{
   fs.writeFileSync('Protein Damage Atlas.pdf',Buffer.from(data,'base64'));
   const pdf=execFileSync('pdftotext',['-layout','-enc','UTF-8','Protein Damage Atlas.pdf','-'],{encoding:'utf8'});
   assert.equal(pdf.split('\f').filter(s=>s.trim()).length,book.pages);
+  for(const title of ['When rankings disagree','Counting different things','The human structure index','A history on albumin','Inside a recognition pocket','Three covalent restraints'])assert(pdf.includes(title),title);
   for(const title of ['Evidence through time','Release after washout','Neighbors by structure','Lives of a protein','Two collagen helices'])assert(pdf.includes(title),title);
   for(const title of ['Follow a vibration','Molecular archaeology','What survives repair?','Branches after damage','The ambiguity audit'])assert(pdf.includes(title),title);
   for(const term of ['Carbon accounting','Isotope listening plate','Six carbons in a bridge','Five sites on albumin','What counts as repair?','Chemical reversal','Carbonyl benchmarks','43122497','Acetylation and ubiquitination'])assert(pdf.includes(term),term);

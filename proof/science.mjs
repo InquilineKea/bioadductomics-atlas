@@ -8,7 +8,8 @@ const html=fs.readFileSync('index.html','utf8');
 assert.equal(html,fs.readFileSync('Protein Damage Atlas.html','utf8'));
 const data=JSON.parse(html.slice(html.indexOf('={"rows":')+1,html.indexOf(';\nconst line')));
 const scripts=['molecular-view','mode-audio','molecules','spatial','field-guide','peptides','lab-math','resonance','quantum',
-  'lifetimes','mechanics','mechanisms','landscape','histories','tracking','detective','evidence','connections','space','twins','coordinates'];
+  'lifetimes','mechanics','mechanisms','landscape','histories','tracking','detective','evidence','connections','space','twins','coordinates',
+  'structural-tour','proteome','adduct-bench'];
 const source=scripts.map(k=>fs.readFileSync(k+'.js','utf8')).join('\n');
 const api=runInNewContext(source+`\n({isotopeModel,modeVectors,symmetricModes,vibrationEnergy,transitionPairs,
   siteFraction,ageScenario,siteHistory,springAnalysis,springGeometry,ledger,mechanismPaths,reactiveFragment,
@@ -18,7 +19,8 @@ const api=runInNewContext(source+`\n({isotopeModel,modeVectors,symmetricModes,vi
   synthesisCohort,cohortLayers,repairProfiles,historyEdges,ancestry,discriminate,ambiguitySearch,separationAudit,
   damageGraph,graphSlice,releaseWindow,localFingerprint,sharedEnvironments,similarityPoints,isotopeMixing,
   glideScore,noteCycles,beatPair,twinPreset,twinHistory,twinPopulation,twinSystems,proteinAccessions,
-  parseCoordinates,traceNetwork,geometryScreen})`,data);
+  parseCoordinates,traceNetwork,geometryScreen,proteinMatches,proteinCoverage,descriptorRanks,protonatedFraction,adductDeck,
+  tourCases,helixModes,depositedDistances,ensembleContacts,tourModel,carrierTrace,replayState,hneExpected})`,data);
 const near=(x,y,eps=1e-8)=>assert(Math.abs(x-y)<=eps,`${x} != ${y} within ${eps}`);
 const {structures,rows,lesions,rnaRecords,refs,shifts}=data;
 const keys=new Set([...rows.map(r=>r.id),...lesions.map(r=>'d:'+r.id),...rnaRecords.map(r=>'r:'+r.id)]);
@@ -170,6 +172,56 @@ Object.assign(data,{byId,siteCodes:s=>s.sites||byId(s.id).target,short:k=>k});
 Object.assign(data,{sourceFor:s=>s.ref||byId(s.id).refs[0],long:k=>k,fmtMass:String,
   isJunction:r=>r.type!=='Other change',lesionById:id=>lesions.find(r=>r.id===id)});
 const graph=api.damageGraph(),nodes=new Set(graph.nodes.map(n=>n.id));
+console.log('Evidence graph:',graph.nodes.length,'nodes,',graph.edges.length,'links');
+assert(graph.nodes.some(n=>n.type==='Complex'&&n.accession==='Q15109'));
+assert.equal(graph.nodes.filter(n=>n.type==='Study').length,8);
+assert.equal(api.proteinCoverage().linked,8963);
+assert.equal(api.proteinMatches('1ebm','all')[0][0],'O15527');
+assert.equal(api.proteinMatches('ager','all')[0][0],'Q15109');
+assert.equal(api.proteinMatches('','local').length,8);
+for(const [id,{models,pairs,ref}] of Object.entries(data.complexes)){
+  assert(refs[ref]&&keys.has(api.tourCases[id].record));
+  const ds=models.map(m=>api.depositedDistances(id,m));
+  if(id==='2L7U'){
+    assert.equal(models.length,25);
+    assert.equal(new Map(api.ensembleContacts(ds,4)).get('A:LYS90'),24);
+    near(ds[0][0].d,2.74752,1e-5);
+  }
+  if(id==='1EBM')near(ds[0][0].d,2.76744,1e-5);
+  if(id==='6VZX')assert(ds[0].length===3&&ds[0].every(r=>Math.abs(r.d-1.33)<.005));
+  for(const [i,m] of models.entries()){
+    assert(ds[i].length&&ds[i].every(p=>p.d>0&&p.d<=5));
+    for(const level of [0,1,2]){
+      const {a,b}=ds[i][0],scene=api.tourModel(m,level,pairs||[[a,b]]);
+      assert(scene.highlights.length>=2&&scene.xyz.length===scene.atoms.length);
+      assert(scene.bonds.every(([u,v])=>scene.xyz[u]&&scene.xyz[v]&&u!==v));
+    }
+  }
+}
+const unlinked=api.helixModes(0,[]),restrained=api.helixModes(1,[0]);
+near(1/restrained.compliance[0]-1/unlinked.compliance[0],1,1e-7);
+assert(restrained.fluctuation<unlinked.fluctuation);
+const trace=data.complexes['6VZX'].models[0].trace;
+for(const m of restrained.modes){
+  // All nonzero modes must be orthogonal to rigid translations and rotations.
+  for(const a of [0,1,2]){
+    const b=(a+1)%3;
+    near(m.vectors.reduce((sum,v)=>sum+v[a],0),0,1e-7);
+    near(m.vectors.reduce((sum,v,i)=>sum+v[a]*trace[i][1+b]-v[b]*trace[i][1+a],0),0,1e-5);
+  }
+}
+const ranks=api.descriptorRanks(1);
+assert.equal(ranks.points.length,20);
+near(ranks.rho,.44076724,1e-7);
+assert.equal(ranks.points.find(p=>p.name==='Gln').x,19.5);
+assert(!ranks.points.some(p=>p.name==='CEL'));
+near(api.protonatedFraction(7.7,7.7),.5);
+for(const [id,molecule] of Object.entries(structures)){
+  const deck=api.adductDeck(id,true).trim().split('\n');
+  assert(deck[1].includes('CPCM(Water)')&&deck[2]==='* xyz 0 1'&&deck.at(-1)==='*');
+  assert.equal(deck.slice(3,-1).map(s=>s.split(' ')[0]).join(''),molecule.atoms.join(''));
+}
+for(const r of data.scheckData.dial.rows)near(r.slice(3).reduce((s,[v])=>s+v,0),100,.11);
 assert.equal(nodes.size,graph.nodes.length);
 for(const k of keys)assert(nodes.has('record:'+k));
 for(const ref of Object.keys(refs))assert(nodes.has('paper:'+ref));
@@ -216,6 +268,21 @@ assert.equal(predicted.rows[0].plddt,93.5);
 assert.equal(api.traceNetwork(predicted,2).edges.filter(e=>e[2]===1).length,11);
 assert.throws(()=>api.parseCoordinates(cif.replace('93.5','101'),true),/pLDDT/);
 assert.throws(()=>api.parseCoordinates(cif.replace('GLY A','GLY <'),true),/identifier/);
+for(const id of [...Object.keys(api.twinSystems),'hne']){
+  const s=api.twinPreset(id),trace=api.carrierTrace(s);
+  assert(trace.highlights.every((i,j)=>trace.labels[i]===s.sites[j][0]));
+  for(let i=0;i<30;i++){
+    const h=api.twinHistory(s,i),birth=api.replayState(s,h,0),end=api.replayState(s,h,h.events.length+1);
+    assert(birth.state.every(k=>!k)&&birth.at===h.born);
+    assert.deepEqual(end.state,h.state);
+    assert(end.since.every((t,j)=>h.state[j]?t>=h.born&&t<=s.time:t===null));
+  }
+}
+const hne=api.twinPreset('hne');
+const exposure=1e-6*3600*hne.on*(hne.change+(hne.time-hne.change)*hne.factor);
+api.hneExpected(hne).forEach((p,i)=>near(p,1-Math.exp(-exposure*hne.estimates[i].k2)));
+const turnover={...hne,half:6,off:.05,count:30000},sampled=api.twinPopulation(turnover);
+api.hneExpected(turnover).forEach((p,i)=>near(p,sampled.sites[i][1]/turnover.count,.012));
 for(const id of Object.keys(api.twinSystems)){
   const s=api.twinPreset(id),p=api.twinPopulation(s);
   const labels=id==='1QSU'?api.parseCoordinates(data.collagen[id].coordinates).rows.map(r=>r.key):

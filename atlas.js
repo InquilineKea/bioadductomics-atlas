@@ -147,11 +147,11 @@ function fork(print=false){
 }
 function story([n,title,text,id,extra],print=false){
   const ref=refs[lab[n-1]];
-  return `<article class="milestone"><div><strong>${ref.year}</strong><small>${esc(ref.author)} · #${n}</small></div><div><h3>${title}</h3><p>${text} ${cite([lab[n-1],...(extra?extra.split(' '):[])])}</p>${print?'':linkTo(id,'Open '+byId(id).name)}</div></article>`;
+  return `<article class="milestone"><div><strong>${ref.year}</strong><small>${esc(ref.author)} · #${n}</small></div><div><h3>${title}</h3><p>${text} ${cite([lab[n-1],...(extra?extra.split(' '):[])])}</p>${print?'':linkTo(id,'Open '+byId(id).name)+' · '+jump('Explore study',labHref('scheck',n))}</div></article>`;
 }
 function scheckPage(){
   return `<section class="wrap reading">${head('Research trail &nbsp; / &nbsp; 2018–2026','Rebecca A. Scheck',scheckIntro)}
-    ${fork()}<div class="sectionHead"><h2>Eight glycation publications</h2></div>${stories.map(s=>story(s)).join('')}
+    ${fork()}<div class="sectionHead"><h2>Eight glycation publications</h2>${labLink('scheck','21')}</div>${stories.map(s=>story(s)).join('')}
     <div class="sectionHead"><h2>Full group bibliography</h2></div>
     <p class="note">All 27 numbered listings on the ${outbound(base,'Tufts publication page')}, including work before Tufts. Number 1 is listed under Rebecca Abram. Other fields, from semiconductors to education, appear here for completeness, not as evidence of protein damage. Journal dates can differ from online dates. For #22 the group lists 2025 and Crossref gives 2026.</p>
     ${[...lab].reverse().map(id=>formatted(refs[id])).join('')}</section>`;

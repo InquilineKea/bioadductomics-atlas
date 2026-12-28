@@ -23,6 +23,30 @@
 .graphNode:hover rect{fill:#ffdca7}
 .graphNode:hover circle{stroke:#ab4119;stroke-width:3px}
 .trackDot{pointer-events:none}
+.tourBar{display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:linear-gradient(110deg,#102f31,#18544e);border-radius:12px}
+.studio .tourBar button{background:transparent;border:1px solid transparent;padding:10px 15px;color:#c0e1d8;flex:1;white-space:nowrap}
+.studio .tourBar button:is(:hover,[aria-pressed=true]){color:#123538;background:#def0e2}
+.studio .tourBar #tourPlay{color:#ffc382;border-color:#f7b26670}
+.studio .tourBar #tourPlay:hover{color:#153d3c;background:#ffc382}
+#tourStage .stageCaption b{color:#ffe3b1}
+#tourStage canvas{height:clamp(350px,50vh,630px)}
+#tourLabel{font:.76rem var(--code)}
+#tourControls .modeStrip{border-radius:12px;background:#153d3e;margin-top:10px}
+#tourControls .labControls:empty{display:none}
+#tourRead meter{accent-color:#216f61;max-width:100%}
+#deckPreview,.structureList{overflow:auto;max-height:19rem;font:.8rem/1.8 var(--code)}
+.structureList a{display:inline-block;margin-right:8px}
+#humanHits .labScroll{max-height:34rem}
+#proteinQuery{display:block;width:100%;min-height:40px;margin-top:3px;padding:6px 10px;font-size:.92rem;color:var(--ink);background:#fffefa;border:1px solid #b9c9bf;border-radius:7px}
+.labControls label:has(#proteinQuery){flex:1 1 240px;max-width:420px}
+#humanHits .labScroll th:first-child{white-space:nowrap}
+.studio #humanHits button{font:.84rem var(--code);padding:5px}
+#humanHits button[aria-pressed=true]{background:#165954;color:white}
+@media(max-width:670px){
+  .studio .tourBar button{font-size:.79rem;padding:8px 5px}
+  #tourControls .modeStrip{display:grid;grid-template-columns:1fr 1fr auto;padding:10px;gap:4px;font-size:.68rem}
+  #tourControls .modeStrip input{grid-column:1/-1;grid-row:2;width:100%}
+}
 #gaps .labScroll,#datedClaims .labScroll,#spaceMatches .labScroll{max-height:24rem;overflow:auto}
 #fan svg,.scienceFigure svg{display:block;width:100%;height:auto}
 .edgeRead{max-height:24rem;overflow:auto;font-size:.91rem;padding-right:10px}
@@ -111,6 +135,9 @@
   .labScroll td,.labScroll th{min-width:0}
   .noticeMark{font:7pt var(--code)}
   .researchPrint svg{display:block;margin:3mm auto;width:90%;max-height:80mm}
+  .researchPrint .pocketPlate{display:flex}
+  .researchPrint .pocketPlate svg{width:48%;max-height:46mm}
+  .researchPrint .accessions th{white-space:nowrap}
   .researchPrint .isotopePlate svg{max-height:47mm}
   .researchPrint .isotopePlate circle{stroke:#456d68;stroke-width:1}
   .researchPrint p{font-size:10.8pt;margin-bottom:3mm}
