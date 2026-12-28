@@ -61,7 +61,10 @@ function repairComparison(keys){
       p?p.evidence+' '+cite(p.refs):'Record only '+cite(sources),
       laterSteps(k).map(e=>fieldRecord(e.to).name).join(' · ')||'None curated'];
   });
-  return finiteTable(['Repair question',...keys.map(k=>fieldRecord(k).name)],labels.map((label,i)=>[label,...columns.map(col=>col[i])]));
+  const measurements=releaseWindow(1).filter(e=>keys.includes(e.id));
+  return finiteTable(['Repair question',...keys.map(k=>fieldRecord(k).name)],labels.map((label,i)=>[label,...columns.map(col=>col[i])]))+
+    (measurements.length?`<h3>Bound after one hour</h3><small>Washout scenario: calculated from reported k off without rebinding. Not functional repair.</small>`+
+      finiteTable(['System','Bound fraction','Conditions'],measurements.map(e=>[e.system,boundFraction(e.remaining),e.conditions+' '+cite([e.ref])])):'');
 }
 function fateOf(key){
   const r=fieldRecord(key);
@@ -96,7 +99,7 @@ function repairLab(params){
     ${labSelect('fateKind','Fate',[['','All fates'],...groups.map(g=>[g,g])],'')}
     ${labSelect('repairOutcome','Repair outcome',[['','All outcomes'],...outcomes.map(g=>[g,g]),['unrated','Not profiled']],'')}
     ${labSelect('fateDomain','Domain',[['','All domains'],...['Protein','Protein link','DNA–protein','DNA','RNA'].map(v=>[v,v])],'')}
-    ${labLink('clock')}</div>
+    ${labLink('clock')}${jump('Release kinetics',labHref('graph','schiff')+'&washout=1')}</div>
     <div class="labChips" id="repairPairs">${[['meto','meto2','Sulfoxide vs sulfone'],['fl','glucosepane','Early vs mature AGE'],['ssg','gshdha','Disulfide vs thioether'],['d:o6mg','d:og','Direct vs excision'],['dgmgo','dob','DNA–protein remnants'],['r:m1ar','r:m1gr','Repair vs destruction']].map(([k,p,label])=>`<button data-pair="${k},${p}">${label}</button>`).join('')}</div>
     <div class="fieldBrowser"><div class="branchList" id="fateList"></div><div class="labPaper">
     <div class="labControls">${labSelect('repairAgainst','Compare with',choices,partner(selected))}<button id="repairExport">Export pair ↓</button></div>

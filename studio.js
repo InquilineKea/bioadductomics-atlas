@@ -1,5 +1,6 @@
 const studioTools={
   compare:['Compare in 3D','Before & after','Align two structures, inspect changed bonds and match vibrations across their shared atoms.',comparisonLab],
+  graph:['Knowledge graph','Evidence through time','Follow links from a mark to a paper, tissue or chemical pathway. Move the year back to see which links remain.',graphLab],
   electrons:['Orbitals','Electronic surfaces','Rotate a frontier orbital or inspect the charge potential on the molecular surface.',electronLab],
   network:['Reaction map','One origin, many products','Follow a precursor across protein, DNA and RNA targets. Choose a branch to inspect the evidence.',networkLab],
   aging:['Tissues','Aging in tissue','Select a region to compare measurements and learn what accumulation can tell us about turnover.',agingLab],
@@ -14,10 +15,12 @@ const studioTools={
   metabolism:['Metabolism','Covalent side reactions','Explore metabolic origins and the reactive intermediates between a pathway and a protein mark.',branchLab],
   accumulation:['Site simulator','Damage across a chain','Compare population averages with one molecular history. Use assumed rates or switch to published albumin site estimates.',accumulationLab],
   clock:['Molecular age','Molecular archaeology','How much of today’s protein was already present years ago? Compare synthesis cohorts, surviving marks and tissue evidence.',clockLab],
+  twins:['Digital twins','Lives of a protein','Run the same exposure history across a population, then follow one surviving molecule from synthesis to its present marks.',twinLab],
   repair:['Repair','What can be reversed?','Distinguish bond reversal, enzymatic repair, processing and carrier turnover. Missing information stays visible.',repairLab],
   springs:['Mechanics','Bridges & flexibility','Add constraints to a fiber or a protein and see which collective motions change.',mechanicsLab],
   competition:['Proteoforms','Competition for a site','Change the competing hazards at a single site, then combine marks on distinct residues.',competitionLab],
   periodic:['Chemical table','A table of modifications','Regroup the collection by chemical, physical or evidence properties. Select a tile to read its sources.',periodicLab],
+  space:['Chemical space','Neighbors by structure','Choose two landmarks and compare the local chemistry of every modeled molecule.',spaceLab],
   unknown:['Unknown adduct','One mass, many answers','Test isobars against a local spectrum, inspect mass defects and calculate crosslinked precursors.',unknownLab],
   quantum:['Quantum lab','Beyond one geometry','Compare published DFT calculations with PM7 and gas-phase measurements. Explore solvent effects and excited states.',quantumLab],
   cell:['Cell map','Inside the cell','Select a compartment to explore a chemical environment and its limits as evidence.',cellLab],
@@ -34,7 +37,7 @@ function researchLinks(key){
   const output=[];
   const add=(title,tool,id,extra='')=>output.push(jump(title,labHref(tool,id)+extra));
   if(fieldRecord(key)){
-    add('Evidence','evidence',key);add('Repair','repair',key);
+    add('Evidence','evidence',key);add('Connections','graph',key);add('Repair','repair',key);
     if(mechanismPaths[key])add('Trace atoms','mechanism',key);
     if(key==='ddo')add('Trace the dicarbonyl','mechanism','glucosepane','&step=ddo');
     if(['hne','hnec','hneh'].includes(key))add('Albumin site estimates','accumulation','1AO6','&rates=hne');
@@ -90,11 +93,49 @@ function projectedModel(m){
     return (marked?dot(...p,m.trace?5:10,'#ebac49'):'')+dot(...p,m.trace?1:m.atoms[i]==='H'?3.5:6.5,marked&&m.trace?'#bc492a':atomStyle[m.atoms[i]][1]);
   }).join(''));
 }
+function printConnections(plate,prop,propD,tracks){
+  const graph=damageGraph(),lookup=new Map(graph.nodes.map(n=>[n.id,n]));
+  const focus=graphRecord('glucosepane'),slice=graphSlice(graph,2026);
+  const links=slice.links.get(focus).filter(e=>e.dimension!=='source'&&e.dimension!=='claim');
+  const neighbors=links.slice(0,7).map(e=>({neighbor:lookup.get(e.from===focus?e.to:e.from),e,incoming:e.to===focus}));
+  plate('Evidence through time',`<p>${graph.nodes.length} nodes · ${graph.edges.length} relationships · ${graphSchema}. Glucosepane connects chemical routes and tissue observations. Arrows show the direction of an annotation, not causality. Dates identify the earliest linked source, not discovery.</p>
+    ${graphFan(lookup.get(focus),neighbors)}
+    <h2>What changed?</h2>${finiteTable(['Year','Claim','Scope'],recordClaims('glucosepane').map(([ref,topic,text])=>[yearOf(ref)+' '+cite([ref]),topic,text]))}
+    <p>Coverage is not evidence quality. A record with no site, rate or repair link identifies a curation gap, not a negative result.</p>`);
+  plate('Release after washout',`<p>Selected reversible systems with reported first-order off-rates. Starting fully bound, with no rebinding or competing chemistry, the fraction remaining after t seconds is exp(−k off × t). Calculated half-time = ln 2 / k off.</p>
+    ${releaseTable(1)}<p>Do not pool rates across reaction partners or conditions. Loss of the observed adduct does not establish recovery of protein function or in vivo clearance. The graph can vary washout time independently of publication year.</p>`);
+  const points=similarityPoints('lysine','glucosepane',2),mix=isotopeMixing(prop,propD,tracks)[19];
+  const norm=mix.reduce((s,v)=>s+v*v,0);
+  plate('Neighbors by structure',`<p>Each axis is a separate similarity to one reference. The rust point is propionyllysine. Exactly coincident structures are not displaced to improve visibility.</p>
+    ${similarityFigure(points,'lysine','glucosepane','propionyl')}
+    <p>Multiset Jaccard similarity on heavy-atom neighborhoods through two bonds. Bond orders are included, but stereochemistry and charge are not. The map does not identify isomers or predict reactivity.</p>
+    <h2>From structure to motion</h2><p>In the propionyllysine example, project native mode 20 into deuterated vibrational coordinates: J = L′ᵀ √(M′/M) L. Fixed frame and geometry, no equilibrium shift. Unlike normalized overlaps, entries can exceed one.</p>
+    ${finiteTable(['Output mode','Signed J','Share of squared coefficients'],tracks.ranked[19].slice(0,3).map(i=>[i+1,mix[i].toFixed(4),percent(mix[i]**2/norm)]))}
+    <p>Glissando interpolates only for listening. Two simultaneous tones beat at their audible frequency difference. Neither is a measured dynamical trajectory.</p>`);
+  const s=twinPreset('1AO6'),p=twinPopulation(s);
+  plate('Lives of a protein',`<p>Albumin scenario · ${s.count} carriers · ${s.time} days · seed ${s.seed}. Exponential replacement half-life ${s.half} days. Assumed rates per day: marking ${s.on}, maturation ${s.next}, early removal ${s.off}. Formation × ${s.factor} from day ${s.change}.</p>
+    ${twinChart(s,p)}
+    <p>${percent(p.marked)} have a mark at one or more selected sites. ${percent(p.later)} have a mature product. A replacement clears every site; a mature mark persists until that event.</p>
+    ${finiteTable(['1AO6 site','Early','Mature','Mature now'],s.sites.map(([site,a,b],i)=>[site,byId(a).name,byId(b).name,percent(p.sites[i][2]/s.count)]))}
+    <h2>Vary one assumption</h2>${finiteTable(['Parameter','−25%','+25%'],twinSensitivity(s,.25).map(([k,a,b])=>[k,percent(a),percent(b)]))}
+    <p>Share carrying a mature product, not confidence intervals. These combinations and rates are hypothetical, not measurements at the named positions.</p>`);
+  plate('Two collagen helices',`<p>Experimental X-ray coordinates of model peptides. Anchor proximity is a geometric observation. The extra spring is hypothetical. Neither structure is a crosslinked tissue fibril.</p>`+
+    Object.values(collagen).map(p=>{
+      const g=traceNetwork(parseCoordinates(p.coordinates)),n=g.xyz.length;
+      const [i,j]=g.labels.flatMap((l,k)=>/LYS|ARG/.test(l)?[k]:[]);
+      const before=springAnalysis(n,g.edges),after=springAnalysis(n,g.edges.concat([[i,j,1]]));
+      const screen=geometryScreen(g,i,j,p.pdb==='1QSU'?'gola':'midal',12);
+      return `<h2>${outbound('https://www.rcsb.org/structure/'+p.pdb,p.pdb)} · ${p.name}</h2>
+      <p>${p.resolution.toFixed(2)} Å · ${n} Cα nodes · ${outbound('https://pubmed.ncbi.nlm.nih.gov/'+p.pmid+'/','Primary study')}. Assumed reach: 12 Å.</p>
+      ${anchorTable(screen)}<p>Scalar compliance between these nodes: ${before.compliance(i,j).toFixed(3)} → ${after.compliance(i,j).toFixed(3)} with a unit constraint. No physical units or fitted force constants.</p>`;
+    }).join('')+`<p>1QSU C:LYS74 lacks NZ. No span is assigned for it. CZ is a marker for the Arg group. Areas sample a single atom with a 1.4 Å probe. pLDDT is not applicable to X-ray coordinates.</p>`);
+}
 function printResearch(leaf){
   const plate=(title,html)=>leaf('Research lab · field studies',`<div class="researchPrint"><h1>${title}</h1>${html}</div>`);
   const m=structures.formaldehyde,heavy=isotopeModel(m,new Set([2,3]));
   const prop=structures.propionyl,propD=isotopeModel(prop,new Set(prop.atoms.flatMap((s,i)=>s==='H'?[i]:[])));
   const tracks=modeTracking(prop,propD);
+  printConnections(plate,prop,propD,tracks);
   plate('Follow a vibration',`<p>Propionyllysine · all hydrogens replaced by deuterium. Same optimized PM7 geometry, reconstructed harmonic force matrix. The two vertical scales run from 0 to the indicated maximum in cm⁻¹.</p>
     ${correlationPlot(prop,propD,tracks,19,tracks.assigned[19])}
     <p>Green: one-to-one assignment maximizing summed squared overlap of normalized mass-weighted vectors. Rust: the partner of mode 20. Compare this with retaining rank 20.</p>

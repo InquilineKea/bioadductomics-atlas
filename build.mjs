@@ -66,6 +66,7 @@ for(const line of read('lesions.txt').trim().split(/\r?\n/)){
 }
 const ids=new Set([...lab,...rows.flatMap(r=>r.refs),'30894531','41414978','728225','42963374','32683310','42232114',...lesions.flatMap(l=>l.refs),'35692690']);
 const pockets=JSON.parse(read('sources/pockets.json'));
+const collagen=JSON.parse(read('sources/collagen.json'));
 const electrons=JSON.parse(read('sources/electrons.json'));
 const fieldKeys=new Set([...rows.map(r=>r.id),...lesions.map(r=>'d:'+r.id),...rnaRecords.map(r=>'r:'+r.id)]);
 assert.equal(fieldKeys.size,rows.length+lesions.length+rnaRecords.length);
@@ -129,10 +130,10 @@ for(const [key,m] of Object.entries(structures)){
   }
 }
 console.log(`${Object.keys(structures).length} structures, ${Object.values(structures).reduce((s,m)=>s+m.modes.length,0)} modes`);
-const embedded={rows,lab,stories,refs,shifts,experiments,lesions,structures,electrons,pockets,rnaRecords,tissueStudies,pathways,elementMass,benchmarks,solution,literature};
+const embedded={rows,lab,stories,refs,shifts,experiments,lesions,structures,electrons,pockets,rnaRecords,tissueStudies,pathways,elementMass,benchmarks,solution,literature,collagen};
 const data=JSON.stringify(embedded).replaceAll('<','\\u003c');
 const scripts=['illustrations','bonds','omics','lesions','molecular-view','mode-audio','molecules','spatial','field-guide','assays','peptides',
-  'lab-math','tracking','resonance','quantum','mechanisms','lifetimes','mechanics','landscape','histories','detective','evidence','studio'];
+  'lab-math','tracking','resonance','quantum','mechanisms','lifetimes','twins','coordinates','mechanics','landscape','histories','detective','evidence','connections','space','studio'];
 const html = read('layout.html').replace('/*STYLES*/',()=>['atlas.css','bonds.css','lesions.css','molecules.css','studio.css','research.css'].map(read).join('\n'))
   .replace('/*DATA*/',()=>`const {${Object.keys(embedded).join(',')}}=${data};`)
   .replace('/*ART*/',()=>scripts.map(name=>read(name+'.js')).join('\n')).replace('/*APP*/',()=>read('atlas.js'));

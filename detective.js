@@ -50,12 +50,24 @@ function discriminate(a,b,windows){
   }
   return result;
 }
+function separationAudit(hits,windows){
+  const pairs=[];
+  for(const [i,a] of hits.entries())for(const b of hits.slice(i+1)){
+    const disjoint=windows.map((w,k)=>{
+      const x=a.standard?.[k],y=b.standard?.[k];
+      return x==null||y==null?null:Math.abs(x-y)>2*w+1e-12;
+    });
+    pairs.push({a:a.id,b:b.id,sameFormula:a.formula===b.formula,mDa:Math.abs(a.da-b.da)*1000,disjoint});
+  }
+  return pairs;
+}
 function ambiguityPanel(result,windows,choice){
   const {hits,remaining,untested,counts,formulas}=result;
   const options=hits.map((s,i)=>[i,byId(s.id).name+' · '+s.formula]);
   const indices=[0,1].map(k=>{const i=hits.findIndex(s=>s.id===choice[k]);return i<0?k:i;});
   if(indices[0]===indices[1])indices[1]=indices[0]===0?1:0;
   const [a,b]=indices.map(i=>hits[i]);
+  const pairs=separationAudit(hits,windows);
   const label=remaining===1?'assignment remains':'assignments remain';
   return `<div class="labPaper"><small>Ambiguity audit · mass assignments, not unique chemical structures</small>
     <h2>${remaining} ${label} without a standard conflict</h2>
@@ -65,6 +77,9 @@ function ambiguityPanel(result,windows,choice){
     ${[a,b].map(s=>`<p>${linkTo(s.id)} · ${massSites(s)} · ${fmtMass(s.da)} Da · ${s.conflicts?'Standard conflict':s.agreements?'Within tested windows':'Standards untested'} ${cite([sourceFor(s)])}</p>`).join('')}
     ${finiteTable(['Observation','Can it separate these two?'],discriminate(a,b,windows))}
     ${a.formula===b.formula&&isobarTests[a.formula]?`<p>${isobarTests[a.formula]} ${a.formula==='C3H4O'?cite(['30369833']):''}</p>`:''}
+    <details><summary>All ${pairs.length} visible pairs · ${pairs.filter(p=>p.sameFormula).length} share a formula</summary>
+    ${finiteTable(['Pair','Δ mDa','Retention','Mobility'],pairs.map(p=>[p.a+' / '+p.b,p.mDa.toFixed(4),
+      ...p.disjoint.map(v=>v===null?'Untested':v?'Disjoint':'Overlap')]))}</details>
     <small>Two symmetric reference windows separate only if their centers differ by more than twice your tolerance. This is a test of the supplied windows, not instrument resolution or a statistical confidence score.</small>`:''}</div>`;
 }
 function formulaCandidates(observed,tolerance){
@@ -256,7 +271,7 @@ function unknownLab(params){
         ${peaks.length?localization.length?`<p>${localization.filter(l=>l.score===localization[0].score).length} assignments share the highest b/y count. Equal shifts at the same site give the same theoretical b/y series; counts are not independent structural evidence.</p>`+finiteTable(['Single shift','Site','Matched b/y'],localization.map(l=>[linkTo(l.id),l.site,l.score+' / '+l.ions])):'No eligible peptide assignment. Use a standard peptide and a supported single shift.':''}`;
       save.disabled=false;
       save.onclick=()=>downloadFile('candidate-evidence.json',JSON.stringify({interpretation:'Candidates only; no FDR or structural identification',observed,tol,c,site,ppm,lightDelta:mass,
-        kind,hideArtifacts:hide,counts,remaining,untested,remainingFormulas:result.formulas,
+        kind,hideArtifacts:hide,counts,remaining,untested,remainingFormulas:result.formulas,visiblePairs:separationAudit(hits,windows),
         pair:pair().map(s=>[s.id,s.formula]),tests:pair().length?discriminate(...pair(),windows):[],
         peptide:seq,peakCount:peaks.length,axes:['RT_min','1/K0_Vs_per_cm2'],observedAxes,windows,
         hits:hits.map(s=>({...s,name:byId(s.id).name,url:refs[sourceFor(s)].url,next:isobarTests[s.formula]})),formulas,localization},null,2),'application/json');

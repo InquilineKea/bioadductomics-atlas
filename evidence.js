@@ -80,12 +80,12 @@ function bibtexFor(id){
     .map(([key,v])=>`  ${key} = {${String(v).replace(/[{}]/g,'').replace(/[&%#_]/g,'\\$&')}}`).join(',\n')+'\n}';
 }
 function atlasDataset(){
-  return {schema:'residua/2.0',snapshot:literature.retrieved,
+  return {schema:graphSchema,graph:damageGraph(),snapshot:literature.retrieved,
     provenance:{structures:methodText,benchmarks:'NIST CCCBDB B3LYP/cc-pVTZ; [symmetry, cm-1, scaled cm-1, IR km/mol, Raman A^4/u]',solution:'OpenMOPAC PM7 fixed geometry single points; heat kcal/mol, charges e, COSMO eps 78.4',experiments:rateNote},
     rows,lesions,rnaRecords,refs,lab,stories,evidenceNotes,claimHistory,shifts,experiments,tissueStudies,pathways,fateGroups,metabolicBranches,downstream,cellularZones,mechanismPaths,
     donorMap,transformations,competitionSites,physicalNotes,experimentalIR,cd2oReference,diagnosticIons,isobarTests,repairProfiles,historyEdges,residenceModels,
     formaldehydeS1:{source:'29140697',columns:['method','CO_A','CH_A','HCH_deg','out_of_plane_deg'],values:excitedFormaldehyde},
-    structures,electrons,pockets,benchmarks,solution,literature,publisherCorrections};
+    structures,electrons,pockets,proteinAccessions,collagen,twinSystems,benchmarks,solution,literature,publisherCorrections};
 }
 function paperGraph(id){
   const papers=literature.papers;
@@ -108,7 +108,7 @@ function evidenceLab(params){
   const indexed=new Map(fields.map(k=>[k,recordPapers(k)]));
   const start=labChoice(params,'id',fields,'cml');
   $('#workArea').innerHTML=`<div class="labControls">${labSelect('dossier','Record',fields.map(k=>[k,fieldDomain(k)+' · '+fieldRecord(k).name]),start)}
-    <button id="exportDB">Atlas JSON ↓</button><button id="exportBib">Filtered BibTeX ↓</button></div>
+    <button id="exportDB">Atlas JSON ↓</button><button id="exportBib">Filtered BibTeX ↓</button><a class="jump" id="evidenceGraph">Explore connections →</a></div>
     <div id="dashboard" class="twoLab"></div><div id="claimTrail"></div><h2>Publication trail</h2>
     <div class="labControls">${searchBox('Title, author, year or identifier')}
       ${labSelect('paperFilter','Collection',[['record','Record and context'],['all','All sources'],['lab','Scheck publication list'],['flag','Publication notices'],['graph','Indexed references']],'record')}
@@ -121,6 +121,7 @@ function evidenceLab(params){
     const k=dossier.value,r=fieldRecord(k),protein=!k.includes(':'),studies=tissueStudies.filter(t=>t.links.includes(k)),exps=protein?recordRates(r):[];
     const sites=Object.entries(pockets).flatMap(([key,p])=>p.sites.filter(s=>s.record===k).map(s=>jump(key+' · '+s.seq,labHref('protein',key)+'&site='+s.seq)));
     const note=evidenceNotes[k],claims=recordClaims(k);
+    $('#evidenceGraph').href=labHref('graph',k);
     $('#dashboard').innerHTML=`<div class="labPaper">${reported(r.level)}<h2>${r.name}</h2><p>${r.text||r.change} ${cite(r.refs)}</p>
       ${note?`<p>${note[0]}</p><small>Open question</small><p>${note[1]}</p>`:''}${fieldLink(k)}${repairCard(k)}</div>
       <div class="labPaper"><h3>Evidence and gaps</h3>${finiteTable(['Field','Curated scope'],[

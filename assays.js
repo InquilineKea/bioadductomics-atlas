@@ -151,7 +151,7 @@ function spectraLab(params){
   const best=m.modes.reduce((n,v,i)=>v.dip>m.modes[n].dip?i:n,0);
   $('#workArea').innerHTML=`<div class="labControls">${labSelect('irModel','Calculated model',[...Object.keys(experimentalIR),...modelIds.filter(k=>!experimentalIR[k])].map(k=>[k,molecularNames[k]+(experimentalIR[k]?' · IR available':'')]),id)}
     ${labSelect('irBand','PM7 mode',m.modes.map((v,i)=>[i,`${i+1} / ${v.f.toFixed(2)} cm⁻¹`]),best)}
-    ${numberInput('irScale','Frequency scale',1,.5,1.5)}</div>
+    ${numberInput('irScale','Frequency scale',1,.5,1.5)}<button id="saveIR">Spectrum SVG ↓</button>${labLink('space',id)}</div>
     <div class="labSplit"><div class="labPaper"><div id="bandGraph"></div><div id="bandComparison"></div></div>
     <div class="labPaper"><small>Reference bands / cm⁻¹</small><div id="irLines"></div></div></div>
     ${peakInput('Compare a peak list · cm⁻¹, intensity')}
@@ -159,6 +159,7 @@ function spectraLab(params){
   function draw(){
     const scale=$('#irScale').valueAsNumber,index=+$('#irBand').value;
     const obs=peaks||standard?.[1].map(([f])=>[f,1])||[];
+    $('#saveIR').disabled=true;
     if(!$('#irScale').checkValidity()||peaks?.some(([f])=>f>10000)){
       $('#bandGraph').textContent='Use a scale from 0.5 to 1.5 and wavenumbers up to 10,000 cm⁻¹.';
       $('#bandComparison').textContent=$('#irLines').textContent='';return;
@@ -166,6 +167,12 @@ function spectraLab(params){
     const freq=m.modes[index].f*scale;
     const closest=obs.reduce((a,[b])=>Math.abs(b-freq)<Math.abs(a-freq)?b:a,Infinity);
     $('#bandGraph').innerHTML=bandPlot(m,obs,index,scale,!!peaks);
+    $('#saveIR').disabled=false;
+    $('#saveIR').onclick=()=>figureFile('spectrum-'+id,$('#bandGraph svg'),{
+      id,method:methodText,scale,mode:index+1,unscaledCm:m.modes[index].f,
+      reference:peaks?'Local peak list':standard?irSource(id):null,observed:obs,
+      sticks:'PM7 transition dipole display; bundled observed positions have unit height'
+    });
     $('#bandComparison').innerHTML=`<h3>${freq.toFixed(2)} cm⁻¹ ${scale===1?'':'· scaled'}</h3>
       <p>${obs.length?`Closest reference: ${closest} cm⁻¹ · calculated minus observed: ${(freq-closest).toFixed(2)} cm⁻¹`:'Calculation only. Import a peak list or choose one of the three IR examples.'}</p>
       ${jump('Animate & hear the unscaled mode',`#molecules?id=${id}&mode=${index+1}`)}`;

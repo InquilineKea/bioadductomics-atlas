@@ -12,13 +12,39 @@ function modeScore(m,indices,sweep,temperature,mapping){
   for(const n of notes)n.weight/=max;
   return {notes,sweep,duration:sweep?length*notes.length:length};
 }
+// Integrate instantaneous pitch. Both the PCM writer and the Web Audio
+// display sample this same phase, even during the isotope pitch ramp.
+function noteCycles(note,t){
+  return note.hz*t+(note.endHz===undefined?0:(note.endHz-note.hz)*t*t/(2*note.length));
+}
+function glideScore(native,model,from,to,mapping){
+  const a=modeScore(native,[from],false,0,mapping).notes[0];
+  const b=modeScore(model,[to],false,0,mapping).notes[0];
+  const sign=vDot(a.v.flat(),b.v.flat())<0?-1:1;
+  // Use the same octave lift at both endpoints so a cutoff cannot invert a shift.
+  const f=native.modes[from].f,g=model.modes[to].f;
+  const factor=audibleMode(Math.min(f,g),mapping).hz/Math.min(f,g);
+  return {glide:true,duration:a.length,notes:[{...a,hz:f*factor,endHz:g*factor,endIndex:to,
+    endV:b.v.map(p=>vScale(p,sign))}]};
+}
+function beatPair(m,mapping){
+  const pitches=m.modes.map(({f})=>audibleMode(f,mapping));
+  let best=null;
+  for(let i=1;i<pitches.length;i++){
+    const a=pitches[i-1],b=pitches[i],diff=Math.abs(b.hz-a.hz);
+    if(a.lift!==b.lift||diff<.5||diff>12)continue;
+    if(!best||Math.abs(diff-3)<Math.abs(best.diff-3))best={indices:[i-1,i],diff};
+  }
+  return best;
+}
 function soundSamples(score){
   const data=new Float32Array(Math.round(sampleHz*score.duration));
-  for(const {hz,start,length,weight} of score.notes){
+  for(const note of score.notes){
+    const {start,length,weight}=note;
     const offset=Math.round(sampleHz*start),count=Math.round(sampleHz*length);
     for(let j=0;j<count;j++){
       const fade=Math.min(1,j/240,(count-j-1)/480);
-      data[offset+j]+=.12*weight*fade*Math.sin(2*Math.PI*hz*j/sampleHz);
+      data[offset+j]+=.12*weight*fade*Math.sin(2*Math.PI*noteCycles(note,j/sampleHz));
     }
   }
   return data;
@@ -79,6 +105,8 @@ function resonanceLab(params){
       <div id="keys" class="piano"></div><div class="labChips" id="pinned"></div>
       <div class="labControls"><button id="playChord">Play chord</button><button id="sweep">Sweep all</button>
       <button id="saveWave">WAV ↓</button><small id="exportWhat"></small></div>
+      <div class="labControls"><button id="beat">Hear beating</button><button id="glide">Isotope glissando</button></div>
+      <small id="beatRead"></small><p id="glideRead"></p>
       <canvas id="spectrogram" width="760" height="120" aria-label="Live frequency spectrogram"></canvas>
       <small>Live FFT · 0 to 3.2 kHz from bottom to top · newest audio at right</small></div>
       <div class="labPaper"><h3>Listen by bond</h3>${labSelect('listenBond','Bond',bonds,0)}
@@ -119,6 +147,11 @@ function resonanceLab(params){
     view.load({...m,colors,highlights:[...sites]},true);view.mode(v);
     $('#playingNotes').textContent=caption(i);
     const orig=tracking?tracking.assigned.indexOf(i):i;
+    const pair=beatPair(m,$('#soundMap').value);
+    $('#beat').disabled=!pair;
+    $('#beatRead').textContent=pair?`Nearby modes ${pair.indices.map(k=>k+1).join(' + ')} · ${pair.diff.toFixed(2)} beats/s at this pitch mapping. Two simultaneous tones, not physical vibrational coupling.`:'No adjacent pair with 0.5–12 Hz spacing in this mapping.';
+    $('#glide').disabled=!tracking;
+    $('#glideRead').textContent=tracking?`Glide from native #${orig+1} to labeled #${i}. Pitch and sign-aligned displacements interpolate over 4 s. Only endpoints are eigenmodes; one shared octave lift.`:'Label an atom to hear the isotope glide.';
     $('#massState').textContent=tracking?`${[...sites].map(j=>atomCode(m,j)).join(', ')} · native #${orig+1} → #${i+1} · |overlap| ${Math.abs(tracking.overlap[orig][i]).toFixed(3)} · Δ ${(f-native.modes[orig].f).toFixed(2)} cm⁻¹`:'Original masses · choose an isotope or compare a single substitution.';
     const compare=$('#compareIsotopes');
     compare.textContent=tracking?'Compare these eigenmodes →':'Compare selected isotope →';
@@ -138,8 +171,12 @@ function resonanceLab(params){
     score=modeScore(m,indices,sweep,$('#thermalWeight').checked?+$('#bath').value:0,$('#soundMap').value);
     $('#exportWhat').textContent=sweep?'Sweep':indices.length>1?'Chord':'Mode '+(indices[0]+1);
   }
-  function play(indices=[current],sweep=false){
+  function play(indices=[current],sweep=false,glide=false){
     stop();setScore(indices,sweep);
+    if(glide){
+      score=glideScore(native,m,tracking.assigned.indexOf(current),current,$('#soundMap').value);
+      $('#exportWhat').textContent='Isotope glissando';
+    }
     try{
       audio??=new (window.AudioContext||window.webkitAudioContext)();
       if(audio.state!=='running')audio.resume().catch(()=>{if(!disposed)stop();});
@@ -149,18 +186,18 @@ function resonanceLab(params){
       const bins=new Uint8Array(analyser.frequencyBinCount);
       source=audio.createBufferSource();source.buffer=buffer;source.connect(analyser).connect(audio.destination);
       const start=audio.currentTime;
-      source.onended=stop;
+      source.onended=()=>{stop();view.mode(modeVectors(m,current));};
       source.start(start);
       let previous='';
       function tick(){
         const t=audio.currentTime-start,active=score.notes.filter(n=>n.start<=t&&t<n.start+n.length);
         if(score.sweep&&active.length&&active[0].index!==current)select(active[0].index,true);
-        const label=active.map(n=>caption(n.index)).join(' / ');
+        const label=active.map(n=>score.glide?`Illustrative glide · #${n.index+1} → #${n.endIndex+1} · ${(n.hz+(n.endHz-n.hz)*t/n.length).toFixed(2)} Hz`:caption(n.index)).join(' / ');
         if(label!==previous){$('#playingNotes').textContent=label;previous=label;}
         const offsets=m.xyz.map(()=>[0,0,0]);
         for(const n of active){
-          const amp=.32*n.weight*Math.sin((t-n.start)*2*Math.PI*n.hz/toneCycles);
-          n.v.forEach((p,j)=>p.forEach((x,k)=>offsets[j][k]+=amp*x));
+          const dt=t-n.start,amp=.32*n.weight*Math.sin(2*Math.PI*noteCycles(n,dt)/toneCycles);
+          n.v.forEach((p,j)=>p.forEach((x,k)=>offsets[j][k]+=amp*(n.endV?x+(n.endV[j][k]-x)*dt/n.length:x)));
         }
         view.displace(offsets);
         analyser.getByteFrequencyData(bins);ctx.drawImage(graph,-3,0);
@@ -194,6 +231,10 @@ function resonanceLab(params){
     if(previous)retune(previous,resume,remap);
   }
   function retune(previous,resume,remap=i=>i){
+    if(previous.glide){
+      if(resume)play([current],false,!!tracking);
+      return;
+    }
     const indices=previous.notes.map(n=>previous.sweep?n.index:remap(n.index));
     if(resume)play(indices,previous.sweep);
     else setScore(indices,previous.sweep);
@@ -213,6 +254,12 @@ function resonanceLab(params){
   $('#pianoMode').oninput=e=>choose(+e.target.value-1,!!source);
   $('#soundMap').onchange=$('#thermalWeight').onchange=$('#bath').oninput=changeMapping;
   $('#playNote').onclick=()=>play();$('#stopNotes').onclick=stop;
+  $('#glide').onclick=()=>play([current],false,true);
+  $('#beat').onclick=()=>{
+    const pair=beatPair(m,$('#soundMap').value);
+    select(pair.indices[0]);play(pair.indices);
+    $('#exportWhat').textContent='Beat pair · '+pair.diff.toFixed(2)+' Hz';
+  };
   $('#pinNote').onclick=()=>{if(chord.has(current))chord.delete(current);else chord.add(current);choose(current,false);};
   $('#playChord').onclick=()=>play([...chord]);
   $('#sweep').onclick=()=>play(m.modes.map((_,i)=>i),true);

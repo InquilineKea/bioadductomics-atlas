@@ -145,11 +145,24 @@ try{
     assert(Math.min(...residuals)<.015,`${selector}: expected ${rate} cycles/s, error ${Math.min(...residuals)} A: ${JSON.stringify(samples.filter((_,i)=>i%5===0))}`);
   };
   const studioKeys=await run('Object.keys(studioTools)');
-  assert.equal(studioKeys.length,24);
+  assert.equal(studioKeys.length,27);
   const control=async(key,expression)=>{
     const result=await run(`(async()=>{${expression}})()`,true);
     assert(result,`${key} failed: ${JSON.stringify(issues)}`);
   };
+  // Capture generated documents in memory without creating user downloads.
+  const captureExport=async(button,check)=>control('Export '+button,`
+    let file;
+    const save=downloadFile;
+    try{
+      downloadFile=(name,text,type)=>{file={name,text,type};};
+      $('#${button}').click();
+    }finally{downloadFile=save;}
+    if(!file)return false;
+    const svg=file.type==='image/svg+xml'?new DOMParser().parseFromString(file.text,'image/svg+xml'):null;
+    if(svg&&(!svg.querySelector('svg[viewBox]')||svg.querySelector('parsererror')))return false;
+    const data=JSON.parse(svg?svg.querySelector('metadata').textContent:file.text);
+    return ${check};`);
   const studioCheck=async key=>{
     await visit('studio?tool='+key);
     const check=await run(`!!$('#workArea')?.childElementCount&&!$('#workArea').innerText.includes('undefined')`);
@@ -158,6 +171,33 @@ try{
   for(const key of studioKeys){
     await studioCheck(key);
     await shot('lab-'+key);
+    if(key==='graph')await captureExport('saveGraph',`data.nodes.some(n=>n.id==='site:1AO6:34'&&n.uniprotPosition===58)&&data.nodes.some(n=>n.id==='paper:10976109'&&n.url===refs['10976109'].url)`);
+    if(key==='space')await captureExport('spaceFigure',`data.scores.length===65&&data.selected==='propionyl'`);
+    if(key==='twins')await captureExport('twinSave',`data.population.forms.reduce((n,[,v])=>n+v,0)===data.settings.count`);
+    if(key==='spectra')await captureExport('saveIR',`data.unscaledCm===structures[data.id].modes[data.mode-1].f&&data.observed.length>0`);
+    if(key==='unknown')await captureExport('saveMatches',`data.visiblePairs.length===10&&data.remaining===5`);
+    if(key==='graph')await control(key,`
+      const node=$('#nodeChoice');
+      node.value='record:glucosepane';node.onchange({target:node});
+      if(!$('#datedClaims').innerText.includes('Bone collagen'))return false;
+      $('#asOf').value=2006;$('#asOf').oninput();
+      if($('#datedClaims').innerText.includes('Bone collagen')||!$('#datedClaims').innerText.includes('dermal'))return false;
+      $('#nowGraph').click();$('#hasData').value='repair';$('#needsData').value='history';$('#hasData').onchange();
+      if(!$('#gaps [data-graph="record:meto2"]')||$('#gaps [data-graph="record:meto"]'))return false;
+      $('#gaps [data-graph="record:meto2"]').click();
+      $('#releaseHours').value=0;$('#releaseHours').oninput();
+      return node.value==='record:meto2'&&$('#releaseRead').innerText.includes('100.00%');`);
+    if(key==='space')await control(key,`
+      if(document.querySelectorAll('#spacePlot [data-model-key]').length!==modelIds.length)return false;
+      $('#spaceMatches [data-model-key="lysine"]').click();
+      return $('#spaceRead').textContent.includes('1.000 /')&&$('#spaceModel').value==='lysine';`);
+    if(key==='twins')await control(key,`
+      if(!$('#twinRead').innerText.includes('1000 simulated'))return false;
+      $('#hazardon').value=0;$('#hazardon').dispatchEvent(new Event('input',{bubbles:true}));
+      if(!$('#twinSave').disabled)return false;
+      $('#twinOptions').requestSubmit();
+      return $('#twinRead h2').textContent.includes('0.00%')&&$('#individual').innerText.includes('No chemical events')&&
+        $('#forms h3').innerText.includes('1 sampled')&&!$('#twinSave').disabled;`);
     if(key==='compare'){
       assert(await run(`Object.keys(transformations).every(k=>{
         const {a,b,pairs,rotation,delta}=alignModels(k);
@@ -250,6 +290,11 @@ try{
         $('#exportWhat').textContent==='Sweep'&&$('#playingNotes').textContent.includes('Hz')&&soundBuffers.at(-1).context.state==='running'`));
       await run(`$('#stopNotes').click();$('#resetMass').click();$('#bondRanks button').click()`,true);
       assert(await run(`$('#playingNotes').textContent.startsWith('Mode '+(+$('#bondRanks button').dataset.note+1)+' ')`));
+      await control('Glide and beats',`
+        $('#beat').click();
+        if(!$('#exportWhat').textContent.includes('Beat pair'))return false;
+        $('#stopNotes').click();$('#allHeavy').click();$('#glide').click();
+        return $('#exportWhat').textContent.includes('glissando')&&$('#playingNotes').textContent.includes('Illustrative glide');`);
     }
     if(key==='mechanism'){
       assert(await run(`soundBuffers.every(n=>n.context.state==='closed')`));
@@ -316,6 +361,18 @@ try{
       if(!$('#cutResult').textContent.includes('Still tethered'))return false;
       const change=$('#mobility').innerText!==before&&$('#graphSize').textContent.includes('1 added');
       $('#unlockSpring').click();return change&&$('#mobility').innerText===before&&$('#cutResult').textContent.includes('ends separate');`);
+    if(key==='springs'){
+      await control('Collagen',`
+        $('#networkType').value='1QSU';$('#networkType').onchange();
+        if(!$('#anchorRead').innerText.includes('9.33')||!$('#graphSize').innerText.includes('89 nodes'))return false;
+        $('#endpointB').value=73;$('#endpoints').onchange();
+        return $('#anchorRead').innerText.includes('Missing side-chain anchor');`);
+      await shot('crystal');
+      await control('Local import',`
+        const files=new DataTransfer();files.items.add(new File([collagen['1BKV'].coordinates],'test.pdb'));
+        $('#importKind').value='other';$('#structureFile').files=files.files;await $('#importGeometry').onclick();
+        return $('#networkType').value==='local'&&$('#importState').textContent.includes('1–89');`);
+    }
     if(key==='competition')await control(key,`$('#mark1').value='butyryl';$('#mark4').value='kme1';$('#formSites').onchange();
       return $('#formRead').innerText.includes('84.057515')&&$('#states').innerText.includes('occupied');`);
     if(key==='periodic')await control(key,`const n=page.querySelectorAll('.tiles button').length;
@@ -360,7 +417,7 @@ try{
     if(key==='evidence')await control(key,`
       if(allFields().some(k=>recordPapers(k).some(id=>!refs[id])))return false;
       const db=JSON.parse(JSON.stringify(atlasDataset()));
-      if(db.schema!=='residua/2.0'||db.rows.length!==rows.length||db.lab.length!==27||!db.claimHistory.dgmgo)return false;
+      if(db.schema!=='residua/2.4'||db.rows.length!==rows.length||db.lab.length!==27||!db.claimHistory.dgmgo||db.graph.edges.length<2000)return false;
       $('#dossier').value='hemithio';$('#dossier').onchange();
       if(!$('#claimTrail').textContent.includes('SIRT2'))return false;
       $('#paperFilter').value='lab';$('#paperFilter').onchange();
@@ -381,9 +438,11 @@ try{
   await wait(280);
   await control('Isotope comparison',`
     $('#listenMode').click();
-    return $('#modeStrip1 input').value==='22'&&$('#trackRead').innerText.includes('0.901')&&sameVector('#side0','propionyl',20);`);
+    return $('#modeStrip1 input').value==='22'&&$('#trackRead').innerText.includes('0.901')&&$('#mixRead').innerText.includes('0.9838')&&sameVector('#side0','propionyl',20);`);
   await checkPitch(443.51319);
   await checkMotion('#side1',443.51319/1024,.24);
+  await captureExport('trackFigure',`data.beforeMode===20&&data.afterMode===22`);
+  await captureExport('trackExport',`Math.abs(data.isotopeTransform.Jtranspose[19][21]-.98375)<.0001`);
   await control('Isotope motion',`
     const m=structures.propionyl,x=isotopeModel(m,new Set(m.atoms.flatMap((s,i)=>s==='H'?[i]:[])));
     const v=modeVectors(x,21).flat(),w=$('#side1').vectors.flat();
@@ -627,7 +686,7 @@ try{
   await metrics(390,844);
   for(const key of studioKeys){
     await studioCheck(key);
-    if(['compare','kinetics','network','ms','mechanism','periodic','sound','springs','evidence','accumulation','unknown','cell','repair','clock','secondary'].includes(key))await shot('phone-'+key);
+    if(['compare','kinetics','network','ms','mechanism','periodic','sound','springs','evidence','accumulation','unknown','cell','repair','clock','secondary','graph','twins','space'].includes(key))await shot('phone-'+key);
   }
   await visit('molecules?id=ogc');await wait(120);await shot('phone-3d');
   const touch=await run(`(()=>{const b=$('.modelStage canvas').getBoundingClientRect();return Math.round(b.top+b.height/2)})()`);
@@ -691,6 +750,7 @@ try{
   fs.writeFileSync('Protein Damage Atlas.pdf',Buffer.from(data,'base64'));
   const pdf=execFileSync('pdftotext',['-layout','-enc','UTF-8','Protein Damage Atlas.pdf','-'],{encoding:'utf8'});
   assert.equal(pdf.split('\f').filter(s=>s.trim()).length,book.pages);
+  for(const title of ['Evidence through time','Release after washout','Neighbors by structure','Lives of a protein','Two collagen helices'])assert(pdf.includes(title),title);
   for(const title of ['Follow a vibration','Molecular archaeology','What survives repair?','Branches after damage','The ambiguity audit'])assert(pdf.includes(title),title);
   for(const term of ['Carbon accounting','Isotope listening plate','Six carbons in a bridge','Five sites on albumin','What counts as repair?','Chemical reversal','Carbonyl benchmarks','43122497','Acetylation and ubiquitination'])assert(pdf.includes(term),term);
   assert(['Monomethyllysine','propionylation','n-butyrylation','Aconitase succination','56.026215','70.041865','116.010959','35 octaves'].every(value=>pdf.includes(value)));

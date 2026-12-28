@@ -56,7 +56,7 @@ the selected mode in the full 3D lab.
 
 ## Research lab
 
-All 24 tools run in the offline file. No runtime API, plugin or package is
+All 27 tools run in the offline file. No runtime API, plugin or package is
 needed. This edition contains 339 catalogue entries (including 50 DNA-protein
 records), 137 DNA records, 27 RNA records and 434 sources. Some entries are
 comparators, alternate routes or artifacts, not unique damage products.
@@ -65,6 +65,66 @@ comparators, alternate routes or artifacts, not unique damage products.
 model system. A calculation is a derived quantity, not an observation.
 Scenarios use editable assumptions. A missing assignment is not a negative
 result. The PDF contains selected worked examples, not interactive controls.
+
+### Connected research tools (2.1–2.4)
+
+Use these fragments with the locally built HTML. Worked examples are on
+pages 94–98 of the 224-page print edition.
+
+- **Knowledge graph** (`#studio?tool=graph&id=glucosepane`). Navigate
+  1,107 nodes and 2,080 typed relationships. Compare the evidence through
+  2005 with the latest snapshot; filter records by missing site, tissue,
+  kinetic, repair or claim annotations. Years limit linked sources, not
+  the modern interpretation or the node dictionary. Empty fields are
+  curation gaps, not evidence of absence. The washout panel compares
+  13 entries with reported first-order off-rates across all years. Its
+  time-dependent dissociation fractions are **not** repair probabilities.
+- **Spectroscopy** (`#studio?tool=sound&id=propionyl&mode=20`). Select
+  Label element, then Isotope glissando. The ramp integrates linear pitch
+  over four seconds at a shared octave lift, with sign-aligned endpoint
+  motion on the same clock. Intermediate vectors are illustrative blends.
+  Hear beating selects nearby tones in the same octave mapping. Compare
+  isotopes to trace a frequency pair, export the matrix, and see signed
+  projections `J = L_after^T sqrt(M_after / M_before) L_before`. This
+  fixed-frame, zero-displacement transform maps normal coordinates, not
+  transition probabilities. The export stores `Jtranspose`, indexed by
+  input then output. The 3D comparison across different molecules still
+  uses mapped Cartesian cosines, not a full Duschinsky transform.
+- **Chemical space** (`#studio?tool=space&id=propionyl`). Map all 65 models
+  by heavy-atom neighborhood similarity to two references. Equal counts
+  can hide stereoisomers and chemically distinct structures. SVG exports
+  here, in mode tracking and in IR spectra contain JSON in `metadata`.
+  An IR export includes the selected reference or local peak list.
+  The ambiguity audit separately checks every visible pair for overlapping
+  standard windows and reports missing standards.
+- **Digital twins** (`#studio?tool=twins&id=1AO6`). Select a reference
+  chain or a three-chain collagen peptide, edit rates and run 500–2,500
+  carriers. The time since the last replacement is an exponential draw
+  censored at the start. Sites share that replacement time. First-order
+  marking, early removal and maturation then compete until the observation
+  time; a switch changes marking only. Inspect a numbered survivor or export
+  the population counts. The fixed-seed one-at-a-time sensitivity analysis
+  is not a confidence interval. The standard error describes sampling only.
+  The rates and site combinations are scenarios, not patient estimates.
+- **Structural mechanics** (`#studio?tool=springs&model=1QSU`). Compare
+  deposited model peptides [1QSU](https://www.rcsb.org/structure/1QSU)
+  and [1BKV](https://www.rcsb.org/structure/1BKV). Select side-chain
+  anchors, inspect availability, and add hypothetical pair constraints.
+  The Cα network has unit backbone springs and 0.12 contacts below 8 Å.
+  Motion is scalar and dimensionless, not an all-atom spectrum. Lys NZ
+  is missing at 1QSU C74, so no anchor span is shown for that position.
+  A span inside the assumed reach does not establish crosslink formation.
+
+**Local structure import** (`#studio?tool=springs&import=1`): select
+AlphaFold only for files carrying pLDDT in the B-factor field. Use Other
+for experimental coordinates. PDB and simple one-row-per-atom mmCIF
+files up to 8 MB are read in memory. Only standard residues and HYP,
+blank/A alternates, and the first PDB model or mmCIF model 1 are used.
+Require a connected window of 12–128 Cα positions. The exposure estimate
+uses available protein heavy atoms in the whole file, not just the selected
+window. No upload, remote search, automatic identity assignment or PAE
+analysis. Confidence tests use synthetic mmCIF data, not a retrieved
+AlphaFold prediction.
 
 ### Five linked investigations
 
@@ -264,10 +324,21 @@ and positive internal frequencies do not prove a global energy minimum.
   selected cases, not every paper. See the notices on the O6-carboxymethylguanine
   report and the separate colon-cell study. The 4PM preprint and abstract do
   not establish a spontaneous protein bridge or a functional consequence.
-- **Evidence → Atlas JSON** exports schema `residua/2.0` with source IDs,
+- `sources/collagen.json` holds polymer heavy-atom coordinate excerpts,
+  resolutions, PMIDs and source digests. `node collagen-data.mjs` is an
+  optional data-only refresh from RCSB. It rejects a changed PDB digest.
+  `coordinates.js` maps curated reference sites to UniProt positions via
+  [PDBe SIFTS](https://www.ebi.ac.uk/pdbe/docs/sifts/) UniProt chain
+  segments and PDBe residue listings. Do not assume a constant offset in
+  author numbering. The 1UBQ mapping selects one polyubiquitin C repeat.
+- **Evidence → Atlas JSON** exports schema `residua/2.4` with source IDs,
   records, pathways, models, selected claims, notices and measurements.
   DNA and RNA keys in cross-domain lists use `d:` and `r:` prefixes.
   Product atom indices in `donorMap` are zero-based, unlike the viewer labels.
+  The `graph` object has `nodes` and directed `edges` with namespaced
+  identifiers (`record:d:og`, `paper:10976109`, `site:1AO6:34`), a relation,
+  scope, first linked year and source keys into `refs`. The standalone graph
+  export filters edges and their source keys by year; the Atlas JSON is full.
 
 ## Build and check
 

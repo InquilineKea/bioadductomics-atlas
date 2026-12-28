@@ -19,6 +19,18 @@
 .studio .labStage .stageCaption{flex-wrap:wrap}
 .studio .labStage .stageCaption b{margin-left:auto}
 .studio #overlapMap{height:auto;cursor:crosshair;touch-action:manipulation;border-radius:5px}
+.graphNode{cursor:pointer}
+.graphNode:hover rect{fill:#ffdca7}
+.graphNode:hover circle{stroke:#ab4119;stroke-width:3px}
+.trackDot{pointer-events:none}
+#gaps .labScroll,#datedClaims .labScroll,#spaceMatches .labScroll{max-height:24rem;overflow:auto}
+#fan svg,.scienceFigure svg{display:block;width:100%;height:auto}
+.edgeRead{max-height:24rem;overflow:auto;font-size:.91rem;padding-right:10px}
+.edgeRead p{border-top:1px solid var(--rule);padding-top:10px}
+.studio #nodeChoice{max-width:min(100%,29rem)}
+#gaps .labScroll table{min-width:800px}
+#gaps td:not(:first-child){font-family:var(--code);text-align:center}
+#gaps th:first-child,#gaps td:first-child{min-width:13rem}
 #correlation svg{width:100%;display:block}
 #correlation [data-strand]{cursor:pointer}
 #correlation [data-strand]:hover{opacity:1;stroke-width:3}

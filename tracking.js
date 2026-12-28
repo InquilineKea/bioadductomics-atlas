@@ -53,6 +53,15 @@ function bandProjection(vector,basis){
   }
   return Math.min(1,axes.reduce((s,q)=>s+vDot(vector,q)**2,0));
 }
+// Q_after = J Q_before for identical Cartesian frames and equilibrium
+// coordinates. The two mass metrics differ, so J need not be orthogonal.
+function isotopeMixing(a,b,t){
+  const scale=a.mass.map((mass,k)=>Math.sqrt(b.mass[k]/mass));
+  return t.left.map(({v})=>{
+    const x=v.map((c,k)=>c*scale[Math.floor(k/3)]);
+    return t.right.map(q=>vDot(x,q.v));
+  });
+}
 function correlationPlot(a,b,tracking,i,j){
   const {assigned,overlap}=tracking;
   const max=500*Math.ceil(Math.max(a.modes.at(-1).f,b.modes.at(-1).f)/500);
@@ -64,7 +73,8 @@ function correlationPlot(a,b,tracking,i,j){
     return `<g data-strand="${r}" opacity="${active?1:.12+.65*s*s}">
       <title>${r+1} → ${c+1} · ${s.toFixed(3)}</title>
       ${line(75,y1,107,y1,color,3)}${line(107,y1,335,y2,color,active?3:1.3)}${line(335,y2,367,y2,color,3)}
-      ${active?txt(68,y1+4,'#'+(r+1),14,'end')+txt(375,y2+4,'#'+(c+1),14,'start'):''}</g>`;
+      ${active?txt(68,y1+4,'#'+(r+1),14,'end')+txt(375,y2+4,'#'+(c+1),14,'start')+
+        `<circle class="trackDot" cx="107" cy="${y1}" r="5" fill="#ffb743" stroke="#953619" style="--rise:${y2-y1}px"/>`:''}</g>`;
   };
   return svg(448,275,'Mode correlations, frequency in inverse centimeters',
     txt(90,18,'Before',15)+txt(350,18,'After',15)+txt(219,18,max+' cm⁻¹',13)+
@@ -74,15 +84,26 @@ function correlationPlot(a,b,tracking,i,j){
 function trackingPanel(){
   return `<div class="labPaper"><div class="labControls"><h3>Follow a vibration</h3>
     ${numberInput('mixWindow','Band radius (± cm⁻¹)',5,0,100)}
-    <button id="trackExport">Matrix ↓</button></div>
+    <button id="trackExport">Matrix ↓</button><button id="trackFigure">Figure SVG ↓</button>
+    <button id="traceStrand">Trace selected pair</button></div>
     <div class="twoLab"><div id="correlation"></div>
     <div><canvas id="overlapMap" width="880" height="510" aria-label="Select a mode pair. Rows before, columns after. Use the two mode sliders for keyboard selection."></canvas>
     <small>Rows: before ↓ · columns: after → · pale to teal: |overlap| 0–1. Select any cell to audition that pair with sound enabled.</small></div></div>
-    <div id="trackRead"></div><div class="labChips" id="motionChoices"></div>
+    <div id="trackRead"></div><div class="labChips" id="motionChoices"></div><div id="mixRead"></div>
     <small>Green lines maximize total squared overlap with unique partners. Rust is the selected pair. Strongest individual and global matches can differ. A shared direction is not a spectroscopic assignment.</small></div>`;
 }
 function trackingControls(a,b,t,choose,isotope=false){
   const {overlap,assigned,ranked,left,right}=t,canvas=$('#overlapMap'),ctx=canvas.getContext('2d');
+  const mixing=isotope?isotopeMixing(a,b,t):null;
+  $('#traceStrand').onclick=()=>{
+    const marker=$('#correlation .trackDot');
+    marker.animate([{transform:'translate(0,0)'},{transform:`translate(228px,${marker.style.getPropertyValue('--rise')})`}],{duration:1900,fill:'forwards'});
+  };
+  $('#trackFigure').onclick=()=>figureFile('mode-correlation',$('#correlation svg'),{
+    method:methodText,comparison:location.hash,beforeMode:i+1,afterMode:j+1,beforeCm:a.modes[i].f,afterCm:b.modes[j].f,
+    signedOverlap:overlap[i][j],metric:isotope?'Isotope mass-weighted':'Mapped Cartesian',atomPairs:t.pairs,
+    beforeMass:a.mass,afterMass:b.mass
+  });
   const dx=canvas.width/right.length,dy=canvas.height/left.length;
   const background=document.createElement('canvas');
   background.width=canvas.width;background.height=canvas.height;
@@ -109,6 +130,7 @@ function trackingControls(a,b,t,choose,isotope=false){
     beforeAtoms:a.atoms,afterAtoms:b.atoms,zeroBasedAtomPairs:t.pairs||a.atoms.map((_,n)=>[n,n]),productRotation:t.rotation,
     beforeCm:a.modes.map(v=>v.f),afterCm:b.modes.map(v=>v.f),beforeMass:a.mass,afterMass:b.mass,
     signedOverlap:overlap,assignedOneBased:assigned.map(k=>k<0?null:k+1),selected:[i+1,j+1],
+    isotopeTransform:mixing?{rows:'Native input modes',columns:'Isotope output modes',Jtranspose:mixing,displacement:0}:undefined,
     mappedFractions:[left,right].map(side=>side.map(q=>q.coverage))
   }),'application/json');
   function draw(r,c){
@@ -125,6 +147,15 @@ function trackingControls(a,b,t,choose,isotope=false){
     const radius=+$('#mixWindow').value;
     const band=right.filter((_,k)=>Math.abs(b.modes[k].f-g)<=radius);
     const projected=bandProjection(left[i].v,band.map(q=>q.v));
+    if(mixing){
+      const row=mixing[i],sum=row.reduce((s,v)=>s+v*v,0);
+      const entries=row.map((value,k)=>({k,value,w:value**2/sum})).sort((x,y)=>y.w-x.w);
+      const effective=1/entries.reduce((s,v)=>s+v.w**2,0);
+      $('#mixRead').innerHTML=`<h3>Isotope coordinate mixing</h3><p>Effective output modes: ${effective.toFixed(2)} · input #${i+1}. Largest contributions:</p>`+
+        finiteTable(['Mode','cm⁻¹','Signed J','Relative J²'],entries.slice(0,5).map(({k,value,w})=>[
+          '#'+(k+1),b.modes[k].f.toFixed(2),value.toFixed(4),`<meter min="0" max="1" value="${w}"></meter> ${percent(w)}`]))+
+        `<small>Duschinsky-style projection: J = L′ᵀ √(M′/M) L on vibrational coordinates. Same geometry, zero shift. J is not generally orthogonal; signs depend on the eigenvector convention. J² is normalized over output modes; inverse summed squared shares give the effective count. Not IR intensity or an electronic transition.</small>`;
+    }else $('#mixRead').innerHTML='<p>Different atom sets: only directional mixing on the common frame is defined here. Full isotope coordinate mixing is available from the Sound lab.</p>';
     out.innerHTML=`<p><b>#${i+1} → #${j+1}</b> · ${f.toFixed(2)} → ${g.toFixed(2)} cm⁻¹ · Δ ${(g-f).toFixed(2)} cm⁻¹ · |overlap| ${score.toFixed(3)}.</p>
       <p>Squared projection onto this direction: ${percent(score*score)}. The span of ${band.length} mode${band.length===1?'':'s'} within ±${radius} cm⁻¹ captures ${percent(projected)}.${band.length>1?' Nearby vectors can mix, so compare their joint span.':''}</p>
       <small>${isotope?'All atoms · normalized mass-weighted components at each mass. This overlap is not an exact normal-coordinate transform.':

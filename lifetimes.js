@@ -69,7 +69,7 @@ function clockLab(params){
   const preset=residenceModels.findIndex(([, ,id])=>id&&id===params.get('id'));
   const initial=Math.max(0,preset);
   $('#workArea').innerHTML=`<div class="labControls">${labSelect('clockPreset','Residence model',residenceModels.map(([n],i)=>[i,n]),initial)}
-    ${labLink('aging')}${labLink('accumulation')}${scenario('Scenario, not a biological age test')}<button id="ageExport">Export cohorts ↓</button></div>
+    ${labLink('aging')}${labLink('accumulation')}${labLink('twins')}${scenario('Scenario, not a biological age test')}<button id="ageExport">Export cohorts ↓</button></div>
     <div class="labSplit"><div class="labPaper" id="strata"></div><div class="labPaper labInputs" id="ages">
     <h3>Excavate a cohort</h3>
     ${ranges('age','Chronological age (y)',0,110,80)}${ranges('cutAge','Already here by age',0,110,30)}

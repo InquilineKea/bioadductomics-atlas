@@ -8,14 +8,17 @@ const html=fs.readFileSync('index.html','utf8');
 assert.equal(html,fs.readFileSync('Protein Damage Atlas.html','utf8'));
 const data=JSON.parse(html.slice(html.indexOf('={"rows":')+1,html.indexOf(';\nconst line')));
 const scripts=['molecular-view','mode-audio','molecules','spatial','field-guide','peptides','lab-math','resonance','quantum',
-  'lifetimes','mechanics','mechanisms','landscape','histories','tracking','detective','evidence'];
+  'lifetimes','mechanics','mechanisms','landscape','histories','tracking','detective','evidence','connections','space','twins','coordinates'];
 const source=scripts.map(k=>fs.readFileSync(k+'.js','utf8')).join('\n');
 const api=runInNewContext(source+`\n({isotopeModel,modeVectors,symmetricModes,vibrationEnergy,transitionPairs,
   siteFraction,ageScenario,siteHistory,springAnalysis,springGeometry,ledger,mechanismPaths,reactiveFragment,
   fateGroups,downstream,metabolicBranches,cellularZones,competitionSites,formulaCandidates,peptideShifts,
   soundSamples,pcmWave,modeScore,diagnosticIons,modelAxes,donorMap,imineBarrier,excitedCoordinates,
   excitedFormaldehyde,claimHistory,cutFragments,referenceComparison,modeAssignment,modeTracking,bandProjection,
-  synthesisCohort,cohortLayers,repairProfiles,historyEdges,ancestry,discriminate,ambiguitySearch})`,data);
+  synthesisCohort,cohortLayers,repairProfiles,historyEdges,ancestry,discriminate,ambiguitySearch,separationAudit,
+  damageGraph,graphSlice,releaseWindow,localFingerprint,sharedEnvironments,similarityPoints,isotopeMixing,
+  glideScore,noteCycles,beatPair,twinPreset,twinHistory,twinPopulation,twinSystems,proteinAccessions,
+  parseCoordinates,traceNetwork,geometryScreen})`,data);
 const near=(x,y,eps=1e-8)=>assert(Math.abs(x-y)<=eps,`${x} != ${y} within ${eps}`);
 const {structures,rows,lesions,rnaRecords,refs,shifts}=data;
 const keys=new Set([...rows.map(r=>r.id),...lesions.map(r=>'d:'+r.id),...rnaRecords.map(r=>'r:'+r.id)]);
@@ -88,6 +91,10 @@ near(api.bandProjection([0,0,1],[[1,0,0],[1,1,0]]),0);
 // Scaling every mass by four has the analytic solution f' = f/2.
 const artificial={...m,mass:[17.99915961286,13.00335483507,2.01410177812,2.01410177812].map(v=>v/4)};
 api.isotopeModel(artificial,isotopeSites).modes.forEach(({f},i)=>near(f,m.modes[i].f/2));
+const heavy=api.isotopeModel(artificial,isotopeSites);
+const mix=api.isotopeMixing(artificial,heavy,api.modeTracking(artificial,heavy));
+// M' = 4M: the same physical displacement doubles every normal coordinate.
+mix.forEach((row,i)=>row.forEach((v,j)=>near(Math.abs(v),i===j?2:0,.001)));
 for(const model of Object.values(structures)){
   const deuterated=api.isotopeModel(model,new Set(model.atoms.flatMap((el,i)=>el==='H'?[i]:[])));
   const track=api.modeTracking(model,deuterated);
@@ -95,6 +102,14 @@ for(const model of Object.values(structures)){
   if(model===structures.propionyl){
     assert.equal(track.assigned[19],21);
     near(Math.abs(track.overlap[19][21]),.90092,.0001);
+    const glide=api.glideScore(model,deuterated,19,21,'number');
+    const note=glide.notes[0],cycles=t=>api.noteCycles(note,t);
+    near(cycles(4),2*(model.modes[19].f+deuterated.modes[21].f));
+    near((cycles(4)-cycles(3.99999))*1e5,deuterated.modes[21].f,.0001);
+    const samples=api.soundSamples(glide);
+    for(const t of [.25,1.5,3.75])near(samples[24000*t],.12*Math.sin(2*Math.PI*cycles(t)),1e-7);
+    const beat=api.beatPair(model,'number');
+    near(beat.diff,2.97);
   }
   deuterated.modes.forEach(({f,u},i)=>{
     assert(f>0&&f<=model.modes[i].f+1e-6);
@@ -152,12 +167,82 @@ assert.equal(compare('propionyl').conflicts,1);assert.equal(compare('acetonyl').
 assert.throws(()=>api.referenceComparison('propionyl,0,1.2',[3,1.2],[.2,.01]));
 const byId=id=>rows.find(r=>r.id===id);
 Object.assign(data,{byId,siteCodes:s=>s.sites||byId(s.id).target,short:k=>k});
+Object.assign(data,{sourceFor:s=>s.ref||byId(s.id).refs[0],long:k=>k,fmtMass:String,
+  isJunction:r=>r.type!=='Other change',lesionById:id=>lesions.find(r=>r.id===id)});
+const graph=api.damageGraph(),nodes=new Set(graph.nodes.map(n=>n.id));
+assert.equal(nodes.size,graph.nodes.length);
+for(const k of keys)assert(nodes.has('record:'+k));
+for(const ref of Object.keys(refs))assert(nodes.has('paper:'+ref));
+for(const e of graph.edges){
+  assert(nodes.has(e.from)&&nodes.has(e.to)&&e.sources.length&&e.sources.every(k=>refs[k]),JSON.stringify(e));
+  assert.equal(e.firstYear,Math.min(...e.sources.map(k=>parseInt(refs[k].year))));
+}
+const earlier=api.graphSlice(graph,2005);
+assert(earlier.visible.length<graph.edges.length);
+assert(earlier.visible.every(e=>e.sources.length&&e.sources.every(k=>+refs[k].year<=2005)));
+assert(earlier.coverage.has('record:glucosepane')&&!earlier.coverage.has('record:midal'));
+for(const [i,row] of api.releaseWindow(0).entries()){
+  near(row.remaining,1);near(api.releaseWindow(row.halfSeconds/3600)[i].remaining,.5);
+}
+const points=api.similarityPoints('lysine','glucosepane',2);
+assert.equal(points.length,Object.keys(structures).length);
+assert(points.every(p=>p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1));
+near(points.find(p=>p.id==='lysine').x,1);
+near(points.find(p=>p.id==='glucosepane').x,points.find(p=>p.id==='lysine').y);
+const reordered={atoms:[...m.atoms].reverse(),bonds:m.bonds.map(([i,j,b])=>[3-j,3-i,b])};
+near(api.sharedEnvironments(api.localFingerprint(m,2),api.localFingerprint(reordered,2)),1);
+for(const [id,p] of Object.entries(data.pockets)){
+  const [acc,positions]=api.proteinAccessions[id];
+  assert(acc&&p.sites.every(s=>positions[s.seq]>0));
+}
+for(const [id,p] of Object.entries(data.collagen)){
+  const g=api.traceNetwork(api.parseCoordinates(p.coordinates));
+  assert.equal(g.rows.length,89);assert.equal(g.edges.filter(e=>e[2]===1).length,86);
+  const base=api.springAnalysis(89,g.edges);
+  assert.equal(base.components,1);
+  const [i,j,k]=g.labels.flatMap((name,index)=>/LYS|ARG/.test(name)?[index]:[]);
+  const after=api.springAnalysis(89,g.edges.concat([[i,j,1]]));
+  near(1/after.compliance(i,j)-1/base.compliance(i,j),1,1e-7);
+  if(id==='1QSU'){
+    near(api.geometryScreen(g,i,j,'gola',12).distance,9.32858,.00001);
+    assert.equal(api.geometryScreen(g,i,k,'gola',12).distance,null);
+    assert.match(api.geometryScreen(g,i,j,'midal',12).status,/do not match/);
+  }
+}
+const cif=['data_example','loop_',...'group_PDB type_symbol label_atom_id label_alt_id label_comp_id label_asym_id label_seq_id Cartn_x Cartn_y Cartn_z B_iso_or_equiv pdbx_PDB_model_num'.split(' ').map(k=>'_atom_site.'+k),
+  ...Array.from({length:14},(_,i)=>`ATOM C CA . GLY A ${i+1} ${3.8*i} 1 2 93.5 1`),'#'].join('\n');
+const predicted=api.parseCoordinates(cif,true);
+assert.equal(predicted.rows[0].plddt,93.5);
+assert.equal(api.traceNetwork(predicted,2).edges.filter(e=>e[2]===1).length,11);
+assert.throws(()=>api.parseCoordinates(cif.replace('93.5','101'),true),/pLDDT/);
+assert.throws(()=>api.parseCoordinates(cif.replace('GLY A','GLY <'),true),/identifier/);
+for(const id of Object.keys(api.twinSystems)){
+  const s=api.twinPreset(id),p=api.twinPopulation(s);
+  const labels=id==='1QSU'?api.parseCoordinates(data.collagen[id].coordinates).rows.map(r=>r.key):
+    data.pockets[id].trace.map(([n,res])=>data.pockets[id].chain+':'+res+n);
+  for(const [site,a,b] of s.sites){
+    assert(labels.includes(site)&&keys.has(a));
+    if(b)assert(api.historyEdges.some(e=>e.from===a&&e.to===b));
+  }
+  assert.equal(p.forms.reduce((n,[,count])=>n+count,0),s.count);
+  assert.equal(p.bins.reduce((x,y)=>x+y),s.count);
+  assert.deepEqual(api.twinHistory(s,17),api.twinHistory(s,17));
+  assert.equal(api.twinPopulation({...s,on:0}).marked,0);
+  assert.equal(api.twinPopulation({...s,next:0}).later,0);
+}
+// A single reversible mark with renewal has the analytic two-epoch solution.
+const simple={...api.twinPreset('1AO6'),sites:[['A:LYS199','schiff']],count:30000};
+const population=api.twinPopulation(simple);
+const analytic=api.ageScenario(simple.time,0,simple.change,simple.factor,simple.on,simple.off,simple.half);
+near(population.marked,analytic.modified,.012);near(population.meanAge,analytic.mean,.45);
 const scan={mass:144.042259,tol:.005,c:0,site:'',kind:'',peaks:[],compare:api.referenceComparison('ddo,4,1.2\nhmg,4.4,',[4.1,1.21],[.2,.01])};
 const all=api.ambiguitySearch(scan);
 assert.equal(all.hits.length,4);assert.equal(all.remaining,3);assert.equal(all.untested,2);
 assert.equal(api.ambiguitySearch({...scan,site:'R',kind:'Residue bridge'}).hits[0].id,'midal');
 const pair=api.ambiguitySearch({...scan,site:'K'}).hits;
 assert.equal(pair.length,2);
+assert.equal(api.separationAudit(all.hits,[.2,.01]).length,6);
+assert.deepEqual([...api.separationAudit(pair,[.2,.01])[0].disjoint],[false,null]);
 assert.match(api.discriminate(...pair,[.2,.01])[3][1],/Overlapping/);
 assert.match(api.discriminate(...pair,[.19,.01])[3][1],/Disjoint/);
 assert.match(api.discriminate(...pair,[.19,.01])[4][1],/needed/);
