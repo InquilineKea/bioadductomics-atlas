@@ -42,6 +42,15 @@ function forceLab(params){
         <p id="forceMeaning"></p><h3>Which motions let it stretch?</h3>
         <div id="forcePlot" class="scienceFigure"></div><div id="pullChoices" class="labChips"></div>
         <small id="forceSoft"></small></div></div>
+    <div class="labSplit" id="pullExperiment"><div class="labStage">
+      <div class="stageCaption"><small>Static response · all modes</small><b id="loadTitle"></b></div>
+      ${labCanvas('loadedView','Relaxed displacement under the selected pair load')}
+      <p id="loadScale"></p></div><div class="labPaper">
+      ${calculated('Linear elastic limit')}<h3>Pull the two gold anchors</h3>
+      ${ranges('extensionPm','Axial extension (pm)',-2,2,1,.05)}
+      <div id="pullCurve"></div><div id="loadRead"></div>
+      <small>Positive = tension. Signed bond changes are first-order projections in the resting geometry. No rupture, nonlinear stiffening or frequency shift is modeled.</small>
+    </div></div>
     <div class="labChips">${id==='glucosepane'?jump('Hydrated glucosepane · DFT and MP2',labHref('bench',id)):''}
       ${springChemistry.includes(id)?labLink('springs',id):''}${jump('Triple helix · 6VZX',labHref('tour','6VZX')+'&scene=3')}
       <span id="forcePiano"></span>${jump('ORCA input',labHref('bench',id)+'&input=1')}</div>
@@ -58,6 +67,30 @@ function forceLab(params){
     pair[next].value=index;endpoints(next);next=1-next;
   });
   const player=modePlayer([view],playing=>$('#forcePlay').textContent=playing?'Pause':'Animate');
+  const loaded=moleculeView($('#loadedView')),extension=$('#extensionPm');
+  if(params.has('pm')&&Number.isFinite(+params.get('pm')))extension.value=params.get('pm');
+  function pull(){
+    const pm=+extension.value,load=staticPull(model,response,pm);
+    extension.parentElement.querySelector('output').value=pm;
+    const magnify=Math.min(35,25*response.compliance/Math.max(...response.relaxed.map(vNorm)));
+    loaded.displace(load.displacementPm.map(p=>vScale(p,magnify/100)));
+    $('#loadTitle').textContent=pair.map(el=>atomCode(model,+el.value)).join(' / ');
+    $('#loadScale').textContent=`Motion ×${displayNumber(magnify)} for visibility · numbers use true scale`;
+    $('#pullCurve').innerHTML=svg(440,148,'Force and stored energy versus displacement',
+      line(15,77,191,77,'#a3bdb5',1)+line(103,32,103,122,'#a3bdb5',1)+
+      line(249,122,425,122,'#a3bdb5',1)+line(337,32,337,122,'#a3bdb5',1)+
+      line(15,122,191,32,'#138375',3)+`<path d="M249 32Q337 212 425 32" fill="none" stroke="#b3562d" stroke-width="3"/>`+
+      dot(103+pm*44,77-pm*22.5,6,'#126456')+dot(337+pm*44,122-22.5*pm**2,6,'#a9331b')+
+      txt(103,18,displayNumber(load.forcePn)+' pN',15)+txt(337,18,displayNumber(load.energyKJmol)+' kJ/mol',15)+
+      [103,337].map(x=>txt(x-88,141,'−2',12)+txt(x,141,'0 pm',12)+txt(x+88,141,'+2',12)).join(''));
+    $('#loadRead').innerHTML=finiteTable(['Largest bond changes','Δ length (pm)'],load.bonds.slice(0,4).map(({atoms,changePm})=>
+      [atoms.map(j=>atomCode(model,j-1)).join(' – '),displayNumber(changePm)]));
+    remember();
+  }
+  function remember(){
+    if(!source)rememberLab('force',{id,a:+pair[0].value+1,b:+pair[1].value+1,mode:current,pm:extension.value,isotope:massChoice.value,import:params.get('import')});
+  }
+  extension.oninput=pull;
   function choose(number){
     current=number;
     player.select(selectedMode(model,number-1));
@@ -69,12 +102,14 @@ function forceLab(params){
     $('#forceMatch').innerHTML=match?`<p>PM7 #${match.pm7} → active #${number} · ${match.difference.toFixed(2)} cm⁻¹ difference · |overlap| ${Math.abs(match.overlap).toFixed(3)}</p>
       <small>Global assignment on all aligned Cartesian motions · RMSD ${comparison.rms.toFixed(3)} Å. Low overlap or mode mixing can make a pairing unreliable. This is not a measured error.</small>`:'';
     $('#forcePiano').innerHTML=source?'':jump('Piano · this mode',labHref('sound',id)+'&mode='+number+'&labels='+labelled().join(','));
+    remember();
   }
   function endpoints(changed,number){
     if(pair[0].value===pair[1].value)pair[1-changed].value=(+pair[changed].value+1)%model.atoms.length;
     const [a,b]=pair.map(el=>+el.value);
     response=pairResponse(model,a,b);
     view.load({...model,highlights:[a,b]},true);
+    loaded.load({...model,highlights:[a,b]},true);
     $('#forceOrigin').textContent=(source?'Local Hessian':'PM7 · OpenMOPAC')+(massChoice.value?' · isotope model':'');
     $('#forceCaption').textContent=`${atomCode(model,a)} ↔ ${atomCode(model,b)} · ${response.distance.toFixed(3)} Å at rest · pick atoms to change the pair`;
     $('#forceValue').textContent=response.stiffness.toPrecision(4)+' N/m';
@@ -82,6 +117,7 @@ function forceLab(params){
     const soft=response.modes.reduce((s,row)=>s+(row.cm<50?row.share:0),0);
     $('#forceSoft').textContent=`Modes below 50 cm⁻¹ account for ${percent(soft)}. The larger this share, the more the estimate depends on the softest motions.`;
     choose(number||response.ranked[0].mode);
+    pull();
   }
   function labelled(){
     return base.atoms.flatMap((el,i)=>el===massChoice.value?[i]:[]);
@@ -115,7 +151,7 @@ function forceLab(params){
   $('#pullPlotSave').onclick=()=>figureFile(id+'-compliance',$('#forcePlot svg'),{...metadata(),contributions:response.modes});
   $('#pullSave').onclick=()=>downloadFile(id+'-response.json',JSON.stringify({...metadata(),model,comparison,
     convention:'xyz in angstrom, mass in u, f in cm^-1, u is mass-weighted eigenvector x 10000. Matches are PM7 to active, one-based, signed all-atom Cartesian overlap.',
-    contributions:response.modes}),'application/json');
+    contributions:response.modes,staticLoad:staticPull(model,response,+extension.value)}),'application/json');
   $('#forceImport').open=params.has('import');
   $('#forceRestore').onclick=()=>{
     serial++;base=native;source=null;input.value='';massChoice.value='';$('#forceMethod').value='';
@@ -143,6 +179,13 @@ function forceLab(params){
     if(token===serial)input.value='';
   };
   const requested=+params.get('mode');
+  for(const [i,k] of ['a','b'].entries()){
+    const j=+params.get(k)-1;
+    if(Number.isInteger(j)&&j>=0&&j<native.atoms.length)pair[i].value=j;
+  }
+  if(isotopes.includes(params.get('isotope'))){
+    massChoice.value=params.get('isotope');model=isotopeModel(base,new Set(labelled()));comparison=compareForceModes(native,model);
+  }
   endpoints(0,Number.isInteger(requested)&&requested>0&&requested<=model.modes.length?requested:undefined);
-  return ()=>{serial++;player.dispose();view.dispose();};
+  return ()=>{serial++;player.dispose();view.dispose();loaded.dispose();};
 }

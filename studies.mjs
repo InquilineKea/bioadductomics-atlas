@@ -1,3 +1,32 @@
+// Supplemental references are appended to the bibliography after the 2.6 snapshot.
+export const surveySources={
+  '29363306':{author:'Shuck SC et al.',journal:'Chem Res Toxicol',year:'2018',doi:'10.1021/acs.chemrestox.7b00274',pmc:'PMC8842848',
+    title:'Product Studies and Mechanistic Analysis of the Reaction of Methylglyoxal with Deoxyguanosine.'},
+  '40806349':{author:'Chatgilialoglu C et al.',journal:'Int J Mol Sci',year:'2025',doi:'10.3390/ijms26157203',pmc:'PMC12346816',
+    title:'Assessment of Hydroxyl Radical Reactivity in Sulfur-Containing Amino Acid Models Under Acidic pH.'},
+  '27518876':{author:'Köchling T et al.',journal:'J Phys Chem B',year:'2016',doi:'10.1021/acs.jpcb.6b05442',
+    title:'Magnetic Resonance Characterization of One-Electron Oxidized Cyclic Dipeptides with Thioether Groups.'},
+  '31070216':{author:'Reid LO et al.',journal:'Photochem Photobiol Sci',year:'2019',doi:'10.1039/c9pp00182d',
+    title:'Photochemistry of tyrosine dimer: when an oxidative lesion of proteins is able to photoinduce further damage.'},
+  '30143533':{author:'Hudson DM et al.',journal:'J Biol Chem',year:'2018',doi:'10.1074/jbc.ra118.004829',pmc:'PMC6177574',
+    title:'Glycation of type I collagen selectively targets the same helical domain lysine sites as lysyl oxidase-mediated cross-linking.'},
+  '38531647':{author:'Pajdzik K et al.',journal:'RNA',year:'2024',doi:'10.1261/rna.079966.124',
+    title:'Chemical manipulation of m¹A mediates its detection in human tRNA.'},
+  '31504804':{author:'Wang J et al.',journal:'Nucleic Acids Res',year:'2019',doi:'10.1093/nar/gkz751',
+    title:'Quantifying the RNA cap epitranscriptome reveals novel caps in cellular and viral RNA.'},
+  '20691798':{author:'Eckstein F et al.',journal:'Osteoarthritis Cartilage',year:'2010',doi:'10.1016/j.joca.2010.07.010',pmc:'PMC2982217',
+    title:'Reference values and Z-scores for subregional femorotibial cartilage thickness--results from a large population-based sample (Framingham) and comparison with the non-exposed Osteoarthritis Initiative reference cohort.'},
+  '27780246':{author:'Gottardi R et al.',journal:'PLoS One',year:'2016',doi:'10.1371/journal.pone.0163552',pmc:'PMC5079628',
+    title:'Supramolecular Organization of Collagen Fibrils in Healthy and Osteoarthritic Human Knee and Hip Joint Cartilage.'},
+  '29929535':{author:'Legrand C et al.',journal:'Arthritis Res Ther',year:'2018',doi:'10.1186/s13075-018-1636-6',pmc:'PMC6013878',
+    title:'Glycation marker glucosepane increases with the progression of osteoarthritis and correlates with morphological and functional changes of cartilage in vivo.'},
+  '16808627':{author:'Kundu LM et al.',journal:'Photochem Photobiol',year:'2007',doi:'10.1562/2006-04-15-ra-876',
+    title:'Direct detection of 8-oxo-deoxyguanosine using UV resonance Raman spectroscopy.'},
+  '30240974':{author:'Sjöberg B et al.',journal:'J Photochem Photobiol B',year:'2018',doi:'10.1016/j.jphotobiol.2018.09.009',
+    title:'Methionine oxidation by hydrogen peroxide in peptides and proteins: A theoretical and Raman spectroscopy study.'},
+  '35296914':{author:'Su Y et al.',journal:'Amino Acids',year:'2022',doi:'10.1007/s00726-022-03144-6',
+    title:'Crystalline structures of L-cysteine and L-cystine: a combined theoretical and experimental characterization.'}
+};
 export const studySources={
   '27092586':{title:'Computational study of glucosepane-water and hydrogen bond formation: an electron topology and orbital analysis.',
     author:'Nash A et al.',journal:'J Biomol Struct Dyn',year:'2017',doi:'10.1080/07391102.2016.1172026'},

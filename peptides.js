@@ -50,13 +50,16 @@ function isotopeEnvelope({counts,mass},z){
   return bins.flatMap(([p,sum],i)=>p>max*.00001?[[i,(mass+sum/p)/z+protonMass,100*p/max]]:[]);
 }
 function fragmentIons(sequence,site,shift,z,loss){
-  const masses=[...sequence].map((aa,i)=>composition([residueFormula[aa]]).mass+(i===site?shift:0));
+  return proteoformIons(sequence,Array.from(sequence,(_,i)=>i===site?shift:0),z,loss);
+}
+function proteoformIons(sequence,deltas,z=1,loss=false){
+  const masses=[...sequence].map((aa,i)=>composition([residueFormula[aa]]).mass+deltas[i]);
   const total=masses.reduce((s,v)=>s+v),water=composition(['H2O']).mass;
   const ions=[];
   let prefix=0;
   for(let i=1;i<masses.length;i++){
     prefix+=masses[i-1];
-    for(const [series,count,neutral,modified,part] of [['b',i,prefix,i>site,sequence.slice(0,i)],['y',masses.length-i,total-prefix+water,i<=site,sequence.slice(i)]]){
+    for(const [series,count,neutral,modified,part] of [['b',i,prefix,deltas.slice(0,i).some(Boolean),sequence.slice(0,i)],['y',masses.length-i,total-prefix+water,deltas.slice(i).some(Boolean),sequence.slice(i)]]){
       const losses=[''];
       if(loss&&/[STED]/.test(part))losses.push('H2O');
       if(loss&&/[RKNQ]/.test(part))losses.push('NH3');

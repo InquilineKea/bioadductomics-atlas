@@ -157,7 +157,7 @@ function tourLab(params){
   let level=0,member=0,pair=0,model,dispose,frame,timer,running=false;
   $('#workArea').innerHTML=`<div class="labControls">${labSelect('tourPick','Structure',ids.map(k=>[k,k+' · '+tourCases[k].label]),id)}
     ${outbound('https://www.rcsb.org/structure/'+id,id)} ${cite([ref])} ${info.accession?jump('Human protein',labHref('proteome',info.accession)):labLink('springs')}
-    ${fieldLink(info.record)} ${labLink('graph',info.record)} <button id="tourSave">View JSON ↓</button></div>
+    ${fieldLink(info.record)} ${labLink('graph',info.record)} ${jump('Body to vibration',labHref('universe')+(pairs?'&scene=5':''))} <button id="tourSave">View JSON ↓</button></div>
     <div class="tourBar"><button id="tourPlay">Play tour</button>${stages.map((s,i)=>`<button data-scene="${i}">${pad(i+1)} / ${s}</button>`).join('')}</div>
     <div class="labSplit"><div><div class="labStage" id="tourStage"><div class="stageCaption"><small id="tourMethod"></small><b id="tourTitle"></b></div>
       ${labCanvas('tourCanvas','Structural explorer')}<p id="tourLabel"></p></div>

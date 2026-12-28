@@ -83,6 +83,19 @@ function isotopeBenchmark(){
       [i+1,m.modes[i].f.toFixed(2),f.toFixed(2),cd2oReference.bands[i],audibleMode(f).hz.toFixed(2),(audibleMode(f).hz/toneCycles).toFixed(2)]))+
     `<p>Strongest C=O stretch projection: ${peak.toFixed(2)} cm⁻¹. The assigned gas band is 1700 cm⁻¹; the prediction is ${(peak-1700).toFixed(2)} cm⁻¹ higher. Pitch uses the default mapping.</p>`;
 }
+// The squared mass-weighted components give the share of modal kinetic energy.
+// This differs from the Cartesian displacement ranking below the isotope panel.
+function localModes(model,indices){
+  return model.modes.map(({u,f},i)=>{
+    let part=0,total=0;
+    for(let k=0;k<u.length;k++){
+      const v=u[k]**2;
+      if(indices.has(Math.floor(k/3)))part+=v;
+      total+=v;
+    }
+    return {i,f,share:part/total};
+  });
+}
 function resonanceLab(params){
   const id=labChoice(params,'id',modelIds,'propionyl'),native=structures[id];
   let m=native,current=Math.min(m.modes.length-1,Math.max(0,(parseInt(params.get('mode'))|| (id==='propionyl'?34:1))-1));
@@ -109,7 +122,15 @@ function resonanceLab(params){
       <small id="beatRead"></small><p id="glideRead"></p>
       <canvas id="spectrogram" width="760" height="120" aria-label="Live frequency spectrogram"></canvas>
       <small>Live FFT · 0 to 3.2 kHz from bottom to top · newest audio at right</small></div>
-      <div class="labPaper"><h3>Listen by bond</h3>${labSelect('listenBond','Bond',bonds,0)}
+      <div class="labPaper"><h3>Listen to a fragment</h3>
+      <div class="labControls">${labSelect('listenGroup','Rank modes by motion in',[
+        ['atom','Selected atom'],['element','Same element'],['shell','Atom + bonded neighbors'],
+        ...(donorMap[id]?[['donor','Mapped donor carbons']]:[]),['labels','Isotope labels']
+      ],'atom')}${labSelect('listenAtom','Pick in 3D or here',m.atoms.map((_,i)=>[i,atomCode(m,i)]),[...sites][0]??0)}</div>
+      <div id="fragmentSpectrum"></div><div class="labChips" id="fragmentNotes"></div>
+      <div class="labControls"><button id="playFragment">Play top six</button><button id="fragmentSave">Mode shares ↓</button></div>
+      <small>Height: fraction of modal kinetic energy on these atoms, not IR intensity. Select a peak to hear it. The sweep plays the strongest contributions in frequency order.</small>
+      <h3>Listen by bond</h3>${labSelect('listenBond','Bond',bonds,0)}
       ${labSelect('component','Relative motion',[['stretch','Along the bond'],['transverse','Across the bond']],'stretch')}
       <div class="labChips" id="bondRanks"></div><small>Top projections of the relative endpoint displacement. Transverse motion includes rotation, not just bending.</small>
       <h3>Isotope substitution</h3>${labSelect('isotope','Site',labels,sites.size?[...sites][0]:labels.find(([i])=>m.atoms[i]==='H')?.[0])}
@@ -117,15 +138,53 @@ function resonanceLab(params){
       <label><input type="checkbox" id="keepMotion" checked> Follow motion when masses change</label>
       <div class="labChips"><a id="compareIsotopes"></a></div>
       <p id="massState"></p>${ranges('bath','Temperature (K)',1,800,298)}<label><input type="checkbox" id="thermalWeight"> Weight tones by √(2n + 1)</label>
-      <p id="occupancy"></p><h3>Atom participation</h3><div id="contributors"></div></div></div>
+      <p id="occupancy"></p><h3>Squared Cartesian displacement</h3><div id="contributors"></div></div></div>
     <div class="labPaper">${labSelect('difference','Subtract native spectrum of',labOptions(modelIds),comparison||id)}
     <div id="deltaSpectrum"></div><small>Green: excess modes · rust: deficit · cm⁻¹. Equal sticks broadened with σ = 14 cm⁻¹, auto-scaled. Counts, not experimental intensities.</small></div>
     ${id==='formaldehyde'?`<div class="labPaper"><h3>CD₂O · independent benchmark</h3>${isotopeBenchmark()}</div>`:''}
     <p class="labNote">Play A through ; or tap a key. Select an atom in the model to change the isotope target. Gold marks labelled atoms. Warmer colors indicate larger selected-mode displacement. Chords superpose peak-normalized eigenvectors; sweeps step through all modes. Display runs at pitch / 1,024. The Bose occupation n = 1/(exp(hcν̃/kT)−1) sets optional relative tone weights, not measured intensities or a thermal trajectory.</p>
     <p class="labNote">Labelling reweights the reconstructed harmonic force matrix using ${outbound('https://physics.nist.gov/PhysRefData/Compositions/index.html','NIST isotope masses')} and rediagonalizes it. Rounded PM7 vectors are reorthogonalized. Motion tracking uses one-to-one overlap with the original modes. Uncheck to hold frequency rank instead. Modes can mix. No reoptimization or isotope-specific IR intensities. WAV contains the last chosen performance at 24 kHz, not a recording.</p>`;
   const view=moleculeView($('#soundView'),indices=>{
-    const i=indices.at(-1);if(heavyMass[m.atoms[i]]){$('#isotope').value=i;$('#isotope').onchange();}
+    const i=indices.at(-1);if(i===undefined)return;
+    $('#listenAtom').value=i;
+    if(!['shell','element'].includes($('#listenGroup').value))$('#listenGroup').value='atom';
+    fragment();
+    if(heavyMass[m.atoms[i]]){$('#isotope').value=i;$('#isotope').onchange();}
   });
+  const group=$('#listenGroup'),focus=$('#listenAtom');
+  for(const [el,k] of [[group,'group'],[focus,'atom'],[$('#soundMap'),'pitch']])
+    el.value=labChoice(params,k,Array.from(el.options,o=>o.value),el.value);
+  function remember(){
+    rememberLab('sound',{id,mode:current+1,labels:[...sites].join(','),group:group.value,atom:focus.value,pitch:$('#soundMap').value});
+  }
+  function fragment(){
+    const atom=+focus.value,type=group.value;
+    const selected=new Set(type==='donor'?donorMap[id]:type==='labels'?sites:
+      type==='element'?m.atoms.flatMap((e,j)=>e===m.atoms[atom]?[j]:[]):[atom]);
+    if(type==='shell')for(const [a,b] of m.bonds)if(a===atom||b===atom)selected.add(a===atom?b:a);
+    const active=selected.size>0;
+    $('#fragmentSave').disabled=$('#playFragment').disabled=!active;
+    const list=localModes(m,selected),top=list.slice().sort((a,b)=>b.share-a.share).filter(r=>r.share>0).slice(0,6);
+    const x=f=>22+374*f/4000;
+    $('#fragmentSpectrum').innerHTML=active?`<small>${[...selected].map(j=>atomCode(m,j)).join(' · ')}</small>`+
+      svg(426,149,'Fraction of vibration on the selected fragment by wavenumber',
+        [0,.5,1].map(v=>line(22,116-v*100,396,116-v*100,'#ccdad2',1)).join('')+
+        list.map(({i,f,share})=>`<g data-peak="${i}"><title>#${i+1} · ${f.toFixed(2)} cm⁻¹ · ${percent(share)}</title>`+
+          line(x(f),116,x(f),116-share*100,top.some(r=>r.i===i)?'#bb4d28':'#278074',2.5)+'</g>').join('')+
+        [0,1000,2000,3000,4000].map(f=>txt(x(f),138,f,12)).join('')+txt(21,11,'100%',11)+txt(396,11,'cm⁻¹',12,'end')):
+      '<p>Label an atom first, or select a different fragment.</p>';
+    $('#fragmentNotes').innerHTML=active?top.map(({i,share})=>`<button data-note="${i}">#${i+1} · ${percent(share)}</button>`).join(''):'';
+    $('#playFragment').onclick=()=>play(top.map(r=>r.i).sort((a,b)=>a-b),true);
+    $('#fragmentSave').onclick=()=>downloadFile(id+'-fragment.json',JSON.stringify({id,method:methodText,
+      definition:'Sum of squared mass-weighted components / mode norm squared; not IR intensity',
+      atomsOneBased:[...selected].map(i=>i+1),massU:m.mass,modes:list.map(({i,f,share})=>({mode:i+1,cm:f,share}))}),'application/json');
+    remember();
+  }
+  group.onchange=focus.onchange=fragment;
+  $('#fragmentSpectrum').onclick=e=>{
+    const peak=e.target.closest('[data-peak]');
+    if(peak)choose(+peak.dataset.peak,true);
+  };
   const graph=$('#spectrogram'),ctx=graph.getContext('2d');
   let audio,source,analyser,frame,score,disposed=false;
   function caption(i){
@@ -165,7 +224,7 @@ function resonanceLab(params){
     $('#pinNote').disabled=!chord.has(i)&&chord.size>=6;
     $('#playChord').disabled=chord.size<2;
     $('#pinned').innerHTML=[...chord].map(k=>`<button data-remove="${k}">${k+1} · ${m.modes[k].f.toFixed(1)} ×</button>`).join('');
-    if(!keepScore)setScore([i],false);
+    if(!keepScore){setScore([i],false);remember();}
   }
   function setScore(indices,sweep){
     score=modeScore(m,indices,sweep,$('#thermalWeight').checked?+$('#bath').value:0,$('#soundMap').value);
@@ -227,7 +286,7 @@ function resonanceLab(params){
     };
     current=remap(current);
     const pinned=[...chord].map(remap);chord.clear();pinned.forEach(i=>chord.add(i));
-    select(current);rank();difference();
+    select(current);rank();difference();fragment();
     if(previous)retune(previous,resume,remap);
   }
   function retune(previous,resume,remap=i=>i){

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {runInNewContext} from 'node:vm';
@@ -10,7 +11,7 @@ assert.equal(html,fs.readFileSync('Protein Damage Atlas.html','utf8'));
 const data=JSON.parse(html.slice(html.indexOf('={"rows":')+1,html.indexOf(';\nconst line')));
 const scripts=['molecular-view','mode-audio','molecules','spatial','field-guide','peptides','lab-math','resonance','quantum',
   'lifetimes','mechanics','mechanisms','landscape','histories','tracking','detective','evidence','connections','space','twins','coordinates',
-  'structural-tour','proteome','adduct-bench','force-matrix'];
+  'structural-tour','proteome','adduct-bench','force-matrix','knowledge','universe','assays','branch-clock','mass-splits'];
 const source=scripts.map(k=>fs.readFileSync(k+'.js','utf8')).join('\n');
 const api=runInNewContext(source+`\n({isotopeModel,modeVectors,symmetricModes,vibrationEnergy,transitionPairs,
   siteFraction,ageScenario,siteHistory,springAnalysis,springGeometry,ledger,mechanismPaths,reactiveFragment,
@@ -22,9 +23,14 @@ const api=runInNewContext(source+`\n({isotopeModel,modeVectors,symmetricModes,vi
   glideScore,noteCycles,beatPair,twinPreset,twinHistory,twinPopulation,twinSystems,proteinAccessions,
   parseCoordinates,traceNetwork,geometryScreen,proteinMatches,proteinCoverage,descriptorRanks,protonatedFraction,adductDeck,
   tourCases,helixModes,depositedDistances,ensembleContacts,tourModel,carrierTrace,replayState,hneExpected,
-  forceAnchors,parseHessian,hessianModes,pairResponse,compareForceModes})`,data);
+  forceAnchors,parseHessian,hessianModes,pairResponse,compareForceModes,historyChapters,stepEvidence,historyComparisons,
+  knowledgeAxes,knowledgeScale,knowledgeFilters,knowledgeProfile,knowledgeBundle,knowledgeFindings,
+  universeScenes,orbitalGrid,staticPull,localModes,formaldehydeBands,bandErrors,
+  branchTrajectory,forkKeys,markAgeSummary,massSplits,splitPlacements,proteoformIons,contextBranches})`,data);
 const near=(x,y,eps=1e-8)=>assert(Math.abs(x-y)<=eps,`${x} != ${y} within ${eps}`);
 const {structures,rows,lesions,rnaRecords,refs,shifts}=data;
+const legacy=Object.keys(refs).sort((a,b)=>refs[a].number-refs[b].number).slice(0,438);
+assert.equal(createHash('sha256').update(legacy.join(' ')).digest('hex'),'abb24a1869245e0eb3ee233cfbd9483e2ec73d19845c201c6edc3873088032f9');
 const fixture=forceFixture(),parseForce=text=>api.parseHessian(text,structures.formaldehyde);
 const local=api.hessianModes(parseForce(fixture));
 const inverseMass=1/12+1/16;
@@ -34,6 +40,13 @@ local.modes.forEach(({f},i)=>near(f,5140.48714*Math.sqrt(.02+(i===5?0.5*inverseM
 const co=api.pairResponse(local,0,1);
 near(co.ranked[0].share,1);
 near(co.stiffness,1556.8931*(.5+.02/inverseMass),.001);
+const stretch=api.staticPull(local,co,1),compressed=api.staticPull(local,co,-1);
+near(stretch.forcePn,co.stiffness);
+near(stretch.displacementPm[1][0]-stretch.displacementPm[0][0],1);
+near(stretch.displacementPm[1][0]*12+stretch.displacementPm[0][0]*16,0);
+near(stretch.energyKJmol,compressed.energyKJmol);
+near(stretch.bonds[0].changePm,1);
+near(compressed.bonds[0].changePm,-1);
 const carbon13=api.isotopeModel(local,new Set([1]));
 near(api.pairResponse(carbon13,0,1).stiffness,co.stiffness,1e-5);
 assert.throws(()=>parseForce(fixture.replace('O 16','C 16')),/order/);
@@ -54,6 +67,9 @@ for(const [id,[x,y]] of Object.entries(api.forceAnchors)){
     assert(neighbors(i).some(j=>model.atoms[j]==='C'&&neighbors(j).filter(h=>model.atoms[h]==='O').length===2));
   }
   const r=api.pairResponse(model,a,b);
+  const pull=api.staticPull(model,r,.25);
+  const axis=model.xyz[a].map((x,i)=>(x-model.xyz[b][i])/r.distance);
+  near(axis.reduce((s,v,i)=>s+v*(pull.displacementPm[a][i]-pull.displacementPm[b][i]),0),.25);
   near(r.modes.reduce((s,q)=>s+q.share,0),1);
   near(api.pairResponse(model,b,a).stiffness,r.stiffness);
   const heavy=api.isotopeModel(model,new Set(model.atoms.flatMap((e,i)=>e==='H'?[i]:[])));
@@ -65,6 +81,7 @@ assert.equal(new Set(api.repairProfiles.map(p=>p.id)).size,api.repairProfiles.le
 for(const p of api.repairProfiles)assert(keys.has(p.id)&&p.refs.length&&p.refs.every(k=>refs[k]),p.id);
 const parent=new Map();
 for(const e of api.historyEdges){
+  assert(api.stepEvidence[e.grade],e.grade);
   assert(keys.has(e.from)&&keys.has(e.to)&&!parent.has(e.to)&&e.refs.length&&e.refs.every(k=>refs[k]),e.to);
   parent.set(e.to,e.from);
 }
@@ -75,6 +92,39 @@ for(const key of parent.keys()){
 }
 assert.equal(api.ancestry('glucosepane').path.at(-1).carbons,'123456');
 assert.equal(api.ancestry('cmlfl').path.at(-1).carbons,'12');
+assert.equal(api.historyChapters.length,10);
+assert.equal(api.forkKeys.length,16);
+for(const key of api.forkKeys)assert(new Set(api.historyEdges.filter(e=>e.from===key).map(e=>e.to)).size>=2);
+const branchSettings={k:.04,r:.06,a:.025,b:.015,half:40,change:50,frac:.2};
+const noLater=api.branchTrajectory({...branchSettings,a:0,b:0});
+const forkAt=api.branchTrajectory(branchSettings);
+for(const t of [0,10,50,55,80,110]){
+  const point=forkAt(t);
+  near(point.free+point.early+point.left+point.right,1);
+  near(point.left*3,point.right*5);
+  if(t>=50)assert(point.carried>=0&&point.carried<=point.late+1e-10);
+  near(noLater(t).early,api.ageScenario(t,0,50,.2,.04,.06,40).modified);
+}
+// Equal consecutive rates, no renewal or reversal: Erlang-2 arrival.
+const doubleStep=api.branchTrajectory({...branchSettings,half:0,r:0,frac:1})(75);
+near(doubleStep.free,Math.exp(-3));
+near(doubleStep.early,3*Math.exp(-3));
+near(doubleStep.late,1-4*Math.exp(-3));
+const stopped=api.branchTrajectory({...branchSettings,frac:0})(100);
+near(stopped.carried,stopped.late);
+const unrenewed={age:80,born:10,k:.02,r:0,half:0,change:40,frac:1};
+near(api.markAgeSummary(unrenewed,40).median,70+Math.log((1+Math.exp(-1.4))/2)/.02);
+near(api.markAgeSummary({...unrenewed,frac:0},40).byCut,1);
+assert.equal(api.markAgeSummary({...unrenewed,k:0},40).median,null);
+for(const c of api.historyChapters)assert(c.question&&c.keys.length>=2&&c.keys.every(k=>parent.has(k)),c.title);
+for(const c of api.historyComparisons)assert(keys.has(c.left)&&keys.has(c.right)&&c.refs.every(k=>refs[k]));
+assert.notEqual(parent.get('r:ceg'),'d:cedg');
+assert.equal(parent.get('cysmeox'),'cysme');
+assert.equal(parent.get('fruchyl'),'hyl');
+assert.equal(parent.get('r:dimroth'),'r:m1ar');
+assert(!parent.has('pulcher'));
+assert.equal(api.historyEdges.find(e=>e.to==='arginoline').grade,'Proposed route');
+assert.equal(api.historyEdges.find(e=>e.to==='r:s4ud').grade,'Preparation risk');
 for(const [key,claims] of Object.entries(api.claimHistory)){
   assert(keys.has(key),key);
   for(const [id] of claims)assert(refs[id],`${key}: ${id}`);
@@ -117,6 +167,21 @@ assert(neighbors(carbons[0]).some(i=>gp.atoms[i]==='N'&&neighbors(carbons[5]).in
 near(api.imineBarrier(),96.1152,.0001);
 const isotopeSites=new Set([0,1,2,3]);
 const m=structures.formaldehyde;
+const localC=api.localModes(m,new Set([1])),others=api.localModes(m,new Set([0,2,3]));
+for(const {share,i} of localC)near(share+others[i].share,1);
+const bandMap=api.formaldehydeBands();
+assert.equal(new Set(bandMap.map(r=>r.dftRow)).size,6);
+assert.equal(new Set(bandMap.map(r=>r.pmMode)).size,6);
+near(api.bandErrors(bandMap,'pm7').errors[3],94.92);
+near(api.bandErrors(bandMap,'scaled').errors[3],16.9);
+// The wag moves H out of plane. For a symmetric stretch both C-H lengths
+// must change in the same direction, unlike a rank-matched assignment.
+assert(Math.abs(api.modeVectors(m,bandMap[0].pmMode-1)[2][2])>.5);
+for(const j of [4,5]){
+  const v=api.modeVectors(m,bandMap[j].pmMode-1);
+  const d=[2,3].map(h=>m.xyz[h].reduce((s,x,i)=>s+(x-m.xyz[1][i])*(v[h][i]-v[1][i]),0));
+  assert.equal(Math.sign(d[0]*d[1]),j===4?1:-1);
+}
 const [,vertical]=api.modelAxes(m.xyz);
 const height=p=>p.reduce((s,x,i)=>s+x*vertical[i],0);
 assert(Math.abs(height(m.xyz[2])-height(m.xyz[3]))>1.8,'Formaldehyde H atoms overlap in the default projection');
@@ -206,8 +271,72 @@ assert.equal(compare('propionyl').conflicts,1);assert.equal(compare('acetonyl').
 assert.throws(()=>api.referenceComparison('propionyl,0,1.2',[3,1.2],[.2,.01]));
 const byId=id=>rows.find(r=>r.id===id);
 Object.assign(data,{byId,siteCodes:s=>s.sites||byId(s.id).target,short:k=>k});
+const methyl=shifts.find(s=>s.id==='kme1').da;
+const dimethyl=shifts.find(s=>s.id==='kme2').da;
+near(methyl*2,dimethyl);
+assert(!api.massSplits('AKA',dimethyl,.005,false).some(g=>g.ids.length===2));
+const methylPairs=api.massSplits('KKK',dimethyl,.005,false).find(g=>g.ids.join()==='kme1,kme1');
+assert.equal(methylPairs.count,3);
+assert.equal(api.splitPlacements(methylPairs).map(p=>p.join('-')).join(),'0-1,0-2,1-2');
+const oneSite=api.proteoformIons('AKKQ',[0,dimethyl,0,0]);
+const twoSites=api.proteoformIons('AKKQ',[0,methyl,methyl,0]);
+assert.equal(oneSite.filter((ion,i)=>Math.abs(ion.mz-twoSites[i].mz)>1e-6).map(v=>v.name).join(),'b2,y2');
+near(oneSite[2].mz-twoSites[2].mz,methyl);
+near(twoSites[3].mz-oneSite[3].mz,methyl);
+const succinylRoute=api.contextBranches.find(b=>b.name==='Succinyl-CoA');
+assert.equal(succinylRoute.zones[2].join(),'h3succ');
+assert.equal(succinylRoute.zones[3].join(),'succinyl');
+assert(!succinylRoute.zones.flat().includes('succination'));
 Object.assign(data,{sourceFor:s=>s.ref||byId(s.id).refs[0],long:k=>k,fmtMass:String,
   isJunction:r=>r.type!=='Other change',lesionById:id=>lesions.find(r=>r.id===id)});
+const profiles=[...keys].map(api.knowledgeProfile),bundle=api.knowledgeBundle(profiles);
+assert.equal(bundle.profiles.length,512);
+assert.equal(Object.keys(api.knowledgeAxes).length,8);
+for(const [ids,axis,state,sources] of api.knowledgeFindings){
+  assert(ids.split(' ').every(k=>keys.has(k))&&api.knowledgeAxes[axis]&&api.knowledgeScale[state]);
+  assert(sources.split(' ').every(k=>refs[k]));
+}
+for(const p of bundle.profiles){
+  assert.equal(Object.keys(p.cells).length,8);
+  assert(p.question.includes(p.name));
+  for(const [axis,c] of Object.entries(p.cells)){
+    assert(api.knowledgeAxes[axis]&&api.knowledgeScale[c.state]&&c.note);
+    assert.equal(c.refs.length===0,c.state==='blank');
+    assert(c.refs.every(k=>bundle.sources[k]?.url),p.key);
+  }
+}
+for(const [lens,expected,excluded] of [['human','ceroid','4pm'],['bridge','midal','glucosepane'],
+  ['bands','glucosepane','d:og'],['persistent','glucosepane','midal'],['conflict','ghdh','midal'],['team','k2p','glucosepane']]){
+  const hits=profiles.filter(api.knowledgeFilters[lens][2]).map(p=>p.key);
+  assert(hits.includes(expected)&&!hits.includes(excluded),lens);
+}
+assert.equal(api.knowledgeProfile('4pm').cells.structure.state,'open');
+assert.equal(api.knowledgeProfile('midal').cells.kinetics.state,'gap');
+assert.equal(api.knowledgeProfile('glucosepane').cells.spectra.state,'gap');
+assert.equal(api.knowledgeProfile('glucosepane').cells.repair.state,'gap');
+assert.equal(api.knowledgeProfile('k2p').cells.mechanism.state,'open');
+assert.equal(api.knowledgeProfile('k2p').cells.mechanics.state,'blank');
+assert.equal(api.knowledgeProfile('k2p').team.refs.length,2);
+const blocks=data.glucoseDensity.blocks,basis=data.electrons.glucosepane.basis;
+assert.equal(blocks.length,structures.glucosepane.atoms.length);
+let electronCount=0;
+for(const [atom,block] of blocks.entries()){
+  assert.equal(block.length,basis.filter(([id])=>id===atom).length);
+  const valence={H:1,C:4,N:5,O:6}[structures.glucosepane.atoms[atom]];
+  near(valence-block.reduce((n,r,i)=>n+r[i],0),data.electrons.glucosepane.charges[atom],.00025);
+  block.forEach((r,i)=>{electronCount+=r[i];r.forEach((x,j)=>near(x,block[j][i]));});
+}
+near(electronCount,170,.001);
+const envelope=api.orbitalGrid(structures.glucosepane,data.electrons.glucosepane,'homo',.025,blocks);
+assert(envelope.points.length>500&&envelope.points.every(([p,n,c])=>p.every(Number.isFinite)&&n.every(Number.isFinite)&&c[0]===87));
+const scenes=api.universeScenes(0);
+assert.equal(scenes.length,11);
+assert(scenes.every(s=>s.time&&s.scale&&s.energy&&s.type&&s.resolution&&s.note&&(s.refs.length||s.method)&&s.refs.every(k=>refs[k])));
+assert(scenes[5].scale.includes('1.328')&&scenes[5].note.includes('not glucosepane'));
+const last=api.universeScenes(179)[10],cm=structures.glucosepane.modes[179].f;
+near(parseFloat(last.time),1e12/(29979245800*cm),.00001);
+near(parseFloat(last.energy),cm*.01196265656,.01);
+console.log(profiles.length,'knowledge profiles;',api.historyEdges.length,'transformations;',scenes.length,'scales;',electronCount,'valence electrons');
 const graph=api.damageGraph(),nodes=new Set(graph.nodes.map(n=>n.id));
 console.log('Evidence graph:',graph.nodes.length,'nodes,',graph.edges.length,'links');
 assert(graph.nodes.some(n=>n.type==='Complex'&&n.accession==='Q15109'));

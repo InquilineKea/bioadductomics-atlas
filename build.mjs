@@ -3,13 +3,13 @@ import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {shifts,experiments,delta,mass as elementMass} from './measurements.mjs';
 import {rnaRecords,tissueStudies,pathways} from './field-data.mjs';
-import {studySources,adductBench,scheckData} from './studies.mjs';
+import {studySources,surveySources,adductBench,scheckData} from './studies.mjs';
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const read = file => fs.readFileSync(file, 'utf8');
 // The portable checkout needs only the cited metadata, not local research downloads.
 const literature=JSON.parse(read('sources/literature.json'));
-for(const [pmid,{doi,pmc,...metadata}] of Object.entries(studySources)){
+for(const [pmid,{doi,pmc,...metadata}] of Object.entries({...studySources,...surveySources})){
   literature.added[pmid]={pmid,...metadata,url:'https://doi.org/'+doi};
   literature.papers[pmid]={doi,pmc};
 }
@@ -74,6 +74,8 @@ const pockets=JSON.parse(read('sources/pockets.json'));
 const collagen=JSON.parse(read('sources/collagen.json'));
 const {complexes,humanIndex}=JSON.parse(read('sources/structure-atlas.json'));
 const electrons=JSON.parse(read('sources/electrons.json'));
+const glucoseDensity=JSON.parse(read('sources/glucosepane-density.json'));
+assert.equal(glucoseDensity.blocks.length,electrons.glucosepane.charges.length);
 const fieldKeys=new Set([...rows.map(r=>r.id),...lesions.map(r=>'d:'+r.id),...rnaRecords.map(r=>'r:'+r.id)]);
 assert.equal(fieldKeys.size,rows.length+lesions.length+rnaRecords.length);
 for(const r of [...rnaRecords,...tissueStudies]){
@@ -93,7 +95,8 @@ console.log(`${rnaRecords.length} RNA records, ${tissueStudies.length} tissue pa
 ids.add(adductBench.hydration.ref);
 for(const d of [...Object.values(adductBench),...Object.values(scheckData),...Object.values(complexes)])assert(ids.has(d.ref),d.ref);
 const refs={};
-for(const [i,id] of [...ids].entries()){
+const bibliography=[...[...ids].filter(id=>!Object.hasOwn(surveySources,id)),...Object.keys(surveySources)];
+for(const [i,id] of bibliography.entries()){
   const entry=dictionary.get(id);
   assert(entry?.author && entry.year && entry.journal && entry.title && /^https:\/\//.test(entry.url),id);
   refs[id]={...entry,number:i+1};
@@ -140,11 +143,11 @@ for(const [key,m] of Object.entries(structures)){
   }
 }
 console.log(`${Object.keys(structures).length} structures, ${Object.values(structures).reduce((s,m)=>s+m.modes.length,0)} modes`);
-const embedded={rows,lab,stories,refs,shifts,experiments,lesions,structures,electrons,pockets,rnaRecords,tissueStudies,pathways,elementMass,benchmarks,solution,literature,collagen,adductBench,scheckData,complexes,humanIndex};
+const embedded={rows,lab,stories,refs,shifts,experiments,lesions,structures,electrons,pockets,rnaRecords,tissueStudies,pathways,elementMass,benchmarks,solution,literature,collagen,adductBench,scheckData,complexes,humanIndex,glucoseDensity};
 const data=JSON.stringify(embedded).replaceAll('<','\\u003c');
-const scripts=['illustrations','bonds','omics','lesions','molecular-view','mode-audio','molecules','spatial','field-guide','assays','peptides',
+const scripts=['illustrations','bonds','omics','lesions','molecular-view','mode-audio','molecules','spatial','field-guide','assays','peptides','mass-splits',
   'lab-math','tracking','resonance','quantum','mechanisms','lifetimes','twins','coordinates','mechanics','landscape','histories','detective','evidence','connections','space',
-  'adduct-bench','force-matrix','force-lab','scheck-lab','structural-tour','proteome','studio'];
+  'adduct-bench','force-matrix','force-lab','scheck-lab','structural-tour','proteome','knowledge','universe','branch-clock','studio'];
 const html = read('layout.html').replace('/*STYLES*/',()=>['atlas.css','bonds.css','lesions.css','molecules.css','studio.css','research.css'].map(read).join('\n'))
   .replace('/*DATA*/',()=>`const {${Object.keys(embedded).join(',')}}=${data};`)
   .replace('/*ART*/',()=>scripts.map(name=>read(name+'.js')).join('\n')).replace('/*APP*/',()=>read('atlas.js'));

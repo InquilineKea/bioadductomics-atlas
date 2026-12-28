@@ -3,7 +3,6 @@
   .mast nav{gap:clamp(9px,1vw,14px)}
   .mast nav a{font-size:clamp(.76rem,1.21vw,.89rem)}
   .mast .brand{font-size:1.6rem}
-  .mast .print span{display:none}
 }
 .dnaInvitation,.baseHead,.baseMenu,.baseButtons,.baseFilters,.baseStepper,.baseCount,.baseTags,.stages,.baseMassRow,.baseCite,.baseRel{
   display:flex;align-items:center;flex-wrap:wrap;gap:10px

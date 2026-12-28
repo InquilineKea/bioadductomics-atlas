@@ -1,5 +1,9 @@
 const studioTools={
   compare:['Compare in 3D','Before & after','Align two structures, inspect changed bonds and match vibrations across their shared atoms.',comparisonLab],
+  universe:['Molecular universe','From knee to quantum motion','Follow cartilage from a human silhouette to a single vibration. Watch the evidence change as the view moves between scales.',universeLab],
+  knowledge:['Unknown chemistry','What is still unknown?','Compare eight questions across the collection. Select any symbol to see its evidence, limits and a question to take back to the literature.',knowledgeLab],
+  secondary:['Second generation','Damage after damage','Explore ten families of transformations. Separate changes to the original mark from neighboring reactions, analytical artifacts and enzyme comparators.',historyLab],
+  fork:['Branch clock','Which marks outlast exposure?','Follow an early mark down two competing paths. Change its removal rate or replace the carrier and see which products persist.',branchClockLab],
   tour:['Structural cinema','A closer look','Move from the whole assembly to the atoms at the interface. Then switch from deposited coordinates to a model or an ensemble comparison.',tourLab],
   proteome:['Human proteome','Find a structural context','Look up a human gene, UniProt accession or PDB identifier. Open a curated site or follow a database cross-reference.',proteomeLab],
   scheck:['Scheck studies','Reading a glycation experiment','Compare eight studies from the Scheck group. Change the readout and see which conclusions the evidence supports.',scheckLab],
@@ -29,11 +33,16 @@ const studioTools={
   unknown:['Unknown adduct','One mass, many answers','Test isobars against a local spectrum, inspect mass defects and calculate crosslinked precursors.',unknownLab],
   quantum:['Quantum lab','Beyond one geometry','Compare published DFT calculations with PM7 and gas-phase measurements. Explore solvent effects and excited states.',quantumLab],
   cell:['Cell map','Inside the cell','Select a compartment to explore a chemical environment and its limits as evidence.',cellLab],
-  secondary:['Later products','Damage after damage','Follow competing branches, trace retained atoms and see where a repair pathway stops.',historyLab],
   evidence:['Evidence','From claim to paper','Inspect evidence gaps, publication history, direct citations and corrections. Export the data or bibliography.',evidenceLab]
 };
 let disposeStudio;
 const labHref=(tool,id)=>`#studio?tool=${tool}${id?'&id='+id:''}`;
+function rememberLab(tool,state){
+  const search=new URLSearchParams({tool});
+  for(const [k,v] of Object.entries(state))if(v!==''&&v!=null)search.set(k,v);
+  const hash='#studio?'+search;
+  if(location.hash!==hash)history.replaceState(null,'',hash);
+}
 const labGo=(tool,id)=>{location.hash=labHref(tool,id);};
 const labChoice=(params,key,options,fallback=options[0])=>options.includes(params.get(key))?params.get(key):fallback;
 const labCanvas=(id,label)=>`<canvas tabindex="0" id="${id}" aria-label="${esc(label)}. Drag or use arrows to rotate, wheel or plus and minus to zoom, Home to reset."></canvas>`;
@@ -42,7 +51,8 @@ function researchLinks(key){
   const output=[];
   const add=(title,tool,id,extra='')=>output.push(jump(title,labHref(tool,id)+extra));
   if(fieldRecord(key)){
-    add('Evidence','evidence',key);add('Connections','graph',key);add('Repair','repair',key);
+    add('Evidence','evidence',key);add('Knowledge profile','knowledge',key);add('Connections','graph',key);add('Repair','repair',key);
+    if(key==='glucosepane'||key==='glnlys')add('Molecular universe','universe','',key==='glucosepane'?'&scene=7':'&scene=5');
     for(const [id,t] of Object.entries(tourCases))if(t.record===key)add('Explore '+id,'tour',id);
     if(['glucosepane','mgh1','mgh2','mgh3',...Object.values(adductBench.quinone.marks)].includes(key))add('AdductBench','bench',key);
     if(forceAnchors[key])add('Molecular flexibility','force',key);
@@ -54,6 +64,7 @@ function researchLinks(key){
     if(cellularZones.some(p=>p[1].split(' ').includes(key)))add('Cell map','cell',key);
     if(springChemistry.includes(key))add('Mechanics','springs',key);
     if(historyKeys.includes(key)||downstream.some(([,ids])=>ids.split(' ').includes(key)))add('Later products','secondary',key);
+    if(forkKeys.includes(key))add('Branch clock','fork',key);
     if(shifts.some(s=>s.id===key))add('Check ambiguity','unknown',key);
   }
   if(transformations[key.replace(/^d:/,'')])add('Before & after','compare',key.replace(/^d:/,''));
@@ -61,7 +72,7 @@ function researchLinks(key){
   if(related)add('Reaction map','network',related.id,'&node='+encodeURIComponent(key));
   const tissue=tissueStudies.find(t=>t.links.includes(key));
   if(tissue)add('Tissue study','aging',tissue.id);
-  const rna=rnaRecords.find(r=>'d:'+r.dna===key);
+  const rna=rnaRecords.find(r=>r.dna&&'d:'+r.dna===key);
   if(rna)add('RNA comparison','rna',rna.id);
   for(const [k,p] of Object.entries(pockets)){
     const s=p.sites.find(s=>s.record===key||s.related?.includes(key));
@@ -73,8 +84,24 @@ function researchLinks(key){
   return output.length?`<div class="labChips">${output.join('')}</div>`:'';
 }
 function labDirectory(){
+  const investigations=[
+    ['What survives a drop in exposure?',[
+      ['Date the carrier and its mark','clock'],['Let two products compete','fork&id=fl&exposure=0'],
+      ['Compare their repair routes','repair&id=fl&against=cmlfl'],['Trace the later reactions','secondary&id=fl']]],
+    ['Where do the donor carbons go?',[
+      ['Explore the TCA branches','metabolism&id=succinyl'],['Compare cell contexts','cell&id=succinyl&branch=6'],
+      ['Trace succinyl transfer','mechanism&id=succinyl'],['Hear the mapped carbons','sound&id=succinyl&group=donor']]],
+    ['Can one mass hide two marks?',[
+      ['Look up the evidence','periodic&site=K&axis=structure&q=methyl'],['Place methyls on two lysines','competition&example=methyl'],
+      ['Challenge the assignment','unknown&id=kme2'],['Compare site occupancy','accumulation&id=1AO6']]],
+    ['What lets a bridge stretch?',[
+      ['Pull glucosepane in 3D','force&id=glucosepane'],['Add a constraint to a bundle','springs&id=glucosepane'],
+      ['Compare calculated hydration','bench&id=glucosepane'],['Check a gas-phase benchmark','quantum']]]
+  ];
   return `<div class="labDirectory"><div><div class="eyebrow">Research lab / ${Object.keys(studioTools).length} tools</div>
-    <h2>Follow the chemistry</h2><p>From an altered bond to a measured signal.</p></div>
+    <h2>Follow the chemistry</h2><p>Start with a question or choose a tool.</p>
+    <div class="labTrails">${investigations.map(([question,steps],i)=>`<details name="trail" ${i?'':'open'}><summary>${question}</summary>
+      ${steps.map(([label,route],j)=>`<a href="${labHref(route)}"><small>${pad(j+1)}</small>${label}<span>→</span></a>`).join('')}</details>`).join('')}</div></div>
     <div>${Object.entries(studioTools).map(([k,[title]],i)=>`<a href="${labHref(k)}"><small>${pad(i+1)}</small>${title}<span>↗</span></a>`).join('')}</div></div>`;
 }
 function openStudio(params){

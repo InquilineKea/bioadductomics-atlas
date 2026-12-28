@@ -1,4 +1,4 @@
-const graphSchema='residua/2.6';
+const graphSchema='residua/2.7';
 const graphRecord=k=>'record:'+k;
 const yearOf=id=>parseInt(refs[id].year);
 const graphDimensions={source:'Record source',site:'Site anchor',rate:'Kinetics',repair:'Repair profile',
@@ -58,6 +58,10 @@ function damageGraph(){
     edge(study,'paper:'+lab[n-1],'Group bibliography',[lab[n-1]],'Tufts list · #'+n);
   }
   for(const e of historyEdges)edge(graphRecord(e.from),graphRecord(e.to),e.step,e.refs,e.grade+' · '+e.note,'history');
+  for(const [keys,axis,state,ids,note] of knowledgeFindings)for(const k of keys.split(' ')){
+    for(const id of ids.split(' '))edge(graphRecord(k),'paper:'+id,knowledgeAxes[axis][0], [id],
+      'Atlas assessment: '+knowledgeScale[state][1]+' · '+note);
+  }
   for(const s of shifts)edge(graphRecord(s.id),node('shift:'+s.formula,'Mass shift',s.formula+' · '+fmtMass(s.da)+' Da',s.id),
     'Shares increment',[sourceFor(s)],'Calculated net formula · '+s.basis);
   for(const [id,p] of Object.entries(literature.papers))for(const ref of p.cites||[]){
@@ -121,7 +125,7 @@ function graphLab(params){
     <small>Teal → outgoing · Rust ← incoming. Select a neighbor to move the center. Dates refer to the earliest linked source.</small></div>
     <div class="labPaper" id="nodeRead"></div></div>
     <details class="labPaper" open><summary>Sources and interpretation over time</summary><div id="datedClaims"></div></details>
-    <div class="labPaper"><h2>Where are the gaps?</h2><div class="labControls">
+    <div class="labPaper"><h2>Where are the gaps?</h2>${jump('Compare eight evidence fields',labHref('knowledge'))}<div class="labControls">
     ${labSelect('gapDomain','Domain',[['','All'],...[...new Set(records.map(n=>n.type))].map(v=>[v,v])],'')}
     ${dimensionMenu('hasData','Has')}${dimensionMenu('needsData','Missing')}
     <label><input type="checkbox" id="oneSource"> One record source</label><button id="saveGaps">Filtered JSON ↓</button></div>
@@ -149,7 +153,7 @@ function graphLab(params){
     $('#graphBack').disabled=!offset;$('#graphMore').disabled=offset+8>=links.length;
     $('#graphPage').textContent=links.length?`${offset+1}–${offset+rows.length} of ${links.length}`:'0 links';
     $('#nodeRead').innerHTML=`<small>${esc(focus)}</small><h2>${esc(center.label)}</h2>`+
-      (focus.startsWith('record:')?`<div class="labChips">${fieldLink(center.key)}${labLink('evidence',center.key)}${labLink('repair',center.key)}</div>`:
+      (focus.startsWith('record:')?`<div class="labChips">${fieldLink(center.key)}${labLink('knowledge',center.key)}${labLink('evidence',center.key)}${labLink('repair',center.key)}</div>`:
         center.type==='Paper'&&yearOf(center.key)<=year()?formatted(refs[center.key],true):
         center.type==='Site'?jump('Inspect '+center.label,labHref('protein',center.key)+'&site='+center.position):
         center.type==='Complex'?labLink('tour',center.key):center.type==='Study'?labLink('scheck',center.key):

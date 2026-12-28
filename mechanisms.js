@@ -6,6 +6,14 @@ const earlySugar=[
   ['Schiff base','Lys-N=CH–CHOH–(CHOH)₃–CH₂OH','Protonate the leaving hydroxyl; nitrogen donates into C1 as water departs. Net dehydration.','C12H24N2O7 H2O','schiff'],
   ['Amadori rearrangement','Lys-NH–CH₂–C(=O)–(CHOH)₃–CH₂OH','Proton transfers via an enaminol move the carbonyl to C2. Mass alone cannot distinguish this ketoamine from the imine.','C12H24N2O7 H2O','fl']
 ];
+function acylTransfer(id,name,tail,carbons,donor,product){
+  const total=donor+' C6H14N2O2';
+  return {name:name+' transfer to lysine',carbons,steps:[
+    ['Activated acyl donor',`${tail}–C(=O)–SMe + Lys-NH₂`,'A methyl thioester stands in for the CoA donor. The lysine nitrogen attacks carbonyl C1. Cellular detection does not distinguish enzymatic from spontaneous transfer.',total,id],
+    ['Tetrahedral intermediate',`${tail}–C(O⁻)(SMe)–NH₂⁺–Lys`,'The C1–O π bond opens as the C1–N bond forms. The paired charges are a formal drawing, not an isolated intermediate.',total,id],
+    ['Amide formation',`${tail}–C(=O)–NH–Lys + MeSH`,'Collapse restores C1=O. The thiol leaves after net proton transfer. Only the acyl chain is retained; the methyl on sulfur is not a donor carbon.',product+' CH4S',id]
+  ]};
+}
 const mechanismPaths={
   cml:{name:'Glucose → fructoselysine → CML',carbons:6,steps:[
     ...earlySugar.map(([t,m,e,f,k])=>[t,m,e,f+' O2',k]),
@@ -21,6 +29,13 @@ const mechanismPaths={
     ['Activated thioester','CH₃–C(=O)–SMe + Cys-SH + Lys-NH₂','Methyl thioacetate stands in for acetyl-CoA in this balanced example. Number the acyl carbonyl C1. A thiolate attacks C1.','C3H6OS C3H7NO2S C6H14N2O2','sacetyl'],
     ['Transthioesterification','Cys-S–C(=O)–CH₃ + MeSH + Lys-NH₂','Carbonyl re-forms as the leaving thiolate departs and picks up a proton. The cysteine is now S-acetylated.','C5H9NO3S CH4S C6H14N2O2','sacetyl'],
     ['Amide formation','Lys-NH–C(=O)–CH₃ + MeSH + Cys-SH','A nearby amine attacks C1. The tetrahedral intermediate collapses; proton transfer restores the thiol. The acetyl group has moved, not doubled.','C8H16N2O3 CH4S C3H7NO2S','acetyl']]},
+  propionyl:acylTransfer('propionyl','Propionyl','CH₃–CH₂',3,'C4H8OS','C9H18N2O3'),
+  butyryl:acylTransfer('butyryl','n-Butyryl','CH₃–CH₂–CH₂',4,'C5H10OS','C10H20N2O3'),
+  succinyl:{name:'Succinic anhydride → succinyllysine',carbons:4,steps:[
+    ['Cyclic anhydride','Succinic anhydride + Lys-NH₂','Start with the activated cyclic intermediate, not free succinate. Either equivalent carbonyl can be attacked. Call the attacked carbon C1.','C4H4O3 C6H14N2O2','succinyl'],
+    ['Tetrahedral intermediate','Lys-NH₂⁺–C1(O⁻)–CH₂–CH₂–C4(=O)–O–C1','Nitrogen adds at C1. Both acyl carbons are still connected to the ring oxygen; the oxyanion is a formal intermediate.','C10H18N2O5','succinyl'],
+    ['Ring opening','Lys-NH–C(=O)–CH₂–CH₂–COOH','Collapse breaks C1–O of the ring. C4 remains the terminal carboxyl. This is acylation of nitrogen, not fumarate addition to a thiol. The neutral ledger uses the acid form.','C10H18N2O5','succinyl']
+  ]},
   ss:{name:'Cysteine → disulfide',carbons:0,steps:[
     ['Two thiols','2 Cys-SH + H₂O₂','One thiolate attacks peroxide oxygen. The O–O bond breaks, followed by proton transfer.','C3H7NO2S C3H7NO2S H2O2','soh'],
     ['Sulfenic intermediate','Cys-SOH + Cys-SH + H₂O','The second thiol can capture electrophilic sulfur. Competing further oxidation is not shown.','C3H7NO3S C3H7NO2S H2O','soh'],
@@ -28,7 +43,8 @@ const mechanismPaths={
 };
 // Donor order, zero-based product atom IDs. The last four carbons in the
 // CML route leave in erythronic acid; none are mapped to the lysine backbone.
-const donorMap={cml:[12,13],glucosepane:[16,15,14,13,12,17],acetyl:[11,12],succination:[12,8,11,14]};
+const donorMap={cml:[12,13],glucosepane:[16,15,14,13,12,17],acetyl:[11,12],succination:[12,8,11,14],
+  propionyl:[11,12,13],butyryl:[11,10,13,14],succinyl:[13,14,15,16]};
 function ledger(formulas){
   return composition(formulas.split(' ')).formula;
 }
@@ -60,6 +76,19 @@ function reactiveFragment(id,stage,tracer){
     bond(atom('C','Cβ',-1.5,-.9),s);bond(atom('C','Cβ',5.4,1.9),other);
     const o=atom('O','O',.3,stage?1.56:3.4);
     if(stage)bond(s,o);else bond(o,atom('O','O',1.7,3.4));
+  }else if(['propionyl','butyryl','succinyl'].includes(id)){
+    const cyclic=id==='succinyl';
+    if(cyclic){
+      xyz.splice(0,4,[-1.1,0,0],[-.72,-1.35,0],[.72,-1.35,0],[1.1,0,0]);
+      const bridge=atom('O','Ring O',0,.86);
+      bond(0,bridge);bond(3,bridge);bond(3,atom('O','O',2.28,.32),2);
+    }else{
+      const s=atom('S','S',-1.5,.86);
+      bond(0,s);bond(s,atom('C','Me',-2.95,.1));
+    }
+    bond(0,atom('O',stage?'O⁻':'O',cyclic?-2.28:0,cyclic?.32:-1.25,stage?-.5:0),stage?1:2);
+    const n=atom('N',stage?'Lys N⁺':'Lys N',xyz[0][0],.36,stage?1.42:2.9);
+    if(stage)bond(0,n);
   }else if(id==='acetyl'){
     bond(0,atom('O','O',-.12,-1.23),2);
     const s=atom('S',stage?'Cys S':'MeS',-1.55,.88);
@@ -94,6 +123,7 @@ function mechanismLab(params){
   const id=labChoice(params,'id',Object.keys(mechanismPaths)),path=mechanismPaths[id];
   const steps=path.steps;
   let index=params.get('step')==='product'?steps.length-1:Math.max(0,steps.findLastIndex(s=>s[4]===params.get('step')));
+  if(params.has('stage'))index=+labChoice(params,'stage',steps.map((_,i)=>String(i)));
   $('#workArea').innerHTML=`<div class="labControls">${labSelect('routePath','Reaction',Object.entries(mechanismPaths).map(([k,p])=>[k,p.name]),id)}
     ${path.carbons?labSelect('tracer','Label donor carbon',Array.from({length:path.carbons},(_,j)=>[j,'¹³C at C'+(j+1)]),Number(params.get('carbon'))||0):''}</div>
     <div class="flowLine">${steps.map(([t],i)=>`<button data-step="${i}">${pad(i+1)} · ${t}</button>`).join('')}</div>
@@ -108,17 +138,19 @@ function mechanismLab(params){
     const tag=+($('#tracer')?.value||0),r=byId(key);
     const final=index===steps.length-1;
     const endpoint=donorMap[id]?.[tag];
+    rememberLab('mechanism',{id,stage:index,carbon:path.carbons?tag:null});
     const model=final?{...structures[id],highlights:endpoint===undefined?[]:[endpoint]}:reactiveFragment(id,index,tag);
     view.load(model);view.options('ball',final,!final,false);
     $('#stageType').textContent=final?'PM7 · product only':'Diagram · not optimized';
     $('#fragmentTitle').textContent=final?molecularNames[id]:name;
     $('#fragmentNote').textContent=final?(endpoint!==undefined?'Gold ring: donor C'+(tag+1)+' → '+atomCode(model,endpoint)+' in the proposed map.':id==='cml'?'The tracer left with erythronic acid.':'Isolated product.'):'Drag to rotate the heavy-atom sketch. Spectators, most of the side chain and stereochemistry are omitted.';
     $('#traceLinks').innerHTML=(final&&endpoint!==undefined?jump('Hear this ¹³C substitution',labHref('sound',id)+'&label='+endpoint):'')+
-      jump('Vibrations','#molecules?id='+id)+labLink('compare',id)+labLink('metabolism')+
+      jump('Vibrations','#molecules?id='+id)+labLink('compare',id)+labLink('metabolism',id==='cml'?'cmlfl':id)+
+      (shifts.some(s=>s.id===id)?labLink('unknown',id):'')+
       (id==='glucosepane'?labLink('aging','skin')+labLink('clock')+labLink('springs',id):'');
     for(const b of page.querySelectorAll('[data-step]'))b.setAttribute('aria-pressed',+b.dataset.step===index);
     $('#reactionFrame').innerHTML=`${scenario('Mechanistic schematic')}<h2>${name}</h2><p class="motive">${motif}</p><p>${note}</p>
-      ${!index&&['glucosepane','cml','acetyl'].includes(id)?additionArrows(id==='acetyl'):''}
+      ${!index&&['glucosepane','cml','acetyl','propionyl','butyryl','succinyl'].includes(id)?additionArrows(id==='acetyl'):''}
       ${path.carbons?provenanceChain(path.carbons,tag,cut,index>0)+`<p>Tracer → ${tag>=cut?'erythronic acid':index?'adduct':'original donor'} · replaced ¹²C adds 1.003355 Da. Dots track carbon order, not bond order.</p>`:''}
       <small>Element and charge ledger · neutral totals</small><p>${formula.split(' ').join(' + ')}<br>${ledger(formula)} · ${ledger(formula)===ledger(steps[0][3])?'balanced':'check balance'} · q = 0</p>
       ${reported('Record: '+r.level)} ${linkTo(key)} ${cite(r.refs)}<div class="labChips"><button id="backStep" ${index?'':'disabled'}>Back</button><button id="nextStep">${index===steps.length-1?'Restart':'Next step'} →</button></div>
@@ -213,8 +245,10 @@ function branchRelation(branch,k){
 }
 function branchLab(params,secondary=false,area=$('#workArea')){
   const paths=secondary?downstream:metabolicBranches;
-  const wanted=params.get('id');
+  let wanted=params.get('id');
   let index=Math.max(0,paths.findIndex(p=>p[secondary?1:3].split(' ').includes(wanted)));
+  const requested=contextBranches.find(b=>b.code===params.get('branch'));
+  if(!secondary&&requested)index=contextBranches.indexOf(requested);
   const routes=paths.map((p,i)=>({p,i,ids:p[secondary?1:3].split(' ')}));
   const menu=(id,label,values)=>labSelect(id,label,[['','All'],...[...new Set(values)].sort().map(v=>[v,v])],'');
   const products=routes.flatMap(r=>r.ids);
@@ -224,6 +258,12 @@ function branchLab(params,secondary=false,area=$('#workArea')){
     ${secondary?'':menu('routeRelation','Relationship',routes.flatMap(({p,ids})=>ids.map(k=>branchRelation(p,k))))}
     ${labLink(secondary?'metabolism':'secondary')}${labLink('mechanism')}</div>
     <div class="fieldBrowser"><div class="branchList" id="origins"></div><div id="branchRead"></div></div>`;
+  if(!secondary){
+    $('#query').value=params.get('q')||'';
+    for(const [id,k] of [['routeDomain','domain'],['routeEvidence','level'],['routeRelation','relation']]){
+      const el=$('#'+id);el.value=labChoice(params,k,Array.from(el.options,o=>o.value));
+    }
+  }
   function draw(){
     const domain=$('#routeDomain').value,level=$('#routeEvidence').value,relation=$('#routeRelation')?.value;
     const q=normalize($('#query').value);
@@ -235,16 +275,32 @@ function branchLab(params,secondary=false,area=$('#workArea')){
     if(!hits.some(h=>h.i===index))index=hits[0]?.i;
     $('#origins').innerHTML=hits.map(({p,i})=>`<button data-path="${i}" aria-pressed="${index===i}">${pad(i+1)} / ${p[0]}${secondary?'':`<small>${p[1]}</small>`}</button>`).join('');
     const out=$('#branchRead');
-    if(!hits.length){out.textContent='No matching routes.';return;}
+    if(!hits.length){
+      if(!secondary)rememberLab('metabolism',{q:$('#query').value,domain,level,relation});
+      out.textContent='No matching routes.';return;
+    }
     const {p,ids,matches}=hits.find(h=>h.i===index);
+    const branch=secondary?null:contextBranches[index];
+    const shared=branch?.zones.flatMap((keys,i)=>{
+      const examples=keys.filter(k=>ids.includes(k));
+      return examples.length?[jump(cellularZones[i][0]+' · '+examples.length,labHref('cell',examples[0])+'&branch='+branch.code)]:[];
+    });
     out.innerHTML=`<div class="labPaper"><small>${secondary?'Secondary chemistry':'Metabolic branch'} / ${p[0]}</small>
       <h2>${secondary?p[0]:p[1]}</h2><p>${p[2]} ${p[secondary?3:4]?cite([p[secondary?3:4]]):''}</p>
       ${p[0]==='Bile acids'?'<p>Cholyl-AMP favored free glycine or taurine; the CoA thioester favored GSH or N-acetylcysteine. The drug adenylate below is a comparator, not a cholyl adduct.</p>':''}
       <div class="flowLine">${ids.map((k,i)=>`<button data-route-key="${k}">${secondary?pad(i+1)+' · ':''}${fieldRecord(k).name}</button>`).join('')}</div>
-      <p>${secondary?'Filters select whole routes. The complete sequence is retained to avoid implying a shortcut.':'Parallel endpoints, not consecutive steps. A product cannot establish metabolic flux.'}</p></div><div class="labPaper" id="branchProduct"></div>`;
+      <p>${secondary?'Filters select whole routes. The complete sequence is retained to avoid implying a shortcut.':'Parallel endpoints, not consecutive steps. A product cannot establish metabolic flux.'}</p>
+      ${branch?`<small>${shared.length?'Contexts sharing a visible record · not measured localization':'No cell-map overlap for these records'}</small>
+       <div class="labChips">${shared.join('')}${branch.ids.some(k=>!k.includes(':'))?jump('Whole branch in chemical table',labHref('periodic')+'&branch='+branch.code+'&axis=repair'):''}</div>`:''}</div><div class="labPaper" id="branchProduct"></div>`;
     function inspect(k){
+      const member=ids.includes(k);
+      if(!secondary&&member){
+        wanted=k;
+        rememberLab('metabolism',{id:k,branch:branch.code,q:$('#query').value,domain,level,relation});
+      }
       for(const b of out.querySelectorAll('[data-route-key]'))b.setAttribute('aria-pressed',b.dataset.routeKey===k);
-      $('#branchProduct').innerHTML=(secondary?'':`<p>${scenario('Relationship: '+branchRelation(p,k))}</p>`)+fieldDetail(k)+`<div class="labChips">${labLink('evidence',k)}${labLink('repair',k)}${mechanismPaths[k]?labLink('mechanism',k):''}${historyKeys.includes(k)?jump('Transformation tree',labHref('secondary',k)):''}</div>`;
+      const mechanism=k==='cmlfl'?'cml':k;
+      $('#branchProduct').innerHTML=(secondary?'':`<p>${scenario(member?'Relationship: '+branchRelation(p,k):'Related record outside this selection')}</p>`)+fieldDetail(k)+`<div class="labChips">${labLink('evidence',k)}${labLink('repair',k)}${mechanismPaths[mechanism]?labLink('mechanism',mechanism):''}${historyKeys.includes(k)?jump('Transformation tree',labHref('secondary',k)):''}${forkLink(k)}</div>`;
     }
     out.querySelector('.flowLine').onclick=e=>{if(e.target.dataset.routeKey)inspect(e.target.dataset.routeKey);};
     $('#branchProduct').onclick=e=>{if(e.target.dataset.follow)inspect(e.target.dataset.follow);};
@@ -252,4 +308,6 @@ function branchLab(params,secondary=false,area=$('#workArea')){
   }
   $('#origins').onclick=e=>{const el=e.target.closest('[data-path]');if(el){index=+el.dataset.path;draw();}};
   area.querySelector('.labControls').oninput=draw;draw();
+  const list=$('#origins'),active=list.querySelector('[aria-pressed=true]');
+  if(active)list.scrollTop=active.getBoundingClientRect().top-list.getBoundingClientRect().top;
 }

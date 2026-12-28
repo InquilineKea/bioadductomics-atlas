@@ -52,9 +52,9 @@ const countText=`${rows.length} protein records &nbsp; / &nbsp; ${lesions.length
 
 function home(){
   return `<div class="hero"><div class="wrap spread"><div class="heroCopy">
-    <div class="eyebrow">A molecular field guide</div>
-    <h1>The Protein<br><em>Damage</em> Atlas</h1><p>${overview}</p>
-    <div class="actions"><a class="primary" href="#molecules">Open 3D lab <span>→</span></a>${jump('Research lab','#studio')}${jump('Adductomics','#omics')}</div>
+    <div class="eyebrow">An interactive molecular atlas</div>
+    <h1>The Protein<br><em>Damage</em> Atlas</h1><p>Explore damage to proteins, DNA and RNA. Zoom from knee cartilage to the atoms of a crosslink and hear a calculated vibration.</p>
+    <div class="actions"><a class="primary" href="${labHref('universe')}">Explore 11 scales <span>→</span></a>${jump('Open 3D lab','#molecules')}${jump('Research lab','#studio')}</div>
     </div><a class="cover" href="#dna" aria-label="Open the DNA–protein chapter">${cover('main')}<div class="fig"><b>Fig. 01</b> &nbsp; Protein–DNA crosslink &nbsp; ↗</div></a></div></div>
     <section class="wrap chapters">${labDirectory()}${dnaInvitation()}<div class="sectionHead"><h2>Browse by chemistry</h2><small>${countText}</small></div>
     <div class="plates">${core.map((k,i)=>`<a href="${k==='D'?'#dna':'#index?f='+k}" class="plate" ${tone(k)}>
@@ -310,7 +310,7 @@ document.addEventListener('click',ev=>{
 window.addEventListener('hashchange',route);
 route();
 
-// The print edition is paginated independently of the reader's current filters.
+// Only the optional archive export calls this. Browser printing keeps the current view.
 function makeBook(){
   if($('#book').childElementCount)return;
   const pages=[],toc=[];
@@ -343,6 +343,17 @@ function makeBook(){
   add('lab-guide','Research lab · structures, aging, RNA & analysis');
   printStudio(leaf);
   printResearch(leaf);
+  const printAtlas=(name,id,render)=>{
+    add(id,name);
+    let first=true;
+    render((title,html)=>{
+      leaf(name,`<div class="researchPrint"><h1>${title}</h1>${html}</div>`,first?id:'');
+      first=false;
+    });
+  };
+  printAtlas('Molecular universe','scales',printUniverse);
+  printAtlas('Second-generation damage','later',printSecondGeneration);
+  printAtlas('Unknown chemistry · evidence profiles','profiles',printKnowledge);
   for(const k of keys){
     const list=subset(k),n=Math.ceil(list.length/6);
     add('print'+k,families[k][0]+' · '+list.length+' records');
@@ -363,4 +374,3 @@ function makeBook(){
   $('#book').innerHTML=pages.join('');
   $('.toc').innerHTML=toc.map(([id,t,p])=>`<a href="#${id}">${t}<b>${pad(p)}</b></a>`).join('');
 }
-window.addEventListener('beforeprint',makeBook);

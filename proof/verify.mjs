@@ -63,6 +63,8 @@ try{
   await send('Page.navigate',{url:pathToFileURL('Protein Damage Atlas.html').href});
   await wait(500);
   console.log('Loaded:',await run('document.title'),issues);
+  assert(await run(`$('.hero .primary').hash==='#studio?tool=universe'&&!$('a[href$=".pdf"],button.print')`));
+  assert(await run(`Array.from(document.querySelectorAll('.labTrails a')).every(a=>Object.hasOwn(studioTools,new URLSearchParams(a.hash.split('?')[1]).get('tool')))`));
   await shot('home');
   const check=await run(`({badSites:rows.filter(r=>[...r.target].some(c=>!names[c])),lab:lab.length,sources:allRefs.length,invalidSources:allRefs.filter(r=>!r.title||!r.journal||!r.year||r.title.includes('&lt;')).length})`);
   console.log(check);
@@ -146,7 +148,7 @@ try{
     assert(Math.min(...residuals)<.015,`${selector}: expected ${rate} cycles/s, error ${Math.min(...residuals)} A: ${JSON.stringify(samples.filter((_,i)=>i%5===0))}`);
   };
   const studioKeys=await run('Object.keys(studioTools)');
-  assert.equal(studioKeys.length,32);
+  assert.equal(studioKeys.length,35);
   const control=async(key,expression)=>{
     const result=await run(`(async()=>{${expression}})()`,true);
     assert(result,`${key} failed: ${JSON.stringify(issues)}`);
@@ -172,6 +174,93 @@ try{
   for(const key of studioKeys){
     await studioCheck(key);
     await shot('lab-'+key);
+    if(key==='universe'){
+      await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+      await control('Camera handoff',`
+        $('#scaleRun').click();
+        await new Promise(resolve=>setTimeout(resolve,350));
+        if(!$('#scaleArt').style.transform.startsWith('scale(1.'))return false;
+        $('[data-stop="4"]').click();
+        if(!$('.scaleAfter')||$('#scaleView').hidden)return false;
+        $('#scaleRun').click();
+        $('#scaleView').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight'}));
+        return $('#scaleRun').textContent==='Play journey';`);
+      await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+      await control('Eleven scales',`
+        for(const [n,b] of [...document.querySelectorAll('[data-stop]')].entries()){
+          b.click();
+          await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+          if(+$('#scaleRange').value!==n+1||$('#scaleView').hidden!==(n<4)||$('#scaleArt').hidden!==(n>=4)||
+            !$('#scaleCard a')||document.querySelectorAll('#scaleCard dd').length!==4)throw Error('Scale metadata '+n);
+          if(n===5&&!$('#scaleCard').textContent.includes('1.328'))return false;
+          if(n===8){
+            const before=$('#scaleView').toDataURL();
+            $('#isoDensity').value=.04;$('#isoDensity').dispatchEvent(new Event('input'));
+            if(!$('#scaleCard').textContent.includes('0.040')||$('#scaleView').toDataURL()===before)throw Error('Density contour');
+          }
+          if(n===9){
+            const before=$('#scaleView').toDataURL();
+            $('#scalePhase').value='lumo';$('#scalePhase').dispatchEvent(new Event('change'));
+            if(!$('#scaleCard').textContent.includes('LUMO')||$('#scaleView').toDataURL()===before)throw Error('Orbital phase');
+          }
+        }
+        return sameVector('#scaleView','glucosepane',1);`);
+      await control('Mode in the journey',`
+        $('#bigSound').click();
+        $('#modeStrip0 input').value=96;$('#modeStrip0 input').dispatchEvent(new Event('input'));
+        return sameVector('#scaleView','glucosepane',96)&&$('#scalePiano').hash.endsWith('mode=96');`);
+      const pitch=await run('structures.glucosepane.modes[95].f');
+      await checkPitch(pitch);await checkMotion('#scaleView',pitch/1024,.24);
+      await captureExport('scaleSave',`data.scene===11&&data.mode===96&&data.cm===structures.glucosepane.modes[95].f&&data.scenes[10].scale.includes('96')`);
+      await run(`$('#scaleBack').click();`);
+      await wait(200);
+      assert(await run(`$('#scaleMode').hidden&&signal().peak<.001`));
+      await run(`$('[data-stop="8"]').click();$('#universeStage').scrollIntoView({block:'center'})`);
+      await shot('valence-density');
+      assert(await run(`window.dispatchEvent(new Event('beforeprint'));$('#book').childElementCount===0`));
+      const sceneLink=await run('location.hash.slice(1)');
+      await visit('studio?tool=universe');
+      await visit(sceneLink);
+      assert(await run(`$('#scaleRange').value==='9'&&$('#isoDensity').value==='0.04'&&$('#scalePhase').value==='lumo'`));
+    }
+    if(key==='knowledge'){
+      await control('Coverage lenses',`
+        if(!$('#auditRead').textContent.includes('Glucosepane')||!$('[data-audit="glucosepane"]'))return false;
+        for(const b of page.querySelectorAll('[data-lens]')){
+          b.click();
+          if(!$('#auditGrid [aria-current]')||!$('#auditRead .auditAsk'))return false;
+        }
+        $('[data-audit="k2p"] button').click();
+        if(!$('#auditRead').textContent.includes('Missouri'))return false;
+        $('#auditReset').click();
+        $('#auditAxis').value='spectra';$('#auditState').value='direct';$('#auditState').onchange();
+        return !!$('[data-audit="d:og"]')&&!$('[data-audit="glucosepane"]');`);
+      await captureExport('auditSave',`data.profiles.length>0&&data.profiles.every(p=>p.cells.spectra.state==='direct'&&data.sources[p.cells.spectra.refs[0]].url&&p.question)`);
+      await control('Profile search',`
+        $('#auditReset').click();$('#query').value='r:ceg';$('#query').oninput();
+        $('[data-audit="r:ceg"] [data-axis="site"]').click();
+        return $('#auditRead details[open]').textContent.includes('transcript');`);
+      const profileLink=await run('location.hash.slice(1)');
+      await visit('studio?tool=knowledge');
+      await visit(profileLink);
+      assert(await run(`$('#query').value==='r:ceg'&&$('#auditRead details[open]').textContent.includes('transcript')`));
+    }
+    if(key==='secondary'){
+      await captureExport('allSteps',`data.historyChapters.length===10&&data.historyEdges.length===74&&data.historyEdges.every(e=>data.records[e.to]&&data.sources[e.refs[0]])`);
+      await control('Branch atlas',`
+        for(const b of page.querySelectorAll('[data-chapter]')){
+          b.click();
+          if(!$('#chapterRead [aria-pressed=true]')||!$('#historyRead [data-parent]'))return false;
+        }
+        $('[data-chapter="8"]').click();$('[data-outcome="arginoline"]').click();
+        if(!$('#historyRead').textContent.includes('Proposed route'))return false;
+        $('[data-parent="hlknl"]').click();
+        if($('#historyNode').value!=='hlknl')return false;
+        $('#historyNode').value='fl';$('#historyNode').dispatchEvent(new Event('change'));
+        return !!$('[data-history="glucosepane"]');`);
+      await visit('studio?tool=secondary&id=glucosepane&chapter=9&carbon=4');
+      assert(await run(`$('#carbonTrack').value==='4'&&$('#historyRead').textContent.includes('C4 remains')`));
+    }
     if(key==='bench'){
       await captureExport('benchSVG',`data.selected==='CML'&&data.points.length===20&&Math.abs(data.rho-.440767)<.00001`);
       await captureExport('benchSave',`data.sources.some(r=>r.pmid==='27092586')&&data.adductBench.hydration.rows.length===10`);
@@ -189,7 +278,26 @@ try{
         return $('#waterRead').innerText.includes('3330.83')&&$('#waterRead').innerText.includes('-12.95');`);
       await shot('glucosepane-water');
     }
+    if(key==='fork'){
+      await control('Two competing paths',`
+        $('#forkStop').click();
+        if(!$('#forkMemory').textContent.includes('100.00%'))return false;
+        $('#forkLeft').value=$('#forkRight').value;$('#forkLeft').dispatchEvent(new Event('change'));
+        return $('#forkLeft').value!==$('#forkRight').value&&$('#forkPlot svg')&&$('#forkEvidence').textContent.includes('cleavage');`);
+      await captureExport('forkExport',`data.series.length===101&&data.settings.frac===0&&data.branches[0].to==='cmlfl'&&Math.abs(data.series.at(-1).carried-data.series.at(-1).late)<1e-8`);
+      const state=await run('location.hash.slice(1)');
+      await visit('studio?tool=fork&id=soh&left=sulfenamide');
+      assert(await run(`$('#forkLeft').value==='sulfenamide'&&$('#forkRight').options.length===3`));
+      await visit(state);
+      assert(await run(`$('#forkLeft').value==='cmlfl'&&$('#fork-exposure').value==='0'`));
+    }
     if(key==='force'){
+      await control('Static load',`
+        const old=$('#loadedView').toDataURL();
+        $('#extensionPm').value=-1;$('#extensionPm').oninput();
+        return $('#loadedView').toDataURL()!==old&&$('#pullCurve').textContent.includes('-2.36');`);
+      await captureExport('pullSave',`data.staticLoad.extensionPm===-1&&data.staticLoad.displacementPm.length===62&&data.staticLoad.energyKJmol>0`);
+      await run(`$('#pullExperiment').scrollIntoView({block:'center'})`);await shot('static-pull');
       await captureExport('pullPlotSave',`data.contributions.length===180&&data.atomPairOneBased.join(',')==='24,29'&&data.selectedModeOneBased===1`);
       await control('Axial response',`
         if(!sameVector('#forceView','glucosepane',1))return false;
@@ -420,6 +528,13 @@ try{
         $('#stopNotes').click();$('#allHeavy').click();$('#glide').click();
         return $('#exportWhat').textContent.includes('glissando')&&$('#playingNotes').textContent.includes('Illustrative glide');`);
     }
+    if(key==='sound'){
+      await visit('studio?tool=sound&id=propionyl&group=donor');
+      await control('Local sonification',`
+        $('#playFragment').click();
+        return $('#fragmentNotes').children.length===6&&Math.abs(soundBuffers.at(-1).buffer.duration-1.32)<.001;`);
+      await captureExport('fragmentSave',`data.atomsOneBased.join(',')==='12,13,14'&&data.modes.every(m=>m.share>=0&&m.share<=1)`);
+    }
     if(key==='mechanism'){
       assert(await run(`soundBuffers.every(n=>n.context.state==='closed')`));
       for(const id of await run('Object.keys(mechanismPaths)')){
@@ -447,6 +562,16 @@ try{
     if(key==='metabolism')await control(key,`
       $('#routeDomain').value='RNA';$('#routeDomain').dispatchEvent(new Event('input',{bubbles:true}));
       return !!$('[data-route-key="r:ceg"]')&&!$('[data-route-key="mgh1"]')&&$('#branchProduct').innerText.includes('RNA');`);
+    if(key==='cell'){
+      await visit('studio?tool=metabolism&id=succinyl');
+      await run(`$('#branchRead a[href*="tool=cell&id=succinyl"]').click()`);
+      await wait(150);
+      await control('Cell map to TCA',`
+        if($('#zoneBranch').value!=='6'||!$('#environment .sharedExample[data-example="succinyl"]'))return false;
+        $('#zoneKeys [data-zone="2"]').click();
+        return !!$('#environment .sharedExample[data-example="h3succ"][aria-pressed=true]')&&location.hash.includes('id=h3succ');`);
+      await shot('cell-branch');
+    }
     if(key==='accumulation')await control(key,`
       $('#reroll').click();
       if(!$('#historyReport').textContent.includes('Seed 18'))return false;
@@ -497,11 +622,26 @@ try{
         $('#importKind').value='other';$('#structureFile').files=files.files;await $('#importGeometry').onclick();
         return $('#networkType').value==='local'&&$('#importState').textContent.includes('1–89');`);
     }
-    if(key==='competition')await control(key,`$('#mark1').value='butyryl';$('#mark4').value='kme1';$('#formSites').onchange();
-      return $('#formRead').innerText.includes('84.057515')&&$('#states').innerText.includes('occupied');`);
+    if(key==='competition'){
+      await control(key,`$('#mark1').value='butyryl';$('#mark4').value='kme1';$('#formSites').onchange();
+        if(!$('#formRead').innerText.includes('84.057515')||!$('#states').innerText.includes('occupied'))return false;
+        $('#tryMethyl').click();
+        return $('#splitRead').innerText.includes('16 of 18')&&$('#splitRead').querySelectorAll('.occupied').length===3;`);
+      await shot('two-lysines');
+    }
     if(key==='periodic')await control(key,`const n=page.querySelectorAll('.tiles button').length;
       $('#facet').value='Fate';$('#tileSite').value='K';$('#massOnly').click();
       return n===rows.length&&!!$('#tileGrid [data-entry="propionyl"]')&&!$('#tileGrid [data-entry="succination"]');`);
+    if(key==='periodic'){
+      await visit('studio?tool=periodic&branch=6&axis=repair');
+      await control('Evidence tiles',`
+        if(document.querySelectorAll('#tileGrid .chemTile').length!==2)return false;
+        const item=$('#tileGrid [data-entry="succinyl"]').parentElement;
+        const state=knowledgeProfile('succinyl').cells.repair.state;
+        $('[data-rating="'+state+'"]').click();
+        return location.hash.includes('state='+state)&&!!$('#tileGrid a[href*="id=succinyl&field=repair"]');`);
+    }
+    if(key==='unknown')await captureExport('saveMatches',`data.peptideAlternatives.some(g=>g.ids.includes('kme1')&&g.ids.includes('acetyl'))`);
     if(key==='unknown')await control(key,`
       if([...document.querySelectorAll('#ambiguity [data-entry]')].map(el=>el.dataset.entry).join(',')!=='propionyl,acrma')return false;
       const encode=async values=>{
@@ -528,7 +668,10 @@ try{
       if(!$('#ambiguity').innerText.includes('Overlapping windows'))return false;
       $('#knownSite').value='R';$('#knownKind').value='Residue bridge';$('#knownKind').oninput();
       return $('#matches [data-entry]').dataset.entry==='midal'&&$('#ambiguity h2').innerText.startsWith('1 assignment');`);
+    if(key==='quantum')await captureExport('bandSave',`data.bands.length===6&&data.bands[0].pmMode===2&&data.stats.scaled.mae<data.stats.harmonic.mae`);
     if(key==='quantum')await control(key,`
+      $('#bandSubset').value='stretch';$('#bandSubset').onchange();
+      if($('#bandResiduals').querySelectorAll('a').length!==3)return false;
       $('#electronicState').value='0';$('#electronicState').onchange();
       if(!$('#stateValues').textContent.includes('1.326')||!$('#geometrySource').textContent.includes('calculation'))return false;
       $('#electronicState').value='2';$('#electronicState').onchange();
@@ -541,7 +684,8 @@ try{
     if(key==='evidence')await control(key,`
       if(allFields().some(k=>recordPapers(k).some(id=>!refs[id])))return false;
       const db=JSON.parse(JSON.stringify(atlasDataset()));
-      if(db.schema!=='residua/2.6'||db.rows.length!==rows.length||db.lab.length!==27||!db.claimHistory.dgmgo||db.graph.edges.length<2100||
+      if(db.schema!=='residua/2.7'||db.rows.length!==rows.length||db.lab.length!==27||!db.claimHistory.dgmgo||db.graph.edges.length<2100||
+        db.knowledge.profiles.length!==allFields().length||db.universe.length!==11||db.glucoseDensity.blocks.length!==62||
         Object.keys(db.forceAnchors).length!==6||!db.adductBench.hydration||
         db.complexes['2L7U'].models.length!==25||db.humanIndex.entries.length!==20414||!db.adductBench.rings)return false;
       $('#dossier').value='hemithio';$('#dossier').onchange();
@@ -812,7 +956,25 @@ try{
   await metrics(390,844);
   for(const key of studioKeys){
     await studioCheck(key);
-    if(['compare','kinetics','network','ms','mechanism','periodic','sound','springs','evidence','accumulation','unknown','cell','repair','clock','secondary','graph','twins','space','scheck','tour','proteome','bench'].includes(key))await shot('phone-'+key);
+    if(key==='universe'){
+      await shot('phone-universe');
+      assert(await run(`$('#scaleRun').getBoundingClientRect().bottom<=innerHeight`));
+      await visit('studio?tool=universe&scene=11&mode=96');
+      assert(await run(`$('#modeStrip0 input').offsetWidth>200&&$('#modeStrip0').scrollWidth<=$('#modeStrip0').clientWidth+1&&sameVector('#scaleView','glucosepane',96)`));
+      await shot('phone-universe-mode');
+    }
+    if(key==='knowledge'){
+      await shot('phone-knowledge');
+      assert(await run(`$('#auditGrid').scrollWidth<=$('#auditGrid').clientWidth+1`));
+    }
+    if(['compare','kinetics','network','ms','mechanism','periodic','sound','springs','evidence','accumulation','unknown','cell','repair','clock','secondary','graph','twins','space','scheck','tour','proteome','bench','fork','force'].includes(key))await shot('phone-'+key);
+    if(key==='competition'){
+      await visit('studio?tool=competition&example=methyl');
+      await run(`$('#jumpMethyl').click()`);
+      assert(await run(`document.body.scrollWidth<=innerWidth&&$('#splitRead').innerText.includes('16 of 18')&&
+        $('.splitStrip').scrollWidth<=$('.splitStrip').clientWidth&&getComputedStyle($('#splitRead td')).whiteSpace==='nowrap'`));
+      await shot('phone-methyl');
+    }
     if(key==='tour'){
       await visit('studio?tool=tour&id=1EBM&scene=3');
       assert(await run(`$('#modeStrip0 input').offsetWidth>200&&$('#modeStrip0').scrollWidth<=$('#modeStrip0').clientWidth+1`));
@@ -863,6 +1025,15 @@ try{
     return el.scrollWidth<=el.clientWidth+1&&el.querySelector('input').offsetWidth>200;
   })`));
   await run(`$('.pairStrips').scrollIntoView({block:'center'})`);await shot('narrow-pair');
+  assert.deepEqual(issues,[]);
+  console.log('Interactive atlas verified on desktop, tablet and phone.');
+  if(process.argv.includes('--pdf'))await exportBook(count,dnaCount,rendered);
+}finally{
+  if(sock?.readyState===1){sessionId=undefined;sock.send(JSON.stringify({id:++seq,method:'Browser.close'}));await wait(400);sock.close();}
+  else edge.kill();
+}
+
+async function exportBook(count,dnaCount,rendered){
   await visit('home');await run('makeBook()');
   await metrics(794,1123);
   await send('Emulation.setEmulatedMedia',{media:'print'});
@@ -875,6 +1046,9 @@ try{
   assert(await run(`document.querySelectorAll('.basePrintRow svg').length===lesions.length&&document.querySelectorAll('.bibliography .reference').length===allRefs.length`));
   assert.equal(await run(`document.querySelectorAll('.modeTable tbody tr').length`),2*rendered.models);
   assert(await run(`document.querySelectorAll('.rnaPrint').length===rnaRecords.length`));
+  assert(await run(`document.querySelectorAll('.profilePrint tbody tr').length===allFields().length&&
+    document.querySelectorAll('.scalePrint').length===11&&document.querySelectorAll('.chapterPrint').length===10&&
+    document.querySelectorAll('.stepPrint').length===historyEdges.length&&[...document.querySelectorAll('.printStructures img')].every(img=>img.naturalWidth>400)`));
   const studies=await run(`[...document.querySelectorAll('.leaf')].flatMap((p,i)=>p.querySelector('.researchPrint')?[i+1]:[])`);
   for(const i of [1,2,3,9,10,11,12,29,33,37,38,39,40,43,53,...studies,matrixPage+2,matrixPage+3,book.pages-1]){
     await run(`document.querySelectorAll('.leaf')[${i-1}].scrollIntoView()`);await wait(50);await shot(`page-${i}`);
@@ -884,6 +1058,7 @@ try{
   fs.writeFileSync('Protein Damage Atlas.pdf',Buffer.from(data,'base64'));
   const pdf=execFileSync('pdftotext',['-layout','-enc','UTF-8','Protein Damage Atlas.pdf','-'],{encoding:'utf8'});
   assert.equal(pdf.split('\f').filter(s=>s.trim()).length,book.pages);
+  for(const title of ['From knee to fibril','Two different bridges','From density to motion','Second-generation damage','Atlas of unknown chemistry','Evidence profiles'])assert(pdf.includes(title),title);
   for(const title of ['When rankings disagree','Counting different things','The human structure index','A history on albumin','Inside a recognition pocket','Three covalent restraints'])assert(pdf.includes(title),title);
   for(const title of ['Water around glucosepane','What lets a bridge stretch?'])assert(pdf.includes(title),title);
   for(const title of ['Evidence through time','Release after washout','Neighbors by structure','Lives of a protein','Two collagen helices'])assert(pdf.includes(title),title);
@@ -896,7 +1071,4 @@ try{
   assert.deepEqual(dnaNumbers,Array.from({length:dnaCount},(_,i)=>i+1));
   assert(['58.005479','Rates & free energies','MIDAL','Merodesmosine','AvidinOX','LOXL2','Molecular vibrations','Calculated modes','1874.88','Frontier orbitals','Damage to RNA','K2P in the lens','Localizing a mass shift','Pulcherosine'].every(value=>pdf.includes(value)));
   console.log(`PDF verified: ${book.pages} pages, ${numbers.length} protein and ${dnaNumbers.length} DNA records in order.`);
-}finally{
-  if(sock?.readyState===1){sessionId=undefined;sock.send(JSON.stringify({id:++seq,method:'Browser.close'}));await wait(400);sock.close();}
-  else edge.kill();
 }

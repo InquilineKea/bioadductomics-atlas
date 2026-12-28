@@ -93,18 +93,31 @@ const forceAnchors={glucosepane:[24,29],pentosidine:[15,22],ss:[9,10],diTyr:[17,
 function pairResponse(model,a,b){
   const delta=vSub(model.xyz[a],model.xyz[b]),distance=vNorm(delta);
   if(!distance)throw Error('Choose two distinct atoms.');
-  const axis=vScale(delta,1/distance);
+  const axis=vScale(delta,1/distance),relaxed=model.xyz.map(()=>[0,0,0]);
   // Unit, opposite axial forces have zero net force and torque. The static
   // compliance is their squared projection onto each mode divided by omega^2.
   const modes=model.modes.map(({f},i)=>{
     const v=modeVectors(model,i),projection=vDot(axis,vSub(v[a],v[b]));
-    return {mode:i+1,cm:f,compliance:projection**2/(atomicKg*(wavenumberSI*f)**2)};
+    const amplitude=projection/(atomicKg*(wavenumberSI*f)**2);
+    for(let j=0;j<v.length;j++)for(let d=0;d<3;d++)relaxed[j][d]+=v[j][d]*amplitude;
+    return {mode:i+1,cm:f,compliance:projection*amplitude};
   });
   const compliance=modes.reduce((s,r)=>s+r.compliance,0);
   if(!(compliance>0&&Number.isFinite(compliance)))throw Error('Pair compliance is undefined.');
   for(const row of modes)row.share=row.compliance/compliance;
   const ranked=modes.slice().sort((x,y)=>y.share-x.share);
-  return {distance,compliance,stiffness:1/compliance,modes,ranked};
+  return {distance,compliance,stiffness:1/compliance,modes,ranked,relaxed};
+}
+function staticPull(model,response,extensionPm){
+  // 1 m/N = 1 pm/pN. Project onto each resting bond, not its magnified image.
+  const forcePn=extensionPm*response.stiffness;
+  const displacementPm=response.relaxed.map(p=>vScale(p,forcePn));
+  const bonds=model.bonds.map(([a,b])=>{
+    const delta=vSub(model.xyz[a],model.xyz[b]);
+    return {atoms:[a+1,b+1],changePm:vDot(vSub(displacementPm[a],displacementPm[b]),delta)/vNorm(delta)};
+  }).sort((a,b)=>Math.abs(b.changePm)-Math.abs(a.changePm));
+  const energyKJmol=.5*forcePn*extensionPm*6.02214076e-4;
+  return {extensionPm,forcePn,energyKJmol,displacementPm,bonds};
 }
 function compareForceModes(native,model){
   const x=centroid(native.xyz),y=centroid(model.xyz);

@@ -102,7 +102,7 @@ function repairLab(params){
     ${labLink('clock')}${jump('Release kinetics',labHref('graph','schiff')+'&washout=1')}</div>
     <div class="labChips" id="repairPairs">${[['meto','meto2','Sulfoxide vs sulfone'],['fl','glucosepane','Early vs mature AGE'],['ssg','gshdha','Disulfide vs thioether'],['d:o6mg','d:og','Direct vs excision'],['dgmgo','dob','DNA–protein remnants'],['r:m1ar','r:m1gr','Repair vs destruction']].map(([k,p,label])=>`<button data-pair="${k},${p}">${label}</button>`).join('')}</div>
     <div class="fieldBrowser"><div class="branchList" id="fateList"></div><div class="labPaper">
-    <div class="labControls">${labSelect('repairAgainst','Compare with',choices,partner(selected))}<button id="repairExport">Export pair ↓</button></div>
+    <div class="labControls">${labSelect('repairAgainst','Compare with',choices,labChoice(params,'against',fields,partner(selected)))}<button id="repairExport">Export pair ↓</button></div>
     <div id="fateRead"></div></div></div>
     <p class="labNote">${repairProfiles.length} substrate-specific profiles across ${fields.length} records. Compare the original bond, the carrier and any remnant separately. A blocked or inaccessible site may behave differently. No ranking of whole-protein recovery is implied.</p>
     <p class="labNote">A missing assignment stays unknown. DNA and RNA entries retain their individual repair, persistence or processing notes; some describe consequences rather than established reversal. No class implies a half-life.</p>`;
@@ -119,8 +119,9 @@ function repairLab(params){
     $('#repairExport').disabled=!selected;
     $('#repairExport').onclick=()=>downloadFile('repair-comparison.json',JSON.stringify(keys.map(id=>({id,name:fieldRecord(id).name,
       profile:profileByKey.get(id)||null,fate:fateOf(id),later:laterSteps(id)})),null,2),'application/json');
+    rememberLab('repair',{id:selected,against:other,q:$('#query').value,kind:filter,domain,outcome});
     $('#fateRead').innerHTML=selected?`<h3>${fieldRecord(selected).name}</h3>${repairComparison(keys)}
-      <div class="labChips">${historyKeys.includes(selected)?labLink('secondary',selected):''}${labLink('evidence',selected)}</div>`+
+      <div class="labChips">${forkLink(selected)}${historyKeys.includes(selected)?labLink('secondary',selected):''}${labLink('evidence',selected)}</div>`+
       fieldDetail(selected)+repairCard(selected)+measurementSummaryFor(selected):'No matching records.';
   }
   function measurementSummaryFor(k){return k.includes(':')?'':measurementSummary(byId(k));}
@@ -132,6 +133,10 @@ function repairLab(params){
   $('#repairAgainst').onchange=draw;
   $('#fateList').onclick=e=>{const b=e.target.closest('button');if(b){selected=b.dataset.fate;draw();}};
   $('#fateRead').onclick=e=>{if(e.target.dataset.follow)inspect(e.target.dataset.follow);};
+  $('#query').value=params.get('q')||'';
+  for(const [id,key] of [['fateKind','kind'],['fateDomain','domain'],['repairOutcome','outcome']]){
+    const el=$('#'+id);el.value=labChoice(params,key,Array.from(el.options,o=>o.value));
+  }
   $('#workArea .labControls').oninput=draw;draw();
   const initial=$('#fateList [aria-pressed=true]'),list=$('#fateList');
   if(initial)list.scrollTop=initial.getBoundingClientRect().top-list.getBoundingClientRect().top;
@@ -147,11 +152,25 @@ const cellularZones=[
   ['Peroxisome','soh so2 so3 meto','Peroxide chemistry comparison only. No organelle-specific rate is assumed.'],
   ['Synaptic terminal','dopamine dopal dcil','Catechol side reactions; protein-bound dopamine in tissue is not a synapse-resolved measurement.']
 ];
-function cellDrawing(selected){
+// The overlap is an exact record-ID join, never an inferred localization.
+const contextBranches=metabolicBranches.map(([,name,,keys],i)=>{
+  const ids=keys.split(' ');
+  const zones=cellularZones.map(([,list])=>ids.filter(k=>list.split(' ').includes(k)));
+  return {name,ids,zones,code:String(i+1)};
+});
+function contextChoices(onlyMapped=false){
+  return [['','All branches'],...contextBranches.filter(b=>!onlyMapped||b.zones.some(z=>z.length)).map(b=>[b.code,b.name])];
+}
+function contextLinks(key){
+  const links=contextBranches.filter(b=>b.ids.includes(key)).map(b=>jump(b.name,labHref('metabolism',key)+'&branch='+b.code));
+  if(!key.includes(':'))links.push(jump('Find in chemical table',labHref('periodic',key)));
+  return `<div class="labChips">${links.join('')}${forkLink(key)}</div>`;
+}
+function cellDrawing(selected,overlap){
   const centers=[[72,66],[85,375],[285,228],[484,140],[187,108],[471,327],[160,242],[313,374],[615,90]];
   const hit=(i,body)=>{
     const [x,y]=centers[i];
-    return `<g data-zone="${i}" class="zone">${body}${dot(x,y,18,i===selected?'#ba482d':'#134a45')}<text x="${x}" y="${y+6}" text-anchor="middle" fill="white" font-size="17">${i+1}</text></g>`;
+    return `<g data-zone="${i}" class="zone">${body}${overlap?.[i].length?dot(x,y,25,'#ffc54f'):''}${dot(x,y,18,i===selected?'#ba482d':'#134a45')}<text x="${x}" y="${y+6}" text-anchor="middle" fill="white" font-size="17">${i+1}</text></g>`;
   };
   return svg(690,460,'Cell and adjoining synaptic terminal, numbered compartments',
     hit(0,Array.from({length:8},(_,i)=>`<path d="M10 ${10+i*14} Q120 ${-10+i*10} 175 ${3+i*9}" stroke="#c59868" fill="none" stroke-width="5"/>`).join(''))+
@@ -165,27 +184,40 @@ function cellDrawing(selected){
     hit(8,'<path d="M610 0q5 22-26 45c-34 54 74 123 90 57Q681 62 648 28L644 0" fill="#c5aec2" stroke="#946481" stroke-width="4"/>'));
 }
 function cellLab(params){
-  let index=Math.max(0,cellularZones.findIndex(([,ids])=>ids.split(' ').includes(params.get('id'))));
-  $('#workArea').innerHTML=`<div class="labSplit"><div class="labPaper"><div id="organelles"></div><div id="zoneKeys" class="labChips"></div></div>
+  const choices=contextChoices(true),requested=labChoice(params,'branch',choices.map(([k])=>k));
+  let index=cellularZones.findIndex(([,ids])=>ids.split(' ').includes(params.get('id')));
+  $('#workArea').innerHTML=`<div class="labControls">${labSelect('zoneBranch','Highlight a metabolic branch',choices,requested)}
+    <span id="zoneCoverage"></span></div><div class="labSplit"><div class="labPaper"><div id="organelles"></div><div id="zoneKeys" class="labChips"></div></div>
     <div class="labPaper" id="environment"></div></div><p class="labNote">A conceptual cell, not a spatial assay. Each connection is a reading suggestion, not evidence that every listed product was measured in this organelle. Use the record and cited matrix to verify organism, substrate and location.</p>`;
-  function draw(){
+  const selector=$('#zoneBranch');
+  function draw(key){
+    const branch=contextBranches.find(b=>b.code===selector.value);
+    if(index<0)index=branch?branch.zones.findIndex(z=>z.length):0;
     const [name,keys,note,study]=cellularZones[index],ids=keys.split(' ');
-    $('#organelles').innerHTML=cellDrawing(index);
-    $('#zoneKeys').innerHTML=cellularZones.map(([title],i)=>`<button data-zone="${i}" aria-pressed="${index===i}">${i+1} · ${title}</button>`).join('');
+    const shared=branch?.zones[index]||[];
+    $('#zoneCoverage').textContent=branch?`Gold rings: ${branch.zones.filter(z=>z.length).length} contexts share a record with this branch. Not a localization assay.`:'Choose a branch to see overlapping examples.';
+    $('#organelles').innerHTML=cellDrawing(index,branch?.zones);
+    $('#zoneKeys').innerHTML=cellularZones.map(([title],i)=>`<button data-zone="${i}" aria-pressed="${index===i}">${i+1} · ${title}${branch?.zones[i].length?' · '+branch.zones[i].length+' shared':''}</button>`).join('');
     const panel=tissueStudies.find(t=>t.id===study);
-    $('#environment').innerHTML=`${scenario('Context map')}<h2>${name}</h2><p>${note}</p><div class="labChips">${ids.map(k=>`<button data-example="${k}">${fieldRecord(k).name}</button>`).join('')}</div><div id="caseZone"></div>
+    $('#environment').innerHTML=`${scenario('Context map')}<h2>${name}</h2><p>${note}</p>
+      ${branch?`<small>${shared.length?shared.length+' shared record'+(shared.length===1?'':'s')+' · outlined in gold':'No branch overlap indexed here. Other examples remain visible.'}</small>`:''}
+      <div class="labChips">${ids.map(k=>`<button data-example="${k}" class="${shared.includes(k)?'sharedExample':''}">${fieldRecord(k).name}</button>`).join('')}</div><div id="caseZone"></div>
       ${panel?`<h3>${panel.species} · ${panel.name}</h3>${tissueBars(panel)}<p>${panel.note} ${cite(panel.refs)}</p>${labLink('aging',study)}`:''}`;
-    inspect(ids.includes(params.get('id'))?params.get('id'):ids[0]);
+    inspect(ids.includes(key)?key:shared[0]||ids[0]);
   }
   function inspect(k){
-    $('#caseZone').innerHTML=fieldDetail(k)+repairCard(k);
+    const here=cellularZones[index][1].split(' ').includes(k);
+    $('#caseZone').innerHTML=(here?'':'<p>Related product outside the selected context. No localization implied.</p>')+fieldDetail(k)+contextLinks(k)+repairCard(k);
+    if(here)rememberLab('cell',{id:k,branch:selector.value});
     page.querySelectorAll('[data-example]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.example===k));
   }
   $('#workArea').onclick=e=>{
     const b=e.target.closest('[data-zone]');
     if(b){index=+b.dataset.zone;draw();}
     if(e.target.dataset.example||e.target.dataset.follow)inspect(e.target.dataset.example||e.target.dataset.follow);
-  };draw();
+  };
+  selector.onchange=()=>{if(selector.value)index=-1;draw();};
+  draw(params.get('id'));
 }
 const physicalNotes={
   acetyl:['Neutral amide','Less ionic','Unknown'],propionyl:['Neutral amide','Alkyl extension','Unknown'],
@@ -205,15 +237,21 @@ function reactionClass(r){
   if(['schiff','hneimine','dopal','dglys','dgcys','dgtrp','dahis','dacys','dccys','dehlnl','aldol'].includes(r.id))return 'Aldehyde capture';
   return 'Unassigned / multiple';
 }
-function periodicLab(){
-  const facets=['Family','Δ mass','Composition','Residue','Driver','Connectivity','Evidence','Model','Fate','Context','Age study','Charge','Polarity','Fluorescence','Electrophile / chemistry','Persistence'];
+function periodicLab(params){
+  const facets=['Family','Δ mass','Composition','Residue','Driver','Connectivity','Evidence','Model','Fate','Context','Age study','Charge','Polarity','Fluorescence','Electrophile / chemistry','Persistence','Metabolic branch','Later steps'];
+  const axes=[['','No overlay'],...Object.entries(knowledgeAxes).map(([k,[label]])=>[k,label])];
+  const requested=byId(params.get('id'));
   $('#workArea').innerHTML=`<div class="labControls">${searchBox('Filter tiles or chemical notes')}
-    ${labSelect('facet','Arrange by',facets.map(k=>[k,k]),facets[0])}
-    ${labSelect('tileSite','Residue',[['','Any'],...Object.entries(names)],'')}
-    <label><input type="checkbox" id="massOnly"> Mass assigned</label><label><input type="checkbox" id="modelOnly"> Exact model ID</label>
-    <span id="tileTotal"></span></div>
+    ${labSelect('facet','Arrange by',facets.map(k=>[k,k]),labChoice(params,'facet',facets))}
+    ${labSelect('tileSite','Residue',[['','Any'],...Object.entries(names)],labChoice(params,'site',['',...Object.keys(names)]))}
+    ${labSelect('tileBranch','Metabolic branch',contextChoices(),labChoice(params,'branch',contextChoices().map(([k])=>k)))}
+    ${labSelect('tileAxis','Evidence overlay',axes,labChoice(params,'axis',axes.map(([k])=>k)))}
+    <label><input type="checkbox" id="massOnly" ${params.get('mass')==='1'?'checked':''}> Mass assigned</label><label><input type="checkbox" id="modelOnly" ${params.get('model')==='1'?'checked':''}> Exact model ID</label>
+    <button id="resetTiles">Reset</button><span id="tileTotal"></span></div><div class="labChips" id="tileLegend"></div>
     <p class="labNote">Each tile is one catalogue record. Mass and composition use the first curated assignment; open the tile for alternatives. Charge and polarity are qualitative side-chain descriptions near neutral pH, not pKₐ or log P calculations. Context and age groupings link to editorial examples, not proof of localization or a general age effect.</p>
     <div id="tileGrid"></div>`;
+  let focus=requested?.id,rating=labChoice(params,'state',['',...Object.keys(knowledgeScale)]);
+  $('#query').value=params.get('q')||'';
   const data=rows.map(r=>{
     const m=recordMass(r)[0],key=r.id;
     const groups=[families[r.family][0],m?Math.floor(m.da/25)*25+' to <'+(Math.floor(m.da/25)+1)*25+' Da':'Unknown',
@@ -222,19 +260,34 @@ function periodicLab(){
       tissueStudies.filter(t=>t.links.includes(key)).map(t=>t.tissue).join(' / ')||'Unassigned',
       ...physicalNotes[key]||['Unknown','Unknown','Unknown'],reactionClass(r),
       fateOf(key)[0]==='Persistent / turnover'?'Turnover-limited examples':
-        ['Chemical reversal','Exchange / reduction','Conditional reversal'].includes(fateOf(key)[0])?'Can reverse in selected systems':'Not classified'];
+        ['Chemical reversal','Exchange / reduction','Conditional reversal'].includes(fateOf(key)[0])?'Can reverse in selected systems':'Not classified',
+      contextBranches.filter(b=>b.ids.includes(key)).map(b=>b.name).join(' / ')||'No branch indexed',
+      laterSteps(key).length?laterSteps(key).length+' outgoing':'No later step indexed'];
     return {r,m,groups,q:normalize([searchable[r.number-1],...groups].join(' '))};
   });
   function draw(){
     const facet=facets.indexOf($('#facet').value),q=normalize($('#query').value),site=$('#tileSite').value;
-    const hits=data.filter(d=>d.q.includes(q)&&d.r.target.includes(site)&&(!$('#massOnly').checked||d.m)&&(!$('#modelOnly').checked||structures[d.r.id]));
+    const branch=contextBranches.find(b=>b.code===$('#tileBranch').value),axis=$('#tileAxis').value;
+    const mass=$('#massOnly').checked,model=$('#modelOnly').checked;
+    const pool=data.filter(d=>(!focus||d.r.id===focus)&&(!branch||branch.ids.includes(d.r.id))&&d.q.includes(q)&&d.r.target.includes(site)&&(!mass||d.m)&&(!model||structures[d.r.id]));
+    if(axis)for(const d of pool)d.state=(d.profile??=knowledgeProfile(d.r.id)).cells[axis].state;
+    else rating='';
+    $('#tileLegend').innerHTML=axis?Object.entries(knowledgeScale).map(([k,[symbol,name]])=>{
+      const count=pool.filter(d=>d.state===k).length;
+      return `<button data-rating="${k}" aria-pressed="${k===rating}" ${count||rating===k?'':'disabled'}>${symbol} ${name} · ${count}</button>`;
+    }).join(''):'';
+    const hits=pool.filter(d=>!rating||d.state===rating);
+    rememberLab('periodic',{id:focus,facet:facets[facet],site,branch:branch?.code,axis,state:rating,mass:mass?1:null,model:model?1:null,q:$('#query').value});
     hits.sort((a,b)=>facet===1?(a.m?.da??1e9)-(b.m?.da??1e9):a.groups[facet].localeCompare(b.groups[facet]));
     const groups=new Map();
     for(const item of hits){const g=item.groups[facet];if(!groups.has(g))groups.set(g,[]);groups.get(g).push(item);}
-    $('#tileTotal').textContent=hits.length+' records';
-    $('#tileGrid').innerHTML=[...groups].map(([group,items])=>`<section><h3>${esc(group)} · ${items.length}</h3><div class="tiles">${items.map(({r,m})=>
-      `<button data-entry="${r.id}" ${tone(r.family)}><small>${r.level} · ${targets(r)}</small><strong>${r.name}</strong><span>${r.motif}</span>
-      <b>${m?fmtMass(m.da)+' Da':'Unassigned'}</b></button>`).join('')}</div></section>`).join('')||'No matching tiles.';
+    $('#tileTotal').textContent=hits.length+' catalogue records'+(focus?' · one record selected':'')+(branch?' · DNA/RNA-only records excluded':'');
+    $('#tileGrid').innerHTML=[...groups].map(([group,items])=>`<section><h3>${esc(group)} · ${items.length}</h3><div class="tiles">${items.map(({r,m,state})=>
+      `<div class="chemTile"><button data-entry="${r.id}" ${tone(r.family)}><small>${r.level} · ${targets(r)}</small><strong>${r.name}</strong><span>${r.motif}</span>
+      <b>${m?fmtMass(m.da)+' Da':'Unassigned'}</b></button>
+      ${axis?`<a class="mark-${state}" href="${labHref('knowledge',r.id)}&field=${axis}">${knowledgeScale[state].join(' ')} ↗</a>`:''}</div>`).join('')}</div></section>`).join('')||'No matching tiles.';
   }
-  $('#workArea .labControls').oninput=draw;draw();
+  $('#tileLegend').onclick=e=>{const k=e.target.dataset.rating;if(k){rating=rating===k?'':k;draw();}};
+  $('#resetTiles').onclick=()=>{location.hash=labHref('periodic');};
+  $('#workArea .labControls').oninput=e=>{focus=null;if(e.target.id==='tileAxis')rating='';draw();};draw();
 }

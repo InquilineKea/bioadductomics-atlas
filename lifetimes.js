@@ -65,6 +65,19 @@ function cohortSummary(settings,cut){
       ['Later',percent(1-share),ratio(all.marked-marked,1-share),ratio(all.marked-marked,all.marked)]])+
     '<small>A dash means no appreciable denominator. An old molecule can carry a new mark. Cutoff calculations use exact times, not rounded bins.</small>';
 }
+function markAgeSummary({age,born,change,frac,k,r,half},cut){
+  const marked=t=>ageScenario(t,born,change,frac,k,r,half).modified;
+  const surviving=t=>marked(t)*Math.exp(-(r+turnoverRate(half))*(age-t));
+  const total=marked(age);
+  if(total<1e-12)return {median:null,byCut:null};
+  // A surviving mark cannot have been removed and reacquired after the cutoff.
+  let lo=born,hi=age;
+  for(let i=0;i<48;i++){
+    const mid=(lo+hi)/2;
+    if(surviving(mid)<total/2)lo=mid;else hi=mid;
+  }
+  return {median:age-(lo+hi)/2,byCut:surviving(Math.min(cut,age))/total};
+}
 function clockLab(params){
   const preset=residenceModels.findIndex(([, ,id])=>id&&id===params.get('id'));
   const initial=Math.max(0,preset);
@@ -102,7 +115,15 @@ function clockLab(params){
       const source=original!==half||!study?scenario('User-selected turnover'):
         study==='lung'?calculated('74 y mean residence × ln 2')+`<p>Human lung elastin carbon, mean 74 y (95% limits 40–174). The half-life conversion assumes exponential renewal. Not arterial elastin. ${cite(['2022748'])}</p>`:
         study==='lens'?scenario('Idealized lens fraction')+' '+cite(['18231610','23441119']):reported('Published half-life estimate')+' '+cite(ts.refs);
-      $('#strata').innerHTML=scenario((original===half?'Model · ':'Custom renewal · ')+name)+cohortSummary(settings,cut);
+      const markAge=markAgeSummary(settings,cut);
+      const forkSettings={years:span,change:Math.max(0,change-born),exposure:Math.round(frac*100),half,k,r};
+      const compatible=half<=200&&k<=.2&&r<=.2&&Number.isInteger(half*2)&&[k,r].every(x=>Math.abs(x*1000-Math.round(x*1000))<1e-8);
+      $('#strata').innerHTML=scenario((original===half?'Model · ':'Custom renewal · ')+name)+cohortSummary(settings,cut)+
+        `<h3>Age of the mark vs. the carrier</h3><p>Median carrier age: <b>${displayNumber(Math.min(span,half||span))} y</b>. `+
+        (markAge.median===null?'Too few surviving marks to date.':`Median age among surviving marks: <b>${displayNumber(markAge.median)} y</b>. ${percent(markAge.byCut)} of those marks were already present at age ${cut}.`)+
+        `</p><small>Removal resets a mark’s age without making its carrier younger.</small>
+        <div class="labChips">${compatible?jump('Add competing paths with these settings',labHref('fork','fl')+'&'+new URLSearchParams(forkSettings)):labLink('fork','fl')}</div>`+
+        `<small>${compatible?'The branch clock counts from pool formation. Rates are transferred as assumptions, not measurements of fructoselysine.':'Outside the branch clock’s slider range. Its link opens independent defaults.'}</small>`;
       $('#ageSource').innerHTML=source+(ts?`<br>${jump('Tissue observations',labHref('aging',study))}`:'');
       const contrast=[0,1,2,3,6,7].map(i=>{
         const [label,h]=residenceModels[i],a=ageScenario(age,born,change,frac,k,r,h);
@@ -123,7 +144,7 @@ function clockLab(params){
       };
       save.disabled=false;
       save.onclick=()=>downloadFile('synthesis-cohorts.json',JSON.stringify({scenario:'Constant pool, exponential renewal. Time in years, rates per year; marked is a fraction of the full pool.',name,settings,cut,
-        byCut:synthesisCohort(settings,cut),layers:cohortLayers(settings),contrast,sourceIds:['10976109','11691581','2022748','18231610','27384346','33147986']},null,2),'application/json');
+        byCut:synthesisCohort(settings,cut),markAge,layers:cohortLayers(settings),contrast,sourceIds:['10976109','11691581','2022748','18231610','27384346','33147986']},null,2),'application/json');
       out.innerHTML=`${source}
         <h2>${displayNumber(p.mean)} years mean molecular age</h2>
         <p>Mean synthesis age ${displayNumber(age-p.mean)} · ${percent(p.initial)} of the founding cohort survives.</p>
@@ -200,6 +221,7 @@ function accumulationLab(params){
     <p class="labNote">Initially bare sites use a summed hazard Σ kᵢ[Eᵢ] for eligible classes, a common first-order removal and whole-molecule turnover. The first event blocks further addition until removal. The model pools marks, not secondary products. The reference fits use fixed experimental conditions. Changing the environment in the hypothetical model does not adjust the source data. For a measured albumin-average imine rate at 37 °C, pH 7.4, open Kinetics ${cite(['23891854'])}.</p>`;
   const view=moleculeView($('#damageView'),idx=>{const i=mapping.indexOf(idx.at(-1));if(i>=0)choose(i);});
   const factors=residues.map(()=>1);
+  let selectedRates;
   function choose(i){selected=i;$('#poolSite').value=i;if(!measured)$('#siteFactor').value=factors[i];update();}
   function formationRates(){
     if(measured)return residues.map(({fit})=>fit.siteEstimate.k*readNumber('hneDose')*1e-6);
@@ -207,8 +229,12 @@ function accumulationLab(params){
     const temp=shiftedRate(1,readNumber('poolBarrier'),37,readNumber('poolTemp'));
     const pk=readNumber('poolPK'),thiolate=(1+10**(pk-7.4))/(1+10**(pk-readNumber('poolPH')));
     const dose=stressors.map((_,j)=>readNumber('stress'+j)*1e-6*readNumber('attack'+j)*(j===3?1-$('#quench').value/100:1));
-    return residues.map(({res},i)=>temp*(res==='CYS'?thiolate:1)*factors[i]*
-      stressors.reduce((s,[,sites],j)=>s+(sites.includes(res)?dose[j]:0),0));
+    return residues.map(({res},i)=>{
+      const scale=temp*(res==='CYS'?thiolate:1)*factors[i];
+      const hazards=stressors.map(([,sites],j)=>sites.split(' ').includes(res)?dose[j]*scale:0);
+      if(i===selected)selectedRates=hazards;
+      return hazards.reduce((s,v)=>s+v,0);
+    });
   }
   function update(){
     const out=$('#historyReport');
@@ -241,6 +267,15 @@ function accumulationLab(params){
           `<p>${r.mapped?'Reference observation: '+linkTo(r.mapped.record)+' '+cite([r.mapped.ref]):'No mapped observation for this site in this collection.'}</p>`}
         ${sample?`<p>Blue: cleared by removal or replacement. Red: currently marked. Last event at this site: ${lastEvent||'none'}.</p><small>Seed ${seed} · last 8 events</small>`+finiteTable(['Time (s)','Site','Event'],sample.events.slice(-8).map(([t,i,k])=>[displayNumber(t),i<0?'Chain':label(i),k])):
           lineChart([[Array.from({length:81},(_,i)=>siteFraction(rates[selected],repair+turn,time*i/80)),'#176d61']],time)+'<small>Time / s → selected site fraction</small>'}`;
+      if(!measured&&!sample){
+        const total=rates[selected];
+        out.innerHTML+=`<h3>Which exposure drives ${label(selected)}?</h3>
+          ${finiteTable(['Stressor','Pool marked by it','All marks without it'],stressors.flatMap(([name,sites],i)=>
+            sites.split(' ').includes(r.res)?[[name,percent(total?values[selected]*selectedRates[i]/total:0),
+              percent(siteFraction(Math.max(0,total-selectedRates[i]),repair+turn,time))]]:[]))}
+          <small>Each row removes one input while the other inputs keep competing. The difference is not the same as its share of marks.</small>
+          <div class="labChips">${labLink('competition',({LYS:'K',CYS:'C',ARG:'R'})[r.res])}${labLink('fork',r.res==='CYS'?'soh':'fl')}</div>`;
+      }
     }catch(e){out.textContent=e.message;view.load({...model,colors:model.atoms.map(()=>'#73878a')});}
   }
   $('#pool').onchange=e=>labGo('accumulation',e.target.value);
@@ -257,8 +292,8 @@ const competitionSites={
   H3:['H3 Lys79','h3succ kme1 kme2 kme3','KAT2A succinylation and DOT1L methylation have been reported at this position. The rates and competition below have not been measured here.'],
   HSA:['Albumin Lys199','hnek hneimine','Both products have been reported on this lysine. The imine and Michael pathways attack different parts of HNE.']
 };
-function competitionLab(){
-  $('#workArea').innerHTML=`<div class="labControls">${labSelect('contest','Site',Object.entries(competitionSites).map(([k,[t]])=>[k,t]),'K')}
+function competitionLab(params){
+  $('#workArea').innerHTML=`<div class="labControls">${labSelect('contest','Site',Object.entries(competitionSites).map(([k,[t]])=>[k,t]),labChoice(params,'id',Object.keys(competitionSites)))}
     ${ranges('contestTime','Time (days)',0,365,30)}${numberInput('contestLoss','Common loss (/day)',.01,0,10)}</div>
     <div class="twoLab"><div class="labPaper" id="rateChoices"></div><div class="labPaper" id="states"></div></div>
     <div class="labPaper"><h3>Which combinations are supported?</h3>
@@ -268,7 +303,7 @@ function competitionLab(){
         ['Overlapping sites',linkTo('cmltub')+' / '+linkTo('acetyl'),'Site overlap is not proof that one mark protects against the other. '+cite(['34795246'])],
         ['Neighboring sites',linkTo('serotonin')+' / '+linkTo('kme3'),'H3 Q5 serotonylation can coexist with K4 trimethylation. '+cite(['30867594'])]
       ])}</div>
-    <h2>Proteoform builder</h2><div class="labControls"><label>Peptide<input id="backbone" value="AKCRKSTY" maxlength="80"></label><button id="resetForm">Clear marks</button></div>
+    <h2>Proteoform builder</h2><div class="labControls"><label>Peptide<input id="backbone" value="AKCRKSTY" maxlength="80"></label><button id="resetForm">Clear marks</button><button id="tryMethyl">One dimethyl vs two methyls</button></div>
     <div id="formSites" class="flowLine"></div><div id="formRead" class="labPaper"></div>
     <p class="labNote">Competing first additions F → i with hazards kᵢ and a shared i → F removal rate. Starting bare, each modified fraction is kᵢ/Σk times total occupancy. Different states on one site are exclusive by construction; this is not proof of biological competition. The builder permits one listed mass shift per site, including the final state of a sequence such as Kme1 → Kme2. No interaction between positions is inferred.</p>`;
   function setup(){
@@ -298,10 +333,22 @@ function competitionLab(){
       const total=composition(['H2O',...[...seq].map(k=>residueFormula[k]),...marks.filter(Boolean).map(s=>s.formula)]);
       $('#formRead').innerHTML=`<p class="motive">${[...seq].map((a,i)=>a+(marks[i]?`[${marks[i].id}]`:'')).join('')}</p>
         <b>${fmtMass(delta)} Da</b> · ${total.formula} · neutral ${total.mass.toFixed(6)} Da
-        <div class="labChips">${marks.filter(Boolean).map(m=>linkTo(m.id)).join('')}</div>`;
+        <div class="labChips">${marks.filter(Boolean).map(m=>linkTo(m.id)).join('')}</div><div id="formAlternatives"></div>`;
+      if(marks.some(Boolean))splitPanel($('#formAlternatives'),seq,delta,.005,{marks});
     }
     $('#formSites').onchange=mass;mass();
   }
   $('#backbone').oninput=$('#resetForm').onclick=form;$('#contest').onchange=setup;
-  $('#rateChoices').oninput=$('#contestTime').oninput=$('#contestLoss').oninput=update;setup();form();
+  function methylExample(){
+    $('#backbone').value='AKPEPTIDEK';form();
+    $('#mark1').value='kme2';$('#formSites').onchange();
+  }
+  $('#tryMethyl').onclick=()=>{methylExample();$('#formRead').scrollIntoView({block:'center'});};
+  const example=params.get('example')==='methyl';
+  if(example){
+    $('#workArea').insertAdjacentHTML('afterbegin','<div class="labChips"><button id="jumpMethyl">See the two-lysine example ↓</button></div>');
+    $('#jumpMethyl').onclick=$('#tryMethyl').onclick;
+  }
+  $('#rateChoices').oninput=$('#contestTime').oninput=$('#contestLoss').oninput=update;setup();
+  if(example)methylExample();else form();
 }

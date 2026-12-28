@@ -189,7 +189,7 @@ function comparisonLab(params){
 
 // Sample a real Slater basis in the FORCE coordinate frame. NDDO coefficients
 // are used directly: this is a visualization, not an ab initio density.
-function orbitalGrid(m,data,which,level){
+function orbitalGrid(m,data,which,level,densityBlocks=null){
   const step=.165,bohr=.52917721;
   const min=[0,1,2].map(k=>Math.min(...m.xyz.map(p=>p[k]))-3.2);
   const [nx,ny,nz]=min.map((v,k)=>Math.ceil((Math.max(...m.xyz.map(p=>p[k]))+3.2-v)/step)+1);
@@ -197,10 +197,11 @@ function orbitalGrid(m,data,which,level){
   const fact=x=>x>1?x*fact(x-1):1;
   const terms=m.atoms.map(()=>[]);
   for(const [i,type,n,z,h,l] of data.basis){
-    const c=(which==='homo'?h:l)*Math.sqrt((2*z)**(2*n+1)/(4*Math.PI*fact(2*n)));
+    const c=(densityBlocks?1:which==='homo'?h:l)*Math.sqrt((2*z)**(2*n+1)/(4*Math.PI*fact(2*n)));
     if(c)terms[i].push([type,n,z,c]);
   }
   m.xyz.forEach((p,i)=>{
+    const block=densityBlocks?.[i],values=block?new Float64Array(block.length):null;
     const origin=vSub(p,min).map(x=>x/step);
     const [x0,y0,z0]=origin.map(x=>Math.max(1,Math.floor(x-22)));
     const [x1,y1,z1]=origin.map((x,k)=>Math.min([nx,ny,nz][k]-2,Math.ceil(x+22)));
@@ -209,12 +210,16 @@ function orbitalGrid(m,data,which,level){
       const r=Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-10;
       if(r>6.7)continue;
       const a=dx/r,b=dy/r,d=dz/r;
-      let psi=0;
+      let psi=0,u=0;
       for(const [name,n,z,c] of terms[i]){
         const angular=name==='S'?1:name==='PX'?1.73205*a:name==='PY'?1.73205*b:name==='PZ'?1.73205*d:
           name==='X2'?1.93649*(a*a-b*b):name==='Z2'?1.11803*(3*d*d-1):3.87298*(name==='XY'?a*b:name==='YZ'?b*d:a*d);
-        psi+=angular*c*r**(n-1)*Math.exp(-z*r);
+        const value=angular*c*r**(n-1)*Math.exp(-z*r);
+        if(block)values[u++]=value;
+        else psi+=value;
       }
+      // One-center NDDO display approximation: sum chi_A^T P_AA chi_A.
+      if(block)for(let a=0;a<u;a++)for(let b=0;b<u;b++)psi+=values[a]*block[a][b]*values[b];
       grid[k*stride+j*nx+x]+=psi;
     }
   });

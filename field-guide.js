@@ -163,7 +163,8 @@ function rnaLab(params){
     const other=rnaRecords.filter(x=>x!==r&&(x.route===r.route||x.product===r.product)).sort((a,b)=>Number(b.product===r.product)-Number(a.product===r.product)).slice(0,4);
     $('#rnaDetail').innerHTML=`<small>${r.context} · ${r.route} / ${r.level}</small><h2>${r.name}</h2><div class="rnaSketch">${rnaPlate(r)}<small>Unit change · schematic, not a bond map</small></div>
       <h3>What changes</h3><p>${r.change}</p><h3>What follows</h3><p>${r.fate} ${cite(r.refs)}</p>
-      <div class="labChips">${r.dna?jump('DNA comparison','#bases?id='+r.dna):''}${structures[r.dna]?jump('Free base in 3D','#molecules?id='+r.dna):''}${pathways.filter(p=>p.links.includes('r:'+id)).map(p=>jump('Reaction map',labHref('network',p.id))).join('')}</div>
+      <div class="labChips">${r.dna?jump('DNA comparison','#bases?id='+r.dna):''}${structures[r.dna]?jump('Free base in 3D','#molecules?id='+r.dna):''}</div>
+      ${researchLinks('r:'+id)}
       ${other.length?`<small>Compare contexts</small><div class="labChips">${other.map(t=>`<button data-related-rna="${t.id}">${t.name}</button>`).join('')}</div>`:''}
       <p class="labNote">${levelKey[r.level]} 23S locations use E. coli numbering. RNA uses ribose, not deoxyribose; a DNA comparison is not a shared repair assignment.</p>
       ${r.refs.map(k=>formatted(refs[k],true)).join('')}`;

@@ -24,7 +24,7 @@ svg{display:block;max-width:100%;font-family:var(--body);font-weight:600}
 .wrap{width:min(89.5%,1376px);margin-inline:auto}
 .reading{max-width:1024px}
 header{background:var(--paper);border-bottom:1px solid var(--rule)}
-.mast,.brand,nav,.print,.actions,.jump,.primary,.sectionHead,.plateLabel,.recordMeta,.resultTop,.bottom,.search,.filters,footer,.folio,.toc a{display:flex;align-items:center}
+.mast,.brand,nav,.actions,.jump,.primary,.sectionHead,.plateLabel,.recordMeta,.resultTop,.bottom,.search,.filters,footer,.folio,.toc a{display:flex;align-items:center}
 .mast{min-height:78px;justify-content:space-between;gap:20px}
 .brand{font-size:1.8rem;letter-spacing:-.055em;gap:8px;color:#114f47;text-decoration:none}
 .menu{display:none}
@@ -32,8 +32,6 @@ nav{gap:clamp(13px,1.6vw,29px);align-self:stretch}
 nav a{display:grid;place-items:center;text-decoration:none;position:relative;white-space:nowrap;font-size:.96rem;height:100%;font-weight:600;color:#415a57}
 nav a[aria-current]{color:var(--green)}
 nav a[aria-current]::after{content:"";height:3px;background:currentColor;position:absolute;bottom:-1px;width:100%}
-.print{border:1px solid #a3b5a9;border-radius:100px;font-size:.9rem;font-weight:600;gap:8px;padding:9px 17px;white-space:nowrap}
-.print:hover{background:#e3eee6}
 .hero{position:relative;background:radial-gradient(ellipse 55% 88% at 79% 68%,#e0efe0a8,transparent),linear-gradient(98deg,#f9f8ef,#f4f7ef 78%,#f8f8ef);border-bottom:1px solid var(--rule);isolation:isolate}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.24;background:radial-gradient(#85a89b .8px,transparent 1.1px) 0 0 / 17px 17px;mask-image:linear-gradient(95deg,transparent 30%,black)}
 .spread{display:grid;grid-template-columns:48% 52%;align-items:center;padding-block:clamp(30px,3.3vw,54px)}
@@ -191,8 +189,6 @@ dd a{color:var(--green)}
 @media(max-width:1150px){
   .wrap{width:93%}
   .mast{gap:14px}
-  .print span{display:none}
-  .print{padding:11px}
   nav{gap:16px}
   nav a{font-size:.9rem}
   .actions{gap:1rem}
@@ -205,9 +201,7 @@ dd a{color:var(--green)}
   nav{display:none;order:4;width:100%;gap:0 16px;padding:10px 0}
   nav.shown{display:grid;grid-template-columns:1fr 1fr}
   nav a{height:44px;justify-items:start;border-bottom:1px solid var(--rule)}
-  .menu{display:block;font-size:.91rem;margin-left:auto;margin-right:15px;color:var(--green);font-weight:600}
-  .print span{display:inline}
-  .print{padding:7px 14px}
+  .menu{display:block;font-size:.91rem;margin-left:auto;color:var(--green);font-weight:600}
   .spread{grid-template-columns:51% 49%}
   .heroCopy h1{font-size:7.6vw}
   .actions .primary{padding:12px 16px}
@@ -224,8 +218,6 @@ dd a{color:var(--green)}
   .brand{font-size:1.55rem}
   .brand svg{width:32px}
   .spread,.storyGrid,.features,.records,.compare,.legend,.milestone,.probe,.outcomes{grid-template-columns:1fr}
-  .print span{display:none}
-  .print{padding:9px}
   .probe{gap:12px}
   .probe svg{max-width:330px;justify-self:center;width:100%}
   .outcomes{gap:10px;margin-top:14px}
@@ -273,12 +265,13 @@ dd a{color:var(--green)}
   th:first-child{min-width:124px;width:124px}
   th b{display:block}
 }
-@page{size:A4;margin:0}
+@page{margin:10mm}
+@page archive{size:A4;margin:0}
 @media print{
   html:root{font-size:11pt;print-color-adjust:exact;-webkit-print-color-adjust:exact;background:white}
   body{overflow:visible!important}
-  body>*:not(#book),dialog[open]{display:none!important}
-  #book{display:block}
+  header,footer,.studioMenu,.studioHeading label:has(#labJump),.scaleTransport,body:has(#book:not(:empty))>*:not(#book){display:none!important}
+  #book:not(:empty){display:block;page:archive}
   .leaf{width:210mm;height:296.7mm;padding:11mm 15mm 10mm;display:grid;grid-template-rows:9mm 1fr 9mm;break-after:page;background:var(--paper)}
   .leaf:last-child{break-after:auto}
   .folio{border-bottom:.3mm solid var(--rule);font-size:8pt;color:var(--green)}

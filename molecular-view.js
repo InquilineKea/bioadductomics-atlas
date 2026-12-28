@@ -190,15 +190,14 @@ function moleculeView(canvas,onPick=()=>{},onZoom=()=>{},sync){
     render();
     if(sync&&width)sync({rotation,zoom,pan:vScale(pan,1/dpr)});
   }
-  function resize(){
-    const rect=canvas.getBoundingClientRect();
+  function setSize(rect){
     if(!rect.width||!rect.height)return;
     dpr=Math.min(2,Math.max(1.5,devicePixelRatio),1650/rect.width);
     width=canvas.width=Math.round(rect.width*dpr);height=canvas.height=Math.round(rect.height*dpr);
     depth=new Float32Array(width*height);owners=new Int32Array(width*height);
     pixels=ctx.createImageData(width,height);render();
   }
-  const observer=new ResizeObserver(resize);
+  const observer=new ResizeObserver(()=>setSize(canvas.getBoundingClientRect()));
   observer.observe(canvas);
   function turn(x,y){
     const [a,b,c]=rotation;
@@ -269,6 +268,7 @@ function moleculeView(canvas,onPick=()=>{},onZoom=()=>{},sync){
     ev.preventDefault();updateCamera();
   };
   return {
+    setSize,
     load(m,keepCamera=false){
       const preserve=keepCamera&&model?.xyz===m.xyz;
       model=m;selected=[];pointers.clear();press=null;motion=0;

@@ -4,13 +4,14 @@
 
 [Explore 3D molecules](https://inquilinekea.github.io/bioadductomics-atlas/#molecules) ·
 [Explore DNA damage](https://inquilinekea.github.io/bioadductomics-atlas/#bases) ·
-[Open adductomics](https://inquilinekea.github.io/bioadductomics-atlas/#omics) ·
-[Download PDF](https://github.com/InquilineKea/bioadductomics-atlas/raw/refs/heads/main/Protein%20Damage%20Atlas.pdf)
+[Open adductomics](https://inquilinekea.github.io/bioadductomics-atlas/#omics)
 
 **Residua** is an illustrated reference to protein, DNA and RNA damage. The live
 atlas runs in your browser without an account or installation. For offline
 use, open [the HTML file on GitHub](Protein%20Damage%20Atlas.html), choose
 **Download raw file**, then open the downloaded file in a modern browser.
+That one file contains the visualization, coordinate data, calculations,
+audio controls and reference metadata. No separate document is needed.
 
 ## Hear a molecular vibration
 
@@ -56,15 +57,91 @@ the selected mode in the full 3D lab.
 
 ## Research lab
 
-All 32 tools run in the offline file. No runtime API, plugin or package is
-needed. This edition contains 339 catalogue entries (including 50 DNA-protein
-records), 137 DNA records, 27 RNA records and 438 sources. Some entries are
+All 35 tools run in the offline file. No runtime API, plugin or package is
+needed. This edition contains 345 catalogue entries (including 50 DNA-protein
+records), 137 DNA records, 30 RNA records and 451 sources. Some entries are
 comparators, alternate routes or artifacts, not unique damage products.
 
 **Read the labels first.** A reported result belongs to its cited sample or
 model system. A calculation is a derived quantity, not an observation.
 Scenarios use editable assumptions. A missing assignment is not a negative
-result. The PDF contains selected worked examples, not interactive controls.
+result.
+
+### Connected visualizations (2.7)
+
+- **Explore 11 scales** (`#studio?tool=universe`). Follow the knee through
+  cartilage and collagen to a single molecular vibration. Select a scale
+  or play the journey. Scene 5 switches to deposited coordinates of the
+  synthetic collagen mimetic 6VZX. Scene 7 switches from an engineered
+  isopeptide to isolated glucosepane, not another view of the same sample.
+  Rotate the molecule, adjust the density contour, compare HOMO and LUMO,
+  then select one of 180 modes and choose **Hear mode**. Sound is opt-in.
+- **Unknown chemistry** (`#studio?tool=knowledge&id=glucosepane`). Explore
+  eight evidence fields for all 512 records. Select a cell for its sources,
+  limits and research question. The matrix distinguishes a studied but
+  unresolved question, a missing measurement in the indexed sources and
+  a field not yet assessed. Descriptions alone are not structural evidence.
+  Six filters identify examples, not a systematic census. One-team support
+  refers to the specified finding in this collection, not all literature.
+- **Second generation** (`#studio?tool=secondary&chapter=1`). Browse ten
+  chapters, move forward or back along a chemical history, and export a
+  path or the whole register. Each of the 74 steps has independent sources
+  and a label for its evidence. Comparisons are not reaction arrows.
+- **[Branch clock](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=fork&id=fl&exposure=0)**.
+  Pick one of 16 branch points, then two sourced exits. Switch off new marks
+  and ask how many later products still descend from marks present at the
+  switch. The model tracks one tagged site. Initial marking, early return,
+  competing conversions and whole-carrier renewal are hypothetical Poisson
+  processes. Products persist until replacement by assumption. Only initial
+  marking responds to the switch. Changing the order of the two products
+  does not swap the slider values. The URL restores the scenario; the JSON
+  includes settings, sources, the trajectory and three counterfactuals.
+
+### Four questions to try
+
+The overview links four investigations across the existing tools.
+
+- **What survives a drop in exposure?** Molecular age now dates the mark
+  separately from the carrier. The median mark age conditions on marks that
+  survived without intervening removal or replacement. Pass the elapsed
+  time and compatible rates into the branch clock. The site simulator also
+  compares the pool attributed to each stressor with a separate simulation
+  omitting just that input.
+- **Where do the donor carbons go?** Try
+  [succinyl transfer](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=mechanism&id=succinyl)
+  or the propionyl and n-butyryl thioester schematics. Follow a carbon to
+  the PM7 endpoint. Sound lab ranks modes by the fraction of squared
+  mass-weighted components on a selected fragment, not IR intensity.
+  Metabolism and Cell map match **record IDs**, not inferred locations.
+  The chemical table can overlay any of the eight knowledge fields.
+- **Can one mass hide two marks?** In the
+  [two-lysine example](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=competition&example=methyl),
+  compare Kme2 at K2 with Kme1 at both K2 and K10. Only cleavages
+  between the lysines distinguish their intact-shift b/y predictions.
+  Unknown adduct checks one- and two-residue explanations separately from
+  its single-adduct filters. The peptide comparison requires a light
+  precursor, excludes bridges and groups equivalent permutations. A mass
+  match is not proof of joint occurrence. Sequences and spectra stay local.
+- **What lets a bridge stretch?** In the
+  [force lab](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=force&id=glucosepane),
+  vary separation by up to 2 pm. The static view sums signed displacements
+  from all positive modes for equal and opposite axial forces. Bond changes
+  use resting-axis projections; the image alone is magnified. Force is
+  stiffness times extension, energy is half their force-extension product.
+  This linear model cannot establish a breaking force. AdductBench compares
+  hydration energies only within matching controls and water counts.
+  Quantum lab compares six assigned formaldehyde fundamentals to PM7,
+  B3LYP/cc-pVTZ and published scaled B3LYP values, not a method ranking
+  for damaged proteins. No new external quantum jobs are needed.
+
+**Density provenance.** `sources/glucosepane-density.json` contains the 62
+same-atom blocks of the PM7 valence density matrix. The optional offline
+`node density-data.mjs` rebuilds it from the pinned OpenMOPAC 23.2.0 FORCE
+job in `proof/mopac/glucosepane-0.aux`. It checks the geometry, 152 basis
+functions, lower-triangle indexing, populations and per-atom charges. The
+display evaluates the same-center terms on a 0.165 angstrom grid. It omits
+core density and products between centers. This is not a measurement,
+a charge-potential map or a frontier-orbital phase plot.
 
 ### Molecular forces and hydration (2.6)
 
@@ -164,11 +241,10 @@ not an independently executed ORCA job.
 
 ### Connected research tools (2.1–2.4)
 
-Use these fragments with the locally built HTML. Worked examples are on
-pages 94–106 of the print edition.
+Use these fragments with the locally built HTML.
 
 - **Knowledge graph** (`#studio?tool=graph&id=glucosepane`). Navigate
-  1,125 nodes and 2,124 typed relationships. Compare the evidence through
+  1,147 nodes and 2,346 typed relationships. Compare the evidence through
   2005 with the latest snapshot; filter records by missing site, tissue,
   kinetic, repair or claim annotations. Years limit linked sources, not
   the modern interpretation or the node dictionary. Empty fields are
@@ -245,8 +321,8 @@ AlphaFold prediction.
 - **Repair** (`#studio?tool=repair&id=fl`). Compare the substrate, access
   limits, fate and evidence of two marks. Forty curated profiles supplement
   record-specific notes. Unprofiled is not equivalent to irreparable.
-- **Later products** (`#studio?tool=secondary&id=fl`). Inspect 38 sourced
-  steps involving 61 records. Follow glucose C4 toward cleavage or a bridge.
+- **Second generation** (`#studio?tool=secondary&id=fl&carbon=4`). Inspect 74 sourced
+  steps involving 112 records. Follow glucose C4 toward cleavage or a bridge.
   Only the glucose example maps individual carbons; other steps describe
   retained groups qualitatively. The tree does not infer a joint trajectory
   or kinetics from separate studies. The original route notes include
@@ -257,8 +333,8 @@ AlphaFold prediction.
   Distinguish untested references from conflicts and inspect whether two
   reference windows overlap. Counts refer to assignments, not probabilities.
 
-Each view exports its current comparison or scenario as local JSON. The PDF
-includes worked examples for all five. Nothing requires Rowan or a login.
+Each view exports its current comparison or scenario as local JSON.
+Nothing requires Rowan or a login.
 
 ### Fourteen investigations
 
@@ -268,14 +344,14 @@ HTML file. The original ten tools below supply complementary views.
 | Investigation | Fragment | Coverage and boundary |
 | --- | --- | --- |
 | 1. Sound lab | `#studio?tool=sound&id=formaldehyde` | Listen to a mode, chord or sweep; rank bond motion, label atoms, view the FFT, export WAV. The difference plot compares broadened counts, not absorbances. |
-| 2. Atom tracing | `#studio?tool=mechanism&id=glucosepane` | Five worked routes, 33 endpoint comparisons. Follow proposed donor-carbon maps into the isotope lab. Fragments, arrows and neutral ledgers do not locate transition states. |
+| 2. Atom tracing | `#studio?tool=mechanism&id=glucosepane` | Eight worked routes, 33 endpoint comparisons. Follow proposed donor-carbon maps into the isotope lab. Fragments, arrows and neutral ledgers do not locate transition states. |
 | 3. Metabolism | `#studio?tool=metabolism` | Filter 26 metabolic branches by target, evidence and donor relationship. Compare direct capture with activation, indirect supply and preparation artifacts. Not a flux model. |
 | 4. Site simulator | `#studio?tool=accumulation&id=1AO6&rates=hne` | Five published albumin HNE rate estimates from two studies. Compare an expected population with a seeded molecular history. The separate multi-exposure model uses hypothetical rates and site factors. |
 | 5. Molecular age | `#studio?tool=clock` | Change exposure partway through life. Compare surviving older marks, total occupancy and molecular ages under replacement. Not an individual aging test. |
 | 6. Repair | `#studio?tool=repair&id=dgmgo` | Search reversal, processing, persistence and unresolved fates. Destruction of the carrier is not chemical repair. |
 | 7. Mechanics | `#studio?tool=springs&id=glucosepane` | Add constraints to a bundle or ubiquitin. Compare collective modes, mobility, relative stiffness and connectivity after a cut. The chemistry label is an analogy, not a fitted force constant. |
 | 8. Proteoforms | `#studio?tool=competition` | Compare first-event competition with known overlapping, sequential and neighboring marks. Combine one supported shift per position on a peptide; no joint prevalence inferred. |
-| 9. Chemical table | `#studio?tool=periodic` | Arrange all catalogue tiles by 16 facets. Mass uses the first listed assignment. Polarity, charge, persistence and fluorescence are qualitative and sparsely annotated. |
+| 9. Chemical table | `#studio?tool=periodic` | Arrange all catalogue tiles by 18 facets. Mass uses the first listed assignment. Polarity, charge, persistence and fluorescence are qualitative and sparsely annotated. |
 | 10. Unknown adduct | `#studio?tool=unknown` | Compare isobars, bounded formulas, retained carbon labels, diagnostic ions, local standards, fragments and two-peptide bridges. A match is not an identification or a probability. |
 | 11. Quantum lab | `#studio?tool=quantum` | Inspect published DFT, Raman where available, two acrolein conformers, optical examples, PM7 solvent and charge response, and harmonic free energies. The pH model is an illustrative ampholyte. |
 | 12. Cell map | `#studio?tool=cell&id=aco2sc` | Nine environments with linked examples. An organelle is a reading guide, not a measured localization or an assigned concentration. |
@@ -299,7 +375,7 @@ leaves with erythronic acid, so no labelled CML model is offered.
 | [Aging in tissue](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=aging) | Compare ten study panels in seven anatomical regions, with source-specific units. |
 | [Kinetics and equilibrium](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=kinetics&id=hne) | Start from one of 13 measured systems, change concentration or turnover and export a hypothetical curve. |
 | [Protein sites](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=protein&id=1AO6) | Inspect 20 mapped sites on five experimental structures, including histones H3 and H4. |
-| [RNA damage](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=rna&id=u2585) | Compare the effects of hydroxylating two 23S rRNA uridines or search all 27 RNA entries. |
+| [RNA damage](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=rna&id=u2585) | Compare the effects of hydroxylating two 23S rRNA uridines or search all 30 RNA entries. |
 | [Peptide MS/MS](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=ms&id=cml) | Compare CML and GALA, change sites, calculate isotope clusters and match b/y ions. |
 | [IR spectroscopy](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=spectra&id=formaldehyde) | Compare gas-phase band centers for three carbonyls, or supply a local peak list for another model. |
 | [Uncommon chemistry](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=unusual) | Browse thiosulfinates, pulcherosine, dehydromethionine and other rare cases. |
@@ -436,7 +512,7 @@ and positive internal frequencies do not prove a global energy minimum.
   URL, SHA-256, release, identifier, count and LINK checks. The offline
   build uses the checked-in excerpts. `studies.mjs` records the source
   tables, field units and evidence boundaries for the new study panels.
-- **Evidence → Atlas JSON** exports schema `residua/2.6` with source IDs,
+- **Evidence → Atlas JSON** exports schema `residua/2.7` with source IDs,
   records, pathways, models, selected claims, notices and measurements.
   DNA and RNA keys in cross-domain lists use `d:` and `r:` prefixes.
   Product atom indices in `donorMap` are zero-based, unlike the viewer labels.
@@ -454,13 +530,14 @@ the GitHub Pages site and the offline download together.
 `node proof/science.mjs` checks the two embedded builds, atom and formula
 maps, isotope scaling, geometry, NTO reconstruction, site kinetics, spring
 solutions, literature links, standards and synthesized audio peaks.
-`node proof/verify.mjs` on Windows uses installed Microsoft Edge and
-`pdftotext` on PATH to test navigation, the renderer, mouse and touch input,
-Web Audio pitch and playback, data, print overflow and text order, and
-regenerate the PDF. The check samples the audio signal before the browser's
+`node proof/verify.mjs` on Windows uses installed Microsoft Edge to test
+navigation, the renderer, mouse and touch input, Web Audio pitch and playback,
+data and exports. The check samples the audio signal before the browser's
 muted output; it does not require listening through speakers. Browser state
 under `proof/viewer/` and screenshots under `proof/` are not build inputs.
-The browser's Print atlas command also prints the full reference.
+Neither building nor verifying the visualization generates a PDF. The
+legacy archive export requires an explicit `--pdf` flag on the verifier
+and `pdftotext` on PATH.
 
 Normal-mode recalculation is optional, not part of a normal build. The job
 runner is pinned to the preinstalled Windows OpenMOPAC executable used for

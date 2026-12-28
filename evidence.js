@@ -17,6 +17,7 @@ const claimHistory={
     ['12757388','Intermediate','The dicarbonyl was trapped on lysozyme. This does not assign every carbon in human tissue.'],
     ['15677467','Abundance','Human dermal collagen measurements. The kidney age trend differed.'],
     ['27092586','Published DFT and MP2','Explicit waters at imidazole and hydroxyl sites were compared on a capped glucosepane model. These are not measurements of collagen stiffness.'],
+    ['29929535','Joint disease','Circulating glucosepane and cartilage measures were associated in an animal study. Human plasma measurements do not locate a bridge in a knee.'],
     ['42035904','Site and function','Bone collagen I: some site-level mechanical correlations, weak or inconsistent between sexes.']
   ],
   cml:[
@@ -67,7 +68,8 @@ const recordClaims=k=>claimHistory[k==='cma'?'ghdh':k]||[];
 function recordPapers(k){
   return [...new Set([...fieldRecord(k).refs,...recordClaims(k).map(([id])=>id),...fateOf(k)[2],
     ...profileByKey.get(k)?.refs||[],...[...priorSteps(k),...laterSteps(k)].flatMap(e=>e.refs),
-    ...tissueStudies.filter(t=>t.links.includes(k)).flatMap(t=>t.refs)])];
+    ...tissueStudies.filter(t=>t.links.includes(k)).flatMap(t=>t.refs),
+    ...knowledgeFindings.filter(([keys])=>keys.split(' ').includes(k)).flatMap(row=>row[3].split(' '))])];
 }
 // Europe PMC lists page references but no notice PMID for these two papers.
 const publisherCorrections={
@@ -97,7 +99,8 @@ function atlasDataset(){
     donorMap,transformations,competitionSites,physicalNotes,experimentalIR,cd2oReference,diagnosticIons,isobarTests,repairProfiles,historyEdges,residenceModels,
     formaldehydeS1:{source:'29140697',columns:['method','CO_A','CH_A','HCH_deg','out_of_plane_deg'],values:excitedFormaldehyde},
     structures,electrons,pockets,proteinAccessions,collagen,twinSystems,benchmarks,solution,literature,publisherCorrections,
-    humanIndex,complexes,adductBench,scheckData,forceAnchors};
+    humanIndex,complexes,adductBench,scheckData,forceAnchors,historyChapters,historyComparisons,stepEvidence,knowledge:knowledgeBundle(allFields().map(knowledgeProfile)),
+    universe:universeScenes(0),glucoseDensity};
 }
 function paperGraph(id){
   const papers=literature.papers;
@@ -136,7 +139,7 @@ function evidenceLab(params){
     $('#evidenceGraph').href=labHref('graph',k);
     $('#dashboard').innerHTML=`<div class="labPaper">${reported(r.level)}<h2>${r.name}</h2><p>${r.text||r.change} ${cite(r.refs)}</p>
       ${note?`<p>${note[0]}</p><small>Open question</small><p>${note[1]}</p>`:''}${fieldLink(k)}${repairCard(k)}</div>
-      <div class="labPaper"><h3>Evidence and gaps</h3>${finiteTable(['Field','Curated scope'],[
+      <div class="labPaper"><h3>Evidence and gaps</h3>${labLink('knowledge',k)}${finiteTable(['Field','Curated scope'],[
         ['System',levelKey[r.level]||r.level],['Motif or symbol',r.motif||r.symbol||r.product],['Reference sites',sites.join(' ')||'None mapped here'],
         ['Kinetic records',exps.length?jump(exps.length+' entries · check system','#omics?mode=rates'):'None curated'],
         ['Tissue panels',studies.map(t=>jump(t.name,labHref('aging',t.id))).join(' ')||'None linked'],

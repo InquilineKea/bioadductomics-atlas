@@ -41,6 +41,43 @@ function excitedCoordinates([,co,ch,hch,tilt]){
   const t=tilt*Math.PI/180,a=hch*Math.PI/360;
   return [[co*Math.sin(t),0,co*Math.cos(t)],[0,0,0],...[1,-1].map(s=>[0,s*ch*Math.sin(a),-ch*Math.cos(a)])];
 }
+// In experimental assignment order: wag, rock, scissor, CO, symmetric and
+// asymmetric CH stretches. PM7 reverses two pairs; do not sort by frequency.
+function formaldehydeBands(){
+  const rows=benchmarks.find(d=>d.id==='formaldehyde').bands;
+  return experimentalIR.formaldehyde[1].map(([measured,name],i)=>{
+    const pm=[1,0,2,3,5,4][i],dft=[3,5,2,1,0,4][i];
+    const [sym,harmonic,scaled]=rows[dft];
+    return {name,measured,sym,pmMode:pm+1,dftRow:dft+1,pm7:structures.formaldehyde.modes[pm].f,harmonic,scaled};
+  });
+}
+function bandErrors(bands,key){
+  const errors=bands.map(b=>b[key]-b.measured);
+  const mean=f=>errors.reduce((s,x)=>s+f(x),0)/errors.length;
+  return {errors,bias:mean(x=>x),mae:mean(Math.abs),rmse:Math.sqrt(mean(x=>x*x))};
+}
+function showBandErrors(){
+  const kind=$('#bandSubset').value,methods=[['pm7','PM7','#aa502b'],['harmonic','B3LYP','#146859'],['scaled','B3LYP scaled','#4b68a0']];
+  const bands=formaldehydeBands().filter((_,i)=>kind==='all'||(kind==='stretch'?i>=3:i<3));
+  const stats=methods.map(([key])=>bandErrors(bands,key)),x=v=>438+v*.86;
+  const height=75+bands.length*49;
+  $('#bandResiduals').innerHTML=svg(680,height,'Calculated minus measured gas phase fundamentals in reciprocal centimeters',
+    [-250,-125,0,125,250].map(value=>line(x(value),26,x(value),height-31,value?'#d9e1da':'#607d76',1)+txt(x(value),19,value,14)).join('')+
+    bands.map((b,i)=>{
+      const y=50+49*i;
+      return txt(4,y+5,b.name,16,'start')+methods.map(([,,color],j)=>{
+        const v=stats[j].errors[i],t=y+(j-1)*10;
+        return `<g><title>${methods[j][1]}: ${v.toFixed(2)} cm⁻¹</title>${line(x(0),t,x(v),t,color,3)}${dot(x(v),t,4,color)}</g>`;
+      }).join('');
+    }).join('')+txt(x(0),height-6,'Calculated − measured / cm⁻¹',14))+
+    finiteTable(['Method','Bias','MAE','RMSE'],methods.map(([,label,color],i)=>[
+      `<b style="color:${color}">● ${label}</b>`,...['bias','mae','rmse'].map(k=>stats[i][k].toFixed(2))]))+
+    finiteTable(['Motion','Gas IR','PM7 · hear','DFT / scaled'],bands.map(b=>[b.name,b.measured,
+      jump(b.pm7.toFixed(2),labHref('sound','formaldehyde')+'&mode='+b.pmMode),`${b.sym} · ${b.harmonic} / ${b.scaled}`]));
+  $('#bandSave').onclick=()=>figureFile('formaldehyde-residuals',$('#bandResiduals svg'),{bands,subset:kind,
+    units:'cm^-1',definition:'Prediction minus gas fundamental; fixed assignments',pm7:methodText,gas:irSource('formaldehyde'),
+    dft:benchmarks.find(d=>d.id==='formaldehyde').url,stats:Object.fromEntries(methods.map(([k],i)=>[k,stats[i]]))});
+}
 function quantumLab(params){
   const options=benchmarks.map((d,i)=>[i,molecularNames[d.id]+' '+d.conformer]);
   const start=labChoice(params,'id',Object.keys(solution),'formaldehyde');
@@ -53,6 +90,12 @@ function quantumLab(params){
     <div class="labPaper" id="stateComparison">${labSelect('electronicState','Formaldehyde geometry',[['ground','S₀ · NIST B3LYP'],...excitedFormaldehyde.map(([name],i)=>[i,'S₁ · '+name])],'ground')}
       <div id="stateValues"></div><small>Reconstructed S₁ coordinates from Table 2 ${cite(['29140697'])}. Experimental puckering estimates vary (20.5–34°). The spectra and thermochemistry remain ground-state results.</small></div>
     <div class="labPaper" id="dftRead"></div></div></div>
+    <div class="labPaper" id="bandBenchmark"><h3>Do the predictions miss in the same direction?</h3>
+      <div class="labControls">${labSelect('bandSubset','Formaldehyde · gas IR',[
+        ['all','All six fundamentals'],['stretch','Stretches'],['bend','Bends and wag']],'all')}<button id="bandSave">Residuals SVG ↓</button></div>
+      <div id="bandResiduals"></div>
+      <small>Fixed assignments by motion and symmetry, not nearest peak. Mean signed, mean absolute and root mean square errors in cm⁻¹. Harmonic predictions differ from measured fundamentals even with an accurate potential. A six-mode example is not a ranking for adducts. Sound uses PM7 vectors only.</small>
+    </div>
     <h2>Solvation & charge response</h2><div class="labControls">${labSelect('qmSpecies','Fixed geometry',labOptions(Object.keys(solution)),start)}
     ${calculated('Local · OpenMOPAC PM7')}</div><div id="solvent"></div>
     <div class="labPaper"><h3>Protonation ensemble</h3>${scenario('Independent sites · hypothetical pKₐ values')}
@@ -101,6 +144,7 @@ function quantumLab(params){
   function update(){
     readRanges();
     const d=selected(),t=+$('#vibTemp').value,raman=$('#dftBand').value==='4';
+    $('#bandBenchmark').hidden=d.id!=='formaldehyde';
     const {zpe,free}=vibrationEnergy(d.bands.map(b=>b[1]),t);
     $('#dftPlot').innerHTML=`<small>Unscaled wavenumber · cm⁻¹</small>${raman&&d.bands.every(b=>b[4]===null)?'<p>Raman activities not reported in this calculation.</p>':benchmarkPlot(d,raman)}
       <p>${outbound(d.url,'NIST CCCBDB · SRD 101')} · ${experimentalIR[d.id]?outbound(irSource(d.id),'Measured gas IR'):'No gas IR selected'} · ${labLink('spectra',d.id)}</p>
@@ -156,6 +200,7 @@ function quantumLab(params){
     $('#optical').innerHTML=svg(500,165,'Imported optical spectrum in nm',peaks.map(([f,h])=>line(15+f/end*460,130,15+f/end*460,130-h/max*110,'#16685e')).join('')+
       [308,328,378].map((v,i)=>line(15+v/end*460,8,15+v/end*460,130,i?'#bb6a30':'#3d65bf',1)).join('')+txt(250,154,'0 – '+end+' nm · imported',13))+'<small>Blue: formaldehyde calculation. Rust: pentosidine detector settings. Not peak assignments.</small>';
   });
+  $('#bandSubset').onchange=showBandErrors;showBandErrors();
   $('#qmSpecies').onchange=qm;$('#dftBand').onchange=$('#vibTemp').oninput=update;
   $('#dftModel').onchange=()=>{$('#electronicState').value='ground';geometry();update();};
   geometry();update();qm();$('#solveNTO').click();return ()=>view.dispose();

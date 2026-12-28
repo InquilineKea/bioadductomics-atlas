@@ -58,13 +58,17 @@ function hydrationPanel(){
 function showHydration(){
   const d=adductBench.hydration,k=$('#waterChoice').value;
   const [,n,site,control,dft,mp2,bands]=d.rows.find(r=>r[0]===k);
+  const peers=d.rows.filter(([id,count,,ref])=>id!==k&&count===n&&ref===control);
   $('#waterPlot').innerHTML=hydrationChart(k);
   $('#waterRead').innerHTML=`<small>Complex ${k} · ${site} · ${n} H₂O</small><h2>${mp2.toFixed(2)} kcal/mol</h2>
     <p>MP2 relative interaction energy. DFT gives ${dft.toFixed(2)} kcal/mol. The authors used glucosepane control ${control}
     (${control==='I'?'internal hydroxyl interaction retained':'internal hydroxyl interaction disrupted'}). Compare like controls and water counts.</p>
     <h3>Calculated O–H bands</h3>${finiteTable(['Stretch','cm⁻¹','IR intensity¹'],bands.map(([label,f,v])=>[label,f.toFixed(2),v.toFixed(2)]))}
     <small>¹ Table 1 scale, not a measured spectrum.</small>`+
-    (['I','II'].includes(k)?`<p>Water O–H lies ${(d.waterOH-bands[0][1]).toFixed(2)} cm⁻¹ below the paper’s isolated water reference (${d.waterOH} cm⁻¹).</p>`:'');
+    (['I','II'].includes(k)?`<p>Water O–H lies ${(d.waterOH-bands[0][1]).toFixed(2)} cm⁻¹ below the paper’s isolated water reference (${d.waterOH} cm⁻¹).</p>`:'')+
+    `<h3>Same control and water count</h3>`+(peers.length?finiteTable(['Difference','DFT','MP2'],peers.map(([id,,,,a,b])=>
+      [k+' − '+id,(dft-a).toFixed(2),(mp2-b).toFixed(2)]))+'<small>kcal/mol. Negative means a more favorable calculated interaction for the selected complex. Neither method is ground truth.</small>':
+      '<p>No matched comparison. Changing the reference fragment or number of waters would change the question.</p>');
   $('#waterSVG').onclick=()=>figureFile('glucosepane-hydration',$('#waterPlot svg'),{...d,selected:k,reference:refs[d.ref]});
 }
 function benchLab(params){

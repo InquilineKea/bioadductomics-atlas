@@ -191,7 +191,7 @@ function unknownLab(params){
       <label>One standard per line: candidate ID, RT, 1/K₀. Leave missing fields blank.
         <textarea rows="3" id="standardRows" maxlength="20000" placeholder="propionyl,RT,1/K0"></textarea></label>
     </details>
-    <div id="matches"></div>
+    <div class="labPaper" id="splitMass"></div><div id="matches"></div>
     <div class="twoLab"><div class="labPaper"><h3>Two-peptide bridge</h3><div class="labControls">
     ${labSelect('bridgeID','Product',bridges.map(s=>[s.id,byId(s.id).name]),'glucosepane')}
     <label>Peptide A<input id="seqA" value="AKT" maxlength="100"></label><label>Peptide B<input id="seqB" value="GRL" maxlength="100"></label>
@@ -255,6 +255,10 @@ function unknownLab(params){
       const formulas=formulaCandidates(mass,tol).filter(hit=>retainedCarbons(hit.formula)>=c);
       $('#formulas').textContent=`${formulas.length} formulas · closest: `+(formulas.slice(0,8).map(x=>x.formula).join(', ')||'none within bounds');
       const seq=$('#siteSeq').value.trim().toUpperCase();
+      const split=$('#splitMass');
+      const canSplit=!c&&seq.length>=2&&seq.length<=60&&[...seq].every(aa=>residueFormula[aa]);
+      const alternatives=canSplit?splitPanel(split,seq,mass,tol,{peaks,ppm,hide}):null;
+      if(!canSplit)split.textContent=c?'Two-site comparison needs an unlabeled precursor.':'Enter a peptide of 2–60 standard amino acids to compare one mark with two.';
       const localization=hits.flatMap(s=>{
         if(!peaks.length||!peptideIds.has(s.id)||seq.length<2||[...seq].some(a=>!residueFormula[a]))return [];
         return [...seq].flatMap((a,i)=>{
@@ -273,9 +277,9 @@ function unknownLab(params){
       save.onclick=()=>downloadFile('candidate-evidence.json',JSON.stringify({interpretation:'Candidates only; no FDR or structural identification',observed,tol,c,site,ppm,lightDelta:mass,
         kind,hideArtifacts:hide,counts,remaining,untested,remainingFormulas:result.formulas,visiblePairs:separationAudit(hits,windows),
         pair:pair().map(s=>[s.id,s.formula]),tests:pair().length?discriminate(...pair(),windows):[],
-        peptide:seq,peakCount:peaks.length,axes:['RT_min','1/K0_Vs_per_cm2'],observedAxes,windows,
+        peptide:seq,peptideAlternatives:alternatives,peakCount:peaks.length,axes:['RT_min','1/K0_Vs_per_cm2'],observedAxes,windows,
         hits:hits.map(s=>({...s,name:byId(s.id).name,url:refs[sourceFor(s)].url,next:isobarTests[s.formula]})),formulas,localization},null,2),'application/json');
-    }catch(e){target.textContent=e.message;$('#ambiguity').textContent=$('#formulas').textContent='';$('#defect').innerHTML='';}
+    }catch(e){target.textContent=e.message;$('#splitMass').textContent=$('#ambiguity').textContent=$('#formulas').textContent='';$('#defect').innerHTML='';}
   }
   function bridge(){
     const el=$('#bridgeMass');

@@ -4,8 +4,6 @@
   .mast nav a{font-size:clamp(.72rem,1.08vw,.93rem)}
 }
 @media screen and (min-width:1011px) and (max-width:1250px){
-  .mast .print span{display:none}
-  .mast .print{padding:10px}
   .mast .brand{font-size:1.32rem}
   .mast .brand svg{width:32px}
 }
@@ -22,6 +20,14 @@
 .labDirectory a:hover{color:#ffce96}
 .labDirectory a span{margin-left:auto;color:#addbcb}
 .labDirectory small{font:.73rem var(--code);color:#8abbac}
+.labDirectory{align-items:flex-start}
+.labTrails{margin-top:26px}
+.labTrails details{border-top:1px solid #b7dfd13b;padding:13px 0}
+.labTrails summary{font:1.18rem/1.25 var(--title);cursor:pointer;color:#fff6e7}
+.labTrails summary::marker{color:#f3bf87;font-size:.7em}
+.labTrails details[open] summary{color:#ffce96;margin-bottom:9px}
+.labDirectory .labTrails a{border:0;border-left:1px solid #9dcfbe57;margin-left:5px;padding:7px 12px;gap:10px}
+.labTrails a:hover{border-color:#ffce96;background:#9dcfbe11}
 .studioMenu{flex-wrap:wrap;gap:4px 8px;margin:18px 0 28px;padding-bottom:15px;border-bottom:1px solid var(--rule)}
 .studioMenu a{font-size:.86rem;padding:7px 12px;border-radius:18px;font-weight:600;text-decoration:none;color:var(--green)}
 .studioMenu a:hover{background:#e8efe5}
@@ -182,7 +188,7 @@
   .labPaper p,.labControls>span{font-size:.92rem}
 }
 @media print{
-  .toc a{padding-block:1.12mm}
+  .toc a{padding-block:.7mm}
   .printPair,.labIndex{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:4mm 0}
   .printPair svg{height:47mm;margin:auto}
   .printPair>div{text-align:center}
