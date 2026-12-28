@@ -3,6 +3,7 @@ import {execFileSync,spawn} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {setTimeout as wait} from 'node:timers/promises';
 import assert from 'node:assert/strict';
+import {forceFixture} from './force-fixture.mjs';
 
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
 const profile=fileURLToPath(new URL('./viewer',import.meta.url));
@@ -145,7 +146,7 @@ try{
     assert(Math.min(...residuals)<.015,`${selector}: expected ${rate} cycles/s, error ${Math.min(...residuals)} A: ${JSON.stringify(samples.filter((_,i)=>i%5===0))}`);
   };
   const studioKeys=await run('Object.keys(studioTools)');
-  assert.equal(studioKeys.length,31);
+  assert.equal(studioKeys.length,32);
   const control=async(key,expression)=>{
     const result=await run(`(async()=>{${expression}})()`,true);
     assert(result,`${key} failed: ${JSON.stringify(issues)}`);
@@ -173,12 +174,53 @@ try{
     await shot('lab-'+key);
     if(key==='bench'){
       await captureExport('benchSVG',`data.selected==='CML'&&data.points.length===20&&Math.abs(data.rho-.440767)<.00001`);
+      await captureExport('benchSave',`data.sources.some(r=>r.pmid==='27092586')&&data.adductBench.hydration.rows.length===10`);
+      await captureExport('waterSVG',`data.selected==='II'&&data.rows[1][5]===-6.93`);
       await control(key,`
         $('#benchSubstrate').value='CEL';$('#benchSubstrate').onchange();
         $('#ringPH').value=7.7;$('#ringPH').oninput();
         $('#benchMedium').value='water';$('#benchMedium').onchange();
         return $('#benchRead').textContent.includes('No paired AUC')&&$('#ringRead').innerText.includes('50.00%')&&
           $('#deckPreview').textContent.includes('CPCM(Water)');`);
+      await visit('studio?tool=bench&id=glucosepane');
+      await control('Hydration controls',`
+        if($('#workArea').firstElementChild.id!=='hydrationPanel'||!$('#waterRead').innerText.includes('581.80'))return false;
+        $('#waterChoice').value='VII';$('#waterChoice').onchange();
+        return $('#waterRead').innerText.includes('3330.83')&&$('#waterRead').innerText.includes('-12.95');`);
+      await shot('glucosepane-water');
+    }
+    if(key==='force'){
+      await captureExport('pullPlotSave',`data.contributions.length===180&&data.atomPairOneBased.join(',')==='24,29'&&data.selectedModeOneBased===1`);
+      await control('Axial response',`
+        if(!sameVector('#forceView','glucosepane',1))return false;
+        $('#pullChoices [data-pull-mode="2"]').click();
+        if(!sameVector('#forceView','glucosepane',2))return false;
+        $('#pullLabel').value='H';$('#pullLabel').onchange();
+        return $('#forceMatch').innerText.includes('PM7 #2')&&$('#forcePiano a').href.includes('labels=');`);
+      await captureExport('pullSave',`data.isotopeElement==='H'&&Math.abs(data.stiffnessNewtonsPerMetre-2.368)<.001&&data.comparison.matches.length===180`);
+      await visit('studio?tool=force&id=ss');
+      await control('Cystine response',`
+        $('#sulfurPair').click();
+        return $('#forceValue').textContent.includes('197.9')&&sameVector('#forceView','ss',22);`);
+      await visit('studio?tool=force&id=formaldehyde&import=1');
+      await control('Local force file',`
+        const load=async text=>{
+          const dt=new DataTransfer();dt.items.add(new File([text],'synthetic.hess'));
+          $('#forceFile').files=dt.files;await $('#forceFile').onchange();
+        };
+        await load(${JSON.stringify(forceFixture())});
+        if(!$('#forceStatus').innerText.includes('Loaded 6 positive modes'))return false;
+        $('#leadingMode').click();
+        await load(${JSON.stringify(forceFixture(-1))});
+        if(!$('#forceStatus').innerText.includes('Imaginary')||$('#forcePiano a'))return false;
+        $('#listenMode').click();
+        const v=$('#forceView').vectors;
+        return $('#modeStrip0 input').value==='6'&&v[0][0]*v[1][0]<0&&Math.abs(v[0][0]*16+v[1][0]*12)<1e-8;`);
+      await checkPitch(1566.93538);await checkMotion('#forceView',1566.93538/1024,.24);
+      await captureExport('pullSave',`data.source.sha256==='ee0748055a8b54207cf403545d402d3be7ea60091a510372d3035312135e18a4'&&data.selectedModeOneBased===6`);
+      await control('Return from local Hessian',`
+        $('#forceRestore').click();$('#leadingMode').click();
+        return $('#forceOrigin').textContent.includes('PM7')&&sameVector('#forceView','formaldehyde',+$('#modeStrip0 input').value);`);
     }
     if(key==='proteome'){
       await control(key,`
@@ -499,7 +541,8 @@ try{
     if(key==='evidence')await control(key,`
       if(allFields().some(k=>recordPapers(k).some(id=>!refs[id])))return false;
       const db=JSON.parse(JSON.stringify(atlasDataset()));
-      if(db.schema!=='residua/2.5'||db.rows.length!==rows.length||db.lab.length!==27||!db.claimHistory.dgmgo||db.graph.edges.length<2100||
+      if(db.schema!=='residua/2.6'||db.rows.length!==rows.length||db.lab.length!==27||!db.claimHistory.dgmgo||db.graph.edges.length<2100||
+        Object.keys(db.forceAnchors).length!==6||!db.adductBench.hydration||
         db.complexes['2L7U'].models.length!==25||db.humanIndex.entries.length!==20414||!db.adductBench.rings)return false;
       $('#dossier').value='hemithio';$('#dossier').onchange();
       if(!$('#claimTrail').textContent.includes('SIRT2'))return false;
@@ -774,6 +817,10 @@ try{
       await visit('studio?tool=tour&id=1EBM&scene=3');
       assert(await run(`$('#modeStrip0 input').offsetWidth>200&&$('#modeStrip0').scrollWidth<=$('#modeStrip0').clientWidth+1`));
     }
+    if(key==='force'){
+      await shot('phone-force');
+      assert(await run(`$('#modeStrip0 input').offsetWidth>200&&$('#modeStrip0').scrollWidth<=$('#modeStrip0').clientWidth+1`));
+    }
   }
   await visit('molecules?id=ogc');await wait(120);await shot('phone-3d');
   const touch=await run(`(()=>{const b=$('.modelStage canvas').getBoundingClientRect();return Math.round(b.top+b.height/2)})()`);
@@ -838,6 +885,7 @@ try{
   const pdf=execFileSync('pdftotext',['-layout','-enc','UTF-8','Protein Damage Atlas.pdf','-'],{encoding:'utf8'});
   assert.equal(pdf.split('\f').filter(s=>s.trim()).length,book.pages);
   for(const title of ['When rankings disagree','Counting different things','The human structure index','A history on albumin','Inside a recognition pocket','Three covalent restraints'])assert(pdf.includes(title),title);
+  for(const title of ['Water around glucosepane','What lets a bridge stretch?'])assert(pdf.includes(title),title);
   for(const title of ['Evidence through time','Release after washout','Neighbors by structure','Lives of a protein','Two collagen helices'])assert(pdf.includes(title),title);
   for(const title of ['Follow a vibration','Molecular archaeology','What survives repair?','Branches after damage','The ambiguity audit'])assert(pdf.includes(title),title);
   for(const term of ['Carbon accounting','Isotope listening plate','Six carbons in a bridge','Five sites on albumin','What counts as repair?','Chemical reversal','Carbonyl benchmarks','43122497','Acetylation and ubiquitination'])assert(pdf.includes(term),term);

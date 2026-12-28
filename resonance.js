@@ -97,7 +97,7 @@ function resonanceLab(params){
   $('#workArea').innerHTML=`<div class="labControls">${labSelect('soundModel','Isolated model',labOptions(modelIds),id)}
     ${labSelect('soundMap','Pitch',[['number','1 Hz per cm⁻¹'],['octaves','Down 35 octaves']],'number')}
     ${calculated('PM7 · harmonic')}${jump('Single-mode viewer','#molecules?id='+id)}
-    ${comparison?labLink('compare',id):''}</div>
+    ${comparison?labLink('compare',id):''}${labLink('force',id)}</div>
     <div class="labSplit"><div><div class="labStage"><div class="stageCaption"><small>Eigenmode mixer</small><b>${molecularNames[id]}</b></div>
       ${labCanvas('soundView','Mode displacement and participation')}<p id="playingNotes"></p></div>
       <div class="labControls">${ranges('pianoMode','Mode',1,m.modes.length,current+1)}

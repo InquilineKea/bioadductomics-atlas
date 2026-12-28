@@ -2,6 +2,7 @@
 /proof/*
 !/proof/verify.mjs
 !/proof/science.mjs
+!/proof/force-fixture.mjs
 
 # Only the portable datasets are needed. Exclude full papers and search results.
 /sources/*

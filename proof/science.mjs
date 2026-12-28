@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {runInNewContext} from 'node:vm';
+import {forceFixture} from './force-fixture.mjs';
 
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
 const html=fs.readFileSync('index.html','utf8');
@@ -9,7 +10,7 @@ assert.equal(html,fs.readFileSync('Protein Damage Atlas.html','utf8'));
 const data=JSON.parse(html.slice(html.indexOf('={"rows":')+1,html.indexOf(';\nconst line')));
 const scripts=['molecular-view','mode-audio','molecules','spatial','field-guide','peptides','lab-math','resonance','quantum',
   'lifetimes','mechanics','mechanisms','landscape','histories','tracking','detective','evidence','connections','space','twins','coordinates',
-  'structural-tour','proteome','adduct-bench'];
+  'structural-tour','proteome','adduct-bench','force-matrix'];
 const source=scripts.map(k=>fs.readFileSync(k+'.js','utf8')).join('\n');
 const api=runInNewContext(source+`\n({isotopeModel,modeVectors,symmetricModes,vibrationEnergy,transitionPairs,
   siteFraction,ageScenario,siteHistory,springAnalysis,springGeometry,ledger,mechanismPaths,reactiveFragment,
@@ -20,9 +21,45 @@ const api=runInNewContext(source+`\n({isotopeModel,modeVectors,symmetricModes,vi
   damageGraph,graphSlice,releaseWindow,localFingerprint,sharedEnvironments,similarityPoints,isotopeMixing,
   glideScore,noteCycles,beatPair,twinPreset,twinHistory,twinPopulation,twinSystems,proteinAccessions,
   parseCoordinates,traceNetwork,geometryScreen,proteinMatches,proteinCoverage,descriptorRanks,protonatedFraction,adductDeck,
-  tourCases,helixModes,depositedDistances,ensembleContacts,tourModel,carrierTrace,replayState,hneExpected})`,data);
+  tourCases,helixModes,depositedDistances,ensembleContacts,tourModel,carrierTrace,replayState,hneExpected,
+  forceAnchors,parseHessian,hessianModes,pairResponse,compareForceModes})`,data);
 const near=(x,y,eps=1e-8)=>assert(Math.abs(x-y)<=eps,`${x} != ${y} within ${eps}`);
 const {structures,rows,lesions,rnaRecords,refs,shifts}=data;
+const fixture=forceFixture(),parseForce=text=>api.parseHessian(text,structures.formaldehyde);
+const local=api.hessianModes(parseForce(fixture));
+const inverseMass=1/12+1/16;
+near(local.xyz[1][0]-local.xyz[0][0],1.20652404,1e-6);
+assert.equal(local.modes.length,6);
+local.modes.forEach(({f},i)=>near(f,5140.48714*Math.sqrt(.02+(i===5?0.5*inverseMass:0)),.001));
+const co=api.pairResponse(local,0,1);
+near(co.ranked[0].share,1);
+near(co.stiffness,1556.8931*(.5+.02/inverseMass),.001);
+const carbon13=api.isotopeModel(local,new Set([1]));
+near(api.pairResponse(carbon13,0,1).stiffness,co.stiffness,1e-5);
+assert.throws(()=>parseForce(fixture.replace('O 16','C 16')),/order/);
+assert.throws(()=>parseForce(fixture.replace('-1.14','-8.14')),/connectivity/);
+assert.throws(()=>parseForce(fixture.replace('-5.0000000000D-1','-4.0000000000D-1')),/Asymmetric/);
+assert.throws(()=>parseForce(fixture.replace('5 6 7 8 9','6 7 8 9 10')),/columns/);
+assert.throws(()=>api.hessianModes(parseForce(forceFixture(-1))),/Imaginary/);
+const aligned=api.compareForceModes(local,{...local,xyz:local.xyz.map(([x,y,z])=>[z+3,x-2,y]),
+  modes:local.modes.map(row=>({...row,u:row.u.map((_,i)=>row.u[i%3===0?i+2:i-1])}))});
+near(aligned.rms,0);
+near(Math.abs(aligned.matches[5].overlap),1);
+for(const [id,[x,y]] of Object.entries(api.forceAnchors)){
+  const model=structures[id],a=x-1,b=y-1;
+  for(const i of [a,b]){
+    const neighbors=k=>model.bonds.flatMap(([u,v])=>u===k?[v]:v===k?[u]:[]);
+    assert.equal(model.atoms[i],'C');
+    assert(neighbors(i).some(j=>model.atoms[j]==='N'));
+    assert(neighbors(i).some(j=>model.atoms[j]==='C'&&neighbors(j).filter(h=>model.atoms[h]==='O').length===2));
+  }
+  const r=api.pairResponse(model,a,b);
+  near(r.modes.reduce((s,q)=>s+q.share,0),1);
+  near(api.pairResponse(model,b,a).stiffness,r.stiffness);
+  const heavy=api.isotopeModel(model,new Set(model.atoms.flatMap((e,i)=>e==='H'?[i]:[])));
+  near(api.pairResponse(heavy,a,b).stiffness/r.stiffness,1,.001);
+}
+assert(api.pairResponse(structures.ss,0,1).stiffness>40*api.pairResponse(structures.ss,8,9).stiffness);
 const keys=new Set([...rows.map(r=>r.id),...lesions.map(r=>'d:'+r.id),...rnaRecords.map(r=>'r:'+r.id)]);
 assert.equal(new Set(api.repairProfiles.map(p=>p.id)).size,api.repairProfiles.length);
 for(const p of api.repairProfiles)assert(keys.has(p.id)&&p.refs.length&&p.refs.every(k=>refs[k]),p.id);
@@ -175,6 +212,12 @@ const graph=api.damageGraph(),nodes=new Set(graph.nodes.map(n=>n.id));
 console.log('Evidence graph:',graph.nodes.length,'nodes,',graph.edges.length,'links');
 assert(graph.nodes.some(n=>n.type==='Complex'&&n.accession==='Q15109'));
 assert.equal(graph.nodes.filter(n=>n.type==='Study').length,8);
+assert(graph.edges.some(e=>e.from==='record:glucosepane'&&e.to==='quantum:hydration'&&e.firstYear===2017));
+const hydration=data.adductBench.hydration;
+assert.equal(hydration.rows.length,10);
+assert.equal(hydration.rows.flatMap(row=>row[6]).length,14);
+near(hydration.waterOH-hydration.rows[1][6][0][1],581.8);
+near(hydration.rows[0][5]-hydration.rows[1][5],.34);
 assert.equal(api.proteinCoverage().linked,8963);
 assert.equal(api.proteinMatches('1ebm','all')[0][0],'O15527');
 assert.equal(api.proteinMatches('ager','all')[0][0],'Q15109');

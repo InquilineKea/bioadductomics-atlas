@@ -31,6 +31,13 @@
 #tourStage .stageCaption b{color:#ffe3b1}
 #tourStage canvas{height:clamp(350px,50vh,630px)}
 #tourLabel{font:.76rem var(--code)}
+#forceStage .stageCaption b{color:#ffe3b1}
+#forceCaption{font:.79rem/1.5 var(--code)}
+#forceStage canvas{height:clamp(340px,45vh,530px)}
+#forceOrigin{white-space:normal}
+#forceFile{max-width:100%}
+#forcePlot [data-pull-mode]{cursor:pointer}
+#forcePlot [data-pull-mode]:hover text{font-weight:bold}
 #tourControls .modeStrip{border-radius:12px;background:#153d3e;margin-top:10px}
 #tourControls .labControls:empty{display:none}
 #tourRead meter{accent-color:#216f61;max-width:100%}
@@ -44,8 +51,8 @@
 #humanHits button[aria-pressed=true]{background:#165954;color:white}
 @media(max-width:670px){
   .studio .tourBar button{font-size:.79rem;padding:8px 5px}
-  #tourControls .modeStrip{display:grid;grid-template-columns:1fr 1fr auto;padding:10px;gap:4px;font-size:.68rem}
-  #tourControls .modeStrip input{grid-column:1/-1;grid-row:2;width:100%}
+  :is(#tourControls,#forceStage) .modeStrip{display:grid;grid-template-columns:1fr 1fr auto;padding:10px;gap:4px;font-size:.68rem}
+  :is(#tourControls,#forceStage) .modeStrip input{grid-column:1/-1;grid-row:2;width:100%}
 }
 #gaps .labScroll,#datedClaims .labScroll,#spaceMatches .labScroll{max-height:24rem;overflow:auto}
 #fan svg,.scienceFigure svg{display:block;width:100%;height:auto}

@@ -81,8 +81,8 @@ for(const r of [...rnaRecords,...tissueStudies]){
   if(r.dna)assert(fieldKeys.has('d:'+r.dna),r.id);
 }
 for(const entry of [...pathways,...tissueStudies])assert(entry.links.every(k=>fieldKeys.has(k)),entry.id);
-for(const id of Object.keys(literature.added))ids.add(id);
-for(const d of [...Object.values(adductBench),...Object.values(scheckData),...Object.values(complexes)])assert(ids.has(d.ref),d.ref);
+// Keep existing bibliography numbers stable when appending the hydration study.
+for(const id of Object.keys(literature.added))if(id!==adductBench.hydration.ref)ids.add(id);
 assert.equal(humanIndex.entries.length,20414);
 for(const protein of Object.values(pockets))for(const site of protein.sites){
   ids.add(site.ref);
@@ -90,6 +90,8 @@ for(const protein of Object.values(pockets))for(const site of protein.sites){
   assert(fieldKeys.has(site.record)&&site.atoms[site.focus][0]===`${protein.chain}:${site.res}${site.seq}`,protein.name);
 }
 console.log(`${rnaRecords.length} RNA records, ${tissueStudies.length} tissue panels, ${pathways.length} networks, ${new Set(Object.values(pockets).map(p=>p.pdb)).size} protein structures`);
+ids.add(adductBench.hydration.ref);
+for(const d of [...Object.values(adductBench),...Object.values(scheckData),...Object.values(complexes)])assert(ids.has(d.ref),d.ref);
 const refs={};
 for(const [i,id] of [...ids].entries()){
   const entry=dictionary.get(id);
@@ -142,7 +144,7 @@ const embedded={rows,lab,stories,refs,shifts,experiments,lesions,structures,elec
 const data=JSON.stringify(embedded).replaceAll('<','\\u003c');
 const scripts=['illustrations','bonds','omics','lesions','molecular-view','mode-audio','molecules','spatial','field-guide','assays','peptides',
   'lab-math','tracking','resonance','quantum','mechanisms','lifetimes','twins','coordinates','mechanics','landscape','histories','detective','evidence','connections','space',
-  'adduct-bench','scheck-lab','structural-tour','proteome','studio'];
+  'adduct-bench','force-matrix','force-lab','scheck-lab','structural-tour','proteome','studio'];
 const html = read('layout.html').replace('/*STYLES*/',()=>['atlas.css','bonds.css','lesions.css','molecules.css','studio.css','research.css'].map(read).join('\n'))
   .replace('/*DATA*/',()=>`const {${Object.keys(embedded).join(',')}}=${data};`)
   .replace('/*ART*/',()=>scripts.map(name=>read(name+'.js')).join('\n')).replace('/*APP*/',()=>read('atlas.js'));

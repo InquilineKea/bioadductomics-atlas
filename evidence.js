@@ -16,6 +16,7 @@ const claimHistory={
     ['11978796','Standard','Isotope-labelled reference standards; detection in human albumin and lens.'],
     ['12757388','Intermediate','The dicarbonyl was trapped on lysozyme. This does not assign every carbon in human tissue.'],
     ['15677467','Abundance','Human dermal collagen measurements. The kidney age trend differed.'],
+    ['27092586','Published DFT and MP2','Explicit waters at imidazole and hydroxyl sites were compared on a capped glucosepane model. These are not measurements of collagen stiffness.'],
     ['42035904','Site and function','Bone collagen I: some site-level mechanical correlations, weak or inconsistent between sexes.']
   ],
   cml:[
@@ -96,7 +97,7 @@ function atlasDataset(){
     donorMap,transformations,competitionSites,physicalNotes,experimentalIR,cd2oReference,diagnosticIons,isobarTests,repairProfiles,historyEdges,residenceModels,
     formaldehydeS1:{source:'29140697',columns:['method','CO_A','CH_A','HCH_deg','out_of_plane_deg'],values:excitedFormaldehyde},
     structures,electrons,pockets,proteinAccessions,collagen,twinSystems,benchmarks,solution,literature,publisherCorrections,
-    humanIndex,complexes,adductBench,scheckData};
+    humanIndex,complexes,adductBench,scheckData,forceAnchors};
 }
 function paperGraph(id){
   const papers=literature.papers;

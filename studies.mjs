@@ -1,4 +1,6 @@
 export const studySources={
+  '27092586':{title:'Computational study of glucosepane-water and hydrogen bond formation: an electron topology and orbital analysis.',
+    author:'Nash A et al.',journal:'J Biomol Struct Dyn',year:'2017',doi:'10.1080/07391102.2016.1172026'},
   '35626991':{title:'Insight on a Competitive Nucleophilic Addition Reaction of Nε-(Carboxymethyl) Lysine or Different Amino Acids with 4-Methylbenzoquinone.',
     author:'Zhang Z et al.',journal:'Foods',year:'2022',doi:'10.3390/foods11101421',pmc:'PMC9140783'},
   '10706276':{title:'Structural basis for recognition and repair of the endogenous mutagen 8-oxoguanine in DNA.',
@@ -8,6 +10,28 @@ export const studySources={
 };
 
 export const adductBench={
+  hydration:{
+    ref:'27092586',source:'Nash et al. · Tables 1 and 3 · complexes I–X',
+    archive:'https://eprints.whiterose.ac.uk/id/eprint/159331/',
+    pdfSha256:'0c2ef6a1e8edfedc4fd87fabb2537c7541dfb1a8518f812a827f790a25fdc852',
+    method:'Gaussian 09 · ωB97X-D/6-311++G(2df,2p) geometry and vibrations · MP2/aug-cc-pVDZ single points with DFT zero-point correction · IEF-PCM water',
+    scope:'Methyl-capped glucosepane fragment, not the full PM7 model. Relative interaction energies, not binding free energies.',
+    columns:['complex','explicit waters','site','glucosepane energy control','DFT kcal/mol','MP2 kcal/mol','O-H bands [label, cm-1, tabulated intensity]'],
+    bandNote:'Table 1 calls the frequency column scaled but the text describes unadjusted frequencies. Values as printed; no scaling applied here. No eigenvectors supplied.',
+    waterOH:3881.25,
+    rows:[
+      ['I',1,'Imidazole N1','I',-5.33,-6.59,[['O–H',3510.44,1245.93]]],
+      ['II',1,'Imidazole N2','I',-6.73,-6.93,[['O–H',3299.45,2018.00]]],
+      ['III',1,'Hydroxyl','I',-3.94,-4.67,[['O1–H1',3625.92,1223.40]]],
+      ['IV',1,'Hydroxyl','II',-5.87,-6.55,[['O1–H1/O2–H2',3769.40,990.33]]],
+      ['V',1,'Hydroxyl','II',-4.16,-4.42,[['O3–H3/O3–H4',3760.87,197.81]]],
+      ['VI',1,'Hydroxyl','I',-3.33,-4.25,[['O3–H3',3695.61,224.12]]],
+      ['VII',2,'Both imidazole N','I',-11.60,-12.95,[['O1–H1',3525.72,1161.01],['O2–H2',3330.83,1903.58]]],
+      ['VIII',2,'Hydroxyl','II',-7.19,-8.94,[['O1–H1',3670.19,994.47],['O2–H2',3703.29,540.14]]],
+      ['IX',2,'Hydroxyl','II',-8.45,-9.47,[['O1–H1',3634.16,805.57],['O2–H2',3737.26,646.61]]],
+      ['X',2,'Hydroxyl','II',-5.24,-8.49,[['O3–H3',3711.67,607.45],['O4–H4',3685.35,643.84]]]
+    ]
+  },
   quinone:{
     ref:'35626991',source:'Zhang et al., Tables 3 and 1, respectively',
     method:'Gaussian 09 D.01 · B3LYP geometry (basis printed as 6-311G+(d,p)); M06-2X/def2-TZVP single points',

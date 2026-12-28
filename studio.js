@@ -4,6 +4,7 @@ const studioTools={
   proteome:['Human proteome','Find a structural context','Look up a human gene, UniProt accession or PDB identifier. Open a curated site or follow a database cross-reference.',proteomeLab],
   scheck:['Scheck studies','Reading a glycation experiment','Compare eight studies from the Scheck group. Change the readout and see which conclusions the evidence supports.',scheckLab],
   bench:['AdductBench','Do the rankings agree?','Compare published quantum descriptors with an assay readout, then separate MG-H ring energetics from measured titrations.',benchLab],
+  force:['Force lab','What lets a bridge stretch?','Pull two atoms apart in a harmonic model. Find the vibrations that let the distance change, then play each motion and its pitch together.',forceLab],
   graph:['Knowledge graph','Evidence through time','Follow links from a mark to a paper, tissue or chemical pathway. Move the year back to see which links remain.',graphLab],
   electrons:['Orbitals','Electronic surfaces','Rotate a frontier orbital or inspect the charge potential on the molecular surface.',electronLab],
   network:['Reaction map','One origin, many products','Follow a precursor across protein, DNA and RNA targets. Choose a branch to inspect the evidence.',networkLab],
@@ -43,7 +44,8 @@ function researchLinks(key){
   if(fieldRecord(key)){
     add('Evidence','evidence',key);add('Connections','graph',key);add('Repair','repair',key);
     for(const [id,t] of Object.entries(tourCases))if(t.record===key)add('Explore '+id,'tour',id);
-    if(['mgh1','mgh2','mgh3',...Object.values(adductBench.quinone.marks)].includes(key))add('AdductBench','bench',key);
+    if(['glucosepane','mgh1','mgh2','mgh3',...Object.values(adductBench.quinone.marks)].includes(key))add('AdductBench','bench',key);
+    if(forceAnchors[key])add('Molecular flexibility','force',key);
     for(const [n,,,id] of stories)if(id===key)add('Scheck #'+n,'scheck',n);
     if(mechanismPaths[key])add('Trace atoms','mechanism',key);
     if(key==='ddo')add('Trace the dicarbonyl','mechanism','glucosepane','&step=ddo');
@@ -184,6 +186,21 @@ function printStudies(plate){
     <p>Last two columns: directional Cα pair compliance in relative units. Trace of the inverse on the nonrigid subspace drops by ${(100*(1-after.fluctuation/before.fluctuation)).toFixed(2)}%. Baseline is the same geometry without the extra springs, not an unlinked crystal.</p>
     <h2>Lowest collective modes</h2>${finiteTable(['Rank','Baseline eigenvalue','Restrained eigenvalue'],before.modes.slice(0,4).map((m,i)=>[i+1,m.value.toPrecision(5),after.modes[i].value.toPrecision(5)]))}
     <p>72 Cα nodes. Central springs within 12 Å, unit backbone, 0.12 contacts, one additional unit per deposited pair. Six rigid modes removed. Rank does not track mode identity; no acoustic frequencies or tissue stiffness are assigned.</p>`);
+  const hydration=adductBench.hydration;
+  plate('Water around glucosepane',`<p>Published calculations · ${hydration.source}. ${hydration.scope} ${cite([hydration.ref])}</p>
+    ${hydrationChart('II')}
+    <p>In complexes I and II a single water associates with imidazole N1 or N2, respectively. Both use control I. Complex II gives a more negative interaction energy by 1.40 kcal/mol at DFT and 0.34 kcal/mol at MP2.</p>
+    <h2>Calculated O–H bands</h2>
+    ${finiteTable(['Complex','Site','cm⁻¹','Intensity · study scale'],hydration.rows.slice(0,2).map(([k,,site,,,,bands])=>[
+      k,site,bands[0][1].toFixed(2),bands[0][2].toFixed(2)]))}
+    <p>${hydration.method}. Energy controls differ across the series. ${hydration.bandNote} These values are not the frequencies of the isolated PM7 crosslink.</p>`);
+  const [a,b]=forceAnchors.glucosepane,response=pairResponse(structures.glucosepane,a-1,b-1);
+  plate('What lets a bridge stretch?',`<p>Equal and opposite axial forces act at the two α carbons of each isolated crosslink model. A unit load has no net force or torque. The calculation uses all archived PM7 normal modes.</p>
+    ${anchorComparison(true)}
+    <h2>Glucosepane · C${a} to C${b}</h2>
+    ${responsePlot(response,response.ranked[0].mode)}
+    <p>For each mass-weighted unit mode, divide atomic components by the square roots of the masses. Project the relative endpoint motion along the separation axis, square it, and divide by angular frequency squared in SI units. Sum for compliance, then invert for the stiffness listed here.</p>
+    <p>Soft motions have a large influence. Changing the conformer, attachment geometry or chemical environment can change this result. This is neither bond rupture strength nor a measurement of tissue elasticity. Imported force files stay local and do not alter this reference plate.</p>`);
 }
 function printResearch(leaf){
   const plate=(title,html)=>leaf('Research lab · field studies',`<div class="researchPrint"><h1>${title}</h1>${html}</div>`);

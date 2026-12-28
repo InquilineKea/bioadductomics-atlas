@@ -56,15 +56,60 @@ the selected mode in the full 3D lab.
 
 ## Research lab
 
-All 31 tools run in the offline file. No runtime API, plugin or package is
+All 32 tools run in the offline file. No runtime API, plugin or package is
 needed. This edition contains 339 catalogue entries (including 50 DNA-protein
-records), 137 DNA records, 27 RNA records and 437 sources. Some entries are
+records), 137 DNA records, 27 RNA records and 438 sources. Some entries are
 comparators, alternate routes or artifacts, not unique damage products.
 
 **Read the labels first.** A reported result belongs to its cited sample or
 model system. A calculation is a derived quantity, not an observation.
 Scenarios use editable assumptions. A missing assignment is not a negative
 result. The PDF contains selected worked examples, not interactive controls.
+
+### Molecular forces and hydration (2.6)
+
+- [Force lab](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=force&id=ss).
+  Switch between cystine's two alpha carbons and the S-S bond. Select a
+  contribution to hear the corresponding vibration and see the motion.
+  Pick any two distinct atoms in any of the 65 isolated models. The six
+  crosslink presets use one-based alpha-carbon indices in `forceAnchors`.
+  The comparison table stays on the original PM7 models.
+- [Glucosepane hydration](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=bench&id=glucosepane).
+  Compare the ten one- and two-water models of
+  [Nash et al.](https://doi.org/10.1080/07391102.2016.1172026).
+  `studies.mjs` records the source PDF digest, selected O-H bands and
+  intensities (Table 1), and relative interaction energies (Table 3).
+  The paper uses two controls and a capped fragment; do not interpret
+  differences between water counts as stepwise binding free energies.
+  The MP2 single points use DFT zero-point corrections. The reported
+  frequencies are not paired with motions from a different model.
+
+**Response calculation.** For unit vector `e` along the resting pair and
+mass-weighted unit eigenvector `u`, the projection is
+`p = e · (u_a / sqrt(m_a) - u_b / sqrt(m_b))`. Sum `p² / (2π c ν)²`
+over vibrations, with mass in kg, `c` in cm/s and wavenumber in cm⁻¹.
+This gives compliance in m/N (numerically also pm/pN). Its reciprocal is
+the relaxed axial stiffness in N/m. This small-displacement model can be
+dominated by soft torsions. Isotope substitution changes individual modes
+but should leave the static compliance unchanged at fixed force constants,
+up to finite precision in the archived modes. Do not use these numbers as
+fitted constants in the tissue or Cα network simulations.
+
+**Local ORCA comparison.** Start from the AdductBench input, check the
+chemical state, and run your calculation separately. In Force lab, select
+the same molecule and open the local `.hess` file (8 MiB limit). The
+reader expects a full symmetric `$hessian` in Eh/bohr², zero-based blocks,
+and `$atoms` in u and bohr in the original order. It mass-weights the
+matrix, projects out translations and rotations of a nonlinear molecule,
+and diagonalizes the result. Incomplete, unstable and unresolved mode
+sets are rejected. Match positive modes to PM7 with an all-atom rigid fit
+and maximum total squared Cartesian overlap. A match is not a validation
+of the electronic method, ordering of equivalent atoms or convergence.
+The analysis JSON includes the input SHA-256, optional user-entered method,
+active geometry, masses, eigenvectors and matching information. It does
+not modify the archive or upload the input. Test coverage uses an analytic
+synthetic matrix in [ORCA's block format](https://www.faccts.de/docs/orca/6.1/manual/contents/spectroscopyproperties/vibrations.html),
+not an independently executed ORCA job.
 
 ### Bound structures and study data (2.5)
 
@@ -120,10 +165,10 @@ result. The PDF contains selected worked examples, not interactive controls.
 ### Connected research tools (2.1–2.4)
 
 Use these fragments with the locally built HTML. Worked examples are on
-pages 94–104 of the print edition.
+pages 94–106 of the print edition.
 
 - **Knowledge graph** (`#studio?tool=graph&id=glucosepane`). Navigate
-  1,121 nodes and 2,112 typed relationships. Compare the evidence through
+  1,125 nodes and 2,124 typed relationships. Compare the evidence through
   2005 with the latest snapshot; filter records by missing site, tissue,
   kinetic, repair or claim annotations. Years limit linked sources, not
   the modern interpretation or the node dictionary. Empty fields are
@@ -391,7 +436,7 @@ and positive internal frequencies do not prove a global energy minimum.
   URL, SHA-256, release, identifier, count and LINK checks. The offline
   build uses the checked-in excerpts. `studies.mjs` records the source
   tables, field units and evidence boundaries for the new study panels.
-- **Evidence → Atlas JSON** exports schema `residua/2.5` with source IDs,
+- **Evidence → Atlas JSON** exports schema `residua/2.6` with source IDs,
   records, pathways, models, selected claims, notices and measurements.
   DNA and RNA keys in cross-domain lists use `d:` and `r:` prefixes.
   Product atom indices in `donorMap` are zero-based, unlike the viewer labels.

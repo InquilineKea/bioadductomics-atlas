@@ -31,6 +31,42 @@ function adductDeck(id,water){
     `! r2SCAN-3c TightSCF Opt NumFreq${water?' CPCM(Water)':''}\n* xyz 0 1\n`+
     m.atoms.map((el,i)=>el+' '+m.xyz[i].map(x=>x.toFixed(6)).join(' ')).join('\n')+'\n*\n';
 }
+function hydrationChart(selected){
+  const x=e=>62-e*32,rows=adductBench.hydration.rows;
+  const grid=[0,-3,-6,-9,-12].map(e=>line(x(e),31,x(e),372,'#cfdbd3',1)+txt(x(e),21,e,15)).join('');
+  return svg(620,410,'Relative interaction energies in kcal/mol: DFT and MP2 by hydration complex',grid+
+    rows.map(([k,n,,,dft,mp2],i)=>{
+      const y=54+30*i+(n===2?34:0);
+      return `<g data-water="${k}" class="graphNode"><title>Complex ${k}: ${dft} / ${mp2} kcal/mol</title>`+
+        `<rect x="2" y="${y-14}" width="616" height="28" rx="5" fill="${k===selected?'#ffe4b9':'transparent'}"/>`+
+        txt(9,y+5,k,16,'start')+line(x(dft),y,x(mp2),y,'#60877b',2)+dot(x(dft),y,5,'#096756')+
+        dot(x(mp2),y,5,'#b55020')+txt(613,y+5,`${dft.toFixed(2)} / ${mp2.toFixed(2)}`,15,'end')+'</g>';
+    }).join('')+txt(610,34,'1 water',13,'end')+line(6,224,615,224,'#b7cfc4',1)+txt(610,239,'2 waters',13,'end')+
+    dot(116,395,5,'#096756')+txt(131,400,'DFT',16,'start')+dot(211,395,5,'#b55020')+txt(225,400,'MP2    ·    relative energy / kcal mol⁻¹',16,'start'));
+}
+function hydrationPanel(){
+  const d=adductBench.hydration;
+  return `<div class="labSplit" id="hydrationPanel"><div class="labPaper">
+    ${calculated('Published DFT and MP2')}<h2>Water around glucosepane</h2>
+    <div class="labControls">${labSelect('waterChoice','Complex',d.rows.map(([k,n,site])=>[k,`${k} · ${n} H₂O · ${site}`]),'II')}
+    <button id="waterSVG">Energy plot SVG ↓</button></div><div class="scienceFigure" id="waterPlot"></div>
+    <small>${d.source}. ${d.method}. ${cite([d.ref])} ${outbound(d.archive,'Open manuscript')}</small></div>
+    <div class="labPaper"><div id="waterRead"></div><p>${d.scope}</p>
+    <small>${d.bandNote} The published bands have no animation or sound. The separate force lab uses its own vectors.</small>
+    <div class="labChips">${labLink('force','glucosepane')}${labLink('graph','glucosepane')}${labLink('evidence','glucosepane')}</div></div></div>`;
+}
+function showHydration(){
+  const d=adductBench.hydration,k=$('#waterChoice').value;
+  const [,n,site,control,dft,mp2,bands]=d.rows.find(r=>r[0]===k);
+  $('#waterPlot').innerHTML=hydrationChart(k);
+  $('#waterRead').innerHTML=`<small>Complex ${k} · ${site} · ${n} H₂O</small><h2>${mp2.toFixed(2)} kcal/mol</h2>
+    <p>MP2 relative interaction energy. DFT gives ${dft.toFixed(2)} kcal/mol. The authors used glucosepane control ${control}
+    (${control==='I'?'internal hydroxyl interaction retained':'internal hydroxyl interaction disrupted'}). Compare like controls and water counts.</p>
+    <h3>Calculated O–H bands</h3>${finiteTable(['Stretch','cm⁻¹','IR intensity¹'],bands.map(([label,f,v])=>[label,f.toFixed(2),v.toFixed(2)]))}
+    <small>¹ Table 1 scale, not a measured spectrum.</small>`+
+    (['I','II'].includes(k)?`<p>Water O–H lies ${(d.waterOH-bands[0][1]).toFixed(2)} cm⁻¹ below the paper’s isolated water reference (${d.waterOH} cm⁻¹).</p>`:'');
+  $('#waterSVG').onclick=()=>figureFile('glucosepane-hydration',$('#waterPlot svg'),{...d,selected:k,reference:refs[d.ref]});
+}
 function benchLab(params){
   const {quinone:q,rings:r}=adductBench,key=params.get('id');
   const first=Object.keys(q.marks).find(k=>q.marks[k]===key)||'CML';
@@ -38,7 +74,8 @@ function benchLab(params){
   $('#workArea').innerHTML=`<div class="labControls">
     ${labSelect('benchSubstrate','Study substrate',q.rows.map(([k])=>[k,k]),first)}
     ${labSelect('benchIndex','Global DFT index',[[1,'Nucleophilic'],[2,'Electrophilic']],1)}
-    <button id="benchSVG">Rank plot SVG ↓</button><button id="benchSave">Source tables JSON ↓</button>${labLink('quantum')}</div>
+    <button id="benchSVG">Rank plot SVG ↓</button><button id="benchSave">Source tables JSON ↓</button>${labLink('quantum')}
+    ${key==='glucosepane'?jump('CML assay',labHref('bench','cml')):jump('Glucosepane · MP2',labHref('bench','glucosepane'))}</div>
     <div class="labSplit"><div class="labPaper"><small>20 paired observations · rank 1 is highest</small>
       <h3>Where do the rankings disagree?</h3><div id="benchPlot" class="scienceFigure"></div></div>
       <div class="labPaper" id="benchRead"></div></div>
@@ -50,11 +87,12 @@ function benchLab(params){
       <div class="labPaper">${scenario('Single protonation equilibrium')}
       ${labSelect('ringChoice','Isomer',r.rows.slice(0,3).map(([k],i)=>[i,k]),ring<0?2:ring)}
       ${ranges('ringPH','pH',1,13,7.4,.1)}<div id="ringRead"></div></div></div>
-    <details class="labPaper"><summary>Prepare a separate DFT calculation · ORCA input</summary>
+    ${hydrationPanel()}
+    <details class="labPaper" id="orcaSetup"><summary>Prepare a separate DFT calculation · ORCA input</summary>
       <p>Export a neutral singlet optimization and numerical frequency job starting from the selected isolated PM7 geometry. No job runs here. Check charge, protonation, stereochemistry and conformers first. This is a new protocol, not a reproduction of either paper. Numerical frequencies can be expensive.</p>
       <div class="labControls">${labSelect('benchModel','Starting geometry',labOptions(modelIds),modelIds.includes(key)?key:'cml')}
         ${labSelect('benchMedium','Environment',[['gas','Gas'],['water','CPCM water']],'gas')}<button id="benchInput">ORCA input ↓</button></div>
-      <pre id="deckPreview"></pre></details>`;
+      <div id="returnHessian"></div><pre id="deckPreview"></pre></details>`;
   function draw(){
     const name=$('#benchSubstrate').value,col=+$('#benchIndex').value;
     const row=q.rows.find(x=>x[0]===name),id=q.marks[name],{points,rho}=descriptorRanks(col),p=points.find(x=>x.name===name);
@@ -81,13 +119,24 @@ function benchLab(params){
     if(k){$('#benchSubstrate').value=k;draw();}
   };
   $('#ringChoice').onchange=$('#ringPH').oninput=renderRing;
-  $('#benchSave').onclick=()=>downloadFile('adduct-bench.json',JSON.stringify({schema:graphSchema,adductBench,sources:[refs[q.ref],refs[r.ref]]}),'application/json');
+  $('#benchSave').onclick=()=>downloadFile('adduct-bench.json',JSON.stringify({schema:graphSchema,adductBench,sources:Object.values(adductBench).map(d=>refs[d.ref])}),'application/json');
+  $('#waterChoice').onchange=showHydration;
+  $('#waterPlot').onclick=e=>{
+    const id=e.target.closest('[data-water]')?.dataset.water;
+    if(id){$('#waterChoice').value=id;showHydration();}
+  };
   function deck(){
     const id=$('#benchModel').value,text=adductDeck(id,$('#benchMedium').value==='water');
     $('#deckPreview').textContent=text;
+    $('#returnHessian').innerHTML=jump('Inspect a returned .hess file',labHref('force',id)+'&import=1');
     $('#benchInput').onclick=()=>downloadFile(id+'.inp',text,'text/plain');
   }
   $('#benchModel').onchange=$('#benchMedium').onchange=deck;
-  draw();renderRing();deck();
+  draw();renderRing();deck();showHydration();
   if(ring>=0)$('#workArea').prepend($('#ringBench'));
+  if(key==='glucosepane')$('#workArea').prepend($('#hydrationPanel'));
+  if(params.has('input')){
+    $('#orcaSetup').open=true;
+    $('#workArea').prepend($('#orcaSetup'));
+  }
 }

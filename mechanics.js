@@ -120,6 +120,7 @@ function mechanicsLab(params){
         ['Pair stiffness',...([reference,result].map(m=>i===j?'—':(1/m.compliance(i,j)).toFixed(3)))],
         ['Connected parts',reference.components,result.components],['Extra links / node',0,(links.length/n).toFixed(3)]])}
       <p>${linkTo(chem)} ${byId(chem).motif} ${cite(byId(chem).refs)}</p>
+      ${forceAnchors[chem]?jump('Compare isolated Cα response',labHref('force',chem)):''}
       ${['glucosepane','pentosidine'].includes(chem)?`<p>${reported('Human cortical bone')} Site-specific associations with mechanical properties were weak and not consistent across sexes. They do not calibrate these springs. ${cite(['42035904'])}</p>`:''}
       ${links.length?finiteTable(['Pair','Analogy','k'],links.map(([a,b,w,key])=>[labels[a]+' / '+labels[b],linkTo(key),w])):''}`;
   }

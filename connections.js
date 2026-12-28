@@ -1,8 +1,8 @@
-const graphSchema='residua/2.5';
+const graphSchema='residua/2.6';
 const graphRecord=k=>'record:'+k;
 const yearOf=id=>parseInt(refs[id].year);
 const graphDimensions={source:'Record source',site:'Site anchor',rate:'Kinetics',repair:'Repair profile',
-  tissue:'Tissue context',history:'Later step',claim:'Claim review',structure:'Structure link'};
+  tissue:'Tissue context',history:'Later step',claim:'Claim review',structure:'Structure link',quantum:'Published calculations'};
 // References date the supporting literature, not the existence of a mark or
 // the date a curator assigned it. Keep contextual associations directional.
 function damageGraph(){
@@ -41,6 +41,11 @@ function damageGraph(){
     edge(site,node('protein:'+id,'Protein',p.name,id),'Reference structure',[s.ref],p.pdb+' chain '+p.chain+' · reference coordinates, not an adduct structure');
   }
   for(const e of experiments)edge(graphRecord(e.id),'paper:'+e.ref,'Kinetic entry',[e.ref],e.system+' · '+e.rate+' · '+e.conditions,'rate');
+  for(const [key,records] of Object.entries({hydration:['glucosepane'],rings:['mgh1','mgh2','mgh3'],quinone:Object.values(adductBench.quinone.marks)})){
+    const panel=adductBench[key],study=node('quantum:'+key,'Calculation',panel.source,records[0]);
+    for(const k of records)edge(graphRecord(k),study,'Published calculation',[panel.ref],panel.method,'quantum');
+    edge(study,'paper:'+panel.ref,'Tabulated by',[panel.ref],panel.source);
+  }
   for(const [id,info] of Object.entries(tourCases)){
     const d=complexes[id],structure=node('structure:'+id,'Complex',id+' · '+info.label,id);
     Object.assign(nodes.get(structure),{pdb:id,accession:info.accession,url:d.url,digest:d.digest});
@@ -148,6 +153,7 @@ function graphLab(params){
         center.type==='Paper'&&yearOf(center.key)<=year()?formatted(refs[center.key],true):
         center.type==='Site'?jump('Inspect '+center.label,labHref('protein',center.key)+'&site='+center.position):
         center.type==='Complex'?labLink('tour',center.key):center.type==='Study'?labLink('scheck',center.key):
+        center.type==='Calculation'?labLink('bench',center.key):
         ['Tissue','Pathway','Protein','Mass shift'].includes(center.type)?labLink(({Tissue:'aging',Pathway:'network',Protein:'protein','Mass shift':'unknown'})[center.type],center.key):'')+
       `<div class="edgeRead">${rows.map(({neighbor,e})=>`<p><button class="text" data-graph="${esc(neighbor.id)}">${esc(neighbor.label)}</button> · ${esc(e.relation)}<br>${esc(e.scope)} ${cite(e.sources)}</p>`).join('')}</div>`;
   }
