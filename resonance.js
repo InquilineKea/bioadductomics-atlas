@@ -63,6 +63,8 @@ function resonanceLab(params){
   const chord=new Set(),letters='ASDFGHJKL;',sites=new Set();
   const tracer=Number(params.get('label'));
   if(params.has('label')&&native.atoms[tracer]==='C')sites.add(tracer);
+  for(const k of (params.get('labels')||'').split(','))if(/^\d+$/.test(k)&&heavyMass[native.atoms[+k]])sites.add(+k);
+  let tracking;
   const bonds=m.bonds.map((b,i)=>[i,b.slice(0,2).map(k=>atomCode(m,k)).join(' – ')]);
   const labels=m.atoms.flatMap((el,i)=>heavyMass[el]?[[i,atomCode(m,i)+' → '+Math.round(heavyMass[el])+el]]:[]);
   const comparison=transformations[id]?.[0];
@@ -82,17 +84,19 @@ function resonanceLab(params){
       <div class="labPaper"><h3>Listen by bond</h3>${labSelect('listenBond','Bond',bonds,0)}
       ${labSelect('component','Relative motion',[['stretch','Along the bond'],['transverse','Across the bond']],'stretch')}
       <div class="labChips" id="bondRanks"></div><small>Top projections of the relative endpoint displacement. Transverse motion includes rotation, not just bending.</small>
-      <h3>Isotope substitution</h3>${labSelect('isotope','Site',labels,sites.size?tracer:labels.find(([i])=>m.atoms[i]==='H')?.[0])}
+      <h3>Isotope substitution</h3>${labSelect('isotope','Site',labels,sites.size?[...sites][0]:labels.find(([i])=>m.atoms[i]==='H')?.[0])}
       <div class="labChips"><button id="swapMass">Toggle atom</button><button id="allHeavy">Label element</button><button id="resetMass">Reset</button></div>
+      <label><input type="checkbox" id="keepMotion" checked> Follow motion when masses change</label>
+      <div class="labChips"><a id="compareIsotopes"></a></div>
       <p id="massState"></p>${ranges('bath','Temperature (K)',1,800,298)}<label><input type="checkbox" id="thermalWeight"> Weight tones by √(2n + 1)</label>
       <p id="occupancy"></p><h3>Atom participation</h3><div id="contributors"></div></div></div>
     <div class="labPaper">${labSelect('difference','Subtract native spectrum of',labOptions(modelIds),comparison||id)}
     <div id="deltaSpectrum"></div><small>Green: excess modes · rust: deficit · cm⁻¹. Equal sticks broadened with σ = 14 cm⁻¹, auto-scaled. Counts, not experimental intensities.</small></div>
     ${id==='formaldehyde'?`<div class="labPaper"><h3>CD₂O · independent benchmark</h3>${isotopeBenchmark()}</div>`:''}
     <p class="labNote">Play A through ; or tap a key. Select an atom in the model to change the isotope target. Gold marks labelled atoms. Warmer colors indicate larger selected-mode displacement. Chords superpose peak-normalized eigenvectors; sweeps step through all modes. Display runs at pitch / 1,024. The Bose occupation n = 1/(exp(hcν̃/kT)−1) sets optional relative tone weights, not measured intensities or a thermal trajectory.</p>
-    <p class="labNote">Labelling reweights the reconstructed harmonic force matrix using ${outbound('https://physics.nist.gov/PhysRefData/Compositions/index.html','NIST isotope masses')} and rediagonalizes it. Rounded PM7 vectors are reorthogonalized. Frequencies are compared by sorted rank, not assigned identity: modes can mix. No reoptimization or isotope-specific IR intensities. WAV contains the last chosen performance at 24 kHz, not a recording.</p>`;
+    <p class="labNote">Labelling reweights the reconstructed harmonic force matrix using ${outbound('https://physics.nist.gov/PhysRefData/Compositions/index.html','NIST isotope masses')} and rediagonalizes it. Rounded PM7 vectors are reorthogonalized. Motion tracking uses one-to-one overlap with the original modes. Uncheck to hold frequency rank instead. Modes can mix. No reoptimization or isotope-specific IR intensities. WAV contains the last chosen performance at 24 kHz, not a recording.</p>`;
   const view=moleculeView($('#soundView'),indices=>{
-    const i=indices.at(-1);if(heavyMass[m.atoms[i]])$('#isotope').value=i;
+    const i=indices.at(-1);if(heavyMass[m.atoms[i]]){$('#isotope').value=i;$('#isotope').onchange();}
   });
   const graph=$('#spectrogram'),ctx=graph.getContext('2d');
   let audio,source,analyser,frame,score,disposed=false;
@@ -114,7 +118,11 @@ function resonanceLab(params){
     const colors=norms.map(n=>{const q=n/max;return '#'+[83+171*q,190-71*q,191-132*q].map(x=>Math.round(x).toString(16).padStart(2,'0')).join('');});
     view.load({...m,colors,highlights:[...sites]},true);view.mode(v);
     $('#playingNotes').textContent=caption(i);
-    $('#massState').textContent=`${sites.size?[...sites].map(j=>atomCode(m,j)).join(', '):'Original masses'} · Δ at rank ${i+1}: ${(f-native.modes[i].f).toFixed(2)} cm⁻¹`;
+    const orig=tracking?tracking.assigned.indexOf(i):i;
+    $('#massState').textContent=tracking?`${[...sites].map(j=>atomCode(m,j)).join(', ')} · native #${orig+1} → #${i+1} · |overlap| ${Math.abs(tracking.overlap[orig][i]).toFixed(3)} · Δ ${(f-native.modes[orig].f).toFixed(2)} cm⁻¹`:'Original masses · choose an isotope or compare a single substitution.';
+    const compare=$('#compareIsotopes');
+    compare.textContent=tracking?'Compare these eigenmodes →':'Compare selected isotope →';
+    compare.href=labHref('compare',id)+'&isotope='+(tracking?[...sites].join(','):$('#isotope').value)+'&mode='+(orig+1);
     $('#occupancy').textContent='Mean quanta n = '+displayNumber(population(f,+$('#bath').value));
     const sum=norms.reduce((s,x)=>s+x*x,0);
     $('#contributors').innerHTML=norms.map((n,j)=>[j,100*n*n/sum]).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([j,n])=>`<div class="barLine">${atomCode(m,j)}<meter max="100" value="${n}"></meter>${n.toFixed(1)}%</div>`).join('');
@@ -172,13 +180,21 @@ function resonanceLab(params){
   }
   function difference(){$('#deltaSpectrum').innerHTML=differencePlot(structures[$('#difference').value].modes,m.modes);}
   function reload(){
-    const resume=!!source,previous=score;
+    const resume=!!source,previous=score,prior=tracking;
     stop();m=sites.size?isotopeModel(native,sites):native;
+    tracking=sites.size?modeTracking(native,m):null;
+    const remap=i=>{
+      if(!previous||!$('#keepMotion').checked)return i;
+      const orig=prior?prior.assigned.indexOf(i):i;
+      return tracking?tracking.assigned[orig]:orig;
+    };
+    current=remap(current);
+    const pinned=[...chord].map(remap);chord.clear();pinned.forEach(i=>chord.add(i));
     select(current);rank();difference();
-    if(previous)retune(previous,resume);
+    if(previous)retune(previous,resume,remap);
   }
-  function retune(previous,resume){
-    const indices=previous.notes.map(n=>n.index);
+  function retune(previous,resume,remap=i=>i){
+    const indices=previous.notes.map(n=>previous.sweep?n.index:remap(n.index));
     if(resume)play(indices,previous.sweep);
     else setScore(indices,previous.sweep);
   }
@@ -187,6 +203,7 @@ function resonanceLab(params){
     stop();select(current);retune(previous,resume);
   }
   $('#swapMass').onclick=()=>{const i=+$('#isotope').value;if(sites.has(i))sites.delete(i);else sites.add(i);reload();};
+  $('#isotope').onchange=()=>{if(!sites.size)$('#compareIsotopes').href=labHref('compare',id)+'&isotope='+$('#isotope').value+'&mode='+(current+1);};
   $('#allHeavy').onclick=()=>{m.atoms.forEach((el,i)=>{if(el===m.atoms[+$('#isotope').value])sites.add(i);});reload();};
   $('#resetMass').onclick=()=>{sites.clear();reload();};
   $('#soundModel').onchange=e=>labGo('sound',e.target.value);

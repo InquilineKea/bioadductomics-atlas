@@ -55,6 +55,7 @@ const claimHistory={
 const recordClaims=k=>claimHistory[k==='cma'?'ghdh':k]||[];
 function recordPapers(k){
   return [...new Set([...fieldRecord(k).refs,...recordClaims(k).map(([id])=>id),...fateOf(k)[2],
+    ...profileByKey.get(k)?.refs||[],...[...priorSteps(k),...laterSteps(k)].flatMap(e=>e.refs),
     ...tissueStudies.filter(t=>t.links.includes(k)).flatMap(t=>t.refs)])];
 }
 // Europe PMC lists page references but no notice PMID for these two papers.
@@ -82,7 +83,7 @@ function atlasDataset(){
   return {schema:'residua/2.0',snapshot:literature.retrieved,
     provenance:{structures:methodText,benchmarks:'NIST CCCBDB B3LYP/cc-pVTZ; [symmetry, cm-1, scaled cm-1, IR km/mol, Raman A^4/u]',solution:'OpenMOPAC PM7 fixed geometry single points; heat kcal/mol, charges e, COSMO eps 78.4',experiments:rateNote},
     rows,lesions,rnaRecords,refs,lab,stories,evidenceNotes,claimHistory,shifts,experiments,tissueStudies,pathways,fateGroups,metabolicBranches,downstream,cellularZones,mechanismPaths,
-    donorMap,transformations,competitionSites,physicalNotes,experimentalIR,cd2oReference,diagnosticIons,isobarTests,
+    donorMap,transformations,competitionSites,physicalNotes,experimentalIR,cd2oReference,diagnosticIons,isobarTests,repairProfiles,historyEdges,residenceModels,
     formaldehydeS1:{source:'29140697',columns:['method','CO_A','CH_A','HCH_deg','out_of_plane_deg'],values:excitedFormaldehyde},
     structures,electrons,pockets,benchmarks,solution,literature,publisherCorrections};
 }

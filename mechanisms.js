@@ -93,9 +93,9 @@ function additionArrows(sulfur){
 function mechanismLab(params){
   const id=labChoice(params,'id',Object.keys(mechanismPaths)),path=mechanismPaths[id];
   const steps=path.steps;
-  let index=params.get('step')==='product'?steps.length-1:Math.max(0,steps.findIndex(s=>s[4]===params.get('step')));
+  let index=params.get('step')==='product'?steps.length-1:Math.max(0,steps.findLastIndex(s=>s[4]===params.get('step')));
   $('#workArea').innerHTML=`<div class="labControls">${labSelect('routePath','Reaction',Object.entries(mechanismPaths).map(([k,p])=>[k,p.name]),id)}
-    ${path.carbons?labSelect('tracer','Label donor carbon',Array.from({length:path.carbons},(_,j)=>[j,'¹³C at C'+(j+1)]),0):''}</div>
+    ${path.carbons?labSelect('tracer','Label donor carbon',Array.from({length:path.carbons},(_,j)=>[j,'¹³C at C'+(j+1)]),Number(params.get('carbon'))||0):''}</div>
     <div class="flowLine">${steps.map(([t],i)=>`<button data-step="${i}">${pad(i+1)} · ${t}</button>`).join('')}</div>
     <div class="labSplit"><div class="labPaper" id="reactionFrame"></div><div><div class="labStage"><div class="stageCaption"><small id="stageType"></small><b id="fragmentTitle"></b></div>${labCanvas('productView','Rotatable fragment or final isolated product')}</div>
     <p id="fragmentNote"></p>
@@ -211,14 +211,14 @@ function branchRelation(branch,k){
   if(['schiff','hemithio','r5p','succination','aco2sc','keap2sc','d:faG','d:cedg','r:ceg','ita','homocys','dopamine','dopal','plp'].includes(k))return 'Capture of listed species';
   return 'Downstream or mixed routes';
 }
-function branchLab(params,secondary=false){
+function branchLab(params,secondary=false,area=$('#workArea')){
   const paths=secondary?downstream:metabolicBranches;
   const wanted=params.get('id');
   let index=Math.max(0,paths.findIndex(p=>p[secondary?1:3].split(' ').includes(wanted)));
   const routes=paths.map((p,i)=>({p,i,ids:p[secondary?1:3].split(' ')}));
   const menu=(id,label,values)=>labSelect(id,label,[['','All'],...[...new Set(values)].sort().map(v=>[v,v])],'');
   const products=routes.flatMap(r=>r.ids);
-  $('#workArea').innerHTML=`<div class="labControls">${searchBox('Search pathways, donors or products')}
+  area.innerHTML=`<div class="labControls">${searchBox('Search pathways, donors or products')}
     ${menu('routeDomain','Target',products.map(fieldDomain))}
     ${menu('routeEvidence','Product evidence',products.map(k=>fieldRecord(k).level))}
     ${secondary?'':menu('routeRelation','Relationship',routes.flatMap(({p,ids})=>ids.map(k=>branchRelation(p,k))))}
@@ -244,12 +244,12 @@ function branchLab(params,secondary=false){
       <p>${secondary?'Filters select whole routes. The complete sequence is retained to avoid implying a shortcut.':'Parallel endpoints, not consecutive steps. A product cannot establish metabolic flux.'}</p></div><div class="labPaper" id="branchProduct"></div>`;
     function inspect(k){
       for(const b of out.querySelectorAll('[data-route-key]'))b.setAttribute('aria-pressed',b.dataset.routeKey===k);
-      $('#branchProduct').innerHTML=(secondary?'':`<p>${scenario('Relationship: '+branchRelation(p,k))}</p>`)+fieldDetail(k)+`<div class="labChips">${labLink('evidence',k)}${labLink('repair',k)}${mechanismPaths[k]?labLink('mechanism',k):''}</div>`;
+      $('#branchProduct').innerHTML=(secondary?'':`<p>${scenario('Relationship: '+branchRelation(p,k))}</p>`)+fieldDetail(k)+`<div class="labChips">${labLink('evidence',k)}${labLink('repair',k)}${mechanismPaths[k]?labLink('mechanism',k):''}${historyKeys.includes(k)?jump('Transformation tree',labHref('secondary',k)):''}</div>`;
     }
     out.querySelector('.flowLine').onclick=e=>{if(e.target.dataset.routeKey)inspect(e.target.dataset.routeKey);};
     $('#branchProduct').onclick=e=>{if(e.target.dataset.follow)inspect(e.target.dataset.follow);};
     inspect(matches.includes(wanted)?wanted:matches[0]);
   }
   $('#origins').onclick=e=>{const el=e.target.closest('[data-path]');if(el){index=+el.dataset.path;draw();}};
-  $('#workArea .labControls').oninput=draw;draw();
+  area.querySelector('.labControls').oninput=draw;draw();
 }

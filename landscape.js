@@ -16,17 +16,64 @@ const fateGroups=[
   ['Conditional reversal','dglys dgcys dgtrp dahis dacys dccys','Formaldehyde-linked material can reverse chemically. Bulk reversal data do not establish a common rate for every linkage.','24848408'],
   ['Processing','otherdpc','Proteolysis can leave a peptide on DNA. Repair or bypass depends on lesion structure and cell context.','42963374'],
   ['Chemical reversal','ap croton lyase dehlnl','An imine can hydrolyze before further reaction. Loss of a bridge need not restore intact DNA or the original side chain.'],
-  ['Persistent / turnover','so3 meto2 glucosepane diTyr pentosidine','No general direct physiological reversal is assigned here. Replacement of the carrier is distinct from repairing the original bond.','23107776'],
+  ['Persistent / turnover','so3 meto2 glucosepane diTyr pentosidine','No general direct physiological reversal is assigned here. Replacement of the carrier is distinct from repairing the original bond.'],
   ['Processing','top1 top2','Proteolysis and/or phosphodiesterase processing can be followed by repair of the DNA end.','41743125']
 ];
+// These are substrate-specific interpretations, not inferred from product
+// class. Unknown entries keep the original record's narrower claim.
+const repairProfiles=[
+  ['schiff hneimine','Chemical release','Hydrolysis','Amine before maturation','Free amine can return; carbonyl remains.','Review','38942948 17145694'],
+  ['hemithio','Chemical release','Dissociation','Labile thiol adduct','Precursor depletion can pull the equilibrium back without direct enzymatic repair.','Kinetic model','31653696 37060572'],
+  ['midal','Chemical release','Link loss','Arg–Arg model peptides','Bridge loss was observed. Full function and tissue clearance were not measured by that observation.','Model','41678812'],
+  ['ss ssg','Partner dependent','Exchange or reduction','Accessible thiols and disulfides','Reduced thiol possible; original disulfide pairing is not guaranteed.','Review','24916017'],
+  ['oxssg','Partner dependent','Mixed disulfide reduction','After disulfide oxidation','Removing GSH alone cannot reconstruct the preceding disulfide.','Model + review','32877736 24916017'],
+  ['meto','Direct restoration','MsrA / MsrB','Matching sulfoxide stereoisomer on an accessible substrate','Methionine can be restored without replacing the protein.','Review','23107776'],
+  ['meto2','No route assigned','Not ordinary Msr repair','Sulfone, not sulfoxide','Turnover could remove the carrier; no restoration assigned.','Review boundary','31672919 23107776'],
+  ['so2','Restricted restoration','Sulfiredoxin','Selected hyperoxidized 2-Cys peroxiredoxins','Return to a lower sulfur oxidation state; further reduction completes the cycle.','Substrate study','34208049 22106817'],
+  ['so3','No route assigned','Outside that cycle','Cysteic acid','Do not extend the sulfiredoxin exception to sulfonic acid.','Review boundary','31672919 24916017'],
+  ['isoasp','Partial cycle','PCMT1 / succinimide','L-isoAsp in susceptible peptides','Some normal Asp can return; repeated ring opening also regenerates isoAsp.','Review','31791064'],
+  ['fl','Restricted restoration','FN3K','Accessible fructosamine, not a mature AGE','Phosphorylation promotes breakdown, freeing the amine. It does not cleave glucosepane.','Mechanistic study','39173621'],
+  ['glucosepane pentosidine','No route assigned','No general direct route curated','Mature Lys–Arg bridge','Carrier cleavage need not separate partners; tissue detection is not a repair assay.','Evidence boundary','15677467 11279247'],
+  ['sacetyl','Restricted restoration','Glyoxalase II','Thioester before S-to-N relay','Limiting transfer is not erasure of an established N-acetyl mark.','Model','28249157'],
+  ['acetyl','Restricted restoration','SIRT3','Selected mitochondrial substrates','Deacetylation can free lysine. The acetyl group alone does not identify its source.','Model','28249157'],
+  ['malonyl succinyl','Restricted restoration','SIRT5','Supported lysine acyl substrates','Hydrolytic deacylation frees the lysine amine. Site access is not inferred.','Substrate study','22076378'],
+  ['kme1 kme2 kme3','Partial cycle','Oxidative demethylation','Enzyme and methyl state dependent','A lower methyl state is not necessarily an unmodified lysine.','Enzyme comparator','29927582'],
+  ['dgmgo','Remnant possible','SPRTN-dependent processing','Methylglyoxal DNA–protein lesions in cells','Protein processing does not by itself demonstrate restoration of the guanine.','Cell study','41995195'],
+  ['ap','Remnant possible','Imine hydrolysis or strand cleavage','Histone at an abasic site','Resolving the imine does not replace the missing base.','Nucleosome model','21149689'],
+  ['c4ap dob','Remnant possible','Transient histone capture','Oxidized DNA sugar','Loss of the bridge can leave a distinct pyrrolone on lysine.','Nucleosome model','23531104 26290445'],
+  ['top1 top2','Remnant possible','End processing','Trapped topoisomerase complexes','Removing a protein block can leave DNA ends requiring additional repair.','Review','41743125'],
+  ['d:og','Excision','OGG1','8-oxoG opposite C','The base is removed; DNA repair synthesis is still required. MUTYH targets the opposite A instead.','Review','23378590 34747670'],
+  ['d:gh d:spiro','Excision','NEIL1','Duplex models; binding competitors matter','Excision is not equivalent to completion of the repair patch.','Model','32302101 28781714'],
+  ['d:fcy d:cacy','Excision','TDG','Oxidized methylcytosine derivatives','Base replacement can complete regulated demethylation, not necessarily damage removal.','Enzyme comparator','24153300'],
+  ['d:o6mg','Direct restoration','MGMT','O6-methylguanine in DNA','The guanine is restored; the accepting protein is consumed.','Review','16464003'],
+  ['d:n1ma d:n1mg','Direct restoration','AlkB family','Specific lesion and enzyme combinations','Oxidative demethylation can restore the base in supported substrates.','Model + review','26919079 16464003'],
+  ['r:m1ar','Direct restoration','ALKBH3','m¹A in tested RNA','Demethylation restores adenosine. The starting mark may have been physiological.','Model','38158383'],
+  ['r:rap','Remnant possible','APE1 incision','RNA–DNA hybrids','Incision does not establish repair of an intact mature transcript.','Substrate study','32788345'],
+  ['r:m1gr','Carrier destruction','Xrn-1','RNA substrate in a degradation assay','The RNA is degraded, not chemically restored.','Model','34869601'],
+  ['r:se2ud','Chemical release','Reduction','Diselenide in model chemistry','Can recover the selenium-bearing nucleoside before deselenation.','Model','35887319 42142357']
+].flatMap(([keys,outcome,route,scope,result,evidence,sources])=>keys.split(' ').map(id=>({id,outcome,route,scope,result,evidence,refs:sources.split(' ')})));
+const profileByKey=new Map(repairProfiles.map(p=>[p.id,p]));
+function repairComparison(keys){
+  const labels=['Outcome','Route','Substrate / access','What remains?','Route evidence','Later branches'];
+  const columns=keys.map(k=>{
+    const p=profileByKey.get(k),[group,note,sources]=fateOf(k);
+    return [p?.outcome||'Not profiled',p?.route||group,p?.scope||'Not assessed',p?.result||note,
+      p?p.evidence+' '+cite(p.refs):'Record only '+cite(sources),
+      laterSteps(k).map(e=>fieldRecord(e.to).name).join(' · ')||'None curated'];
+  });
+  return finiteTable(['Repair question',...keys.map(k=>fieldRecord(k).name)],labels.map((label,i)=>[label,...columns.map(col=>col[i])]));
+}
 function fateOf(key){
   const r=fieldRecord(key);
   if(key.includes(':')){
-    const route=key==='d:og'?'Base excision':['d:n1ma','d:n1mg','d:o6mg','r:m1ar'].includes(key)?'Direct enzyme':'Record-specific';
+    const route=profileByKey.get(key)?.outcome==='Excision'?'Base excision':['d:n1ma','d:n1mg','d:o6mg','r:m1ar'].includes(key)?'Direct enzyme':'Record-specific';
     return [route,r.fate,r.refs];
   }
   const match=fateGroups.find(([,ids])=>ids.split(' ').includes(key));
-  if(!match)return ['Unknown','No specific reversal pathway curated. This is not evidence of irreversibility.',[]];
+  if(!match){
+    const p=profileByKey.get(key);
+    return p?['Processing',p.result,p.refs]:['Unknown','No specific reversal pathway curated. This is not evidence of irreversibility.',[]];
+  }
   const [group,,note,ref]=match;
   return [group,note,[...new Set([...r.refs,...ref?[ref]:[]])]];
 }
@@ -42,25 +89,49 @@ function repairCard(key){
 function repairLab(params){
   const fields=allFields(),groups=[...new Set(fields.map(k=>fateOf(k)[0]))];
   let selected=labChoice(params,'id',fields,'meto');
+  const outcomes=[...new Set(repairProfiles.map(p=>p.outcome))];
+  const choices=fields.map(k=>[k,fieldDomain(k)+' · '+fieldRecord(k).name]);
+  const partner=k=>laterSteps(k)[0]?.to||priorSteps(k)[0]?.from||'meto2';
   $('#workArea').innerHTML=`<div class="labControls">${searchBox('Product, enzyme or system')}
     ${labSelect('fateKind','Fate',[['','All fates'],...groups.map(g=>[g,g])],'')}
+    ${labSelect('repairOutcome','Repair outcome',[['','All outcomes'],...outcomes.map(g=>[g,g]),['unrated','Not profiled']],'')}
     ${labSelect('fateDomain','Domain',[['','All domains'],...['Protein','Protein link','DNA–protein','DNA','RNA'].map(v=>[v,v])],'')}
-    ${labLink('clock')}</div><div class="fieldBrowser"><div class="branchList" id="fateList"></div><div id="fateRead" class="labPaper"></div></div>
+    ${labLink('clock')}</div>
+    <div class="labChips" id="repairPairs">${[['meto','meto2','Sulfoxide vs sulfone'],['fl','glucosepane','Early vs mature AGE'],['ssg','gshdha','Disulfide vs thioether'],['d:o6mg','d:og','Direct vs excision'],['dgmgo','dob','DNA–protein remnants'],['r:m1ar','r:m1gr','Repair vs destruction']].map(([k,p,label])=>`<button data-pair="${k},${p}">${label}</button>`).join('')}</div>
+    <div class="fieldBrowser"><div class="branchList" id="fateList"></div><div class="labPaper">
+    <div class="labControls">${labSelect('repairAgainst','Compare with',choices,partner(selected))}<button id="repairExport">Export pair ↓</button></div>
+    <div id="fateRead"></div></div></div>
+    <p class="labNote">${repairProfiles.length} substrate-specific profiles across ${fields.length} records. Compare the original bond, the carrier and any remnant separately. A blocked or inaccessible site may behave differently. No ranking of whole-protein recovery is implied.</p>
     <p class="labNote">A missing assignment stays unknown. DNA and RNA entries retain their individual repair, persistence or processing notes; some describe consequences rather than established reversal. No class implies a half-life.</p>`;
   function draw(){
     const q=normalize($('#query').value),filter=$('#fateKind').value,domain=$('#fateDomain').value;
+    const outcome=$('#repairOutcome').value;
     const hits=fields.filter(k=>{
-      const [group,text]=fateOf(k);
-      return (!domain||domain===fieldDomain(k))&&(!filter||filter===group)&&normalize(fieldRecord(k).name+' '+group+' '+text).includes(q);
+      const [group,text]=fateOf(k),p=profileByKey.get(k);
+      return (!outcome||outcome===(p?.outcome||'unrated'))&&(!domain||domain===fieldDomain(k))&&(!filter||filter===group)&&normalize([fieldRecord(k).name,group,text,p?.route,p?.scope,p?.result].join(' ')).includes(q);
     }).sort((a,b)=>Number(fateOf(a)[0]==='Unknown')-Number(fateOf(b)[0]==='Unknown'));
     if(!hits.includes(selected))selected=hits[0];
     $('#fateList').innerHTML=`<small>${hits.length} records</small>`+hits.map(k=>`<button data-fate="${k}" aria-pressed="${k===selected}">${fieldRecord(k).name}<small>${fateOf(k)[0]}</small></button>`).join('');
-    $('#fateRead').innerHTML=selected?fieldDetail(selected)+repairCard(selected)+measurementSummaryFor(selected):'No matching records.';
+    const other=$('#repairAgainst').value,keys=[...new Set([selected,other])];
+    $('#repairExport').disabled=!selected;
+    $('#repairExport').onclick=()=>downloadFile('repair-comparison.json',JSON.stringify(keys.map(id=>({id,name:fieldRecord(id).name,
+      profile:profileByKey.get(id)||null,fate:fateOf(id),later:laterSteps(id)})),null,2),'application/json');
+    $('#fateRead').innerHTML=selected?`<h3>${fieldRecord(selected).name}</h3>${repairComparison(keys)}
+      <div class="labChips">${historyKeys.includes(selected)?labLink('secondary',selected):''}${labLink('evidence',selected)}</div>`+
+      fieldDetail(selected)+repairCard(selected)+measurementSummaryFor(selected):'No matching records.';
   }
   function measurementSummaryFor(k){return k.includes(':')?'':measurementSummary(byId(k));}
+  function inspect(k,p=partner(k)){
+    selected=k;$('#repairAgainst').value=p;
+    $('#query').value=$('#fateKind').value=$('#fateDomain').value=$('#repairOutcome').value='';draw();
+  }
+  $('#repairPairs').onclick=e=>{if(e.target.dataset.pair)inspect(...e.target.dataset.pair.split(','));};
+  $('#repairAgainst').onchange=draw;
   $('#fateList').onclick=e=>{const b=e.target.closest('button');if(b){selected=b.dataset.fate;draw();}};
-  $('#fateRead').onclick=e=>{if(e.target.dataset.follow){selected=e.target.dataset.follow;$('#query').value=$('#fateKind').value=$('#fateDomain').value='';draw();}};
+  $('#fateRead').onclick=e=>{if(e.target.dataset.follow)inspect(e.target.dataset.follow);};
   $('#workArea .labControls').oninput=draw;draw();
+  const initial=$('#fateList [aria-pressed=true]'),list=$('#fateList');
+  if(initial)list.scrollTop=initial.getBoundingClientRect().top-list.getBoundingClientRect().top;
 }
 const cellularZones=[
   ['Matrix','glucosepane pentosidine lox aldol hp des','Extracellular residence and normal maturation coexist.','skin'],

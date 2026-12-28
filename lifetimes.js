@@ -20,15 +20,66 @@ function ageScenario(age,since,change,remaining,k,repair,half){
     mean:turnover?-Math.expm1(-turnover*elapsed)/turnover:elapsed
   };
 }
-function clockLab(){
-  const presets=[['Cartilage collagen',117,'cartilage'],['Skin collagen',15,'cartilage'],['Aggrecan · pentosidine estimate',19.5,'aggrecan'],['Aggrecan · D-Asp estimate',23.5,'aggrecan'],['No replacement · ideal limit',0],['Rapid replacement · hypothetical',.055],
-    ['Lung elastin · exponential approximation',74*Math.LN2,'lung'],['Lens nucleus · idealized retention',0,'lens']];
-  $('#workArea').innerHTML=`<div class="labControls">${labSelect('clockPreset','Residence model',presets.map(([n],i)=>[i,n]),0)}
-    ${labLink('aging')}${labLink('accumulation')}${scenario('Scenario, not a biological age test')}</div>
+const residenceModels=[['Cartilage collagen',117,'cartilage'],['Skin collagen',15,'skin'],['Aggrecan · pentosidine estimate',19.5,'aggrecan'],['Aggrecan · D-Asp estimate',23.5,'aggrecan'],['No replacement · ideal limit',0],['Rapid replacement · hypothetical',.055],
+  ['Lung elastin · exponential approximation',74*Math.LN2,'lung'],['Lens nucleus · idealized retention',0,'lens']];
+// At the cutoff, all carriers belong to the older cohort. Condition on no
+// subsequent replacement before advancing its occupancy (repair still acts).
+function synthesisCohort({age,born,change,frac,k,r,half},cut){
+  if(cut<born)return {share:0,marked:0};
+  const t=Math.min(cut,age),span=age-t,prior=ageScenario(t,born,change,frac,k,r,half);
+  const pre=Math.max(0,Math.min(change,age)-t),share=Math.exp(-turnoverRate(half)*span);
+  const conditional=siteFraction(k*frac,r,span-pre,siteFraction(k,r,pre,prior.modified));
+  return {share,marked:share*conditional};
+}
+function cohortLayers(settings){
+  const {age,born}=settings,rows=[];
+  let last={share:0,marked:0},start=born;
+  for(let i=1;i<=8;i++){
+    const end=born+(age-born)*i/8,now=synthesisCohort(settings,end);
+    rows.push({start,end,share:now.share-last.share,marked:Math.max(0,now.marked-last.marked)});
+    last=now;start=end;
+    if(age===born)break;
+  }
+  return rows;
+}
+function cohortChart(settings,cut){
+  const {age,born}=settings,bins=cohortLayers(settings),x=i=>24+77*i;
+  const y=n=>220-180*n;
+  const lines=[0,.5,1].map(n=>line(23,y(n),640,y(n),'#bad2c5',1)+txt(653,y(n)+5,n*100+'%',13,'start')).join('');
+  const mark=age>born&&cut>=born&&cut<=age?24+616*(cut-born)/(age-born):null;
+  return svg(706,275,'Current pool by synthesis age. Teal is unmodified; rust is modified.',lines+bins.map(({start,end,share,marked},i)=>
+    `<g><title>Made ${i?'after':'from'} ${start} through ${end} y: ${percent(share)} of pool, ${percent(marked)} marked</title>
+    <rect x="${x(i)}" y="${y(share)}" width="70" height="${180*share}" fill="#178373"/>
+    <rect x="${x(i)}" y="${y(marked)}" width="70" height="${180*marked}" fill="#b9532e"/>
+    ${txt(x(i)+35,y(share)-8,percent(share),12)}${txt(x(i)+35,244,+(end.toFixed(1)),14)}</g>`).join('')+
+    (mark===null?'':`<path d="M${mark} 25V224" stroke="#394d98" stroke-width="2" stroke-dasharray="4 3"/>`)+
+    txt(331,270,'Age at synthesis · bin ending at year',14));
+}
+function cohortSummary(settings,cut){
+  const {share,marked}=synthesisCohort(settings,cut),all=synthesisCohort(settings,settings.age);
+  const ratio=(a,b)=>b>1e-14?percent(Math.min(1,Math.max(0,a/b))):'—';
+  return `<h2>${percent(share)} already present by age ${cut}</h2>`+
+    cohortChart(settings,cut)+`<small>Teal: bare · rust: marked · dashed line: cutoff within the synthesis window. Each bar is a share of today’s pool, including the founding deposit in the first bin.</small>`+
+    finiteTable(['Made','Share now','Marked within cohort','Share of all marks'],[
+      ['By age '+cut,percent(share),ratio(marked,share),ratio(marked,all.marked)],
+      ['Later',percent(1-share),ratio(all.marked-marked,1-share),ratio(all.marked-marked,all.marked)]])+
+    '<small>A dash means no appreciable denominator. An old molecule can carry a new mark. Cutoff calculations use exact times, not rounded bins.</small>';
+}
+function clockLab(params){
+  const preset=residenceModels.findIndex(([, ,id])=>id&&id===params.get('id'));
+  const initial=Math.max(0,preset);
+  $('#workArea').innerHTML=`<div class="labControls">${labSelect('clockPreset','Residence model',residenceModels.map(([n],i)=>[i,n]),initial)}
+    ${labLink('aging')}${labLink('accumulation')}${scenario('Scenario, not a biological age test')}<button id="ageExport">Export cohorts ↓</button></div>
+    <div class="labSplit"><div class="labPaper" id="strata"></div><div class="labPaper labInputs" id="ages">
+    <h3>Excavate a cohort</h3>
+    ${ranges('age','Chronological age (y)',0,110,80)}${ranges('cutAge','Already here by age',0,110,30)}
+    ${ranges('birth','Pool first made at age',0,110,0)}
+    ${numberInput('clockHalf','Replacement half-life (y; 0 = off)',residenceModels[initial][1],0,1e5)}
+    <div id="ageSource"></div></div></div>
+    <div class="labPaper" id="comparePools"></div>
     <div class="labSplit"><div class="labPaper" id="timeline"></div><div class="labPaper labInputs">
-    ${ranges('age','Chronological age (y)',0,110,80)}${ranges('birth','Pool first made at age',0,110,0)}
+    <h3>Change the exposure</h3>
     ${ranges('switchAge','Exposure changes at age',0,110,50)}${ranges('remaining','New exposure (% of initial)',0,200,70)}
-    ${numberInput('clockHalf','Replacement half-life (y; 0 = off)',117,0,1e5)}
     ${numberInput('acquire','Assumed formation (/y)',.02,0,1e4)}${numberInput('clockRepair','Assumed removal (/y)',0,0,1e4)}</div></div>
     <p class="labNote">Constant pool size; replacement is memoryless and resets the mark. Formation scales linearly with exposure; loss = repair + ln(2)/half-life. Survival of existing marks is independent of subsequent formation. An estimate from one tissue is not a rate for a particular modification.</p>
     <div class="twoLab"><div class="labPaper">${reported('Human · radiocarbon')}<h3>Lens fractions differ</h3>
@@ -37,6 +88,8 @@ function clockLab(){
     <p>Heavy peptides persisted in selected protein complexes a year into the chase. Persistence of a labelled subpopulation does not establish a human half-life or a damage rate. ${cite(['22300851','23993091'])}</p>${labLink('cell','h3succ')}</div></div>`;
   function update(){
     const out=$('#timeline');
+    const save=$('#ageExport');
+    save.disabled=true;
     try{
       readRanges();
       const age=+$('#age').value,born=+$('#birth').value,change=+$('#switchAge').value,half=readNumber('clockHalf');
@@ -44,25 +97,45 @@ function clockLab(){
       const k=readNumber('acquire'),r=readNumber('clockRepair'),frac=+$('#remaining').value/100;
       const at=t=>ageScenario(t,born,change,frac,k,r,half);
       const p=at(age),points=Array.from({length:101},(_,i)=>at(age*i/100));
-      const [,original,study]=presets[+$('#clockPreset').value],ts=tissueStudies.find(t=>t.id===study);
-      const span=age-born,step=span/8,rate=turnoverRate(half);
-      const bins=Array.from({length:8},(_,i)=>Math.exp(-rate*i*step)-(i===7?0:Math.exp(-rate*(i+1)*step)));
+      const [name,original,study]=residenceModels[+$('#clockPreset').value],ts=tissueStudies.find(t=>t.id===(study==='skin'?'cartilage':study));
+      const span=age-born,cut=+$('#cutAge').value,settings={age,born,change,frac,k,r,half};
       const source=original!==half||!study?scenario('User-selected turnover'):
         study==='lung'?calculated('74 y mean residence × ln 2')+`<p>Human lung elastin carbon, mean 74 y (95% limits 40–174). The half-life conversion assumes exponential renewal. Not arterial elastin. ${cite(['2022748'])}</p>`:
         study==='lens'?scenario('Idealized lens fraction')+' '+cite(['18231610','23441119']):reported('Published half-life estimate')+' '+cite(ts.refs);
+      $('#strata').innerHTML=scenario((original===half?'Model · ':'Custom renewal · ')+name)+cohortSummary(settings,cut);
+      $('#ageSource').innerHTML=source+(ts?`<br>${jump('Tissue observations',labHref('aging',study))}`:'');
+      const contrast=[0,1,2,3,6,7].map(i=>{
+        const [label,h]=residenceModels[i],a=ageScenario(age,born,change,frac,k,r,h);
+        return {label,half:h,byCut:synthesisCohort({...settings,half:h},cut).share,...a};
+      });
+      const limits=[40,174].map(v=>percent(synthesisCohort({...settings,half:v*Math.LN2},cut).share));
+      $('#comparePools').innerHTML=`<h3>Same exposure, different replacement</h3>
+        <p>Reference models keep their own half-lives. All use your founding age, assumed formation, repair and exposure change. No tissue-specific damage rates are implied.</p>
+        ${finiteTable(['Pool','Half-life (y)','Mean age (y)','Here by '+cut,'Marked now','Pre-change marks / pool'],contrast.map(a=>[
+          a.label,a.half?displayNumber(a.half):'No renewal',displayNumber(a.mean),percent(a.byCut),percent(a.modified),change>age?'Future':percent(a.old)]))}
+        <p>Collagen and aggrecan estimates ${cite(['10976109','11691581'])}. Lens: retention limit only ${cite(['18231610'])}. Substituting the lung study’s 40 and 174 y mean-residence limits gives ${limits.join(' and ')} already present by the cutoff. This sensitivity range is not a confidence interval for the scenario. ${cite(['2022748'])}</p>
+        <h3>Two clocks for knee cartilage</h3><p>The 117 y estimate uses D-Asp racemization. Bomb-pulse radiocarbon in 23 donors instead indicated little replacement after skeletal maturity. In six tibial plateaus, mean donor age at collagen formation was 11.7 ± 3.8 y (SD), not a half-life. ${cite(['10976109','27384346','33147986'])}</p>
+        <div class="labChips"><button id="retained">Try a retained cohort from age 12</button><button id="renewed">Try 117 y renewal from age 12</button></div>
+        <small>Rounded starting age and zero renewal are illustrative limits, not a fitted growth model.</small>`;
+      for(const [id,h] of [['retained',0],['renewed',117]])$('#'+id).onclick=()=>{
+        $('#clockPreset').value='0';$('#clockHalf').value=h;$('#birth').value=12;$('#age').value=Math.max(12,age);update();
+        $('#strata').scrollIntoView({block:'center'});
+      };
+      save.disabled=false;
+      save.onclick=()=>downloadFile('synthesis-cohorts.json',JSON.stringify({scenario:'Constant pool, exponential renewal. Time in years, rates per year; marked is a fraction of the full pool.',name,settings,cut,
+        byCut:synthesisCohort(settings,cut),layers:cohortLayers(settings),contrast,sourceIds:['10976109','11691581','2022748','18231610','27384346','33147986']},null,2),'application/json');
       out.innerHTML=`${source}
         <h2>${displayNumber(p.mean)} years mean molecular age</h2>
         <p>Mean synthesis age ${displayNumber(age-p.mean)} · ${percent(p.initial)} of the founding cohort survives.</p>
         <p>${displayNumber(k*(Math.min(span,Math.max(0,change-born))+frac*Math.max(0,age-Math.max(change,born))))} integrated formation hazard for an always-free founding site.</p>
         ${lineChart([['constant','#b75931'],['modified','#146857'],['old','#526ba1']].map(([key,c])=>[points.map((v,i)=>key==='old'&&age*i/100<change?0:v[key]),c]),age)}
         <small>Organism age / y → fraction modified</small>
-        <p>Green: changed exposure ${percent(p.modified)}. Rust: unchanged ${percent(p.constant)}. Blue: ${change>age?'change still in the future':percent(p.old)+' of the pool still bears a pre-change mark'}.</p>
-        <h3>Molecular ages now</h3>${bins.map((v,i)=>`<div class="barLine">${+(i*step).toFixed(1)}–${+((i+1)*step).toFixed(1)} y<meter value="${v}"></meter>${percent(v)}</div>`).join('')}
-        <small>The last bin includes the founding cohort. Age zero means newly made.</small>`;
-    }catch(e){out.textContent=e.message;}
+        <p>Green: changed exposure ${percent(p.modified)}. Rust: unchanged ${percent(p.constant)}. Blue: ${change>age?'change still in the future':percent(p.old)+' of the pool still bears a pre-change mark'}.</p>`;
+    }catch(e){out.textContent=$('#strata').textContent=e.message;$('#comparePools').textContent=$('#ageSource').textContent='';}
   }
-  $('#clockPreset').onchange=e=>{$('#clockHalf').value=presets[+e.target.value][1];update();};
-  $('.labInputs').oninput=update;update();
+  $('#clockPreset').onchange=e=>{$('#clockHalf').value=residenceModels[+e.target.value][1];update();};
+  for(const box of page.querySelectorAll('.labInputs'))box.oninput=update;
+  update();
 }
 const stressors=[
   ['Glucose','LYS','schiff'],['Methylglyoxal','ARG','mgh1'],['4-HNE','CYS HIS LYS','hne'],

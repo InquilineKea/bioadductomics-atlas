@@ -1,6 +1,22 @@
 {
   "retrieved": "2026-12-28",
   "added": {
+    "27384346": {
+      "title": "Radiocarbon dating reveals minimal collagen turnover in both healthy and osteoarthritic human cartilage.",
+      "author": "Heinemeier KM et al.",
+      "year": "2016",
+      "journal": "Sci Transl Med",
+      "pmid": "27384346",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27384346/"
+    },
+    "33147986": {
+      "title": "Collagen Growth Pattern in Human Articular Cartilage of the Knee.",
+      "author": "Jørgensen AEM et al.",
+      "year": "2021",
+      "journal": "Cartilage",
+      "pmid": "33147986",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33147986/"
+    },
     "10801974": {
       "title": "Structure and mechanism of mammalian thioredoxin reductase: the active site is a redox-active selenolthiol/selenenylsulfide formed from the conserved cysteine-selenocysteine sequence.",
       "author": "Zhong L et al.",
@@ -259,6 +275,17 @@
     }
   },
   "papers": {
+    "27384346": {
+      "authors": ["Heinemeier KM", "Schjerling P", "Heinemeier J", "Møller MB", "Krogsgaard MR", "Grum-Schwensen T", "Petersen MM", "Kjaer M"],
+      "doi": "10.1126/scitranslmed.aad8335",
+      "cites": ["10976109", "11691581", "8514858", "18231610"]
+    },
+    "33147986": {
+      "authors": ["Jørgensen AEM", "Schjerling P", "Krogsgaard MR", "Petersen MM", "Olsen J", "Kjær M", "Heinemeier KM"],
+      "pmc": "PMC8804751",
+      "doi": "10.1177/1947603520971016",
+      "cites": ["27384346", "10976109", "18231610"]
+    },
     "10801974": {
       "authors": ["Zhong L", "Arnér ES", "Holmgren A"],
       "pmc": "PMC18523",

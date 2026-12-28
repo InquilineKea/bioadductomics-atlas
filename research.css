@@ -18,6 +18,10 @@
 .studio .labPaper>svg,.studio #organelles svg,.studio #defect svg,.studio #optical svg,.studio #deltaSpectrum svg{width:100%;height:auto;display:block}
 .studio .labStage .stageCaption{flex-wrap:wrap}
 .studio .labStage .stageCaption b{margin-left:auto}
+.studio #overlapMap{height:auto;cursor:crosshair;touch-action:manipulation;border-radius:5px}
+#correlation svg{width:100%;display:block}
+#correlation [data-strand]{cursor:pointer}
+#correlation [data-strand]:hover{opacity:1;stroke-width:3}
 .studio .labScroll .jump{display:inline;white-space:normal}
 .scienceTag,.noticeMark{display:inline-block;font:.74rem/1.35 var(--code);padding:5px 9px;color:#155640;border-radius:4px;background:#d8eddf}
 .scienceTag.predicted{background:#dee8f4;color:#244e72}
@@ -35,6 +39,22 @@
 .branchList{display:grid;gap:7px;max-height:min(72vh,44rem);overflow:auto;padding-right:8px;scrollbar-width:thin}
 .branchList button{overflow-wrap:anywhere;line-height:1.24;padding:14px}
 .branchList small{display:block;margin:3px 0}
+.historyTree,.historyTree ul{list-style:none;padding:0;margin:0}
+.historyTree ul{margin-left:12px;border-left:2px solid #a3c5b8}
+.historyTree li{padding:8px 0 2px;position:relative}
+.historyTree ul li{padding-left:clamp(10px,1.4vw,22px)}
+.historyTree ul li:before{content:"";position:absolute;left:0;top:17px;width:10px;border-top:2px solid #a3c5b8}
+.historyTree small,.edgeCaption{display:block;font-size:.83rem;line-height:1.3;color:var(--sub);margin:4px 0}
+.edgeCaption em{color:var(--rust);margin-left:5px;font-weight:bold}
+.historyTree button{color:var(--green);background:#e0ede4;padding:6px 12px;border-radius:6px;font-weight:bold;text-align:left}
+.historyTree button[aria-pressed=true]{color:white;background:var(--green)}
+.historyTree button:hover{box-shadow:0 0 0 2px var(--rust)}
+.auditSteps{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.auditSteps div{background:#e3efe5;padding:10px 12px;border-top:3px solid #338777}
+.auditSteps div:last-child{background:#faead6;border-color:var(--rust)}
+.auditSteps b{display:block;font:1.9rem var(--title)}
+#ambiguity .labControls label{flex:1 1 230px}
+@media(max-width:720px){.auditSteps{grid-template-columns:repeat(3,1fr)}}
 .branchList [aria-pressed=true] small,.piano [aria-pressed=true] small{color:#c2e6d8}
 .motive{font:1rem/1.65 var(--code);color:var(--green);overflow-wrap:anywhere}
 .studio .barLine{display:grid;align-items:center;gap:9px;grid-template-columns:minmax(58px,.92fr) minmax(35px,1fr) auto;font:.79rem var(--code);padding:6px 0;border-bottom:1px solid var(--rule)}
@@ -70,6 +90,10 @@
   .studio .labControls input[type=file]{min-width:0;width:100%}
 }
 @media print{
+  .historyTree li{padding:1mm 0;font-size:10pt}
+  .historyTree ul li{padding-left:5mm}
+  .historyTree .edgeCaption,.historyTree small{margin:0;font-size:9pt}
+  .historyTree small{display:inline;margin-left:2mm}
   .labScroll{margin:3mm 0;max-height:none;overflow:visible}
   .labScroll th,.labScroll td{padding:1.6mm;font-size:9pt;position:static}
   .labScroll td,.labScroll th{min-width:0}

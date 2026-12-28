@@ -58,13 +58,51 @@ the selected mode in the full 3D lab.
 
 All 24 tools run in the offline file. No runtime API, plugin or package is
 needed. This edition contains 339 catalogue entries (including 50 DNA-protein
-records), 137 DNA records, 27 RNA records and 432 sources. Some entries are
+records), 137 DNA records, 27 RNA records and 434 sources. Some entries are
 comparators, alternate routes or artifacts, not unique damage products.
 
 **Read the labels first.** A reported result belongs to its cited sample or
 model system. A calculation is a derived quantity, not an observation.
 Scenarios use editable assumptions. A missing assignment is not a negative
 result. The PDF contains selected worked examples, not interactive controls.
+
+### Five linked investigations
+
+- **Molecular archaeology** (`#studio?tool=clock`). Compare carriers made
+  by a cutoff with marks acquired before an exposure change. With constant
+  pool size and exponential renewal rate `d`, the share present at age `A`
+  that already existed at `C` is `exp(-d*(A-C))` for founding age ≤ C ≤ A.
+  Advance occupancy within that cohort without further replacement, including
+  repair. Differences of cumulative cohorts give synthesis bins. The founding
+  population is a point mass, not an estimate of childhood growth. Contrast
+  [D-Asp estimates](https://pubmed.ncbi.nlm.nih.gov/10976109/) with
+  [radiocarbon retention](https://pubmed.ncbi.nlm.nih.gov/27384346/) and
+  [formation age](https://pubmed.ncbi.nlm.nih.gov/33147986/).
+- **Track motion** (`#studio?tool=sound&id=propionyl&mode=20`). Label all H
+  and compare the original and deuterated modes: 20 maps to 22, not 20.
+  The signed overlap matrix uses normalized mass-weighted components at
+  each isotope mass, or aligned Cartesian motion on mapped atoms across
+  modifications. A maximum-weight assignment on squared overlaps prevents
+  duplicate partners. Unmatched rows are null in the export. Inspect the
+  projection onto a nearby band of modes when individual directions mix.
+  Neither a large local cosine nor a forced pair proves a common assignment.
+- **Repair** (`#studio?tool=repair&id=fl`). Compare the substrate, access
+  limits, fate and evidence of two marks. Forty curated profiles supplement
+  record-specific notes. Unprofiled is not equivalent to irreparable.
+- **Later products** (`#studio?tool=secondary&id=fl`). Inspect 38 sourced
+  steps involving 61 records. Follow glucose C4 toward cleavage or a bridge.
+  Only the glucose example maps individual carbons; other steps describe
+  retained groups qualitatively. The tree does not infer a joint trajectory
+  or kinetics from separate studies. The original route notes include
+  comparisons that are deliberately not drawn as direct reactions.
+- **Ambiguity audit** (`#studio?tool=unknown&id=midal`). Compare four
+  assignments at +144.042259 Da. Filtering by Arg alone retains two; requiring
+  a residue bridge leaves MIDAL within this library, not a proven identity.
+  Distinguish untested references from conflicts and inspect whether two
+  reference windows overlap. Counts refer to assignments, not probabilities.
+
+Each view exports its current comparison or scenario as local JSON. The PDF
+includes worked examples for all five. Nothing requires Rowan or a login.
 
 ### Fourteen investigations
 

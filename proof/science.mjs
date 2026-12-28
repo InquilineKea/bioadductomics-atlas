@@ -8,16 +8,31 @@ const html=fs.readFileSync('index.html','utf8');
 assert.equal(html,fs.readFileSync('Protein Damage Atlas.html','utf8'));
 const data=JSON.parse(html.slice(html.indexOf('={"rows":')+1,html.indexOf(';\nconst line')));
 const scripts=['molecular-view','mode-audio','molecules','spatial','field-guide','peptides','lab-math','resonance','quantum',
-  'lifetimes','mechanics','mechanisms','landscape','detective','evidence'];
+  'lifetimes','mechanics','mechanisms','landscape','histories','tracking','detective','evidence'];
 const source=scripts.map(k=>fs.readFileSync(k+'.js','utf8')).join('\n');
 const api=runInNewContext(source+`\n({isotopeModel,modeVectors,symmetricModes,vibrationEnergy,transitionPairs,
   siteFraction,ageScenario,siteHistory,springAnalysis,springGeometry,ledger,mechanismPaths,reactiveFragment,
   fateGroups,downstream,metabolicBranches,cellularZones,competitionSites,formulaCandidates,peptideShifts,
   soundSamples,pcmWave,modeScore,diagnosticIons,modelAxes,donorMap,imineBarrier,excitedCoordinates,
-  excitedFormaldehyde,claimHistory,cutFragments,referenceComparison})`,data);
+  excitedFormaldehyde,claimHistory,cutFragments,referenceComparison,modeAssignment,modeTracking,bandProjection,
+  synthesisCohort,cohortLayers,repairProfiles,historyEdges,ancestry,discriminate,ambiguitySearch})`,data);
 const near=(x,y,eps=1e-8)=>assert(Math.abs(x-y)<=eps,`${x} != ${y} within ${eps}`);
 const {structures,rows,lesions,rnaRecords,refs,shifts}=data;
 const keys=new Set([...rows.map(r=>r.id),...lesions.map(r=>'d:'+r.id),...rnaRecords.map(r=>'r:'+r.id)]);
+assert.equal(new Set(api.repairProfiles.map(p=>p.id)).size,api.repairProfiles.length);
+for(const p of api.repairProfiles)assert(keys.has(p.id)&&p.refs.length&&p.refs.every(k=>refs[k]),p.id);
+const parent=new Map();
+for(const e of api.historyEdges){
+  assert(keys.has(e.from)&&keys.has(e.to)&&!parent.has(e.to)&&e.refs.length&&e.refs.every(k=>refs[k]),e.to);
+  parent.set(e.to,e.from);
+}
+for(const key of parent.keys()){
+  const path=new Set();
+  for(let at=key;at;at=parent.get(at)){assert(!path.has(at),'Cycle at '+at);path.add(at);}
+  assert.equal(api.ancestry(key).path.length,path.size-1);
+}
+assert.equal(api.ancestry('glucosepane').path.at(-1).carbons,'123456');
+assert.equal(api.ancestry('cmlfl').path.at(-1).carbons,'12');
 for(const [key,claims] of Object.entries(api.claimHistory)){
   assert(keys.has(key),key);
   for(const [id] of claims)assert(refs[id],`${key}: ${id}`);
@@ -64,11 +79,23 @@ const [,vertical]=api.modelAxes(m.xyz);
 const height=p=>p.reduce((s,x,i)=>s+x*vertical[i],0);
 assert(Math.abs(height(m.xyz[2])-height(m.xyz[3]))>1.8,'Formaldehyde H atoms overlap in the default projection');
 near(api.isotopeModel(m,new Set([2,3])).modes[3].f,1772.75,.01);
+// Two local maxima can compete for one partner. A sign flip is immaterial.
+assert.deepEqual([...api.modeAssignment([[.7,-.69],[.69,.01]])],[1,0]);
+assert.deepEqual([...api.modeAssignment([[.1],[.96]])],[-1,0]);
+near(api.bandProjection([1,0,0],[[.6,.8,0],[-.8,.6,0]]),1);
+near(api.bandProjection([1,0,0],[[.6,.8,0],[.6,.8,0]]),.36);
+near(api.bandProjection([0,0,1],[[1,0,0],[1,1,0]]),0);
 // Scaling every mass by four has the analytic solution f' = f/2.
 const artificial={...m,mass:[17.99915961286,13.00335483507,2.01410177812,2.01410177812].map(v=>v/4)};
 api.isotopeModel(artificial,isotopeSites).modes.forEach(({f},i)=>near(f,m.modes[i].f/2));
 for(const model of Object.values(structures)){
   const deuterated=api.isotopeModel(model,new Set(model.atoms.flatMap((el,i)=>el==='H'?[i]:[])));
+  const track=api.modeTracking(model,deuterated);
+  assert(!track.assigned.includes(-1)&&new Set(track.assigned).size===model.modes.length);
+  if(model===structures.propionyl){
+    assert.equal(track.assigned[19],21);
+    near(Math.abs(track.overlap[19][21]),.90092,.0001);
+  }
   deuterated.modes.forEach(({f,u},i)=>{
     assert(f>0&&f<=model.modes[i].f+1e-6);
     near(Math.hypot(...u),10000,1e-4);
@@ -93,6 +120,16 @@ near(api.siteFraction(1,0,Math.LN2),.5);
 near(api.ageScenario(50,0,30,1,.05,.01,20).modified,api.siteFraction(.05,.01+Math.LN2/20,50));
 const stop=api.ageScenario(20,0,10,0,.05,0,0);
 near(stop.modified,stop.old);near(stop.mean,20);
+for(const half of [0,.055,15,117])for(const change of [0,15,50,100])for(const age of [12,80]){
+  const settings={age,born:12,change,frac:.5,k:.021,r:.03,half};
+  const bins=api.cohortLayers(settings);
+  assert(bins.every(b=>b.share>=0&&b.marked>=0&&b.marked<=b.share+1e-12));
+  near(bins.reduce((s,b)=>s+b.share,0),1);
+  near(bins.reduce((s,b)=>s+b.marked,0),api.ageScenario(age,12,change,.5,.021,.03,half).modified);
+  near(api.synthesisCohort(settings,11).share,0);
+  near(api.synthesisCohort(settings,30).share,half&&age>30?2**(-50/half):1);
+  near(api.synthesisCohort(settings,12).marked,api.ageScenario(age,12,change,.5,.021,.03,0).modified*(half?2**(-(age-12)/half):1));
+}
 // Monte Carlo with a common turnover event should recover the marginal expectation.
 let samples=0;
 for(let i=0;i<6000;i++)samples+=Number(api.siteHistory([.25,.45],.1,.2,3,(i*2654435761)>>>0).marked.has(0));
@@ -113,6 +150,17 @@ const compare=api.referenceComparison('propionyl,2.9,1.4\nacrma,3.2,',[3,1.2],[.
 assert.equal(compare('acrma').agreements,1);assert.equal(compare('acrma').checks[1],null);
 assert.equal(compare('propionyl').conflicts,1);assert.equal(compare('acetonyl').agreements,0);
 assert.throws(()=>api.referenceComparison('propionyl,0,1.2',[3,1.2],[.2,.01]));
+const byId=id=>rows.find(r=>r.id===id);
+Object.assign(data,{byId,siteCodes:s=>s.sites||byId(s.id).target,short:k=>k});
+const scan={mass:144.042259,tol:.005,c:0,site:'',kind:'',peaks:[],compare:api.referenceComparison('ddo,4,1.2\nhmg,4.4,',[4.1,1.21],[.2,.01])};
+const all=api.ambiguitySearch(scan);
+assert.equal(all.hits.length,4);assert.equal(all.remaining,3);assert.equal(all.untested,2);
+assert.equal(api.ambiguitySearch({...scan,site:'R',kind:'Residue bridge'}).hits[0].id,'midal');
+const pair=api.ambiguitySearch({...scan,site:'K'}).hits;
+assert.equal(pair.length,2);
+assert.match(api.discriminate(...pair,[.2,.01])[3][1],/Overlapping/);
+assert.match(api.discriminate(...pair,[.19,.01])[3][1],/Disjoint/);
+assert.match(api.discriminate(...pair,[.19,.01])[4][1],/needed/);
 for(const [k,value] of [['dhagly',144.0535],['propionyl',56.026215],['succination',116.010959]]){
   const s=shifts.find(m=>m.id===k);near(s.da,value,.00005);
   assert(api.formulaCandidates(value,.001).some(hit=>hit.formula===s.formula));

@@ -86,8 +86,10 @@ function geometryValue(points){
   return (Math.atan2(vDot(cross3(n,m),v),vDot(n,m))*180/Math.PI).toFixed(1)+'°';
 }
 function comparisonLab(params){
+  if(params.has('isotope'))return isotopeComparison(params);
   const id=labChoice(params,'id',Object.keys(transformations)),[start,,note]=transformations[id];
   const {a,b,pairs,delta,rotation,lost,gained}=alignModels(id);
+  const tracking=modeTracking(a,b,pairs,rotation);
   const rms=Math.hypot(...delta)/Math.sqrt(delta.length);
   const bondText=(m,list)=>list.map(([i,j,k])=>atomCode(m,i)+(k===2?'=':'–')+atomCode(m,j)).join(' · ')||'None';
   const panel=(m,i,k)=>`<div class="comparePanel"><div class="stageCaption"><small>${i?'02 / After':'01 / Before'}</small>
@@ -102,8 +104,9 @@ function comparisonLab(params){
     <div class="compareStage">${panel(a,0,start)}${panel(b,1,id)}</div>
     <div class="pairStrips">${modeStrip(0,'Before')}${modeStrip(1,'After')}</div>
     <div class="labControls compareButtons"><button id="comparePlay">Play both</button><button id="matchMode">Match by motion</button>
-      <span id="correspondence"></span></div>
+      <label><input type="checkbox" id="followMotion"> Track left slider</label><span id="correspondence"></span></div>
     <div class="compareSound">${soundControls(true)}</div>
+    ${trackingPanel()}
     <div class="labControls"><b>${pairs.length} shared heavy atoms · RMSD ${rms.toFixed(3)} Å</b><span>Drag or zoom either view. Gold rings mark changed connectivity.</span></div>
     <div class="twoLab"><div class="labPaper"><h3>What changed?</h3><p>${note}</p>
     <small>Absent or reordered in the product</small><p>${bondText(a,lost)}</p><small>New or reordered in the product</small><p>${bondText(b,gained)}</p>
@@ -118,6 +121,9 @@ function comparisonLab(params){
   const views=[],models=[a,b],buttons=[...page.querySelectorAll('[data-map]')];
   let chosen=[];
   const player=modePlayer(views,playing=>$('#comparePlay').textContent=playing?'Pause both':'Play both');
+  const drawTracking=trackingControls(a,b,tracking,(i,j)=>{
+    $('#band0').value=i;$('#band1').value=j;$('#followMotion').checked=false;modes();
+  });
   function measure(k){
     if(k>=0)chosen=chosen.includes(k)?chosen.filter(n=>n!==k):[...chosen.slice(-3),k];
     buttons.forEach((el,n)=>el.setAttribute('aria-pressed',chosen.includes(n)));
@@ -125,15 +131,13 @@ function comparisonLab(params){
   }
   function modes(match=false){
     const left=selectedMode(a,+$('#band0').value);
-    const v=normalized(pairs.flatMap(([i])=>left.vectors[i]));
-    const similarity=mode=>vDot(v,normalized(pairs.flatMap(([,j])=>mode.vectors[j])));
-    const right=match?b.modes.map((_,k)=>selectedMode(b,k,rotation))
-      .reduce((best,m)=>Math.abs(similarity(m))>Math.abs(similarity(best))?m:best):
-      selectedMode(b,+$('#band1').value,rotation);
-    const s=similarity(right);
+    const partner=tracking.assigned[left.index];
+    const right=selectedMode(b,match?(partner<0?tracking.ranked[left.index][0]:partner):+$('#band1').value,rotation);
+    const s=tracking.overlap[left.index][right.index];
     // The sign of an eigenvector is arbitrary. Align the positive directions.
     if(s<0)right.vectors=right.vectors.map(p=>vScale(p,-1));
     player.select(left,right);
+    drawTracking(left.index,right.index);
     for(const [i,track] of [left,right].entries()){
       $('#band'+i).value=track.index;
       $('#plot'+i).innerHTML=frequencyPlot(models[i],track.index,1);
@@ -155,9 +159,9 @@ function comparisonLab(params){
   for(let i=0;i<2;i++){
     views.push(moleculeView($('#side'+i),indices=>measure(pairs.findIndex(p=>p[i]===indices.at(-1))),undefined,state=>views[1-i]?.camera(state)));
     const band=$('#band'+i);
-    band.onchange=()=>modes();
-    $('#modeStrip'+i+' input').oninput=e=>{band.value=+e.target.value-1;modes();};
-    $('#plot'+i).onclick=e=>{band.value=pickBand(e,models[i],+band.value);modes();};
+    band.onchange=()=>{if(i)$('#followMotion').checked=false;modes($('#followMotion').checked);};
+    $('#modeStrip'+i+' input').oninput=e=>{band.value=+e.target.value-1;band.onchange();};
+    $('#plot'+i).onclick=e=>{band.value=pickBand(e,models[i],+band.value);band.onchange();};
   }
   load();
   if(params.has('atom')){
@@ -178,6 +182,7 @@ function comparisonLab(params){
     $('#blendBox').hidden=!e.target.checked;$('#blend').oninput();
   };
   $('#matchMode').onclick=()=>modes(true);
+  $('#followMotion').onchange=e=>{if(e.target.checked)modes(true);};
   $('#comparePlay').onclick=player.toggle;
   return ()=>{player.dispose();views.forEach(v=>v.dispose());};
 }

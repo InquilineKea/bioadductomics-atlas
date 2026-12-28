@@ -132,7 +132,7 @@ console.log(`${Object.keys(structures).length} structures, ${Object.values(struc
 const embedded={rows,lab,stories,refs,shifts,experiments,lesions,structures,electrons,pockets,rnaRecords,tissueStudies,pathways,elementMass,benchmarks,solution,literature};
 const data=JSON.stringify(embedded).replaceAll('<','\\u003c');
 const scripts=['illustrations','bonds','omics','lesions','molecular-view','mode-audio','molecules','spatial','field-guide','assays','peptides',
-  'lab-math','resonance','quantum','mechanisms','lifetimes','mechanics','landscape','detective','evidence','studio'];
+  'lab-math','tracking','resonance','quantum','mechanisms','lifetimes','mechanics','landscape','histories','detective','evidence','studio'];
 const html = read('layout.html').replace('/*STYLES*/',()=>['atlas.css','bonds.css','lesions.css','molecules.css','studio.css','research.css'].map(read).join('\n'))
   .replace('/*DATA*/',()=>`const {${Object.keys(embedded).join(',')}}=${data};`)
   .replace('/*ART*/',()=>scripts.map(name=>read(name+'.js')).join('\n')).replace('/*APP*/',()=>read('atlas.js'));

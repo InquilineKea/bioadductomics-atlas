@@ -13,7 +13,7 @@ const studioTools={
   mechanism:['Atom tracing','Where do the atoms go?','Follow numbered carbons, check the molecular ledger and inspect a calculated product.',mechanismLab],
   metabolism:['Metabolism','Covalent side reactions','Explore metabolic origins and the reactive intermediates between a pathway and a protein mark.',branchLab],
   accumulation:['Site simulator','Damage across a chain','Compare population averages with one molecular history. Use assumed rates or switch to published albumin site estimates.',accumulationLab],
-  clock:['Molecular age','Two clocks, one tissue','Vary replacement and exposure to compare the age of a molecule with the age of its host.',clockLab],
+  clock:['Molecular age','Molecular archaeology','How much of today’s protein was already present years ago? Compare synthesis cohorts, surviving marks and tissue evidence.',clockLab],
   repair:['Repair','What can be reversed?','Distinguish bond reversal, enzymatic repair, processing and carrier turnover. Missing information stays visible.',repairLab],
   springs:['Mechanics','Bridges & flexibility','Add constraints to a fiber or a protein and see which collective motions change.',mechanicsLab],
   competition:['Proteoforms','Competition for a site','Change the competing hazards at a single site, then combine marks on distinct residues.',competitionLab],
@@ -21,7 +21,7 @@ const studioTools={
   unknown:['Unknown adduct','One mass, many answers','Test isobars against a local spectrum, inspect mass defects and calculate crosslinked precursors.',unknownLab],
   quantum:['Quantum lab','Beyond one geometry','Compare published DFT calculations with PM7 and gas-phase measurements. Explore solvent effects and excited states.',quantumLab],
   cell:['Cell map','Inside the cell','Select a compartment to explore a chemical environment and its limits as evidence.',cellLab],
-  secondary:['Later products','Damage after damage','Follow a modified site into a second transformation or a new covalent junction.',p=>branchLab(p,true)],
+  secondary:['Later products','Damage after damage','Follow competing branches, trace retained atoms and see where a repair pathway stops.',historyLab],
   evidence:['Evidence','From claim to paper','Inspect evidence gaps, publication history, direct citations and corrections. Export the data or bibliography.',evidenceLab]
 };
 let disposeStudio;
@@ -41,7 +41,8 @@ function researchLinks(key){
     if(metabolicBranches.some(p=>p[3].split(' ').includes(key)))add('Metabolism','metabolism',key);
     if(cellularZones.some(p=>p[1].split(' ').includes(key)))add('Cell map','cell',key);
     if(springChemistry.includes(key))add('Mechanics','springs',key);
-    if(downstream.some(([,ids])=>ids.split(' ').includes(key)))add('Later products','secondary',key);
+    if(historyKeys.includes(key)||downstream.some(([,ids])=>ids.split(' ').includes(key)))add('Later products','secondary',key);
+    if(shifts.some(s=>s.id===key))add('Check ambiguity','unknown',key);
   }
   if(transformations[key.replace(/^d:/,'')])add('Before & after','compare',key.replace(/^d:/,''));
   const related=pathways.find(p=>p.links.includes(key));
@@ -92,6 +93,37 @@ function projectedModel(m){
 function printResearch(leaf){
   const plate=(title,html)=>leaf('Research lab · field studies',`<div class="researchPrint"><h1>${title}</h1>${html}</div>`);
   const m=structures.formaldehyde,heavy=isotopeModel(m,new Set([2,3]));
+  const prop=structures.propionyl,propD=isotopeModel(prop,new Set(prop.atoms.flatMap((s,i)=>s==='H'?[i]:[])));
+  const tracks=modeTracking(prop,propD);
+  plate('Follow a vibration',`<p>Propionyllysine · all hydrogens replaced by deuterium. Same optimized PM7 geometry, reconstructed harmonic force matrix. The two vertical scales run from 0 to the indicated maximum in cm⁻¹.</p>
+    ${correlationPlot(prop,propD,tracks,19,tracks.assigned[19])}
+    <p>Green: one-to-one assignment maximizing summed squared overlap of normalized mass-weighted vectors. Rust: the partner of mode 20. Compare this with retaining rank 20.</p>
+    ${finiteTable(['Before','After','Before cm⁻¹','After cm⁻¹','|Overlap|'],[18,19,20,21,22].map(i=>{
+      const j=tracks.assigned[i];return [i+1,j+1,prop.modes[i].f,propD.modes[j].f.toFixed(2),Math.abs(tracks.overlap[i][j]).toFixed(3)];
+    }))}
+    <p>Predictions, not measured bands. Nearby modes can mix; the interactive view also compares projection onto a band of vectors. For different molecules, only mapped heavy-atom Cartesian displacements enter the overlap.</p>`);
+  const settings={age:80,born:0,change:50,frac:.7,k:.02,r:0,half:117};
+  plate('Molecular archaeology',`<p>Scenario: a constant pool from birth, 117 y half-life, formation 0.02/y, falling by 30% at age 50. No direct repair. At age 80:</p>
+    ${cohortSummary(settings,30)}
+    <h2>Do not average these clocks</h2>
+    <p>D-Asp estimates: cartilage collagen 117 y versus skin collagen 15 y ${cite(['10976109'])}. With the latter half-life only ${percent(synthesisCohort({...settings,half:15},30).share)} of the pool predates the cutoff.</p>
+    <p>Bomb-pulse radiocarbon instead indicates minimal adult knee cartilage collagen replacement. Mean age at formation in a separate six-plateau study was 11.7 ± 3.8 y (SD). Neither is an individual half-life. ${cite(['27384346','33147986'])}</p>`);
+  plate('What survives repair?',`<p>Substrate-specific examples, not whole-protein recovery estimates. A missed assignment cannot establish persistence.</p>
+    ${repairComparison(['fl','glucosepane'])}
+    <h2>Processing versus restoration</h2>${repairComparison(['dgmgo','d:o6mg'])}`);
+  plate('Branches after damage',`<p>Read from each starting mark downward. Step evidence and assigned repair class are separate annotations; branches do not give probabilities. The sugar example follows glucose carbon 4.</p>
+    ${historyTree('schiff','',4,true)}
+    <p>Oxidative cleavage sends C3–C6 into erythronic acid. The alternative proposed glucosepane route retains C4. Human bridge detection alone cannot establish a particular atom map.</p>
+    <h2>Base oxidation</h2>${historyTree('d:og','',0,true)}
+    <p>A glycosylase can excise a base without completing the whole repair patch. Duplex context and competing proteins can limit access. ${cite(['32302101'])}</p>`);
+  const isobars=shifts.filter(s=>s.formula==='C6H8O4');
+  plate('The ambiguity audit',`<p>+144.042259 Da · four library assignments with the same net composition. No gain in precursor mass accuracy separates these rows.</p>
+    ${finiteTable(['Candidate','Target','Class','Evidence'],isobars.map(s=>[byId(s.id).name,massSites(s),shiftClass(s),cite([sourceFor(s)])]))}
+    <h2>Localize first</h2><p>${isobarTests.C6H8O4} A single Arg target still leaves a link involving two Arg residues in contention until connectivity is checked.</p>
+    <h2>Do the standards separate?</h2>
+    <p>Hypothetical references only. Compare the two lysine candidates at 4.0 and 4.3 min, with ±0.2 min windows. A measurement of 4.15 min fits both.</p>
+    ${finiteTable(['Test','Interpretation'],discriminate({...isobars.find(s=>s.id==='ddo'),standard:[4,null]},{...isobars.find(s=>s.id==='hmg'),standard:[4.3,null]},[.2,.01]))}
+    <p>Missing standards are untested, not a match. A candidate without a conflict is not identified. Two spectra with different peptide sequences or charge states are not interchangeable standards.</p>`);
   plate('Isotope listening plate',`<div class="isotopePlate">${projectedModel(m)}</div>${isotopeBenchmark()}
     <h2>Difference in mode counts</h2>${differencePlot(m.modes,heavy.modes)}<p>Green: excess in the labelled model. Rust: deficit. Gaussian width σ = 14 cm⁻¹. The piano plays these vibrations singly or in combinations; thermal weighting is an illustration, not an IR measurement.</p>`);
   plate('Carbon accounting',`<p>Glucose to CML · net ledger for free lysine. Oxygen is carried forward until the final cleavage. The steps are a schematic, not a transition-state calculation.</p>
@@ -143,7 +175,7 @@ function printResearch(leaf){
     <p>Scalar Laplacian, 48 nodes, unit chain edges, lateral contacts of 0.12 below 6.2 Å. The translational zero mode is removed. The example is not a fitted model of a specific AGE or collagen fibril.</p>
     <h2>Connectivity is not mechanics</h2><p>Glucosepane joins Lys and Arg ${cite(byId('glucosepane').refs)}. Desmosine involves four lysine-derived contributions ${cite(byId('des').refs)}. A single added spring cannot represent every contact in a multi-arm junction.</p>`);
   plate('Isobars at a glance',`<p>A slice of the chemical table arranged by net composition. Neutral shifts in Da do not uniquely determine structure.</p>`+
-    finiteTable(['Formula','Δ mass','Candidates','What to check'],Object.entries(isobarTests).map(([formula,text])=>{
+    finiteTable(['Formula','Δ mass','Candidates','What to check'],Object.entries(isobarTests).filter(([formula])=>formula!=='C6H8O4').map(([formula,text])=>{
       const hits=shifts.filter(s=>s.formula===formula);
       return [formula,fmtMass(hits[0].da),hits.map(s=>byId(s.id).name).join(' · '),text];
     }))+`<h2>Fragment evidence</h2><p>Example diagnostic ions ${outbound('https://www.mdpi.com/2227-7382/9/2/18','in HCD spectra')}: ${Object.entries(diagnosticIons).map(([k,v])=>`${byId(k).name} ${v}`).join(' · ')} m/z. Check fragment localization, retention and standards. For lysine propionylation versus acrolein, mobility can help ${cite(['30369833'])}.</p>`);

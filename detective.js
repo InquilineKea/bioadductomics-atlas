@@ -6,9 +6,67 @@ const isobarTests={
   C4H4O3:'Succinyl and methylmalonyl require isomer-resolving evidence, not tighter mass accuracy.',
   C5H6O4:'Localize the target atom first. Stereoselective separation or stereochemically defined standards are needed for D versus L.',
   C2H4:'Two singly methylated residues can share this mass; require sequence ions between sites.',
+  C6H8O4:'Distinguish a single-site product from an Arg–Arg link with partner-specific fragments. Two independent +72.021129 shifts can also sum to this mass. On lysine, dideoxyosone and HMG require structure-specific evidence.',
   C6H10O5:'A rearranged ketoamine and a labile imine are isobaric. Test reversibility and preparation artifacts.',
   C3H6:'Trimethylation is close in nominal mass to acetylation, not exact mass. Check resolving power.'
 };
+const ambiguityExamples=[
+  ['propionyl','Propionyl or acrolein?','acrma'],['cml','CML or GALA?','gala'],['midal','One site or a bridge?','thp'],
+  ['succinyl','Acyl isomers','methylmalonyl'],['d2hg','D or L?','l2hg'],['kme3','Nominal +42','acetyl'],['isoasp','Mass-silent changes','rasp']
+];
+function suggestedPair(id){
+  const example=ambiguityExamples.find(row=>row[0]===id||row[2]===id);
+  return [id,example?.[0]===id?example[2]:example?.[0]];
+}
+const shiftClass=s=>byId(s.id).type;
+const retainedCarbons=formula=>{const match=formula.split('-')[0].match(/C(?![a-z])(\d*)/);return match?Number(match[1]||1):0;};
+function ambiguitySearch({mass,tol,c,site,kind,hide,compare,peaks}){
+  const massHits=shifts.filter(s=>Math.abs(s.da-mass)<=tol);
+  const labelled=massHits.filter(s=>retainedCarbons(s.formula)>=c);
+  const localized=labelled.filter(s=>siteCodes(s).includes(site));
+  const topology=localized.filter(s=>!kind||kind===shiftClass(s));
+  const hits=topology.filter(s=>!hide||byId(s.id).level!=='Artifact').map(s=>{
+    const ion=diagnosticIons[s.id];
+    const diagnostic=!c&&ion&&peaks.some(([mz,y])=>y>0&&Math.abs(ion-mz)<=.005);
+    return {...s,kind:shiftClass(s),ion,diagnostic:!!diagnostic,error:(mass-s.da)*1000,...compare(s.id)};
+  }).sort((a,b)=>a.conflicts-b.conflicts||b.agreements-a.agreements||Number(b.diagnostic)-Number(a.diagnostic)||Math.abs(a.error)-Math.abs(b.error));
+  const remaining=hits.filter(s=>!s.conflicts),untested=remaining.filter(s=>!s.agreements);
+  const counts=[['Mass window',massHits.length],['Label count',labelled.length],['Target',localized.length],
+    ['Link class',topology.length],['Visible',hits.length],['No conflict',remaining.length]];
+  return {hits,counts,untested:untested.length,remaining:remaining.length,formulas:[...new Set(remaining.map(s=>s.formula))]};
+}
+function discriminate(a,b,windows){
+  const common=[...new Set(siteCodes(a))].filter(x=>siteCodes(b).includes(x));
+  const result=[
+    ['Composition',a.formula===b.formula?'Same formula · mass cannot separate':'Different formulas · compare exact masses'],
+    ['Target',common.length?'Shared: '+common.map(short).join(', '):'Different · localize the site'],
+    ['Attachment',shiftClass(a)===shiftClass(b)?'Same catalogue class':'Different · check covalent partners']
+  ];
+  for(const [i,label] of ['Retention (min)','Mobility (1/K₀)'].entries()){
+    const x=a.standard?.[i],y=b.standard?.[i];
+    const distance=x==null||y==null?null:Math.abs(x-y);
+    result.push([label,distance===null?'Two matched standards needed':
+      `${distance>2*windows[i]+1e-12?'Disjoint':'Overlapping'} windows · Δ ${+distance.toFixed(6)} vs 2× tolerance ${+(2*windows[i]).toFixed(6)}`]);
+  }
+  return result;
+}
+function ambiguityPanel(result,windows,choice){
+  const {hits,remaining,untested,counts,formulas}=result;
+  const options=hits.map((s,i)=>[i,byId(s.id).name+' · '+s.formula]);
+  const indices=[0,1].map(k=>{const i=hits.findIndex(s=>s.id===choice[k]);return i<0?k:i;});
+  if(indices[0]===indices[1])indices[1]=indices[0]===0?1:0;
+  const [a,b]=indices.map(i=>hits[i]);
+  const label=remaining===1?'assignment remains':'assignments remain';
+  return `<div class="labPaper"><small>Ambiguity audit · mass assignments, not unique chemical structures</small>
+    <h2>${remaining} ${label} without a standard conflict</h2>
+    <div class="auditSteps">${counts.map(([name,n])=>`<div><small>${name}</small><b>${n}</b></div>`).join('')}</div>
+    <p>${formulas.length} net formula${formulas.length===1?'':'s'} among survivors · ${untested} with neither retention nor mobility tested. ${!hits.length?'No library match under these assumptions.':!remaining?'Every visible assignment conflicts with at least one reference. Check the input and standards.':remaining===1?'One surviving entry does not prove identity.':'Missing reference values leave candidates open.'} Diagnostic peaks rank but do not exclude.</p>
+    ${hits.length>1?`<div class="labControls">${labSelect('hypothesisA','Compare A',options,indices[0])}${labSelect('hypothesisB','Against B',options,indices[1])}</div>
+    ${[a,b].map(s=>`<p>${linkTo(s.id)} · ${massSites(s)} · ${fmtMass(s.da)} Da · ${s.conflicts?'Standard conflict':s.agreements?'Within tested windows':'Standards untested'} ${cite([sourceFor(s)])}</p>`).join('')}
+    ${finiteTable(['Observation','Can it separate these two?'],discriminate(a,b,windows))}
+    ${a.formula===b.formula&&isobarTests[a.formula]?`<p>${isobarTests[a.formula]} ${a.formula==='C3H4O'?cite(['30369833']):''}</p>`:''}
+    <small>Two symmetric reference windows separate only if their centers differ by more than twice your tolerance. This is a test of the supplied windows, not instrument resolution or a statistical confidence score.</small>`:''}</div>`;
+}
 function formulaCandidates(observed,tolerance){
   const hits=[];
   // Enumerate bounded additions, solving the remaining mass for hydrogen.
@@ -89,13 +147,16 @@ function defectPlot(values){
       return `<circle cx="${35+(x-min)*615/span}" cy="${79-130*d}" r="${i?2.4:6}" fill="${i?'#147769':'#d85d2a'}"><title>${x.toFixed(6)} · ${d.toFixed(5)}</title></circle>`;
     }).reverse().join('')+txt(33,165,min.toFixed(1),12)+txt(635,165,(min+span).toFixed(1),12)+txt(341,165,'Δ mass / Da',13));
 }
-function unknownLab(){
+function unknownLab(params){
+  const requested=shifts.find(s=>s.id===params.get('id'));
   const bridges=shifts.filter(s=>['ss','diTyr','diTrp','tyrtrp','glucosepane','pentosidine','midal','gola','dopa5','nos'].includes(s.id));
-  $('#workArea').innerHTML=`<div class="labControls">${numberInput('queryDelta','Neutral Δ mass / Da',56.026215,-500,1000)}
+  $('#workArea').innerHTML=`<div class="labChips" id="ambiguityCases">${ambiguityExamples.map(([k,n])=>`<button data-case="${k}">${n}</button>`).join('')}</div>
+    <div class="labControls">${numberInput('queryDelta','Neutral Δ mass / Da',requested?.da.toFixed(6)??56.026215,-500,1000)}
     ${numberInput('absoluteError','± mDa',5,.001,250)}${labSelect('knownSite','Localize to',[['','Any'],...Object.entries(names)],'')}
+    ${labSelect('knownKind','Attachment',[['','All classes'],...[...new Set(shifts.map(shiftClass))].map(x=>[x,x])],'')}
     ${numberInput('heavyCount','¹³C replacing ¹²C',0,0,24)}
     <label><input id="hideArtifact" type="checkbox"> Hide preparation artifacts</label>
-    <button id="saveMatches">Report ↓</button></div>
+    <button id="saveMatches">Report ↓</button></div><div id="ambiguity"></div>
     <div class="twoLab"><div class="labPaper"><h3>Peak evidence</h3>
       <label>Local MS2 · mzML / CSV / TSV (≤ 12 MB)<input id="msEvidence" type="file" accept=".mzml,.csv,.tsv,.txt"></label>
       <div class="labControls">${numberInput('scanNumber','MS2 ordinal',1,1,1)}<button id="clearEvidence">Clear spectrum</button></div>
@@ -125,7 +186,7 @@ function unknownLab(){
     ${numberInput('binWidth','Bin width / Da',.01,.0001,10)}<div id="histogram"></div></div></div>
     <p class="labNote">Subtract 1.003354835 Da for each retained heavy carbon before searching. Local spectra must be centroided, uncompressed or zlib 32/64-bit mzML with explicit CV parameters, or two-column peak lists. Select the MS2 spectrum manually. Fragment scores are one-to-one matches of singly charged b/y ions for a single retained shift, not localization probabilities or FDR estimates. No automated structural identification.</p>`;
   const input=$('#msEvidence'),notice=$('#msNotice');
-  let peaks=[],dataset,version=0;
+  let peaks=[],dataset,version=0,choice=suggestedPair(requested?.id||'propionyl');
   async function load(reset){
     const ticket=++version;
     peaks=[];update();
@@ -161,15 +222,22 @@ function unknownLab(){
       });
       const windows=[readNumber('rtWindow'),readNumber('mobilityWindow')];
       const compare=referenceComparison($('#standardRows').value,observedAxes,windows);
-      const carbonCount=formula=>{const match=formula.split('-')[0].match(/C(?![a-z])(\d*)/);return match?Number(match[1]||1):0;};
-      const hits=shifts.filter(s=>Math.abs(s.da-mass)<=tol&&carbonCount(s.formula)>=c&&siteCodes(s).includes(site)&&(!$('#hideArtifact').checked||byId(s.id).level!=='Artifact'))
-        .map(s=>{
-          const ion=diagnosticIons[s.id];
-          const diagnostic=!c&&ion&&peaks.some(([mz,y])=>y>0&&Math.abs(ion-mz)<=.005);
-          return {...s,ion,diagnostic:!!diagnostic,error:(mass-s.da)*1000,...compare(s.id)};
-        }).sort((a,b)=>a.conflicts-b.conflicts||b.agreements-a.agreements||Number(b.diagnostic)-Number(a.diagnostic)||Math.abs(a.error)-Math.abs(b.error));
+      const kind=$('#knownKind').value,hide=$('#hideArtifact').checked;
+      const result=ambiguitySearch({mass,tol,c,site,kind,hide,compare,peaks});
+      const {hits,counts,remaining,untested}=result;
+      $('#ambiguity').innerHTML=ambiguityPanel(result,windows,choice);
+      function pair(){
+        return hits.length<2?[]:[$('#hypothesisA'),$('#hypothesisB')].map(el=>hits[+el.value]);
+      }
+      $('#ambiguity').onchange=e=>{
+        const selected=pair();
+        if(selected[0]===selected[1])selected[e.target.id==='hypothesisA'?1:0]=hits.find(s=>s!==selected[0]);
+        choice=selected.map(s=>s.id);
+        $('#ambiguity').innerHTML=ambiguityPanel(result,windows,choice);
+        $('#'+e.target.id).focus({preventScroll:true});
+      };
       $('#defect').innerHTML=defectPlot([mass,...shifts.map(x=>x.da)]);
-      const formulas=formulaCandidates(mass,tol).filter(hit=>carbonCount(hit.formula)>=c);
+      const formulas=formulaCandidates(mass,tol).filter(hit=>retainedCarbons(hit.formula)>=c);
       $('#formulas').textContent=`${formulas.length} formulas · closest: `+(formulas.slice(0,8).map(x=>x.formula).join(', ')||'none within bounds');
       const seq=$('#siteSeq').value.trim().toUpperCase();
       const localization=hits.flatMap(s=>{
@@ -185,12 +253,14 @@ function unknownLab(){
         ${finiteTable(['Candidate','Formula','Error mDa','Targets','Diagnostic','RT / 1/K₀','Interpretation'],hits.map(s=>[linkTo(s.id)+'<br><small>'+s.id+'</small>',s.formula,s.error.toFixed(3),massSites(s),s.diagnostic?'Present':s.ion&&!c&&peaks.length?'Not seen':'Not scored',s.checks.map(check).join(' / '),
           (byId(s.id).level==='Artifact'?'<b>Preparation artifact.</b> ':'')+s.basis+' '+cite([sourceFor(s)])]))}
         ${[...new Set(hits.map(s=>s.formula))].map(f=>isobarTests[f]?`<p>${isobarTests[f]} ${f==='C3H4O'?cite(['30369833']):''}</p>`:'').join('')}
-        ${peaks.length?localization.length?finiteTable(['Single shift','Site','Matched b/y'],localization.map(l=>[linkTo(l.id),l.site,l.score+' / '+l.ions])):'No eligible peptide assignment. Use a standard peptide and a supported single shift.':''}`;
+        ${peaks.length?localization.length?`<p>${localization.filter(l=>l.score===localization[0].score).length} assignments share the highest b/y count. Equal shifts at the same site give the same theoretical b/y series; counts are not independent structural evidence.</p>`+finiteTable(['Single shift','Site','Matched b/y'],localization.map(l=>[linkTo(l.id),l.site,l.score+' / '+l.ions])):'No eligible peptide assignment. Use a standard peptide and a supported single shift.':''}`;
       save.disabled=false;
       save.onclick=()=>downloadFile('candidate-evidence.json',JSON.stringify({interpretation:'Candidates only; no FDR or structural identification',observed,tol,c,site,ppm,lightDelta:mass,
+        kind,hideArtifacts:hide,counts,remaining,untested,remainingFormulas:result.formulas,
+        pair:pair().map(s=>[s.id,s.formula]),tests:pair().length?discriminate(...pair(),windows):[],
         peptide:seq,peakCount:peaks.length,axes:['RT_min','1/K0_Vs_per_cm2'],observedAxes,windows,
         hits:hits.map(s=>({...s,name:byId(s.id).name,url:refs[sourceFor(s)].url,next:isobarTests[s.formula]})),formulas,localization},null,2),'application/json');
-    }catch(e){target.textContent=e.message;$('#formulas').textContent='';$('#defect').innerHTML='';}
+    }catch(e){target.textContent=e.message;$('#ambiguity').textContent=$('#formulas').textContent='';$('#defect').innerHTML='';}
   }
   function bridge(){
     const el=$('#bridgeMass');
@@ -218,7 +288,15 @@ function unknownLab(){
       out.innerHTML='<small>Most populated bins · click to search the center</small>'+top.map(([k,n])=>`<div class="barLine"><button data-bin="${k*width}">${(k*width).toFixed(5)}</button><meter max="${top[0][1]}" value="${n}"></meter>${n}</div>`).join('');
     }catch(e){out.textContent=e.message;}
   }
-  for(const id of ['queryDelta','absoluteError','knownSite','heavyCount','hideArtifact','siteSeq','fragTol','kendrick'])$('#'+id).oninput=update;
+  $('#ambiguityCases').onclick=e=>{
+    const id=e.target.dataset.case;
+    if(!id)return;
+    $('#queryDelta').value=shifts.find(s=>s.id===id).da.toFixed(6);
+    $('#absoluteError').value=id==='kme3'?40:5;
+    $('#heavyCount').value=0;$('#knownKind').value=$('#knownSite').value='';$('#hideArtifact').checked=false;
+    choice=suggestedPair(id);update();
+  };
+  for(const id of ['queryDelta','absoluteError','knownSite','knownKind','heavyCount','hideArtifact','siteSeq','fragTol','kendrick'])$('#'+id).oninput=update;
   $('#standards').oninput=update;
   input.onchange=()=>load(true);$('#scanNumber').onchange=()=>load(false);
   $('#clearEvidence').onclick=()=>{input.value='';load(true);};

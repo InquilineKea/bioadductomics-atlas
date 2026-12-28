@@ -132,6 +132,7 @@ function agingLab(params){
     <div class="labPaper"><div class="labControls">${labSelect('tissueChoice','Study',tissueStudies.map(d=>[d.id,d.tissue+' · '+d.name]),id)}</div>
     <small>${t.species} / ${t.tissue}</small><h2>${t.name}</h2>${tissueBars(t)}
     <p>${t.note} ${cite(t.refs)}</p><div class="labChips">${t.links.map(fieldLink).join('')}</div>
+    ${residenceModels.some(([, ,key])=>key===t.id)?jump('Explore synthesis cohorts',labHref('clock',t.id)):''}
     <div class="labChips">${tissueStudies.filter(d=>d.tissue===t.tissue&&d!==t).map(d=>jump(d.name,labHref('aging',d.id))).join('')}</div>
     <p class="labNote">Each panel uses its own units. Age contrasts, clinical groups, estimated turnover and relative staining are different kinds of evidence. The map locates samples; it does not assign risk.</p>
     ${t.refs.map(k=>formatted(refs[k],true)).join('')}</div></div>`;
