@@ -16,7 +16,7 @@ const isotopes={
 const peptideIds=new Set(`fl cml gala cma ghdh cel gh1 mgh1 mgh2 mgh3 thp apy soh so2 so3 meto meto2 dopa nfk oxohis oxindole
   ssg persulfide deam gln hne acrolein acrma crotonma fdp mda acetyl succinyl glutaryl malonyl formyl nitro sno succination
   ita trpooh tyrooh xylonyl lyxonyl kme1 kme2 kme3 rme1 adma sdma cysme his1me his3me propionyl butyryl isobutyryl
-  crotonyl bhb methylmalonyl hmg mgc mgl d2hg l2hg acetonyl`.split(/\s+/));
+  crotonyl bhb methylmalonyl hmg mgc mgl d2hg l2hg acetonyl sacetyl dhagly polyacr`.split(/\s+/));
 const peptideShifts=shifts.filter(s=>peptideIds.has(s.id));
 function composition(formulas){
   const counts={};

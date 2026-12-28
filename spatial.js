@@ -160,6 +160,10 @@ function comparisonLab(params){
     $('#plot'+i).onclick=e=>{band.value=pickBand(e,models[i],+band.value);modes();};
   }
   load();
+  if(params.has('atom')){
+    const mapped=pairs.findIndex(([i])=>i===+params.get('atom'));
+    if(mapped>=0)views[0].pickIndex(pairs[mapped][0]);
+  }
   buttons.forEach((el,k)=>el.onclick=()=>measure(k));
   $('#alignReset').onclick=()=>views[0].reset();
   $('#pair').onchange=e=>labGo('compare',e.target.value);

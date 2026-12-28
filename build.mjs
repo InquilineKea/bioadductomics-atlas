@@ -7,22 +7,10 @@ import {rnaRecords,tissueStudies,pathways} from './field-data.mjs';
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const read = file => fs.readFileSync(file, 'utf8');
 // The portable checkout needs only the cited metadata, not local research downloads.
-const dictionary = new Map(Object.entries(JSON.parse(read('sources/references.json'))));
-const clean = text => text.replaceAll('&lt;','<').replaceAll('&gt;','>')
-  .replace(/<[^>]*>/g,'').replaceAll('&amp;', '&').replace(/\s+/g,' ').trim();
-for (const file of fs.readdirSync('sources').filter(n=>n.endsWith('.json')&&!['references.json','conformers.json','modes.json','electrons.json','pockets.json'].includes(n))) {
-  const data = JSON.parse(read('sources/'+file));
-  for (const p of data.resultList?.result || []) {
-    if(dictionary.has(p.id))continue;
-    const year = p.pubYear > 2026 ? p.firstPublicationDate.slice(0,4) + ' online' : p.pubYear;
-    const journal = p.source === 'PPR' ? 'bioRxiv · preprint' :
-      p.journalTitle || p.journalInfo?.journal?.medlineAbbreviation || p.journalInfo?.journal?.title;
-    const authors = p.authorString?.split(', ') || [];
-    const author = authors.length > 2 ? authors[0] + ' et al.' : authors.join(' & ').replace(/\.$/,'');
-    const url = p.doi ? 'https://doi.org/'+p.doi : `https://pubmed.ncbi.nlm.nih.gov/${p.id}/`;
-    dictionary.set(p.id,{title:clean(p.title),author,journal,year,url,pmid:p.pmid});
-  }
-}
+const literature=JSON.parse(read('sources/literature.json'));
+const benchmarks=JSON.parse(read('sources/benchmarks.json'));
+const solution=JSON.parse(read('sources/solution.json'));
+const dictionary = new Map(Object.entries({...JSON.parse(read('sources/references.json')),...literature.added}));
 const lab = '15548000 16847857 17455901 18683929 21067189 21766813 22667988 26091170 28041930 29792689 30290036 32196905 32943788 34083524 34704056 36820886 37377426 38291002 39214970 38942948 40827554 edu 41069153 PPR1028642 41678812 42018782 42880224'.split(' ');
 const stories = [
   [11,'Why this site?', 'In a panel of proteins, surface exposure and pKₐ alone did not predict glycation. Sequence helped predict which sites reacted; surrounding structure influenced which products accumulated.', 'mgdh'],
@@ -45,7 +33,7 @@ for (const line of read('records.txt').trim().split(/\r?\n/)) {
   const id=code.replace(/^\+/,'');
   const glycanLinks=['hsamine','avidinox','glucosidase','hcha','bikunin'];
   const type = family==='D' ? 'DNA link' : glycanLinks.includes(id) ? 'Glycan link' :
-    ['ssg','oxssg','sscy','gshdha','cysdha','onegsh','onecar'].includes(id) ? 'Peptide or amino acid link' :
+    ['ssg','oxssg','sscy','gshdha','cysdha','onegsh','onecar','ublys','dhagly'].includes(id) ? 'Peptide or amino acid link' :
     ['povpc','ponpc','oxplma','hoda','koda'].includes(id) ? 'Lipid tether' :
     code.startsWith('+')||id==='sulfenamide' ? 'Residue bridge' : 'Other change';
   assert(!rows.some(r=>r.id===id) && /^[A-Z*^?!~]+$/.test(target) && refs, id);
@@ -86,6 +74,7 @@ for(const r of [...rnaRecords,...tissueStudies]){
   if(r.dna)assert(fieldKeys.has('d:'+r.dna),r.id);
 }
 for(const entry of [...pathways,...tissueStudies])assert(entry.links.every(k=>fieldKeys.has(k)),entry.id);
+for(const id of Object.keys(literature.added))ids.add(id);
 for(const protein of Object.values(pockets))for(const site of protein.sites){
   ids.add(site.ref);
   assert((site.related||[]).every(k=>fieldKeys.has(k)),site.record);
@@ -99,7 +88,33 @@ for(const [i,id] of [...ids].entries()){
   refs[id]={...entry,number:i+1};
 }
 assert.equal(new Set(Object.values(refs).map(e=>e.url)).size,ids.size);
+for(const [id,p] of Object.entries(literature.papers)){
+  if(!p.cites?.length)continue;
+  assert(refs[id]&&p.cites.every(k=>k!==id&&refs[k]),`Unresolved citation at ${id}`);
+}
+for(const {siteEstimate:s,system} of experiments){
+  if(!s)continue;
+  const residue=pockets[s.chain].trace.find(([seq])=>seq===s.seq);
+  assert(residue&&system.toUpperCase().endsWith(residue[1]+s.seq)&&s.k>0,system);
+}
 const structures=JSON.parse(read('sources/modes.json'));
+for(const [k,d] of Object.entries(solution)){
+  assert(d.orders.length===structures[k].bonds.length&&d.orders.every(x=>x>0&&x<4));
+  for(const [key,charge] of [['gas',0],['water',0],['plus',1],['minus',-1]]){
+    const {q,heat}=d[key];
+    assert(q.length===structures[k].atoms.length&&Number.isFinite(heat));
+    assert(Math.abs(q.reduce((s,v)=>s+v,0)-charge)<.003);
+  }
+}
+for(const item of benchmarks){
+  const m=structures[item.id];
+  assert(item.url.startsWith('https://cccbdb.nist.gov/energy3x.asp?')&&m.modes.length===item.bands.length);
+  assert(item.atoms.map(a=>a[0]).sort().join('')===[...m.atoms].sort().join(''));
+  assert(item.charges.length===m.atoms.length&&Math.abs(item.charges.reduce((s,q)=>s+q,0))<.005);
+  assert(item.polar?.length===9&&item.polar.every(Number.isFinite)&&Number.isFinite(item.energy));
+  assert(item.bands.every(([,f,scaled,ir,raman])=>f>0&&scaled>0&&ir>=0&&(raman===null||raman>=0)));
+  assert(Math.abs(item.bands.reduce((s,b)=>s+b[1]/2,0)-item.zpe)<item.bands.length*.26);
+}
 for(const [key,m] of Object.entries(structures)){
   const n=m.atoms.length;
   const el=electrons[key];
@@ -114,10 +129,11 @@ for(const [key,m] of Object.entries(structures)){
   }
 }
 console.log(`${Object.keys(structures).length} structures, ${Object.values(structures).reduce((s,m)=>s+m.modes.length,0)} modes`);
-const embedded={rows,lab,stories,refs,shifts,experiments,lesions,structures,electrons,pockets,rnaRecords,tissueStudies,pathways,elementMass};
+const embedded={rows,lab,stories,refs,shifts,experiments,lesions,structures,electrons,pockets,rnaRecords,tissueStudies,pathways,elementMass,benchmarks,solution,literature};
 const data=JSON.stringify(embedded).replaceAll('<','\\u003c');
-const scripts=['illustrations','bonds','omics','lesions','molecular-view','mode-audio','molecules','spatial','field-guide','assays','peptides','studio'];
-const html = read('layout.html').replace('/*STYLES*/',()=>['atlas.css','bonds.css','lesions.css','molecules.css','studio.css'].map(read).join('\n'))
+const scripts=['illustrations','bonds','omics','lesions','molecular-view','mode-audio','molecules','spatial','field-guide','assays','peptides',
+  'lab-math','resonance','quantum','mechanisms','lifetimes','mechanics','landscape','detective','evidence','studio'];
+const html = read('layout.html').replace('/*STYLES*/',()=>['atlas.css','bonds.css','lesions.css','molecules.css','studio.css','research.css'].map(read).join('\n'))
   .replace('/*DATA*/',()=>`const {${Object.keys(embedded).join(',')}}=${data};`)
   .replace('/*ART*/',()=>scripts.map(name=>read(name+'.js')).join('\n')).replace('/*APP*/',()=>read('atlas.js'));
 // GitHub Pages serves index.html; keep the named download identical.

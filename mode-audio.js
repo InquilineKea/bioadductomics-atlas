@@ -21,6 +21,7 @@ function soundControls(pair=false){
       <output id="toneHz" aria-label="Audible pitch" title="Mapped pitch, not an acoustic measurement"></output></div>
     <div class="soundRow">
       ${pair?`<select id="toneSide" aria-label="Listen to"><option value="both">Both</option><option value="0">Before</option><option value="1">After</option></select>`:''}
+      ${pair?'<label><input type="checkbox" id="stereo"> Stereo L / R</label>':''}
       <select id="toneScale" aria-label="Pitch mapping"><option value="number">1 cm⁻¹ → 1 Hz</option><option value="octaves">Down 35 octaves</option></select>
       <label>Volume <input id="toneVolume" type="range" value="25" min="0" max="100" aria-label="Tone volume"></label>
     </div>
@@ -90,15 +91,18 @@ function modePlayer(views,onPlay){
           const osc=context.createOscillator(),gain=context.createGain();
           osc.frequency.value=track.hz;
           gain.gain.value=0;
-          osc.connect(gain);gain.connect(context.destination);
-          osc.onended=()=>{osc.disconnect();gain.disconnect();};
-          osc.start();voices.push({osc,gain});
+          const pan=side&&context.createStereoPanner?.();
+          if(pan)osc.connect(pan).connect(gain);else osc.connect(gain);
+          gain.connect(context.destination);
+          osc.onended=()=>{osc.disconnect();if(pan)pan.disconnect();gain.disconnect();};
+          osc.start();voices.push({osc,gain,pan});
         }
       }
       const t=context.currentTime;
       selected.forEach((track,i)=>{
         track.voice=voices[i];
         track.voice.osc.frequency.setValueAtTime(track.hz,t);
+        if(track.voice.pan)track.voice.pan.pan.setValueAtTime(selected.length===2&&$('#stereo').checked?2*i-1:0,t);
       });
     }catch{unavailable();}
   }
@@ -145,7 +149,8 @@ function modePlayer(views,onPlay){
     };
   }
   if(!Audio)notice.textContent='This browser does not support Web Audio.';
-  for(const field of [scale,side,speed])if(field)field.onchange=()=>update();
+  for(const field of [scale,side,speed,$('#stereo')])if(field)field.onchange=()=>update();
+  if(side)$('#stereo').disabled=!Audio?.prototype.createStereoPanner;
   volume.oninput=pulse.onchange=()=>draw();
   const pause=()=>{if(playing)playback(false);};
   const onVisibility=()=>{if(document.hidden)pause();};

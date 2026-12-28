@@ -8,7 +8,21 @@ const studioTools={
   rna:['RNA damage','Damage to RNA','Explore changes to the message, the adaptor and the ribosome, from lost bases to altered translation.',rnaLab],
   ms:['Peptide MS/MS','Peptide mass spectrometry','Match a precursor, inspect its isotope envelope and test fragment assignments against a local peak list.',peptideLab],
   spectra:['IR spectra','Predictions & measurements','Compare PM7 normal modes with measured gas-phase IR band centers or import your own spectrum.',spectraLab],
-  unusual:['Rare chemistry','Uncommon chemistry','Find less familiar products, competing pathways and the experiments that distinguish them.',rareLab]
+  unusual:['Rare chemistry','Uncommon chemistry','Find less familiar products, competing pathways and the experiments that distinguish them.',rareLab],
+  sound:['Sound lab','Molecular piano','Choose a bond, change an isotope or build a chord. The same mode score drives the sound and the displayed atoms.',resonanceLab],
+  mechanism:['Atom tracing','Where do the atoms go?','Follow numbered carbons, check the molecular ledger and inspect a calculated product.',mechanismLab],
+  metabolism:['Metabolism','Covalent side reactions','Explore metabolic origins and the reactive intermediates between a pathway and a protein mark.',branchLab],
+  accumulation:['Site simulator','Damage across a chain','Compare population averages with one molecular history. Use assumed rates or switch to published albumin site estimates.',accumulationLab],
+  clock:['Molecular age','Two clocks, one tissue','Vary replacement and exposure to compare the age of a molecule with the age of its host.',clockLab],
+  repair:['Repair','What can be reversed?','Distinguish bond reversal, enzymatic repair, processing and carrier turnover. Missing information stays visible.',repairLab],
+  springs:['Mechanics','Bridges & flexibility','Add constraints to a fiber or a protein and see which collective motions change.',mechanicsLab],
+  competition:['Proteoforms','Competition for a site','Change the competing hazards at a single site, then combine marks on distinct residues.',competitionLab],
+  periodic:['Chemical table','A table of modifications','Regroup the collection by chemical, physical or evidence properties. Select a tile to read its sources.',periodicLab],
+  unknown:['Unknown adduct','One mass, many answers','Test isobars against a local spectrum, inspect mass defects and calculate crosslinked precursors.',unknownLab],
+  quantum:['Quantum lab','Beyond one geometry','Compare published DFT calculations with PM7 and gas-phase measurements. Explore solvent effects and excited states.',quantumLab],
+  cell:['Cell map','Inside the cell','Select a compartment to explore a chemical environment and its limits as evidence.',cellLab],
+  secondary:['Later products','Damage after damage','Follow a modified site into a second transformation or a new covalent junction.',p=>branchLab(p,true)],
+  evidence:['Evidence','From claim to paper','Inspect evidence gaps, publication history, direct citations and corrections. Export the data or bibliography.',evidenceLab]
 };
 let disposeStudio;
 const labHref=(tool,id)=>`#studio?tool=${tool}${id?'&id='+id:''}`;
@@ -19,6 +33,16 @@ const labSelect=(id,label,options,selected)=>`<label>${label}<select id="${id}">
 function researchLinks(key){
   const output=[];
   const add=(title,tool,id,extra='')=>output.push(jump(title,labHref(tool,id)+extra));
+  if(fieldRecord(key)){
+    add('Evidence','evidence',key);add('Repair','repair',key);
+    if(mechanismPaths[key])add('Trace atoms','mechanism',key);
+    if(key==='ddo')add('Trace the dicarbonyl','mechanism','glucosepane','&step=ddo');
+    if(['hne','hnec','hneh'].includes(key))add('Albumin site estimates','accumulation','1AO6','&rates=hne');
+    if(metabolicBranches.some(p=>p[3].split(' ').includes(key)))add('Metabolism','metabolism',key);
+    if(cellularZones.some(p=>p[1].split(' ').includes(key)))add('Cell map','cell',key);
+    if(springChemistry.includes(key))add('Mechanics','springs',key);
+    if(downstream.some(([,ids])=>ids.split(' ').includes(key)))add('Later products','secondary',key);
+  }
   if(transformations[key.replace(/^d:/,'')])add('Before & after','compare',key.replace(/^d:/,''));
   const related=pathways.find(p=>p.links.includes(key));
   if(related)add('Reaction map','network',related.id,'&node='+encodeURIComponent(key));
@@ -36,7 +60,7 @@ function researchLinks(key){
   return output.length?`<div class="labChips">${output.join('')}</div>`:'';
 }
 function labDirectory(){
-  return `<div class="labDirectory"><div><div class="eyebrow">Research lab / 10 tools</div>
+  return `<div class="labDirectory"><div><div class="eyebrow">Research lab / ${Object.keys(studioTools).length} tools</div>
     <h2>Follow the chemistry</h2><p>From an altered bond to a measured signal.</p></div>
     <div>${Object.entries(studioTools).map(([k,[title]],i)=>`<a href="${labHref(k)}"><small>${pad(i+1)}</small>${title}<span>↗</span></a>`).join('')}</div></div>`;
 }
@@ -46,9 +70,10 @@ function openStudio(params){
   document.title=title+' · Residua';
   page.innerHTML=`<section class="wrap studio"><div class="studioMenu" aria-label="Research tools">
     ${keys.map(k=>`<a href="${labHref(k)}" ${k===tool?'aria-current="true"':''}>${studioTools[k][0]}</a>`).join('')}</div>
-    <div class="studioHeading"><div><div class="eyebrow">Research lab / ${pad(keys.indexOf(tool)+1)}</div><h1>${title}</h1></div><p>${description}</p></div>
+    <div class="studioHeading"><div>${labSelect('labJump','Research lab',keys.map((k,i)=>[k,pad(i+1)+' / '+studioTools[k][0]]),tool)}<h1>${title}</h1></div><p>${description}</p></div>
     <div id="workArea"></div></section>`;
   disposeStudio=open(params);
+  $('#labJump').onchange=e=>labGo(e.target.value);
   const menu=$('.studioMenu'),active=$('.studioMenu [aria-current]');
   if(menu.scrollWidth>menu.clientWidth)menu.scrollLeft=active.getBoundingClientRect().left-menu.getBoundingClientRect().left-(menu.clientWidth-active.offsetWidth)/2;
 }
@@ -63,6 +88,77 @@ function projectedModel(m){
     const marked=m.highlights?.includes(i);
     return (marked?dot(...p,m.trace?5:10,'#ebac49'):'')+dot(...p,m.trace?1:m.atoms[i]==='H'?3.5:6.5,marked&&m.trace?'#bc492a':atomStyle[m.atoms[i]][1]);
   }).join(''));
+}
+function printResearch(leaf){
+  const plate=(title,html)=>leaf('Research lab · field studies',`<div class="researchPrint"><h1>${title}</h1>${html}</div>`);
+  const m=structures.formaldehyde,heavy=isotopeModel(m,new Set([2,3]));
+  plate('Isotope listening plate',`<div class="isotopePlate">${projectedModel(m)}</div>${isotopeBenchmark()}
+    <h2>Difference in mode counts</h2>${differencePlot(m.modes,heavy.modes)}<p>Green: excess in the labelled model. Rust: deficit. Gaussian width σ = 14 cm⁻¹. The piano plays these vibrations singly or in combinations; thermal weighting is an illustration, not an IR measurement.</p>`);
+  plate('Carbon accounting',`<p>Glucose to CML · net ledger for free lysine. Oxygen is carried forward until the final cleavage. The steps are a schematic, not a transition-state calculation.</p>
+    ${mechanismPaths.cml.steps.map(([name,motif,note,formula,key])=>`<div class="labPrintRow"><h3>${name}</h3><b>${motif}</b><p>${note} ${cite(byId(key).refs)}</p><small>${formula.split(' ').join(' + ')} · ${ledger(formula)} · neutral</small></div>`).join('')}
+    ${provenanceChain(6,0,2,true)}<p>C1 and C2 remain in CML. The ¹³C label is a thought experiment. ${cite(['3082871'])}</p>`);
+  plate('Six carbons in a bridge',`<p>Follow the alternative branch from fructoselysine. The proposed map retains all six glucose carbons. Uniform labelling alone cannot establish their individual positions.</p>
+    ${provenanceChain(6,5,6,true)}
+    ${finiteTable(['Step','Structure or net product','Water released so far'],mechanismPaths.glucosepane.steps.slice(2).map(([name,motif,,formula])=>
+      [name,motif,formula.split(' ').filter(f=>f==='H2O').length]))}
+    <div class="isotopePlate">${projectedModel({...structures.glucosepane,highlights:[donorMap.glucosepane[5]]})}</div>
+    <p>Gold: proposed C6 position on the isolated PM7 product. This is not a protein structure.</p>
+    <h2>From a trapped intermediate to tissue</h2>${finiteTable(['Question','What the source supports'],claimHistory.glucosepane.map(([id,topic,note])=>[topic,note+' '+cite([id])]))}`);
+  for(let i=0;i<metabolicBranches.length;i+=13)plate('Metabolic branches',`<p>Parallel outcomes and comparators, not a single sequence or a measurement of flux. Individual products have their own catalogue entries.</p>`+
+    finiteTable(['Context','Reactive species','Interpretation','Examples'],metabolicBranches.slice(i,i+13).map(([p,d,t,keys,ref])=>{
+      const items=keys.split(' ').map(fieldRecord);
+      return [p,d,t+' '+cite([ref||items[0].refs[0]]),(p==='Bile acids'?'Comparator: ':'')+items.map(r=>r.name).join(' · ')];
+    })));
+  const age=t=>ageScenario(t,0,50,.7,.02,0,117),time=Array.from({length:81},(_,i)=>age(i));
+  plate('A lifespan is not a rate',`<p>Hypothetical accumulation at a site with formation 0.02 per year, no direct repair and a 117-year replacement half-life. Only the half-life is a literature estimate for cartilage collagen ${cite(['10976109'])}.</p>
+    ${lineChart([[time.map(p=>p.constant),'#b35031'],[time.map(p=>p.modified),'#106658']],80)}
+    <p>Fraction versus age (years). Rust: unchanged exposure. Green: 30% less formation from age 50. At 80, ${percent(age(80).modified)} of the pool is modified and ${percent(age(80).old)} still carries a pre-change mark.</p>
+    <h2>From a site to a population</h2><p>For summed hazard h, first-order repair r and turnover d, the occupied fraction starting bare is h/(h+r+d) × [1 − exp(−(h+r+d)t)]. Individual histories are random, but a replacement event clears all the sites on that molecule together.</p>
+    <h2>Competing states</h2><p>In a shared-loss model, an exclusive mark with hazard k has fraction k/h of total occupancy. Acetylation and ubiquitination can compete for C-terminal p53 lysines ${cite(['21748595'])}. Co-location does not establish competition in every substrate.</p>
+    <p>H3 Lys79 can carry methyl or succinyl marks ${cite(['29211711','25921540'])}. An enzymatic installation is not an estimate of spontaneous reaction rate.</p>`);
+  const siteFits=experiments.filter(e=>e.siteEstimate);
+  plate('Five sites on albumin',`<p>HNE capture on human serum albumin. Cys34 and the histidines come from different studies. These are not five rates measured in a shared assay.</p>
+    ${finiteTable(['Site','Source estimate','Scenario: occupancy at 1,000 s'],siteFits.map(e=>[
+      e.system.split(' ').at(-1),e.rate+' '+cite([e.ref]),percent(siteFraction(e.siteEstimate.k*1e-6,0,1000))]))}
+    <p>Calculated column: initially bare sites, constant 1 µM free HNE, no removal or turnover. The early-time fits are not physiological occupancy measurements.</p>
+    <h2>Which sites can be compared?</h2><p>The histidine estimates use initial slopes. His242/247 is not uniquely localized. The printed His510 value conflicts with the reported ordering, so neither is assigned a rate here. ${cite(['22689617'])}</p>
+    <h2>When a mass is not a site</h2><p>HNE capture can leave a Michael adduct or form an imine. A mass shift on a peptide does not by itself specify which residue was modified. ${cite(['18324789','22689617'])}</p>
+    <h2>After a cut</h2><p>A bridge spanning a backbone cut can still tether fragments. The mechanics tool removes a single edge and tests connectivity, ignoring weak contacts. This is not a prediction of protease access.</p>`);
+  for(const [title,groups] of [['Chemical reversal & repair',fateGroups.slice(0,10)],['Processing & persistence',fateGroups.slice(10)]]){
+    plate(title,finiteTable(['Examples','Fate','Scope'],groups.map(([group,keys,text,id])=>{
+      const records=keys.split(' ').map(byId);
+      const examples=group==='Conditional reversal'?'Formaldehyde bridges to dG, dA or dC':records.map(r=>r.name).join(' · ');
+      return [examples,group,text+' '+cite([id||records[0].refs[0]])];
+    }))+`<p>Unlisted products are not necessarily irreversible. Clearing a carrier is different from restoring a bond.</p>`);
+  }
+  plate('What counts as repair?',`<h2>DNA and RNA</h2>${['d:og','d:n1mg','r:m1ar','r:se2ud'].map(k=>{
+    const r=fieldRecord(k);return `<p><b>${r.name}.</b> ${r.fate} ${cite(r.refs)}</p>`;
+  }).join('')}<h2>DJ-1: prevention or reversal?</h2>
+    <p>An adduct can disappear when its free precursor is depleted. Compare the substrates and readouts before treating two interpretations as contradictory.</p>
+    ${finiteTable(['Study','Interpretation','Experimental scope'],claimHistory.hemithio.map(([id,topic,note])=>[refs[id].year+' '+cite([id]),topic,note]))}`);
+  const bundle=springGeometry('fiber'),bare=springAnalysis(48,bundle.edges),locked=springAnalysis(48,bundle.edges.concat([[4,27,1]]));
+  plate('A constraint on a fiber',`<p>Illustrative three-chain spring network. Green: add a unit-strength spring from node A5 to B12. Rust: baseline. The vertical axis is the relative mobility, not measured stiffness.</p>
+    ${lineChart([[bare.mobility,'#b35031'],[locked.mobility,'#106658']],47,Math.max(...bare.mobility))}
+    ${finiteTable(['Collective mode','Baseline eigenvalue','Constrained'],bare.modes.slice(0,6).map((v,i)=>[i+1,v.value.toFixed(5),locked.modes[i].value.toFixed(5)]))}
+    <p>Scalar Laplacian, 48 nodes, unit chain edges, lateral contacts of 0.12 below 6.2 Å. The translational zero mode is removed. The example is not a fitted model of a specific AGE or collagen fibril.</p>
+    <h2>Connectivity is not mechanics</h2><p>Glucosepane joins Lys and Arg ${cite(byId('glucosepane').refs)}. Desmosine involves four lysine-derived contributions ${cite(byId('des').refs)}. A single added spring cannot represent every contact in a multi-arm junction.</p>`);
+  plate('Isobars at a glance',`<p>A slice of the chemical table arranged by net composition. Neutral shifts in Da do not uniquely determine structure.</p>`+
+    finiteTable(['Formula','Δ mass','Candidates','What to check'],Object.entries(isobarTests).map(([formula,text])=>{
+      const hits=shifts.filter(s=>s.formula===formula);
+      return [formula,fmtMass(hits[0].da),hits.map(s=>byId(s.id).name).join(' · '),text];
+    }))+`<h2>Fragment evidence</h2><p>Example diagnostic ions ${outbound('https://www.mdpi.com/2227-7382/9/2/18','in HCD spectra')}: ${Object.entries(diagnosticIons).map(([k,v])=>`${byId(k).name} ${v}`).join(' · ')} m/z. Check fragment localization, retention and standards. For lysine propionylation versus acrolein, mobility can help ${cite(['30369833'])}.</p>`);
+  plate('Carbonyl benchmarks',`<p>B3LYP/cc-pVTZ, ${outbound(benchmarks[0].url,'NIST CCCBDB')}. Formaldehyde: IR intensities (km/mol) and Raman activities (Å⁴/u) are calculated, not measured.</p>
+    ${benchmarkPlot(benchmarks[0],false)}${finiteTable(['Symmetry','cm⁻¹','Scaled','IR','Raman'],benchmarks[0].bands)}
+    <h2>Calculated properties</h2>${finiteTable(['Structure','Dipole (D)','Mean α (Å³)','ZPE (cm⁻¹)'],benchmarks.map(d=>[outbound(d.url,molecularNames[d.id]+' '+d.conformer),d.dipole,((d.polar[0]+d.polar[4]+d.polar[8])/3).toFixed(3),d.zpe]))}
+    <p>Formaldehyde S₁: CC3/aug-cc-pVTZ predicts C=O 1.326 Å versus 1.323 Å reported experimentally ${cite(['29140697'])}. Vertical excitation is not fluorescence ${cite(['27959528','29181026'])}.</p>`);
+  plate('Chemical neighborhoods',cellDrawing(2)+finiteTable(['Zone','Interpretation'],cellularZones.map(([name,,note,study],i)=>[`${i+1} · ${name}`,note+(study?' '+cite(tissueStudies.find(t=>t.id===study).refs):'')]))+
+    '<p>An editorial map, not a subcellular concentration or localization assay.</p>');
+  for(let i=0;i<downstream.length;i+=13)plate('Later transformations',finiteTable(['Sequence or comparison','Evidence boundary'],downstream.slice(i,i+13).map(([,keys,note,ref])=>{
+    const records=keys.split(' ').map(fieldRecord);return [records.map(r=>r.name).join(' → '),note+' '+cite([ref||records.at(-1).refs[0]])];
+  })));
+  plate('Read the notices',`<p>Publication metadata checked against Europe PMC, ${literature.retrieved}. A correction is not a retraction. No notice listed does not guarantee that none exists.</p>
+    ${Object.keys(refs).filter(paperNotice).map(id=>formatted(refs[id],true)).join('')}
+    <h2>Questions to take to the papers</h2>${Object.entries(evidenceNotes).map(([k,[,q]])=>`<p><b>${fieldRecord(k).name}.</b> ${q} ${cite([fieldRecord(k).refs[0]])}</p>`).join('')}`);
 }
 function printStudio(leaf){
   const pair='ogc',{a,b,delta}=alignModels(pair);

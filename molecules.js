@@ -204,6 +204,7 @@ function initModel(params){
     const selected=selectedMode(model,i),f=selected.mode.f;
     const items=selected.vectors.map((p,j)=>({j,len:vNorm(p)})).sort((a,b)=>b.len-a.len);
     modeSelect.value=i;
+    $('#scoreLink').href=labHref('sound',key)+'&mode='+(i+1);
     $('#modeNumber').textContent=`${i+1} / ${selected.count}`;
     $('#frequency').textContent=f.toFixed(2);
     $('#terahertz').textContent=(physicalHz(f)/1e12).toFixed(3)+' THz';
@@ -227,7 +228,7 @@ function initModel(params){
     choice.value=id;
     $('#modelName').textContent=title;
     const comparisonId=transformations[id]?id:Object.keys(transformations).find(k=>transformations[k][0]===id);
-    $('#modelResearch').innerHTML=local?'':`${comparisonId?jump('Compare structures',labHref('compare',comparisonId)):''}${jump('Orbitals & charges',labHref('electrons',id))}${jump('Compare IR',labHref('spectra',id))}`;
+    $('#modelResearch').innerHTML=local?'':`${comparisonId?jump('Compare structures',labHref('compare',comparisonId)):''}${jump('Orbitals & charges',labHref('electrons',id))}${jump('Compare IR',labHref('spectra',id))}<a id="scoreLink">Piano & isotopes ↗</a>`;
     $('#modelInfo').innerHTML=`${molecularFormula(model)} &nbsp; / &nbsp; ${model.atoms.length} atoms`+(model.contacts?` &nbsp; / &nbsp; ${model.contacts.length} H-bonds`:'');
     $('#modelLegend').innerHTML=[...new Set(model.atoms)].map(el=>`<span><i style="background:${atomStyle[el][1]}"></i>${atomStyle[el][0]}</span>`).join('');
     for(const btn of page.querySelectorAll('[data-model]'))btn.setAttribute('aria-pressed',btn.dataset.model===id);

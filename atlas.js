@@ -42,9 +42,9 @@ const tabs={home:'Overview',index:'Index',studio:'Research lab',molecules:'3D la
 const rareIds=['4pm','tg2','serotonin','midal','mica','dcil','nos','sonos','kyn','ccr','cbd','ffi'];
 const base='https://sites.tufts.edu/scheckresearchgroup/publications/';
 const outbound=(url,text)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text} ↗</a>`;
-const cite=ids=>ids.map(id=>`<a class="cite" title="${esc(refs[id].title)}" target="_blank" rel="noopener noreferrer" href="${esc(refs[id].url)}">[${refs[id].number}]</a>`).join(' ');
+const cite=ids=>ids.map(id=>`<a class="cite" title="${esc(refs[id].title)}" target="_blank" rel="noopener noreferrer" href="${esc(refs[id].url)}">[${refs[id].number}]</a>${paperNotice(id)}`).join(' ');
 const linkTo=(id,label)=>`<button class="text" data-entry="${id}">${label||byId(id).name} ↗</button>`;
-const formatted=(ref,compact=false)=>`<div class="reference"><span>${pad(ref.number)}</span><div>${outbound(ref.url,esc(ref.title))}<small>${esc(ref.author)} &nbsp;·&nbsp; ${esc(ref.journal)} &nbsp;·&nbsp; ${ref.year}${!compact?' &nbsp;·&nbsp; '+(ref.url.includes('doi.org')?esc(ref.url.split('doi.org/')[1]):'Source link'):''}${!compact&&ref.pmid?' &nbsp; '+outbound('https://pubmed.ncbi.nlm.nih.gov/'+ref.pmid+'/','PubMed'):''}</small></div></div>`;
+const formatted=(ref,compact=false)=>`<div class="reference"><span>${pad(ref.number)}</span><div>${outbound(ref.url,esc(ref.title))}<small>${esc(ref.author)} &nbsp;·&nbsp; ${esc(ref.journal)} &nbsp;·&nbsp; ${ref.year}${!compact?' &nbsp;·&nbsp; '+(ref.url.includes('doi.org')?esc(ref.url.split('doi.org/')[1]):'Source link'):''}${!compact&&ref.pmid?' &nbsp; '+outbound('https://pubmed.ncbi.nlm.nih.gov/'+ref.pmid+'/','PubMed'):''}</small>${paperNotice(ref.pmid)}</div></div>`;
 const head=(k,title,deck)=>`<div class="intro"><div class="eyebrow">${k}</div><h1>${title}</h1><p>${deck}</p></div>`;
 const jump=(label,href)=>`<a class="jump" href="${href}">${label} <span>→</span></a>`;
 const overview=`Explore damage to proteins, DNA and RNA. Follow a chemical change from a single bond to its effects on a molecule, a cell or an aging tissue.`;
@@ -175,14 +175,14 @@ function rarePage(){
 const levelKey={
   Human:'Human samples or measurements; not necessarily causal.',Tissue:'Tissue or animal evidence.',Cells:'A cell-based observation, often after experimental exposure.',Model:'Isolated molecules, proteins or reconstructed systems.',Review:'Chemistry summarized in the literature; context varies.',Preprint:'Preliminary evidence; not treated here as peer-reviewed.',Caution:'Assignment, preparation or interpretation needs particular care.',Artifact:'A processing product, not a native lesion.',Enzyme:'Comparator: a directed reaction, not a spontaneous modification.'
 };
-const scope=`A narrative field guide, curated 27 December 2026. The unit is a named product, closely related set of products or mechanistic comparison. Not an exhaustive census of compounds, sites, exposures or papers. Chemical change does not necessarily mean damage.`;
+const scope=`A narrative field guide, curated 28 December 2026. The unit is a named product, closely related set of products or mechanistic comparison. Not an exhaustive census of compounds, sites, exposures or papers. Chemical change does not necessarily mean damage.`;
 const method=`Sources include the Tufts group list, Europe PMC searches by Scheck’s author name and ORCID 0000-0003-0916-0572, PubMed and PMC articles, publisher records and Crossref metadata. Searches paired residue or lesion names with glycation, oxidation, lipoxidation, protein aging, acylation, DNA–protein crosslinks, histones and phenethylaminylation. Primary reports anchor unusual claims; reviews organize families. Preprints are kept where no later paper was identified. This is not a systematic review or prevalence ranking.`;
 const limits=`The focus is covalent chemistry, including metal coordination and spontaneous capture of enzymatically produced reactants. Enzyme traps, the 4PM hypothesis and preparation artifacts are labeled separately. Unfolding, aggregation and cleavage by proteases are not independent adducts. Diagrams show connectivity or selected fragments, not atomic models. Arms count participating sites, not distinct chains. A small diagram shows one representative choice when several contacts are possible.`;
 const legend=()=>`<div class="legend">${Object.entries(levelKey).map(([k,v])=>`<p><b>${k}.</b> ${v}</p>`).join('')}</div>`;
 function sourcesPage(){
   return `<section class="wrap reading">${head('Scope &amp; evidence','Source library',scope)}<p>${method}</p><p>${limits}</p>
     ${legend()}<p class="note">The first 27 references follow ${outbound(base,'the Scheck group list')}. The rest follow first use in the catalogue and essays. Each entry links to its DOI, PubMed record or repository. Reading the atlas needs no internet connection; opening a paper does.</p>
-    <div class="sectionHead"><h2>${allRefs.length} references</h2></div>${searchBox('Search titles, authors, DOI or year')}<div id="sourceList"></div></section>`;
+    <div class="sectionHead"><h2>${allRefs.length} references</h2>${jump('Citations, notices & export',labHref('evidence'))}</div>${searchBox('Search titles, authors, DOI or year')}<div id="sourceList"></div></section>`;
 }
 function showSources(value=''){
   const keep=allRefs.filter(r=>normalize(Object.values(r).join(' ')).includes(normalize(value)));
@@ -203,6 +203,7 @@ function openRecord(id) {
   ${junctions[id]?viewer(r):`<div class="sketch">${fig}<small>${caption}</small></div>`}<div class="chem">${r.motif}</div><p>${r.text}</p>
   ${measurementSummary(r)}
   ${modelLinks(r.id)}
+  ${repairCard(r.id)}
   ${researchLinks(r.id)}
   ${r.family==='D'?baseCompanions(r.id):''}
   <dl><dt>Origin</dt><dd>${r.driver}</dd><dt>Category</dt><dd>${capType(r)}</dd><dt>Sites</dt><dd>${[...new Set(r.target)].map(k=>`<a href="#index?a=${encodeURIComponent(k)}">${long(k)} ↗</a>`).join(' · ')}</dd><dt>Evidence</dt><dd>${levelKey[r.level]}</dd></dl>
@@ -314,7 +315,7 @@ function makeBook(){
   if($('#book').childElementCount)return;
   const pages=[],toc=[];
   function leaf(section,body,id=''){
-    pages.push(`<section class="leaf" ${id?`id="${id}"`:''}><div class="folio"><b>Residua &nbsp; / &nbsp; ${section}</b><span>THE PROTEIN DAMAGE ATLAS</span></div><div class="paper">${body}</div><div class="folio end"><span>27 DEC 2026 &nbsp; / &nbsp; FIELD EDITION</span><b>${pad(pages.length+1)}</b></div></section>`);
+    pages.push(`<section class="leaf" ${id?`id="${id}"`:''}><div class="folio"><b>Residua &nbsp; / &nbsp; ${section}</b><span>THE PROTEIN DAMAGE ATLAS</span></div><div class="paper">${body}</div><div class="folio end"><span>28 DEC 2026 &nbsp; / &nbsp; FIELD EDITION</span><b>${pad(pages.length+1)}</b></div></section>`);
   }
   function add(key,text){toc.push([key,text,pages.length+1]);}
   leaf('Molecular field guide',`<div class="bookcover"><h1>The Protein<br><em>Damage</em> Atlas</h1><p>${overview}</p>${cover('bookplate')}<div class="fig"><b>Plate 01</b> &nbsp; A protein–DNA crosslink · schematic</div><small>${countText}</small></div>`);
@@ -341,6 +342,7 @@ function makeBook(){
   printMeasurements(leaf);
   add('lab-guide','Research lab · structures, aging, RNA & analysis');
   printStudio(leaf);
+  printResearch(leaf);
   for(const k of keys){
     const list=subset(k),n=Math.ceil(list.length/6);
     add('print'+k,families[k][0]+' · '+list.length+' records');

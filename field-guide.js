@@ -21,7 +21,8 @@ const reactionSteps=[
   ['kme1','kme2','Second methyl transfer'],['kme2','kme3','Third methyl transfer'],
   ['rme1','adma','Methylate the same nitrogen'],['rme1','sdma','Methylate the other terminal nitrogen'],
   ['schiff','fl','Amadori rearrangement'],['fl','cmlfl','Oxidative cleavage'],
-  ['fl','glucosepane','Further sugar chemistry and arginine capture'],
+  ['fl','ddo','Sugar rearrangement and dehydration'],
+  ['ddo','glucosepane','Arginine capture and cyclization'],
   ['soh','so2','Further oxidation'],['so2','so3','Further oxidation'],
   ['soh','ss','Thiol capture'],['ss','thiosulfinate','Oxygen incorporation'],
   ['thiosulfinate','oxssg','Glutathione capture'],['meto','meto2','Further oxidation'],
@@ -179,11 +180,12 @@ function rnaLab(params){
   update();
 }
 const rareFamilies={
-  'Sulfur switching':'thiosulfinate crphsa oxssg dhmet persulfide sulfenamide nos sonos',
+  'Sulfur and selenium':'thiosulfinate crphsa oxssg dhmet persulfide polys sulfenamide nos sonos sec ses',
   'Aromatic coupling':'isodityr trityr pulcher trpooh tyrooh dioia diTyr diTrp tyrtrp dopa5 dopa2',
   'Unusual carbonyls':'nfkcka kyncka kyn xylonyl lyxonyl k2p mica midal dopal dcil',
-  'Cofactors and probes':'sulfheme plp 4pm tg2 serotonin',
-  'Backbone rearrangements':'rasp isoasp gln glnlys glnterm aspterm cysdha'
+  'Cofactors and probes':'sulfheme plp 4pm tg2 serotonin mefamp benox diclo',
+  'Metabolic relays':'dhagly polyacr sacetyl a2e ceroid r5p',
+  'Backbone rearrangements':'rasp isoasp proiso rser gln glnlys glnterm aspterm cysdha'
 };
 function rareLab(){
   $('#workArea').innerHTML=`<div class="labControls">${searchBox('Search rare cases')}${labSelect('uncommon','Collection',[['','All groups'],...Object.keys(rareFamilies).map(k=>[k,k])])}<span id="rareCount"></span></div><div class="records" id="rareList"></div>`;

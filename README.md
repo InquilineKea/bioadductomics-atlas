@@ -56,8 +56,46 @@ the selected mode in the full 3D lab.
 
 ## Research lab
 
-All ten tools ship inside the offline file too. No runtime API, plugin or
-package is needed. Try these starting points:
+All 24 tools run in the offline file. No runtime API, plugin or package is
+needed. This edition contains 339 catalogue entries (including 50 DNA-protein
+records), 137 DNA records, 27 RNA records and 432 sources. Some entries are
+comparators, alternate routes or artifacts, not unique damage products.
+
+**Read the labels first.** A reported result belongs to its cited sample or
+model system. A calculation is a derived quantity, not an observation.
+Scenarios use editable assumptions. A missing assignment is not a negative
+result. The PDF contains selected worked examples, not interactive controls.
+
+### Fourteen investigations
+
+Use the Research lab selector or append the indicated fragment to the open
+HTML file. The original ten tools below supply complementary views.
+
+| Investigation | Fragment | Coverage and boundary |
+| --- | --- | --- |
+| 1. Sound lab | `#studio?tool=sound&id=formaldehyde` | Listen to a mode, chord or sweep; rank bond motion, label atoms, view the FFT, export WAV. The difference plot compares broadened counts, not absorbances. |
+| 2. Atom tracing | `#studio?tool=mechanism&id=glucosepane` | Five worked routes, 33 endpoint comparisons. Follow proposed donor-carbon maps into the isotope lab. Fragments, arrows and neutral ledgers do not locate transition states. |
+| 3. Metabolism | `#studio?tool=metabolism` | Filter 26 metabolic branches by target, evidence and donor relationship. Compare direct capture with activation, indirect supply and preparation artifacts. Not a flux model. |
+| 4. Site simulator | `#studio?tool=accumulation&id=1AO6&rates=hne` | Five published albumin HNE rate estimates from two studies. Compare an expected population with a seeded molecular history. The separate multi-exposure model uses hypothetical rates and site factors. |
+| 5. Molecular age | `#studio?tool=clock` | Change exposure partway through life. Compare surviving older marks, total occupancy and molecular ages under replacement. Not an individual aging test. |
+| 6. Repair | `#studio?tool=repair&id=dgmgo` | Search reversal, processing, persistence and unresolved fates. Destruction of the carrier is not chemical repair. |
+| 7. Mechanics | `#studio?tool=springs&id=glucosepane` | Add constraints to a bundle or ubiquitin. Compare collective modes, mobility, relative stiffness and connectivity after a cut. The chemistry label is an analogy, not a fitted force constant. |
+| 8. Proteoforms | `#studio?tool=competition` | Compare first-event competition with known overlapping, sequential and neighboring marks. Combine one supported shift per position on a peptide; no joint prevalence inferred. |
+| 9. Chemical table | `#studio?tool=periodic` | Arrange all catalogue tiles by 16 facets. Mass uses the first listed assignment. Polarity, charge, persistence and fluorescence are qualitative and sparsely annotated. |
+| 10. Unknown adduct | `#studio?tool=unknown` | Compare isobars, bounded formulas, retained carbon labels, diagnostic ions, local standards, fragments and two-peptide bridges. A match is not an identification or a probability. |
+| 11. Quantum lab | `#studio?tool=quantum` | Inspect published DFT, Raman where available, two acrolein conformers, optical examples, PM7 solvent and charge response, and harmonic free energies. The pH model is an illustrative ampholyte. |
+| 12. Cell map | `#studio?tool=cell&id=aco2sc` | Nine environments with linked examples. An organelle is a reading guide, not a measured localization or an assigned concentration. |
+| 13. Later products | `#studio?tool=secondary&id=ddo` | Follow 26 sequences and comparisons, including damage to existing marks, DNA and RNA. Filtering keeps the full route visible rather than implying new direct steps. |
+| 14. Evidence | `#studio?tool=evidence&id=hemithio` | Compare interpretations of DJ-1, inspect direct citations and shared author names, review corrections, filter the 27 Scheck publications, and export BibTeX or a versioned JSON snapshot. |
+
+For a connected example, open **Atom tracing**, choose glucosepane and label
+C6. At the last step, **Hear this ¹³C substitution** takes the proposed
+product atom into the sound lab. Return to the route to compare the skin
+study, molecular clock and mechanics. The tissue data do not calibrate the
+simulation. For a counterexample, choose C6 on the CML route: that carbon
+leaves with erythronic acid, so no labelled CML model is offered.
+
+### Other starting points
 
 | Tool | What to try |
 | --- | --- |
@@ -78,6 +116,15 @@ is optional. Use positive positions and nonnegative intensities, at most
 10,000 rows and 1 MB. The precursor and fragments assume a linear peptide
 with free termini, one retained modification and positive protonation.
 Peak matches are exploratory, not validated identifications.
+
+**Unknown adduct** also reads local mzML up to 12 MB, with explicit MS level
+and binary array CV parameters. Select an MS2 ordinal, not a scan ID. Use
+centroid data, 32/64-bit floats, uncompressed or zlib, at most 10,000 peaks
+per spectrum; no profile data or Numpress. Retention time and inverse mobility
+require matched standards supplied by the reader. Missing axes are unscored.
+Candidate ranking prioritizes fewer standard conflicts, more agreements,
+diagnostic-ion presence and then mass error. Fragment counts are shown
+separately. No files are uploaded.
 
 ## Explore
 
@@ -157,6 +204,32 @@ and positive internal frequencies do not prove a global energy minimum.
   activation energies; no activation barrier is inferred from equilibrium.
   The tissue explorer shows cross-sectional contrasts and separately
   labeled estimates, not interpolated longitudinal patient curves.
+- Isotope substitution reweights the mass matrix at fixed force constants,
+  reorthogonalizes the rounded vectors and solves for the nonzero modes.
+  Rank can change. For fully deuterated formaldehyde the strongest calculated
+  C=O projection is 1772.75 cm⁻¹, versus the [NIST gas band](https://webbook.nist.gov/cgi/cbook.cgi?ID=C1664988&Mask=800&Units=SI)
+  at 1700 cm⁻¹. Thermal weighting is relative within a performance. WAV is
+  mono, 24 kHz, 16-bit PCM; stereo before/after is a separate live control.
+- `sources/benchmarks.json` archives five NIST CCCBDB B3LYP/cc-pVTZ geometries
+  for four carbonyls. No local DFT engine is required. Published S1 internal
+  coordinates and calculated vertical excitations are separate examples.
+  The transition-density decomposition accepts an orthonormal MO basis
+  (up to 64 by 128); the default matrix is synthetic. Imported XYZ files
+  must match the selected NIST atom order and be at most 50 kB.
+- `sources/solution.json` holds 44 PM7 single points on 11 fixed geometries:
+  neutral gas, COSMO (dielectric 78.4), cation and anion. Heat differences
+  are not hydration free energies. Bond indices and condensed charge
+  differences are approximate and do not establish site selectivity.
+- `sources/literature.json` supplements the reference snapshot with Europe PMC
+  metadata and selected citation lists. The graph is incomplete; repeated
+  author names are not verified identities. Claim-by-claim reviews cover
+  selected cases, not every paper. See the notices on the O6-carboxymethylguanine
+  report and the separate colon-cell study. The 4PM preprint and abstract do
+  not establish a spontaneous protein bridge or a functional consequence.
+- **Evidence → Atlas JSON** exports schema `residua/2.0` with source IDs,
+  records, pathways, models, selected claims, notices and measurements.
+  DNA and RNA keys in cross-domain lists use `d:` and `r:` prefixes.
+  Product atom indices in `donorMap` are zero-based, unlike the viewer labels.
 
 ## Build and check
 
@@ -164,6 +237,9 @@ Use Node.js 23.6 or a compatible newer version. No package installation is
 required. `node build.mjs` rebuilds both `index.html` and the identical
 `Protein Damage Atlas.html` offline. Commit both files to `main` to update
 the GitHub Pages site and the offline download together.
+`node proof/science.mjs` checks the two embedded builds, atom and formula
+maps, isotope scaling, geometry, NTO reconstruction, site kinetics, spring
+solutions, literature links, standards and synthesized audio peaks.
 `node proof/verify.mjs` on Windows uses installed Microsoft Edge and
 `pdftotext` on PATH to test navigation, the renderer, mouse and touch input,
 Web Audio pitch and playback, data, print overflow and text order, and
@@ -180,3 +256,7 @@ matching reviewed installation, `node normal-modes.mjs gc` recalculates
 one named model; without IDs it fills missing entries. Raw jobs stay under
 `proof/mopac/`. `--archive` is a separate optional PubChem retrieval step
 for missing starting records; it is not needed to read or build the atlas.
+`node solution-data.mjs` optionally refreshes the 44 single points using
+the same pinned executable. `node archive-research.mjs nist` and
+`node archive-research.mjs papers` are optional networked metadata refreshes.
+Review changed source data before rebuilding; neither is part of the offline build.

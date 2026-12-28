@@ -28,8 +28,11 @@ function modelAxes(xyz){
   const unit=v=>vScale(v,1/vNorm(v));
   function axis(previous){
     const orthogonal=p=>previous?vSub(p,vScale(previous,vDot(p,previous))):p;
-    const seeds=points.concat([[1,0,0],[0,1,0],[0,0,1]]).map(orthogonal);
-    let v=unit(seeds.reduce((a,b)=>vNorm(a)>vNorm(b)?a:b));
+    // A unit-axis seed can outlength every residual in a small planar
+    // molecule and point straight out of the molecular plane.
+    const longest=values=>values.map(orthogonal).reduce((a,b)=>vNorm(a)>vNorm(b)?a:b);
+    const seed=longest(points);
+    let v=unit(vNorm(seed)>1e-8?seed:longest([[1,0,0],[0,1,0],[0,0,1]]));
     for(let step=0;step<15;step++){
       const next=orthogonal(points.reduce((s,p)=>vAdd(s,vScale(p,vDot(p,v))),[0,0,0]));
       if(vNorm(next)<1e-8)break;
@@ -155,7 +158,7 @@ function moleculeView(canvas,onPick=()=>{},onZoom=()=>{},sync){
         ctx.lineWidth=2*dpr;ctx.strokeStyle=picked?'#fff':'#ffd387';ctx.beginPath();ctx.arc(x,y,radius[i]+4*dpr,0,Math.PI*2);ctx.stroke();
       }
       if(picked||labels&&owners[Math.round(y)*width+Math.round(x)]===i)
-        tag(x,y,atomCode(model,i),picked?'#ffd387':'#fff');
+        tag(x,y,model.labels?.[i]||atomCode(model,i),picked?'#ffd387':'#fff');
       if(arrows&&vNorm(vectors[i])>.065){
         const a=project(model.xyz[i]),b=project(vAdd(model.xyz[i],vScale(vectors[i],.86)));
         const dx=b[0]-a[0],dy=b[1]-a[1],angle=Math.atan2(dy,dx);
@@ -176,9 +179,11 @@ function moleculeView(canvas,onPick=()=>{},onZoom=()=>{},sync){
       stroke(origin,vAdd(origin,vScale(dir,leg)),color);
       ctx.fillStyle=color;ctx.fillText(s,...vAdd(origin,vScale(dir,leg+9*dpr)));
     });
-    const angstrom=[.05,.1,.2,.5,1,2,5,10,20,50,100].filter(v=>v*size<width*.21).at(-1)||.05;
-    const end=width-24*dpr,start=end-angstrom*size,y=height-22*dpr;
-    stroke([start,y],[end,y],'#c0dacf');ctx.fillStyle='#c0dacf';ctx.fillText(angstrom+' Å',(start+end)/2,y-12*dpr);
+    if(!model.schematic){
+      const angstrom=[.05,.1,.2,.5,1,2,5,10,20,50,100].filter(v=>v*size<width*.21).at(-1)||.05;
+      const end=width-24*dpr,start=end-angstrom*size,y=height-22*dpr;
+      stroke([start,y],[end,y],'#c0dacf');ctx.fillStyle='#c0dacf';ctx.fillText(angstrom+' Å',(start+end)/2,y-12*dpr);
+    }
     ctx.restore();
   };
   function updateCamera(){
@@ -263,16 +268,19 @@ function moleculeView(canvas,onPick=()=>{},onZoom=()=>{},sync){
     ev.preventDefault();updateCamera();
   };
   return {
-    load(m){
+    load(m,keepCamera=false){
+      const preserve=keepCamera&&model?.xyz===m.xyz;
       model=m;selected=[];pointers.clear();press=null;motion=0;
       surface=null;highlights=m.highlights||[];
-      vectors=modeVectors(m,-1);colors=m.atoms.map((el,i)=>rgbColor(m.colors?.[i]||atomStyle[el][1]));reset();
+      vectors=modeVectors(m,-1);colors=m.atoms.map((el,i)=>rgbColor(m.colors?.[i]||atomStyle[el][1]));
+      if(preserve)render();else reset();
     },
     mode(v,distance=0){
       const peak=Math.max(...v.map(vNorm))||1;
       vectors=v.map(p=>vScale(p,1/peak));motion=distance;render();
     },
     move(distance){motion=distance;render();},
+    displace(offsets){vectors=offsets;motion=1;render();},
     options(s,h,l,a){
       const changed=s!==style;
       style=s;hydrogens=h;labels=l;arrows=a;

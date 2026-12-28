@@ -42,6 +42,11 @@ shift('dopa5 dopa2','O-H2','Relative to Tyr + Cys, including Tyr hydroxylation.'
 shift('ssg','C10H15N3O6S','Protein versus protein–SSG; incorporates GSH minus two H.');
 shift('sscy','C3H5NO2S','Relative to reduced albumin alone: free cysteine minus two H.');
 shift('persulfide','S','One additional sulfur.');
+shift('sacetyl','C2H2O','S-acetyl thioester; transfer to a nearby amine retains the chain mass.');
+shift('ddo','C6H8O4','Net glucose less two waters. Calculated for the open dicarbonyl, not the trapped derivative.');
+shift('dhagly','C5H8N2O3','DHA-Gly addition, not intact glutathione.');
+shift('polyacr','C3H4O','Cysteine Michael product only, not the lysine imine.','C');
+shift('diclo','C14H9Cl2NO','N-acylation only: diclofenac less water. Does not include glucuronide glycation.','K');
 shift('nos','O-H2','Net oxygen insertion and loss of two H across Lys + Cys.');
 shift('allysine lox','O-NH3','Lysine to allysine only, before condensation.');
 shift('hyald','O-NH3','Relative to hydroxylysine, not bare lysine.');
@@ -56,6 +61,7 @@ shift('deam gln','O-NH','Deamidation; Asp versus isoAsp is unresolved.');
 shift('rasp isoasp','0','Relative to Asp before stereochemical or linkage change.','D');
 shift('rasp isoasp','O-NH','Relative to Asn before deamidation and isomerization.','N');
 shift('rser','0','Relative to L-serine before racemization.');
+shift('proiso','0','The cis and trans peptide bonds have identical composition. This is not an added group.');
 shift('succi','-NH3','Asn to succinimide.','N');
 shift('pyro','-NH3','N-terminal Gln to pyroglutamate.','Q^');
 shift('succi','-H2O','Asp to succinimide.','D');
@@ -175,8 +181,12 @@ measure('hba1c','Pre-A1c ⇌ HbA1c','Human red cells · 37 °C · historical two
   'k₂ 1.42×10⁻⁵ s⁻¹ · k₋₂ 1.7×10⁻⁶ s⁻¹',6640948,{c:37,K:8.4,source:'apparent step K; not overall glucose binding'});
 measure('hne','HNE trapping · whole albumin','Human albumin · pooled sites; no site-specific fit','k₂ 50.61 ± 1.89 M⁻¹ s⁻¹',18324789);
 measure('hnec','HNE · albumin Cys34','Human albumin · site estimate · abstract','k₂ 29.37 M⁻¹ s⁻¹',18324789);
-for(const [site,value] of [['His105','0.020 ± 0.003'],['His367','0.029 ± 0.001'],['His67','0.085 ± 0.008'],['His242/247 region','0.2 ± 0.1'],['His288','0.2 ± 0.1']])
+experiments.at(-1).siteEstimate={chain:'1AO6',seq:34,k:29.37};
+for(const [seq,value] of [[105,'0.020 ± 0.003'],[367,'0.029 ± 0.001'],[67,'0.085 ± 0.008'],[null,'0.2 ± 0.1'],[288,'0.2 ± 0.1']]){
+  const site=seq?'His'+seq:'His242/247 region';
   measure('hne','HNE · albumin '+site,'37 °C, pH 7.4 · PBS · approximate early-time fit',`k₂ ≈ ${value} M⁻¹ s⁻¹`,22689617,null,'H');
+  if(seq)experiments.at(-1).siteEstimate={chain:'1AO6',seq,k:parseFloat(value)};
+}
 measure('mgh3','Oxidized MG-H3 derivative → Arg','MG-I3 peptide 34 · hydrolysis, not MG-H3 formation','kobs 1.84×10⁻⁵ s⁻¹ · t½ 10.5 h',22591136);
 measure('midal','MIDAL loss · peptide 3','37 °C, pH 7.4 · PBS, no added MGO · Fig. S12','t½ 3.3 d · equivalent k ≈ 2.43×10⁻⁶ s⁻¹',41678812);
 measure('deam','Asn–Gly → succinimide','VYPNGA peptide · 37 °C, pH 7.4','t½ 1.4 d · equivalent k ≈ 5.73×10⁻⁶ s⁻¹',3805008);

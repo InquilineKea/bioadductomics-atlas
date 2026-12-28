@@ -63,19 +63,39 @@ try{
   await wait(500);
   console.log('Loaded:',await run('document.title'),issues);
   await shot('home');
-  const check=await run(`({badSites:rows.filter(r=>[...r.target].some(c=>!names[c])),lab:lab.length,refs:allRefs.filter(r=>!r.title||!r.journal||!r.year||r.title.includes('&lt;')).length})`);
+  const check=await run(`({badSites:rows.filter(r=>[...r.target].some(c=>!names[c])),lab:lab.length,sources:allRefs.length,invalidSources:allRefs.filter(r=>!r.title||!r.journal||!r.year||r.title.includes('&lt;')).length})`);
   console.log(check);
-  assert.deepEqual(check,{badSites:[],lab:27,refs:0});
+  assert.deepEqual(check,{badSites:[],lab:27,sources:await run('Object.keys(refs).length'),invalidSources:0});
+  assert(check.sources>=432);
   const count=await run('rows.length');
   assert(count>=326);
   // Sample actual Web Audio output upstream of the muted browser's speakers.
   await run(`(()=>{
     window.audioProbes=[];
+    window.channels=[];
+    window.panners=[];
+    const pan=AudioContext.prototype.createStereoPanner;
+    AudioContext.prototype.createStereoPanner=function(){
+      const node=pan.call(this);panners.push(node);return node;
+    };
+    window.soundBuffers=[];
+    const makeBuffer=AudioContext.prototype.createBufferSource;
+    AudioContext.prototype.createBufferSource=function(){
+      const node=makeBuffer.call(this);soundBuffers.push(node);return node;
+    };
     const connect=GainNode.prototype.connect;
     GainNode.prototype.connect=function(dest,...args){
       if(dest===this.context.destination){
         const analyser=this.context.createAnalyser();
         analyser.fftSize=4096;connect.call(this,analyser);audioProbes.push(analyser);
+        if(channels.length<2){
+          const splitter=this.context.createChannelSplitter(2);
+          connect.call(this,splitter);
+          channels.push([0,1].map(i=>{
+            const channel=this.context.createAnalyser();
+            channel.fftSize=4096;splitter.connect(channel,i);return channel;
+          }));
+        }
       }
       return connect.call(this,dest,...args);
     };
@@ -125,7 +145,11 @@ try{
     assert(Math.min(...residuals)<.015,`${selector}: expected ${rate} cycles/s, error ${Math.min(...residuals)} A: ${JSON.stringify(samples.filter((_,i)=>i%5===0))}`);
   };
   const studioKeys=await run('Object.keys(studioTools)');
-  assert.equal(studioKeys.length,10);
+  assert.equal(studioKeys.length,24);
+  const control=async(key,expression)=>{
+    const result=await run(`(async()=>{${expression}})()`,true);
+    assert(result,`${key} failed: ${JSON.stringify(issues)}`);
+  };
   const studioCheck=async key=>{
     await visit('studio?tool='+key);
     const check=await run(`!!$('#workArea')?.childElementCount&&!$('#workArea').innerText.includes('undefined')`);
@@ -156,6 +180,16 @@ try{
       await wait(370);
       await checkMotion('#side0',1864.35/1024,.24);
       await checkMotion('#side1',1024.42/1024,.24);
+      await run(`$('#stereo').click()`);
+      // Let pre-pan samples leave the analyser windows, then measure both
+      // frequency and isolation. AudioParam values alone cannot prove routing.
+      await wait(300);
+      assert.deepEqual(await run(`panners.slice(-2).map(node=>node.pan.value)`),[-1,1]);
+      const stereo=await run(`channels.map(pair=>pair.map(node=>signal(node)))`);
+      for(const [i,hz] of [1864.35,1024.42].entries()){
+        assert(stereo[i][i].peak>.001&&Math.abs(stereo[i][i].hz-hz)<16,JSON.stringify(stereo));
+        assert(stereo[i][1-i].peak<.00001,JSON.stringify(stereo));
+      }
       await run(`$('#toneSide').value='1';$('#toneSide').onchange()`);
       await checkPitch(1024.42);
       assert.equal(await run(`$('#toneHz').value`),'1024.42 Hz');
@@ -183,7 +217,7 @@ try{
       assert(await run(`$('#branch').value='RNA';$('#branch').onchange();$('#web button').click();$('#edgeDetail').innerText.includes('Carboxyethylguanosine')&&[...document.querySelectorAll('[data-node]')].every(b=>b.dataset.node.startsWith('r:'))`));
       assert(await run(`reactionSteps.every(([a,b])=>pathways.some(p=>p.links.includes(a)&&p.links.includes(b)))`));
       await visit('studio?tool=network&id=glucose&node=fl');
-      assert(await run(`$('[data-follow="glucosepane"]').click();$('#edgeDetail h3').textContent==='Glucosepane'`));
+      assert(await run(`$('[data-follow="ddo"]').click();$('[data-follow="glucosepane"]').click();$('#edgeDetail h3').textContent==='Glucosepane'`));
     }
     if(key==='aging')assert(await run(`$('.tissueChart').textContent.includes('2000')&&document.querySelectorAll('.anatomy a').length===7`));
     if(key==='kinetics')assert(await run(`(()=>{
@@ -202,9 +236,116 @@ try{
     })()`));
     if(key==='spectra')assert(await run(`$('[data-ir="1746.1"]').click();$('#bandComparison').textContent.includes('1841.02')&&$('#bandComparison').textContent.includes('94.92')`));
     if(key==='unusual')assert(await run(`$('#query').value='pulcherosine';$('#query').dispatchEvent(new Event('input',{bubbles:true}));!!$('#rareList [data-entry="pulcher"]')`));
+    if(key==='sound'){
+      await control(key,`
+        if(soundBuffers.length||!$('#playingNotes').textContent.includes('995.76'))return false;
+        $('#pinNote').click();$('#keys button').click();$('#pinNote').click();$('#playChord').click();
+        if(soundBuffers.length!==2||soundBuffers.at(-1).buffer.duration!==4)return false;
+        $('#soundMap').value='octaves';$('#soundMap').onchange();
+        if($('#exportWhat').textContent!=='Chord'||!$('#playingNotes').textContent.includes(' / '))return false;
+        $('#stopNotes').click();$('#allHeavy').click();$('#sweep').click();
+        return $('#massState').textContent.includes('H15')&&soundBuffers.at(-1).buffer.duration>15;`);
+      await wait(300);
+      assert(await run(`$('#playingNotes').textContent.startsWith('Mode '+$('#pianoMode').value+' ·')&&
+        $('#exportWhat').textContent==='Sweep'&&$('#playingNotes').textContent.includes('Hz')&&soundBuffers.at(-1).context.state==='running'`));
+      await run(`$('#stopNotes').click();$('#resetMass').click();$('#bondRanks button').click()`,true);
+      assert(await run(`$('#playingNotes').textContent.startsWith('Mode '+(+$('#bondRanks button').dataset.note+1)+' ')`));
+    }
+    if(key==='mechanism'){
+      assert(await run(`soundBuffers.every(n=>n.context.state==='closed')`));
+      for(const id of await run('Object.keys(mechanismPaths)')){
+        await visit('studio?tool=mechanism&id='+id);
+        await control(key,`
+          for(const btn of page.querySelectorAll('[data-step]')){
+            btn.click();if(!$('#reactionFrame').innerText.includes('balanced'))return false;
+          }
+          return $('#stageType').textContent.includes('PM7');`);
+      }
+      await visit('studio?tool=mechanism&id=glucosepane&step=ddo');
+      assert(await run(`$('#reactionFrame').textContent.includes('Dideoxyosone')`));
+      await run(`$('#tracer').value='5';$('#nextStep').click();$('#traceLinks a').click()`);
+      await wait(150);
+      assert(await run(`$('#soundModel').value==='glucosepane'&&$('#isotope').value==='17'&&$('#massState').textContent.startsWith('C18')`));
+    }
+    if(['metabolism','secondary','cell'].includes(key))await control(key,`
+      const nodes=page.querySelectorAll('button[data-path],button[data-zone]');
+      for(const btn of nodes){
+        const name=btn.dataset.zone?'zone':'path',id=btn.dataset[name];
+        page.querySelector('button[data-'+name+'="'+id+'"]').click();
+        if(!page.querySelector('[data-example],[data-route-key]'))return false;
+      }
+      return nodes.length>5;`);
+    if(key==='metabolism')await control(key,`
+      $('#routeDomain').value='RNA';$('#routeDomain').dispatchEvent(new Event('input',{bubbles:true}));
+      return !!$('[data-route-key="r:ceg"]')&&!$('[data-route-key="mgh1"]')&&$('#branchProduct').innerText.includes('RNA');`);
+    if(key==='accumulation')await control(key,`
+      $('#reroll').click();
+      if(!$('#historyReport').textContent.includes('Seed 18'))return false;
+      $('#historyKind').selectedIndex=0;$('#historyKind').onchange();
+      for(let i=0;i<5;i++)$('#stress'+i).value=0;
+      $('#stress1').dispatchEvent(new Event('input',{bubbles:true}));
+      return $('#historyReport').textContent.includes('0 / 138 sites');`);
+    if(key==='clock')await control(key,`$('#clockPreset').value=6;$('#clockPreset').dispatchEvent(new Event('change'));
+      if(!$('#timeline').textContent.includes('74 y mean residence'))return false;
+      $('#clockPreset').value=4;$('#clockPreset').dispatchEvent(new Event('change'));
+      return $('#timeline').textContent.includes('80 years mean')&&$('#timeline').textContent.includes('100.00%');`);
+    if(key==='repair')await control(key,`$('#query').value='sulfiredoxin';$('#query').dispatchEvent(new Event('input',{bubbles:true}));
+      return !!$('[data-fate="so2"]')&&$('#fateRead').textContent.includes('peroxiredoxins');`);
+    if(key==='springs')await control(key,`$('#endpointB').value=11;$('#endpoints').onchange();
+      const before=$('#mobility').innerText;$('#lockSpring').click();
+      if(!$('#cutResult').textContent.includes('Still tethered'))return false;
+      const change=$('#mobility').innerText!==before&&$('#graphSize').textContent.includes('1 added');
+      $('#unlockSpring').click();return change&&$('#mobility').innerText===before&&$('#cutResult').textContent.includes('ends separate');`);
+    if(key==='competition')await control(key,`$('#mark1').value='butyryl';$('#mark4').value='kme1';$('#formSites').onchange();
+      return $('#formRead').innerText.includes('84.057515')&&$('#states').innerText.includes('occupied');`);
+    if(key==='periodic')await control(key,`const n=page.querySelectorAll('.tiles button').length;
+      $('#facet').value='Fate';$('#tileSite').value='K';$('#massOnly').click();
+      return n===rows.length&&!!$('#tileGrid [data-entry="propionyl"]')&&!$('#tileGrid [data-entry="succination"]');`);
+    if(key==='unknown')await control(key,`
+      const encode=async values=>{
+        const stream=new Blob([new Float64Array(values)]).stream().pipeThrough(new CompressionStream('deflate'));
+        return btoa(String.fromCharCode(...new Uint8Array(await new Response(stream).arrayBuffer())));
+      };
+      const arr=async (code,v)=>'<binaryDataArray><cvParam accession="MS:'+code+'"/><cvParam accession="MS:1000523"/><cvParam accession="MS:1000574"/><binary>'+await encode(v)+'</binary></binaryDataArray>';
+      const xml='<mzML><spectrum defaultArrayLength="2"><cvParam accession="MS:1000511" value="2"/>'+await arr(1000514,[140.107,218.08])+await arr(1000515,[100,1])+'</spectrum></mzML>';
+      const dt=new DataTransfer();dt.items.add(new File([xml],'test.mzML'));
+      $('#msEvidence').files=dt.files;await $('#msEvidence').onchange();
+      if(!$('#msNotice').innerText.includes('2 peaks')||$('#matches [data-entry]').dataset.entry!=='propionyl'||!$('#matches').innerText.includes('Present'))return false;
+      $('#observedRT').value='5';$('#standardRows').value='propionyl,3,\\nacrma,5,';$('#standards').oninput();
+      if($('#matches [data-entry]').dataset.entry!=='acrma'||!$('#matches').innerText.includes('Outside'))return false;
+      $('#clearEvidence').click();$('#openList').value='42.0105 42.0106 17';$('#openList').oninput();
+      return !!$('#histogram [data-bin]')&&$('#bridgeMass').textContent.includes('m/z')&&!$('#matches').innerText.includes('Present');`);
+    if(key==='quantum')await control(key,`
+      $('#electronicState').value='0';$('#electronicState').onchange();
+      if(!$('#stateValues').textContent.includes('1.326')||!$('#geometrySource').textContent.includes('calculation'))return false;
+      $('#electronicState').value='2';$('#electronicState').onchange();
+      if(!$('#stateValues').textContent.includes('1.323')||!$('#geometrySource').textContent.includes('Experiment'))return false;
+      for(let i=0;i<benchmarks.length;i++){
+        $('#dftModel').value=i;$('#dftModel').onchange();
+        if(page.querySelectorAll('#dftTable tbody tr').length!==benchmarks[i].bands.length)return false;
+      }
+      return $('#ntos').innerText.includes('64.00%')&&$('#solvent').innerText.includes('1.9296');`);
+    if(key==='evidence')await control(key,`
+      if(allFields().some(k=>recordPapers(k).some(id=>!refs[id])))return false;
+      const db=JSON.parse(JSON.stringify(atlasDataset()));
+      if(db.schema!=='residua/2.0'||db.rows.length!==rows.length||db.lab.length!==27||!db.claimHistory.dgmgo)return false;
+      $('#dossier').value='hemithio';$('#dossier').onchange();
+      if(!$('#claimTrail').textContent.includes('SIRT2'))return false;
+      $('#paperFilter').value='lab';$('#paperFilter').onchange();
+      if(document.querySelectorAll('#pubList button').length!==27)return false;
+      $('#paperFilter').value='flag';$('#paperFilter').onchange();
+      if(!Object.values(publisherCorrections).every(([doi])=>Object.keys(refs).some(k=>paperNotice(k).includes(doi))))return false;
+      $('#pubList [data-paper="23335782"]').click();
+      return $('#pubRead').innerText.includes('43122497')&&paperGraph('29394048').includes('28412346')&&bibtexFor('39173621').includes('10.1016/j.str.2024.07.018');`);
+    assert.deepEqual(issues,[]);
   }
   console.log('Research tools checked:',studioKeys.length,issues);
   assert(await run(`audioProbes.every(p=>p.context.state==='closed')`));
+  await visit('studio?tool=accumulation&id=1AO6&rates=hne');
+  await control('Albumin estimates',`
+    if($('#poolSite').length!==5||!$('#historyReport').textContent.includes('CYS34: 2.89%'))return false;
+    $('#hneDose').value=0;$('#hneDose').dispatchEvent(new Event('input',{bubbles:true}));
+    return $('#historyReport').textContent.includes('0 / 5 sites');`);
   await visit('studio?tool=protein&id=2CV5-A&site=79');
   assert(await run(`['kme2','kme3','succinyl'].every(k=>$('#workArea a[href="#molecules?id='+k+'"]'))`));
   await visit('studio?tool=protein&id=1HK0&site=111');
@@ -435,7 +576,7 @@ try{
   await metrics(390,844);
   for(const key of studioKeys){
     await studioCheck(key);
-    if(['compare','kinetics','network','ms'].includes(key))await shot('phone-'+key);
+    if(['compare','kinetics','network','ms','mechanism','periodic','sound','springs','evidence','accumulation','unknown','cell'].includes(key))await shot('phone-'+key);
   }
   await visit('molecules?id=ogc');await wait(120);await shot('phone-3d');
   const touch=await run(`(()=>{const b=$('.modelStage canvas').getBoundingClientRect();return Math.round(b.top+b.height/2)})()`);
@@ -490,7 +631,8 @@ try{
   assert(await run(`document.querySelectorAll('.basePrintRow svg').length===lesions.length&&document.querySelectorAll('.bibliography .reference').length===allRefs.length`));
   assert.equal(await run(`document.querySelectorAll('.modeTable tbody tr').length`),2*rendered.models);
   assert(await run(`document.querySelectorAll('.rnaPrint').length===rnaRecords.length`));
-  for(const i of [1,2,3,9,10,11,12,29,33,37,38,39,40,43,53,matrixPage+2,matrixPage+3,book.pages-1]){
+  const studies=await run(`[...document.querySelectorAll('.leaf')].flatMap((p,i)=>p.querySelector('.researchPrint')?[i+1]:[])`);
+  for(const i of [1,2,3,9,10,11,12,29,33,37,38,39,40,43,53,...studies,matrixPage+2,matrixPage+3,book.pages-1]){
     await run(`document.querySelectorAll('.leaf')[${i-1}].scrollIntoView()`);await wait(50);await shot(`page-${i}`);
   }
   if(book.over.length||issues.length||book.entries!==count)throw Error('Check proof');
@@ -498,6 +640,7 @@ try{
   fs.writeFileSync('Protein Damage Atlas.pdf',Buffer.from(data,'base64'));
   const pdf=execFileSync('pdftotext',['-layout','-enc','UTF-8','Protein Damage Atlas.pdf','-'],{encoding:'utf8'});
   assert.equal(pdf.split('\f').filter(s=>s.trim()).length,book.pages);
+  for(const term of ['Carbon accounting','Isotope listening plate','Six carbons in a bridge','Five sites on albumin','What counts as repair?','Chemical reversal','Carbonyl benchmarks','43122497','Acetylation and ubiquitination'])assert(pdf.includes(term),term);
   assert(['Monomethyllysine','propionylation','n-butyrylation','Aconitase succination','56.026215','70.041865','116.010959','35 octaves'].every(value=>pdf.includes(value)));
   const numbers=[...pdf.matchAll(/№\s*(\d+)/g)].map(m=>Number(m[1]));
   assert.deepEqual(numbers,Array.from({length:count},(_,i)=>i+1));

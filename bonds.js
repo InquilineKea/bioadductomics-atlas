@@ -58,6 +58,7 @@ annotate('glnterm','Q Nterm','C(O)–NH','The chain end of truncated phakinin su
 annotate('aspterm','EndAsp K','C(O)–NH','An amine captures the reactive chain end created by truncation after Asp.');
 annotate('dcil','K K','DCIL–DCIL','Two DOPAL-derived lysine adducts couple. This is not direct attachment of a single DOPAL to two lysines.','aromatic');
 annotate('tg2','Q K','C(O)–NH','Transglutaminase replaces the glutamine amide nitrogen with a lysine ε-nitrogen, releasing ammonia.');
+annotate('ublys','K UbGly76','NH–C(O)','Ubiquitin contributes its terminal glycine carboxyl. This is an enzyme-directed comparator, not an AGE.');
 annotate('hnex','C/H K','HNE · imine','The first partner adds to the alkene. Capture of the residual aldehyde by a second amine is a proposed subsequent step.','possible');
 annotate('onex','C/H K','ONE pyrrole','The first nucleophile adds to ONE. The remaining ketoaldehyde condenses with lysine to form a pyrrole.','ring');
 annotate('mdax','K K','MDA · C₃','Two amino groups can be linked by the three-carbon dialdehyde. The precise chemical form can depend on processing.');
@@ -138,6 +139,10 @@ adduct('hnek','Lys199 HNE','N–Cβ','The Michael addition shown here competes w
 adduct('crotonma','C/H/K Crotonal','Nu–Cβ','The β carbon bears a methyl group. Nu is the attacking protein nitrogen or sulfur.');
 adduct('acrolein','C Acrolein','S–Cβ','The thiol adds across the unsaturated aldehyde, leaving a three-carbon substituent.');
 adduct('acrma','H/K Acrolein','N–Cβ','A protein nitrogen adds to acrolein. This is not a Schiff base.');
+adduct('sacetyl','C Acyl','S–C(O)','Thioester formation precedes transfer to a nearby amine. The cysteine and lysine are not crosslinked.');
+adduct('polyacr','C Acrolein','S–Cβ','This drawing selects the thiol addition, not the separate lysine imine.');
+adduct('dhagly','K DHAGly','N–Cβ','The lysine amine captures a dehydro residue. The drawing represents the final two-residue remnant.');
+adduct('diclo mefamp','K Acyl','NH–C(O)','The amide is shown. This does not cover imine chemistry or imply a site on an intact protein.');
 adduct('oxplma','H oxPC','N–Cβ','Histidine captures an electrophilic acyl chain. This alone does not show that another apoprotein has been caught.');
 adduct('hoda','H/K HODA','Michael adduct','The oxidized chain originates in a phospholipid. Detection of a cleavage remnant is not equivalent to measuring the full lipid.');
 adduct('koda','H/K KODA','Addition model','For lysine a ketoamide is an alternative to this Michael interpretation.','possible');
@@ -183,6 +188,8 @@ const siteInfo={
   Y:['Tyr','The phenolic ring and oxygen are chemically distinct points of contact.'],
   U:['Sec','Selenocysteine provides a reactive selenium atom.'],Nterm:['N-term','A chain end supplies the α-amino group, not a lysine side chain.'],
   GSH:['GSH','Glutathione contributes its cysteine sulfur. It is a tripeptide, not another folded protein.'],
+  UbGly76:['Ub Gly76','C-terminal glycine of the ubiquitin chain.'],
+  DHAGly:['DHA-Gly','Dehydroalanine and glycine derived from glutathione.'],
   Hyl:['Hyl','Hydroxylysine is a hydroxylated lysine and can retain a reactive ε-amine.'],
   Hylald:['Hyl-ald','Hydroxyallysine is the aldehyde derived from hydroxylysine.'],
   LysSite:['Lys site','This lysine-derived site may have undergone hydroxylation or deamination.'],
