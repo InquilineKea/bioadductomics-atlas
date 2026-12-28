@@ -1,6 +1,7 @@
 const studioTools={
   compare:['Compare in 3D','Before & after','Align two structures, inspect changed bonds and match vibrations across their shared atoms.',comparisonLab],
   universe:['Molecular universe','From knee to quantum motion','Follow cartilage from a human silhouette to a single vibration. Watch the evidence change as the view moves between scales.',universeLab],
+  architecture:['Collagen time machine','How old is a crosslink?','Move through the years, select a gold bridge and compare the ages of its parts. Change how the bridges connect two collagen molecules, then cut one backbone.',architectureLab],
   knowledge:['Unknown chemistry','What is still unknown?','Compare eight questions across the collection. Select any symbol to see its evidence, limits and a question to take back to the literature.',knowledgeLab],
   secondary:['Second generation','Damage after damage','Explore ten families of transformations. Separate changes to the original mark from neighboring reactions, analytical artifacts and enzyme comparators.',historyLab],
   fork:['Branch clock','Which marks outlast exposure?','Follow an early mark down two competing paths. Change its removal rate or replace the carrier and see which products persist.',branchClockLab],
@@ -53,6 +54,8 @@ function researchLinks(key){
   if(fieldRecord(key)){
     add('Evidence','evidence',key);add('Knowledge profile','knowledge',key);add('Connections','graph',key);add('Repair','repair',key);
     if(key==='glucosepane'||key==='glnlys')add('Molecular universe','universe','',key==='glucosepane'?'&scene=7':'&scene=5');
+    if(key==='glucosepane')add('Collagen time machine','architecture');
+    if(bridgePlates[key])add('Crosslink gallery','architecture',key,'&view=gallery');
     for(const [id,t] of Object.entries(tourCases))if(t.record===key)add('Explore '+id,'tour',id);
     if(['glucosepane','mgh1','mgh2','mgh3',...Object.values(adductBench.quinone.marks)].includes(key))add('AdductBench','bench',key);
     if(forceAnchors[key])add('Molecular flexibility','force',key);
@@ -92,6 +95,11 @@ function labDirectory(){
     ['What survives a drop in exposure?',[
       ['Date the carrier and its mark','clock'],['Let two products compete','fork&id=fl&exposure=0'],
       ['Compare their repair routes','repair&id=fl&against=cmlfl'],['Trace the later reactions','secondary&id=fl']]],
+    ['Can a young bridge hold old collagen together?',[
+      ['Age a pair of collagen molecules','architecture&age=85&bridge=5'],
+      ['Cut one backbone at A4','architecture&age=85&cut=4'],
+      ['Identify the glucose carbons','architecture&color=source&atom=17'],
+      ['Compare measured skin collagen','aging&id=skin']]],
     ['Where do the donor carbons go?',[
       ['Explore the TCA branches','metabolism&id=succinyl'],['Compare cell contexts','cell&id=succinyl&branch=6'],
       ['Trace succinyl transfer','mechanism&id=succinyl'],['Hear the mapped carbons','sound&id=succinyl&group=donor']]],
@@ -99,6 +107,7 @@ function labDirectory(){
       ['Look up the evidence','periodic&site=K&axis=structure&q=methyl'],['Place methyls on two lysines','competition&example=methyl'],
       ['Challenge the assignment','unknown&id=kme2'],['Compare site occupancy','accumulation&id=1AO6']]],
     ['What lets a bridge stretch?',[
+      ['Choose a bond in the gallery','architecture&view=gallery&id=diTyr'],
       ['Pull glucosepane in 3D','force&id=glucosepane'],['Add a constraint to a bundle','springs&id=glucosepane'],
       ['Compare calculated hydration','bench&id=glucosepane'],['Check a gas-phase benchmark','quantum']]]
   ];

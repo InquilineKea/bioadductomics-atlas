@@ -227,7 +227,8 @@ function siteSearch(params){
 function lifetimePanel(id){
   const {context,cells,tissue}=proteinTime(id);
   return `<div><small>Protein lifetime</small>${context?`<h3>${context[0]}</h3><p>${context[1]} ${cite(context[2])}</p>
-      ${jump('Explore the residence model',labHref('clock',tissue))}`:''}
+      ${jump('Explore the residence model',labHref('clock',tissue))}
+      ${tissue==='skin'?jump('Model a collagen bridge',labHref('architecture')):''}`:''}
     ${cells.length?`<h3>Primary-cell half-life</h3>${cells.map(({cell,pair,hours})=>`<div class="levelBar" title="Replicates: ${pair.join(' and ')} h"><span>${cell}</span><b style="--width:${100*hours/Math.max(...cells.map(c=>c.hours))}%"></b><strong>${hours.toFixed(1)} h</strong></div>`).join('')}
       <small>Mean of two estimates by gene, both R² &gt; 0.85. Not tissue turnover. ${cite(['29449567'])}</small>`:''}
     ${!context&&!cells.length?'<p>No tissue clock or paired cell estimates indexed for this entry. Unknown does not mean rapid turnover.</p>':''}</div>`;

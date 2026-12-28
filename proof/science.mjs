@@ -11,7 +11,7 @@ assert.equal(html,fs.readFileSync('Protein Damage Atlas.html','utf8'));
 const data=JSON.parse(html.slice(html.indexOf('={"rows":')+1,html.indexOf(';\nconst line')));
 const scripts=['molecular-view','mode-audio','molecules','spatial','field-guide','peptides','lab-math','resonance','quantum',
   'lifetimes','mechanics','mechanisms','landscape','histories','tracking','detective','evidence','connections','space','twins','coordinates',
-  'structural-tour','residue-map','proteome','adduct-bench','force-matrix','knowledge','universe','assays','branch-clock','mass-splits'];
+  'structural-tour','residue-map','proteome','adduct-bench','force-matrix','knowledge','universe','assays','branch-clock','mass-splits','architecture','bridge-gallery'];
 const source=scripts.map(k=>fs.readFileSync(k+'.js','utf8')).join('\n');
 const api=runInNewContext(source+`\n({isotopeModel,modeVectors,symmetricModes,vibrationEnergy,transitionPairs,
   siteFraction,ageScenario,siteHistory,springAnalysis,springGeometry,ledger,mechanismPaths,reactiveFragment,
@@ -27,9 +27,66 @@ const api=runInNewContext(source+`\n({isotopeModel,modeVectors,symmetricModes,vi
   forceAnchors,parseHessian,hessianModes,pairResponse,compareForceModes,historyChapters,stepEvidence,historyComparisons,
   knowledgeAxes,knowledgeScale,knowledgeFilters,knowledgeProfile,knowledgeBundle,knowledgeFindings,
   universeScenes,orbitalGrid,staticPull,localModes,formaldehydeBands,bandErrors,
+  collagenEvents,topologyComparison,bridgeHistory,atomOrigins,plateGraph,bridgePlates,
   branchTrajectory,forkKeys,markAgeSummary,massSplits,splitPlacements,proteoformIons,contextBranches})`,data);
 const near=(x,y,eps=1e-8)=>assert(Math.abs(x-y)<=eps,`${x} != ${y} within ${eps}`);
 const {structures,rows,lesions,rnaRecords,refs,shifts}=data;
+const retainedBridges=age=>api.collagenEvents({age,interval:7,stop:50});
+assert.equal(retainedBridges(19).length,0);
+assert.equal(retainedBridges(50).filter(e=>e.closed).length,4);
+assert.equal(retainedBridges(52).filter(e=>e.closed).length,5);
+assert.equal(retainedBridges(100).length,5);
+assert.equal(api.bridgeHistory(50,'spread',retainedBridges(50)[4]),null);
+const history85=api.bridgeHistory(85,'spread',retainedBridges(85)[4]);
+assert.equal(history85.bridgeAge,33);
+assert.equal(history85.atoms[23].residence,73);
+assert.equal(history85.atoms[28].residence,68);
+assert.equal(history85.atoms[16].residence,37);
+assert.equal(api.bridgeHistory(85,'loop',retainedBridges(85)[4]).atoms[28].residence,73);
+for(const [arm,formula] of [['lysine','CCCCCCNN'],['arginine','CCCCCCNNNN'],['sugar','CCCCCC']]){
+  const elements=structures.glucosepane.atoms.filter((_,i)=>api.atomOrigins[i]===arm);
+  assert.equal(elements.sort().join(''),formula);
+}
+for(const [i,atom] of history85.atoms.entries()){
+  assert.equal(atom.residence===null,['H','O'].includes(structures.glucosepane.atoms[i]));
+  if(atom.donorCarbon)assert.equal(api.donorMap.glucosepane[atom.donorCarbon-1],i);
+}
+for(const empty of api.topologyComparison(0,4,1)){
+  assert.equal(empty.ratio,1);
+  assert.equal(empty.fragments.tethered,false);
+}
+const cutNetworks=api.topologyComparison(8,4,1),stiffer=api.topologyComparison(8,4,4);
+for(const [i,c] of cutNetworks.entries()){
+  assert.equal(new Set(c.links.flatMap(([a,b])=>[a,b])).size,16);
+  assert(c.ratio>=1&&stiffer[i].ratio>=c.ratio);
+  assert.equal(c.fragments.sizes.reduce((x,y)=>x+y),32);
+  assert.equal(c.fragments.tethered,c.layout==='spread');
+}
+assert(api.topologyComparison(8,4,.1)[0].ratio>stiffer[1].ratio);
+assert(api.topologyComparison(8,8,1)[1].fragments.tethered);
+assert(api.topologyComparison(8,1,1)[2].fragments.tethered);
+const junctionElements={glucosepane:'NC',pentosidine:'NC',ss:'SS',diTyr:'CC',lan:'SC',lal:'NC'};
+for(const [id,{xy,join}] of Object.entries(api.bridgePlates)){
+  const {edges,colors}=api.plateGraph(id),m=structures[id],anchors=api.forceAnchors[id];
+  // Two amino and two carboxyl groups are omitted from a C-alpha to C-alpha drawing.
+  const missing=m.atoms.filter((el,i)=>el!=='H'&&!xy[i+1]);
+  assert.equal(missing.sort().join(''),'CCNNOOOO',id);
+  assert.notEqual(colors[anchors[0]],colors[anchors[1]],id);
+  assert.equal(edges.filter(([a,b])=>colors[a]!==colors[b]).length,join.length,id);
+  for(const [i,[a,b]] of edges.entries()){
+    assert(m.atoms[a-1]&&m.atoms[b-1]&&Math.hypot(...xy[a].map((x,j)=>x-xy[b][j]))>40,id);
+    if(i<join.length){
+      assert.equal(m.atoms[a-1]+m.atoms[b-1],junctionElements[id],id);
+      assert.notEqual(colors[a],colors[b],id);
+    }
+  }
+  const reached=new Set([anchors[0]]);
+  for(const n of reached)for(const [a,b] of edges){
+    if(n===a)reached.add(b);
+    if(n===b)reached.add(a);
+  }
+  assert.equal(reached.size,Object.keys(xy).length,id);
+}
 const previous=Object.keys(refs).sort((a,b)=>refs[a].number-refs[b].number).slice(0,451);
 assert.equal(createHash('sha256').update(previous.join(' ')).digest('hex'),'7142d2f427c56b937c341146b12afb4c6a656f743aa6b925290e9464d8d1e51b');
 const legacy=Object.keys(refs).sort((a,b)=>refs[a].number-refs[b].number).slice(0,438);

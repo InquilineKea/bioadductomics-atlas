@@ -10,6 +10,8 @@
 
 [Explore the human proteome](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=proteome) ·
 [Find glycation overlaps](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=proteome&view=sites&chem=glycation&partner=functional&life=retained) ·
+[Age a collagen bridge](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=architecture) ·
+[Crosslink gallery](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=architecture&view=gallery&id=glucosepane) ·
 [Explore 3D molecules](https://inquilinekea.github.io/bioadductomics-atlas/#molecules) ·
 [Explore DNA damage](https://inquilinekea.github.io/bioadductomics-atlas/#bases) ·
 [Open adductomics](https://inquilinekea.github.io/bioadductomics-atlas/#omics)
@@ -65,7 +67,7 @@ the selected mode in the full 3D lab.
 
 ## Research lab
 
-All 35 tools run in the offline file. No runtime API, plugin or package is
+All 36 tools run in the offline file. No runtime API, plugin or package is
 needed. This edition contains 345 catalogue entries (including 50 DNA-protein
 records), 137 DNA records, 30 RNA records and 470 bibliography entries. Some entries are
 comparators, alternate routes or artifacts, not unique damage products.
@@ -116,6 +118,40 @@ means no matching annotation in this snapshot.
   fragment** selects the part beginning with `#studio` for use with another
   copy of this edition. Positions are one-based canonical coordinates;
   mature-chain and PDB author labels are shown separately.
+
+### How old is a crosslink?
+
+The **Collagen time machine** is a scenario, not a fitted aging curve.
+Each station represents part of an idealized collagen molecule, not a
+measured residue pair. The published skin measurement is separate.
+
+- [Stop new captures at 50](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=architecture&age=50&stop=50).
+  At the default seven-year interval, four bridges have closed. Advance to
+  52: the sugar already captured at 48 completes bridge 5. The first capture
+  at age 20, four-year delay, eight-event limit and persistent carriers are
+  assumptions. The cutoff is inclusive.
+- [Inspect bridge 5 at age 85](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=architecture&age=85&bridge=5&color=source).
+  These two carriers have persisted for 73 and 68 years. The sugar carbons
+  have been retained for 37 years, but the bridge has existed for 33.
+  Toggle **Time retained** and **Chemical origin**. Carbon and nitrogen
+  follow the proposed glucose map and the two arms connected to the alpha
+  carbons. Oxygen and hydrogen are deliberately undated. This is time since
+  incorporation, not an isotope measurement or an atom's absolute age.
+- [Cut after A4](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=architecture&age=85&cut=4).
+  With eight bridges, the distributed layout keeps the cut ends tethered;
+  the cluster does not. Change the cut to A8 and compare again. Stiffness
+  is the reciprocal scalar compliance between A1 and B16, divided by that
+  of the corresponding unbridged network. Each backbone has 16 stations,
+  unit neighbor springs and 0.02 contacts between rows. Covalent
+  connectivity ignores those contacts. The `strength` fragment parameter
+  is in tenths of a backbone spring. No isolated force constant is used to
+  calibrate this network. JSON and SVG exports preserve the assumptions.
+- [Select a bond in six crosslinks](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=architecture&view=gallery&id=diTyr).
+  Compare dityrosine, glucosepane, pentosidine, cystine, lanthionine and
+  lysinoalanine. Flat drawings and 3D views share the PM7 bond graph.
+  Choose a bond by clicking it or using the atom-number menu. Follow it
+  into the force lab or hear the mode contributing most to its compliance.
+  This is a single-geometry calculation, not a conformer distribution.
 
 ### Connected visualizations (2.7)
 

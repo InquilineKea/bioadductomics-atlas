@@ -148,7 +148,7 @@ try{
     assert(Math.min(...residuals)<.015,`${selector}: expected ${rate} cycles/s, error ${Math.min(...residuals)} A: ${JSON.stringify(samples.filter((_,i)=>i%5===0))}`);
   };
   const studioKeys=await run('Object.keys(studioTools)');
-  assert.equal(studioKeys.length,35);
+  assert.equal(studioKeys.length,36);
   const control=async(key,expression)=>{
     const result=await run(`(async()=>{${expression}})()`,true);
     assert(result,`${key} failed: ${JSON.stringify(issues)}`);
@@ -174,6 +174,59 @@ try{
   for(const key of studioKeys){
     await studioCheck(key);
     await shot('lab-'+key);
+    if(key==='architecture'){
+      await control('Bridge clocks and connectivity',`
+        if(!$('#loomPicked').textContent.includes('37 y retained')||!$('#loomTitle').textContent.includes('formed at 52'))return false;
+        $('#loomBreak').click();
+        if(!$('#loomRead').textContent.includes('still connects'))return false;
+        $('#loomBars [data-layout=cluster]').click();
+        if(!$('#loomRead').textContent.includes('no covalent path'))return false;
+        $('#loomBars [data-layout=spread]').click();
+        $('#loomColor').value='source';$('#loomColor').onchange({target:$('#loomColor')});
+        return $('#loomLegend').textContent.includes('sugar')&&location.hash.includes('cut=4')&&$('#loomMolecule').width>0;`);
+      await run(`$('.loomTransport').scrollIntoView()`);await shot('collagen-time-machine');
+      await captureExport('loomSave',`data.selected.bridgeAge===33&&data.selected.atoms.length===62&&data.events.length===8&&
+        data.comparison[0].fragments.tethered&&!data.comparison[1].fragments.tethered&&data.refs.every(r=>r.url.startsWith('https:'))`);
+      await captureExport('loomSVG',`svg.querySelectorAll('[data-bridge]').length===8&&data.parameters.age===85`);
+      await control('Early sugar, delayed closure and atom picking',`
+        const age=n=>{$('#loomAge').value=n;$('#loomAge').dispatchEvent(new Event('input'));};
+        $('#loomStop').click();age(19);
+        if(!$('#loomInspector').hidden||!$('#loomTotal').textContent.includes('0 bridges'))return false;
+        age(50);
+        if(!$('#loomTotal').textContent.includes('4 bridges')||!$('#loomKeys').textContent.includes('Closes at 52'))return false;
+        age(52);$('#loomKeys [data-bridge="5"]').click();
+        if(!$('#loomDates').textContent.includes('0 y'))return false;
+        age(85);$('#loomNetwork [data-bridge="1"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));
+        if(!$('#loomTitle').textContent.includes('formed at 24'))return false;
+        $('#loomAtom').value=1;$('#loomAtom').dispatchEvent(new Event('change'));
+        if(!$('#loomPicked').textContent.includes('no date assigned')||!$('#loomActions a[href*="labels=0"]'))return false;
+        $('#loomPlay').click();
+        if($('#loomAge').value!=='17'||!$('#loomInspector').hidden)return false;
+        await new Promise(resolve=>setTimeout(resolve,400));$('#loomPlay').click();
+        if(+$('#loomAge').value<=17||$('#loomPlay').textContent!=='Play years')return false;
+        age(100);
+        return $('#loomTotal').textContent==='5 bridges'&&$('#loomPlay').textContent==='Replay from 17';`);
+      await visit('studio?tool=architecture&age=85&bridge=5&layout=loop&cut=4&atom=13');
+      assert(await run(`$('#loomPicked').textContent.includes('glucose C5')&&$('#loomActions a[href*="carbon=4"]')!==null`));
+      await visit(await run(`$('#loomActions a[href*="carbon=4"]').hash`));
+      assert(await run(`$('#fragmentNote').textContent.includes('C5 → C13')`));
+      for(const id of ['glucosepane','pentosidine','ss','lan','lal','diTyr']){
+        await visit('studio?tool=architecture&view=gallery&id='+id);
+        await control('Gallery '+id,`
+          const bond=$('#bridgeBond'),id=${JSON.stringify(id)};
+          if(!bond||$('#bridgeModel').width===0||$('.bridgeShelf [aria-current] span').textContent!==molecularNames[id])return false;
+          for(const n of [bond.options.length-1,0]){
+            $('#bridgeInk [data-edge="'+n+'"] path').dispatchEvent(new MouseEvent('click',{bubbles:true}));
+            if(+bond.value!==n||!$('#bridgeLength').textContent.startsWith(bond.selectedOptions[0].textContent))return false;
+          }
+          return !$('#plateRead').innerText.includes('NaN')&&!!$('#plateActions a[href*="tool=force"]');`);
+      }
+      await run(`$('.bridgeShelf').scrollIntoView()`);await shot('crosslink-gallery');
+      await captureExport('plateSVG',`data.id==='diTyr'&&data.selected.join(',')==='9,10,1'&&
+        svg.querySelectorAll('[data-edge]').length===data.sideChainBonds.length`);
+      await visit(await run(`$('#plateActions a[href*="tool=force"]').hash`));
+      assert(await run(`$('#pullA').value==='8'&&$('#pullB').value==='9'&&$('#forceModel').value==='diTyr'`));
+    }
     if(key==='universe'){
       await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
       await control('Camera handoff',`
@@ -1008,9 +1061,20 @@ try{
   await metrics(1024,800);await visit('molecules?id=oga');await shot('tablet-3d');await visit('links');await visit('omics');await visit('bases?id=ih');await shot('tablet-bases');
   await visit('studio?tool=proteome&id=P02452&pos=1211');
   await run(`$('.siteSwitches').scrollIntoView()`);await shot('tablet-sequence');
+  await visit('studio?tool=architecture&layout=loop&cut=4');
+  await run(`$('.loomTransport').scrollIntoView()`);await shot('tablet-loops');
   await metrics(390,844);
   for(const key of studioKeys){
     await studioCheck(key);
+    if(key==='architecture'){
+      await run(`$('.loomTransport').scrollIntoView()`);await shot('phone-time-machine');
+      await run(`$('#loomBreak').click();$('#loomBars [data-layout=loop]').click();$('#loomInspector').scrollIntoView()`);
+      await shot('phone-bridge');
+      assert(await run(`$('#loomMolecule').clientWidth>280&&$('#loomNetwork').scrollWidth<=$('#loomNetwork').clientWidth&&document.body.scrollWidth<=innerWidth`));
+      await visit('studio?tool=architecture&view=gallery&id=glucosepane');
+      await run(`$('.bridgeShelf').scrollIntoView()`);await shot('phone-gallery');
+      assert(await run(`$('#plateNext').click();$('#bridgeLength').textContent.includes('N7 – C18')&&$('#bridgeInk').scrollWidth<=$('#bridgeInk').clientWidth`));
+    }
     if(key==='universe'){
       await shot('phone-universe');
       assert(await run(`$('#scaleRun').getBoundingClientRect().bottom<=innerHeight`));

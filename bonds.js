@@ -396,7 +396,7 @@ function initLinks(params){
     if(!current){focus.innerHTML='<p class="note">No diagrams match. Clear the search or choose another collection.</p>';return;}
     const r=current;
     focus.innerHTML=`<div class="browseTop"><span class="eyebrow">${families[r.family][0]} / ${r.level}</span><div><button data-show="${hits[(index+hits.length-1)%hits.length].id}" aria-label="Previous diagram">←</button> ${index+1} / ${hits.length} <button data-show="${hits[(index+1)%hits.length].id}" aria-label="Next diagram">→</button></div></div>
-      <h2>${displayName(r)}</h2>${viewer(r)}<p>${r.text} ${cite(r.refs)}</p>${modelLinks(r.id)}<div class="actions">${linkTo(r.id,'Full record')}${jump(recordMass(r).length?'Compare this mass':'Related measurements',exploreHref(r))}</div>`;
+      <h2>${displayName(r)}</h2>${viewer(r)}<p>${r.text} ${cite(r.refs)}</p>${modelLinks(r.id)}<div class="actions">${linkTo(r.id,'Full record')}${bridgePlates[r.id]?jump('Select a bond in 3D',galleryHref(r.id)):''}${jump(recordMass(r).length?'Compare this mass':'Related measurements',exploreHref(r))}</div>`;
     const active=list.querySelector('[aria-current]');
     if(active.offsetTop<list.scrollTop||active.offsetTop+active.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=active.offsetTop-list.clientHeight/3;
   }

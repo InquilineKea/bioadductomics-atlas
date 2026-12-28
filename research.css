@@ -264,6 +264,67 @@
   .labInputs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .studio .labControls input[type=file]{min-width:0;width:100%}
 }
+.bridgeShelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.bridgeShelf a{display:block;border:2px solid transparent;border-radius:12px;background:#e9eee4;padding:6px;text-decoration:none;text-align:center;font-size:.92rem;line-height:1.2;overflow-wrap:anywhere}
+.bridgeShelf a:is([aria-current],:hover){border-color:#bc7920;background:#ffe9bc}
+.bridgeShelf svg,#bridgeInk svg{display:block;width:100%}
+.bridgeShelf svg{margin-bottom:7px;border-radius:7px;pointer-events:none}
+#bridgeInk{padding:2% 0;display:grid;align-items:center;min-height:clamp(280px,25vw,409px)}
+#bridgeInk [data-edge]:hover path{stroke:#fff0af}
+.studio #bridgeModel{height:clamp(280px,25vw,409px)}
+#plateActions{margin:0}
+.loomGrid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:20px}
+.loomTransport label{flex:1 1 280px}
+.studio .loomTransport #loomPlay{background:#15594f;color:#fffdf0;min-width:104px}
+.studio .loomTransport #loomPlay:hover{background:#0d4039}
+.loomDials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;padding:0 6px}
+.loomPlate .stageCaption,#loomInspector .stageCaption{flex-wrap:wrap;gap:4px 12px}
+#loomNetwork{padding:12px 12px 0}
+#loomNetwork svg{display:block;width:100%;touch-action:manipulation}
+#loomNetwork [data-bridge]:hover path{stroke:#ffedb7}
+#loomKeys,#loomLegend{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:14px 10px 8px}
+#loomKeys small{color:#f6ead6}
+#loomKeys button{border:1px solid #779e91;border-radius:50%;background:#153f41;color:#d8ebde;font:.82rem var(--code);width:36px;height:36px;padding:0}
+#loomKeys button:is(:hover,[aria-pressed=true]){background:#ffcf7a;color:#123033;border-color:#ffe7ba}
+#loomLegend{font:.79rem var(--code);gap:12px}
+#loomLegend i{height:7px;width:51%;border-radius:8px;background:linear-gradient(90deg,#66d9fd,#ffe585,#f06549)}
+.studio #loomMolecule{height:clamp(266px,23vw,390px)}
+#loomInspector .labControls label{flex:1}
+#loomBars button,#loomDates>div{display:grid;align-items:center;gap:10px;grid-template-columns:8rem 1fr 4.1rem;font-size:.9rem;text-align:left;width:100%;margin-top:6px;padding:9px}
+#loomBars button{border:1px solid transparent;border-radius:8px;background:#ebefe6}
+#loomBars small{display:block;font-size:.72rem}
+#loomBars button:is(:hover,[aria-pressed=true]){background:#fff1d3;border-color:#ce943e}
+#loomBars strong,#loomDates strong{text-align:right;font:.93rem var(--code)}
+#loomBars b,#loomDates b{height:9px;border-radius:6px;background:#d7dfd3;overflow:hidden}
+#loomBars b:before,#loomDates b:before{content:"";display:block;height:100%;width:var(--ratio);background:#207b6c;border-radius:6px}
+#loomBars [aria-pressed=true] b:before{background:#b76a21}
+#loomDates>div{padding:6px 0}
+#loomDates b:before{width:var(--age);margin-left:auto}
+#loomDates>div:nth-child(2) b:before{background:#ba5c39}
+#loomDates>div:nth-child(3) b:before{background:#c58b22}
+#loomDates>div:nth-child(4) b:before{background:#193e40}
+@media(max-width:900px){
+  .bridgeShelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .bridgeShelf a{font-size:.82rem}
+  .loomGrid{grid-template-columns:minmax(0,1fr)}
+  .loomTransport{align-items:center}
+  .loomTransport label{flex-basis:50%}
+}
+@media(max-width:600px){
+  .bridgeShelf a{font-size:.76rem;padding:4px 1px}
+  #bridgeInk{min-height:0;margin-top:8px}
+  .studio #bridgeInk svg text{font-size:23px}
+  .studio #bridgeModel{height:235px}
+  #loomKeys{gap:4px;margin-inline:4px}
+  #loomKeys button{width:31px;height:31px}
+  #loomNetwork{padding-inline:0}
+  .studio #loomNetwork svg text{font-size:23px}
+  .studio #loomNetwork [data-bridge] text{font-size:20px}
+  #loomBars button,#loomDates>div{grid-template-columns:6.3rem 1fr 3.3rem;gap:7px;font-size:.8rem;padding-inline:4px}
+  #loomBars strong,#loomDates strong{font-size:.81rem}
+  .loomDials{padding:0}
+  .studio .loomTransport button{padding:6px 9px;font-size:.79rem}
+}
 @media print{
   .historyTree li{padding:1mm 0;font-size:10pt}
   .historyTree ul li{padding-left:5mm}

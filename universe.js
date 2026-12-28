@@ -124,7 +124,7 @@ function universeLab(params){
       <div id="scaleOrbital" class="labControls" hidden>${labSelect('scalePhase','Orbital',[['homo','HOMO · occupied'],['lumo','LUMO · empty']],orbital)}</div>
       <div id="scaleDensity" class="labControls" hidden>${ranges('isoDensity','Density contour · e/bohr³',.01,.075,contour,.005)}</div>
     </div><div class="labPaper"><div id="scaleCard"></div>
-      <div class="labChips"><button id="scaleSave">Scene data ↓</button>${labLink('knowledge','glucosepane')}</div>
+      <div class="labChips"><button id="scaleSave">Scene data ↓</button>${labLink('architecture')}${labLink('knowledge','glucosepane')}</div>
     </div></div><p class="labNote">The camera connects independent evidence, not one specimen. Drawings are not to scale. Static structures have no measured clock or energy here; RT is a thermal reference, not a fitted mechanical parameter. A new model begins at the helix and again at glucosepane. Playback stops at the final mode. Sound requires a click.</p>`;
   const canvas=$('#scaleView'),art=$('#scaleArt'),stage=$('#scaleFrame'),slider=$('#scaleRange'),hint=$('#scaleHint');
   const surfaces=new Map();
