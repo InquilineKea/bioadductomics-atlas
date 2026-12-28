@@ -11,7 +11,7 @@ assert.equal(html,fs.readFileSync('Protein Damage Atlas.html','utf8'));
 const data=JSON.parse(html.slice(html.indexOf('={"rows":')+1,html.indexOf(';\nconst line')));
 const scripts=['molecular-view','mode-audio','molecules','spatial','field-guide','peptides','lab-math','resonance','quantum',
   'lifetimes','mechanics','mechanisms','landscape','histories','tracking','detective','evidence','connections','space','twins','coordinates',
-  'structural-tour','residue-map','proteome','adduct-bench','force-matrix','knowledge','universe','assays','branch-clock','mass-splits','architecture','bridge-gallery'];
+  'structural-tour','residue-map','proteome','adduct-bench','force-matrix','knowledge','universe','assays','branch-clock','mass-splits','architecture','bridge-gallery','hydroxyproline'];
 const source=scripts.map(k=>fs.readFileSync(k+'.js','utf8')).join('\n');
 const api=runInNewContext(source+`\n({isotopeModel,modeVectors,symmetricModes,vibrationEnergy,transitionPairs,
   siteFraction,ageScenario,siteHistory,springAnalysis,springGeometry,ledger,mechanismPaths,reactiveFragment,
@@ -27,10 +27,60 @@ const api=runInNewContext(source+`\n({isotopeModel,modeVectors,symmetricModes,vi
   forceAnchors,parseHessian,hessianModes,pairResponse,compareForceModes,historyChapters,stepEvidence,historyComparisons,
   knowledgeAxes,knowledgeScale,knowledgeFilters,knowledgeProfile,knowledgeBundle,knowledgeFindings,
   universeScenes,orbitalGrid,staticPull,localModes,formaldehydeBands,bandErrors,
-  collagenEvents,topologyComparison,bridgeHistory,atomOrigins,plateGraph,bridgePlates,
+  collagenEvents,topologyComparison,bridgeHistory,atomOrigins,plateGraph,bridgePlates,hypGeometry,hypFields,
   branchTrajectory,forkKeys,markAgeSummary,massSplits,splitPlacements,proteoformIons,contextBranches})`,data);
 const near=(x,y,eps=1e-8)=>assert(Math.abs(x-y)<=eps,`${x} != ${y} within ${eps}`);
 const {structures,rows,lesions,rnaRecords,refs,shifts}=data;
+const hyp=data.hypBench,hypModel=api.hypGeometry();
+assert.deepEqual(hyp,JSON.parse(fs.readFileSync('sources/hyp-benchmark.json')));
+assert.equal(hyp.completed,73);
+assert.equal(Object.values(hyp.scans).flatMap(s=>s.points).length,52);
+assert.equal(hyp.atoms.join(''),'CHHHCONCHCOCHHCHCHHOHNHCHHH');
+function torsion([a,b,c,d]){
+  const sub=(p,q)=>p.map((x,i)=>x-q[i]),dot=(u,v)=>u.reduce((s,x,i)=>s+x*v[i],0);
+  const v=sub(c,b),axis=v.map(x=>x/Math.hypot(...v));
+  const normal=u=>sub(u,axis.map(x=>x*dot(u,axis)));
+  const l=normal(sub(a,b)),r=normal(sub(d,c));
+  const cross=axis.map((x,i)=>axis[(i+1)%3]*l[(i+2)%3]-axis[(i+2)%3]*l[(i+1)%3]);
+  return Math.atan2(dot(cross,r),dot(l,r))*180/Math.PI;
+}
+// Signed volume in CIP priority order: positive for S, negative for R.
+function handedness([a,b,c,d]){
+  const [u,v,w]=[a,b,c].map(p=>p.map((x,i)=>x-d[i]));
+  return Math.sign(u.reduce((s,x,i)=>s+x*(v[(i+1)%3]*w[(i+2)%3]-v[(i+2)%3]*w[(i+1)%3]),0));
+}
+for(const [scan,{points,xkey,mm,rmse}] of Object.entries(hyp.scans)){
+  for(const [i,p] of points.entries()){
+    assert.equal(p.xyz.length,hyp.atoms.length);
+    assert.equal(handedness([6,9,11,8].map(n=>p.xyz[n])),1,'2S');
+    assert.equal(handedness([19,16,11,15].map(n=>p.xyz[n])),-1,'4R');
+    assert.equal(p.water!=null,scan==='pucker');
+    assert(!i||p.angle>points[i-1].angle);
+    for(const k of ['phi','psi','chi2']){
+      const angle=torsion(hyp.torsions[k].map(n=>p.xyz[n]));
+      near((angle-p[k]+540)%360-180,0,.001);
+      if(k===xkey)near((angle-p.angle+540)%360-180,0,.001);
+    }
+    for(const [a,b] of hypModel.bonds){
+      const distance=Math.hypot(...p.xyz[a].map((x,k)=>x-p.xyz[b][k]));
+      assert(distance>.9&&distance<1.7,`${p.index}: ${a}-${b}`);
+    }
+  }
+  for(const ff of Object.keys(api.hypFields)){
+    const errors=points.map((p,i)=>mm[ff][i]-p.dft);
+    near(Math.hypot(...errors)/Math.sqrt(points.length),rmse[ff]);
+  }
+}
+near(hyp.scans.psi_exo.mm.C36m[2]-hyp.scans.psi_exo.points[2].dft,3.7934313057);
+near(hyp.minima.gas,.06103202);near(hyp.minima.water,-.24872337);
+assert.equal(hyp.discardPs,1000);
+for(const [ff,d] of Object.entries(hyp.dynamics)){
+  const {dipeptide_seed1:first,dipeptide_endo_seed2:second}=d.runs;
+  assert(api.hypFields[ff]&&first.ns_analysed===19&&second.ns_analysed===19&&first.water===second.water);
+  near(d.endo,(first.endo+second.endo)/2);
+  near(d.dG_endo_minus_exo_kcal,-.5962*Math.log(d.endo/(1-d.endo)),.0003);
+  assert.equal(d.n_transitions,first.n_transitions+second.n_transitions);
+}
 const retainedBridges=age=>api.collagenEvents({age,interval:7,stop:50});
 assert.equal(retainedBridges(19).length,0);
 assert.equal(retainedBridges(50).filter(e=>e.closed).length,4);
@@ -87,7 +137,9 @@ for(const [id,{xy,join}] of Object.entries(api.bridgePlates)){
   }
   assert.equal(reached.size,Object.keys(xy).length,id);
 }
-const previous=Object.keys(refs).sort((a,b)=>refs[a].number-refs[b].number).slice(0,451);
+const beforeHyp=Object.keys(refs).sort((a,b)=>refs[a].number-refs[b].number).slice(0,470);
+assert.equal(createHash('sha256').update(beforeHyp.join(' ')).digest('hex'),'fc873d7b11b1bd1e3c5c97d7f139ea6f462948f26ad744ae5fd4f09be0d1b9a3');
+const previous=beforeHyp.slice(0,451);
 assert.equal(createHash('sha256').update(previous.join(' ')).digest('hex'),'7142d2f427c56b937c341146b12afb4c6a656f743aa6b925290e9464d8d1e51b');
 const legacy=Object.keys(refs).sort((a,b)=>refs[a].number-refs[b].number).slice(0,438);
 assert.equal(createHash('sha256').update(legacy.join(' ')).digest('hex'),'abb24a1869245e0eb3ee233cfbd9483e2ec73d19845c201c6edc3873088032f9');
@@ -350,7 +402,7 @@ assert(!succinylRoute.zones.flat().includes('succination'));
 Object.assign(data,{sourceFor:s=>s.ref||byId(s.id).refs[0],long:k=>k,fmtMass:String,
   isJunction:r=>r.type!=='Other change',lesionById:id=>lesions.find(r=>r.id===id)});
 const profiles=[...keys].map(api.knowledgeProfile),bundle=api.knowledgeBundle(profiles);
-assert.equal(bundle.profiles.length,512);
+assert.equal(bundle.profiles.length,522);
 assert.equal(Object.keys(api.knowledgeAxes).length,8);
 for(const [ids,axis,state,sources] of api.knowledgeFindings){
   assert(ids.split(' ').every(k=>keys.has(k))&&api.knowledgeAxes[axis]&&api.knowledgeScale[state]);
@@ -419,8 +471,27 @@ assert.equal(tissues.length,51);
 assert.equal(msTissues.length,20);
 const observations=api.siteObservations(),sitesFor=f=>api.filterObservations(observations,f);
 assert.equal(new Set(observations.map(r=>r.id+':'+r.n)).size,observations.length);
-assert.equal(observations.length,532);
-assert.equal(api.proteinMatches('','observed').length,244);
+assert.equal(observations.length,999);
+assert.equal(api.proteinMatches('','observed').length,295);
+const hydroxylated=sitesFor({chem:'hydroxylation'});
+assert.equal(hydroxylated.length,468);
+assert.equal(new Set(hydroxylated.map(r=>r.id)).size,58);
+assert.equal(sitesFor({chem:'hydroxylation',aa:'P'}).length,367);
+assert.equal(sitesFor({q:'4-Hyp'}).length,274);
+assert.equal(sitesFor({q:'3-Hyp'}).length,4);
+assert.equal(sitesFor({q:'hydroxylproline'}).length,367);
+assert.equal(sitesFor({q:'P02452 P1164',grade:'human'})[0].damage[0].record,'hyp3');
+assert.equal(sitesFor({q:'P08123 P47'})[0].damage[0].record,'hyp4');
+assert.equal(proteins.P02452.seq.slice(1156,1168),'GLPGPIGPPGPR');
+assert.equal(sitesFor({q:'P02452 P190',chem:'hydroxylation'}).length,0);
+assert(api.residueFeatures('P02452').some(f=>f.start===190&&f.record==='hyp4'&&f.grade==='annotation'));
+for(const row of hydroxylated)for(const feature of row.damage){
+  assert(feature.refs.length&&!['annotation','context'].includes(feature.grade));
+  if(!feature.record)assert(/^Hydroxyproline(?:;|$)/.test(feature.label));
+  else assert.equal(byId(feature.record).target,row.site[0]);
+}
+for(const id of ['hyp3','hyp4','hypox','hyl','hyl3','hyl4','hyarg','hyasp','hyasn','hyhis','hyleu'])
+  near(api.peptideShifts.find(s=>s.id===id).da,15.99491461957);
 for(const [id,,length] of data.humanIndex.entries){
   const {seq,rna,ms,version,hours,features=[],huvec=[]}=proteins[id];
   assert.equal(seq.length,length,id);

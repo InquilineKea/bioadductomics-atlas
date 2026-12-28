@@ -21,6 +21,27 @@ export const residueSources=Object.fromEntries([
   ['25613900','Uhlén M','Science',2015,'10.1126/science.1260419',null,'Proteomics. Tissue-based map of the human proteome.']
 ].map(([id,author,journal,year,doi,pmc,title])=>[id,{author:author+' et al.',journal,year:String(year),doi,pmc,title}]));
 
+// Separate batch: integer PMID keys would otherwise reorder the earlier bibliography.
+export const hydroxySources=Object.fromEntries([
+  ['6256661','Trelstad RL et al.','Nature',1981,'10.1038/289310a0',null,'Nonenzymatic hydroxylations of proline and lysine by reduced oxygen derivatives.'],
+  ['19940144','Weis MA et al.','J Biol Chem',2010,'10.1074/jbc.M109.068726','PMC2807315','Location of 3-hydroxyproline residues in collagen types I, II, III, and V/XI implies a role in fibril supramolecular assembly.'],
+  ['28006962','Gjaltema RAF & Bank RA','Crit Rev Biochem Mol Biol',2017,'10.1080/10409238.2016.1269716',null,'Molecular insights into prolyl and lysyl hydroxylation of fibrillar collagens in health and disease.'],
+  ['16277536','Hodges JA & Raines RT','J Am Chem Soc',2005,'10.1021/ja054674r',null,'Stereoelectronic and steric effects in the collagen triple helix: toward a code for strand association.'],
+  ['26220399','Chow WY et al.','Sci Rep',2015,'10.1038/srep12556','PMC4518226','Hydroxyproline Ring Pucker Causes Frustration of Helix Parameters in the Collagen Triple Helix.'],
+  ['40534127','Pantelopulos GA & Best RB','Biophys J',2025,'10.1016/j.bpj.2025.06.013','PMC12414705','Evaluation and refinement of all-atom force fields for reproducing collagen structure and dynamics.'],
+  ['11566883','Masson N et al.','EMBO J',2001,'10.1093/emboj/20.18.5197','PMC125617','Independent function of two destruction domains in hypoxia-inducible factor-alpha chains activated by prolyl hydroxylation.'],
+  ['24550447','Singleton RS et al.','Proc Natl Acad Sci U S A',2014,'10.1073/pnas.1314482111','PMC3964040','OGFOD1 catalyzes prolyl hydroxylation of RPS23 and is involved in translation control and stress granule formation.'],
+  ['29915238','Markolovic S et al.','Nat Chem Biol',2018,'10.1038/s41589-018-0071-y','PMC6027965','The Jumonji-C oxygenase JMJD7 catalyzes (3S)-lysyl hydroxylation of TRAFAC GTPases.'],
+  ['24486019','Feng T et al.','Mol Cell',2014,'10.1016/j.molcel.2013.12.028','PMC3991326','Optimal translational termination requires C4 lysyl hydroxylation of eRF1.'],
+  ['21177872','Yang M et al.','J Biol Chem',2011,'10.1074/jbc.M110.193540','PMC3045019','Asparagine and aspartate hydroxylation of the cytoskeletal ankyrin family is catalyzed by factor-inhibiting hypoxia-inducible factor.'],
+  ['2820791','Arlaud GJ et al.','FEBS Lett',1987,'10.1016/0014-5793(87)80205-3',null,'Identification of erythro-beta-hydroxyasparagine in the EGF-like domain of human C1r.'],
+  ['6688526','McMullen BA et al.','Biochem Biophys Res Commun',1983,'10.1016/0006-291X(83)90961-0',null,'The occurrence of beta-hydroxyaspartic acid in the vitamin K-dependent blood coagulation zymogens.'],
+  ['29563586','Wilkins SE et al.','Nat Commun',2018,'10.1038/s41467-018-03410-w','PMC5862942','JMJD5 is a human arginyl C-3 hydroxylase.'],
+  ['27226634','Rhein VF et al.','J Biol Chem',2016,'10.1074/jbc.M116.734970','PMC4938201','NDUFAF5 Hydroxylates NDUFS7 at an Early Stage in the Assembly of Human Complex I.'],
+  ['23103944','Ge W et al.','Nat Chem Biol',2012,'10.1038/nchembio.1093','PMC4972389','Oxygenase-catalyzed ribosome hydroxylation occurs in prokaryotes and humans.'],
+  ['16858410','Sundheim O et al.','EMBO J',2006,'10.1038/sj.emboj.7601219','PMC1523172','Human ABH3 structure and key residues for oxidative demethylation to reverse DNA/RNA damage.']
+].map(([id,author,journal,year,doi,pmc,title])=>[id,{author,journal,year:String(year),doi,pmc,title}]));
+
 // The offset is for the displayed chain only. Store every result in one-based canonical coordinates.
 export const landmarks={
   P02511:{group:'Crystallins',name:'αB-crystallin',focus:92,retention:'lens'},
@@ -52,6 +73,8 @@ function add(id,sites,layer,label,grade,ref,note,record,mark){
     siteStudies.push({id,aa:site[0],start:n,end:n,layer,label,grade,refs:[ref],note,record,mark});
   }
 }
+add('P02452','P1164','hydroxylation','3-Hydroxyproline · A1','human','19940144',
+  'Human bone collagen α1(I), Fig. 1. Helical Pro986 is precursor P1164, the first Pro of the adjacent pair in GLPGPIGPPGPR. This site assignment comes from the study, not the homology annotation.','hyp3');
 const lens='Human lens';
 add('P02511','K92','glycation','Fructosyllysine','human','25636230','Cataract lens · glycated peptide 91–103, compared with a synthetic standard.','fl');
 add('P02489','K166','glycation','Fructosyllysine','human','25636230','Cataract lens · confirmed by comparison with a synthetic standard.','fl');

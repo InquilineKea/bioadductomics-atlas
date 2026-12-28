@@ -71,6 +71,12 @@ def worksheet(key, number, name):
                 row.clear()
 
 
+HYDROXY_RESIDUES = {
+    "proline": "P", "lysine": "K", "arginine": "R", "asparagine": "N",
+    "aspartate": "D", "histidine": "H", "leucine": "L",
+}
+
+
 def annotations(fields, seq):
     for field, tag in zip(fields, ("MOD_RES", "BINDING", "SITE", "ACT_SITE", "CROSSLNK")):
         for feature in field.split(tag + " ")[1:]:
@@ -89,7 +95,14 @@ def annotations(fields, seq):
             elif tag == "ACT_SITE":
                 label = "Active site" + (": " + label if note else "")
             elif tag == "MOD_RES":
-                if re.match(r"N6.*lysine\b", label) and seq[start - 1] == "K":
+                hydroxy = re.fullmatch(
+                    r"(?:\(3[rs]\)-|\(4r\)-)?(?:[345]-)?hydroxy([a-z]+)",
+                    label.split(";")[0].lower(),
+                )
+                if hydroxy and hydroxy[1] in HYDROXY_RESIDUES:
+                    assert start == end and seq[start - 1] == HYDROXY_RESIDUES[hydroxy[1]]
+                    layer = "hydroxylation"
+                elif re.match(r"N6.*lysine\b", label) and seq[start - 1] == "K":
                     layer = "ptm"
                 elif re.match(r"3'-nitrotyrosine|Methionine .*sulfoxide|Cysteine sulf|S-nitrosocysteine", label):
                     layer = "redox"

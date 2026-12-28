@@ -126,6 +126,10 @@ function probe(){
 
 // The colored atom or fragment is the chemical difference between sibling products.
 const products={
+  hyp3:['Pro C3','OH','3-Hyp · ring position only'],hyp4:['Pro C4','OH','4-Hyp · ring position only'],
+  hyl:['Lys C5','OH','5-Hydroxylysine'],hyl3:['Lys C3','OH','3-Hydroxylysine'],hyl4:['Lys C4','OH','4-Hydroxylysine'],
+  hyasp:['Asp C3','OH','3-Hydroxyaspartate'],hyasn:['Asn C3','OH','3-Hydroxyasparagine'],
+  hyarg:['Arg C3','OH','C3 example only'],hyhis:['His C3','OH','3-Hydroxyhistidine'],hyleu:['Leu C5','OH','Hydroxyl assignment only'],
   fl:['Lys-NH','CH₂-C(O)-…','Glucose'],cml:['Lys-NH₂⁺','CH₂-COO⁻','Glycoxidation'],gala:['Lys-NH','C(O)-CH₂OH','Glyoxal chemistry'],
   soh:['Cys-S','OH','Sulfenic acid'],ss:['Cys-S','S-Cys','Disulfide capture'],so2:['Cys-S(=O)','OH','Further oxidation'],
   dglys:['dG-NH','CH₂-NH-Lys','Lysine nitrogen'],dgcys:['dG-NH','CH₂-S-Cys','Cysteine sulfur'],dgtrp:['dG-NH','CH₂-Trp','Tryptophan ring'],
@@ -139,7 +143,15 @@ function productArt(id) {
   const [a,b]=products[id];
   const size=Math.min(18,247/((a.length+b.length+3)*.58));
   let inner='';
-  if(['nitro','chloro','bromo','hnep'].includes(id)){
+  if(id==='hyp3'||id==='hyp4'){
+    inner=`<g color="#18584f">
+      <path d="M102 46L130 71L158 46L150 12H110Z M102 46H66 M130 71L165 84 M166 83L186 67 M170 86L190 70 M165 84L197 88" stroke="currentColor" fill="none" stroke-width="2.7"/>
+      ${dot(102,46,10,'var(--paper)')}${txt(102,51,'N',16)}${txt(195,68,'O',16)}
+      ${txt(118,85,'2',12)}${txt(144,49,'3',12)}${txt(142,27,'4',12)}${txt(117,27,'5',12)}</g>`;
+    // C2 is the alpha carbon. Count around the pyrrolidine ring from nitrogen.
+    const c3=id==='hyp3',y=c3?46:12;
+    inner+=line(c3?158:150,y,198,y,'#ae451b',3)+`<g color="#ae451b">${txt(202,y+6,'OH',18,'start')}</g>`;
+  }else if(['nitro','chloro','bromo','hnep'].includes(id)){
     inner=id==='hnep'?`<path d="M112 32L91 43L98 69H126L133 43L112 32M98 46L102 62M126 46L122 62M133 43L153 32L173 43L193 32L213 43L231 33" fill="none" stroke="currentColor" stroke-width="2.4"/>
       ${dot(112,32,9,'var(--tint)')}${txt(112,37,'N',17)}${line(103,30,80,18)}${txt(74,22,'Lys chain',14,'end')}`:
       `<g color="#214844"><path d="M82 47L102 14H142L162 47L142 80H102ZM91 47L106 21M137 21L153 47M106 73H138M82 47H55M162 47H185" fill="none" stroke="currentColor" stroke-width="2.4"/>${txt(51,52,'R',17,'end')}${txt(203,52,'OH',18)}</g>${line(142,14,169,4,'currentColor',2.5)}${txt(174,10,b,18,'start')}`;

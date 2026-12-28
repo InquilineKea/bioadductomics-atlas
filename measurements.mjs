@@ -35,6 +35,7 @@ shift('glucosepane','C6H4O2','Relative to a Lys + Arg pair.','KR','42035904');
 shift('pentosidine','C5-H2','Neutralized linker convention, Lys + Arg.','KR','42035904');
 shift('gola','C2O','Across two lysines: glyoxal minus water.');
 shift('soh meto phe dopa oxohis oxindole','O','One oxygen; DOPA here is the catechol, not quinone.');
+shift('hyp3 hyp4 hypox hyl hyl3 hyl4 hyasn hyasp hyarg hyhis hyleu','O','Replace one C-H with C-OH. Mass alone cannot identify the carbon, stereochemistry or formation route.');
 shift('so2 meto2 nfk','O2','Two oxygen atoms relative to the native residue.');
 shift('so3','O3','Cysteine sulfonic acid.');
 shift('ss ses diTyr diTrp tyrtrp','-H2','Across the pair for simple oxidative coupling; excludes further oxidation.');

@@ -17,6 +17,12 @@ const knowledgeScale={
 };
 const knowledgeScope='A question mark means a study left the question unresolved. An empty circle means related sources do not supply the requested evidence here. A dash means not assessed. This is not a systematic review or an overall score.';
 const knowledgeFindings=[
+  ['hyp3','human','direct','19940144','Peptides from human bone collagen α1(I). Do not transfer occupancy to a different tissue or chain.'],
+  ['hyp3','site','direct','19940144','Helical Pro986 maps to P1164 in the human COL1A1 precursor, not precursor P986.'],
+  ['hyp4','structure','direct','16277536 26220399','Defined (2S,4R)-4-hydroxyproline in collagen-like peptides. Thermal stability and pucker depend on the sequence and position.'],
+  ['hyp4','mechanics','partial','26220399 40534127','Triple-helix ring populations constrain conformational models. Neither a pucker population nor a single-point energy measures tissue stiffness.'],
+  ['hypox','mechanism','partial','6256661','Reduced oxygen derivatives hydroxylated proline and lysine in a model. Scavengers inhibited the reaction incompletely; no specific pathway is assigned to a human site.'],
+  ['hyleu','structure','partial','16858410','The ABH3 study modeled a carbonyl in the crystal and reported mass shifts consistent with both hydroxyl and carbonyl species.'],
   ['glucosepane','structure','direct','10428377 11978796','Characterized synthetic product and isotope-labelled reference material.'],
   ['glucosepane','mechanism','partial','12757388 10428377','A trapped dicarbonyl supports a route, not a traced history in human collagen.'],
   ['glucosepane','kinetics','partial','10428377 20607325','Albumin incubations report product amounts at defined times. Yields in different experiments are not a rate constant for a collagen site.'],

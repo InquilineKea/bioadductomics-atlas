@@ -3,18 +3,25 @@ const siteGrades={
   review:'Review',annotation:'UniProt · annotation',context:'Functional context',mouse:'Mouse only',pooled:'Pooled sites',calculated:'Calculated'
 };
 const siteLayers={
-  damage:['Modifications','#ffac75'],ptm:['Lysine PTMs','#70dec5'],function:['Functional sites','#86cafa'],
+  damage:['Modifications','#ffac75'],hydroxylation:['Hydroxylation','#e0da85'],ptm:['Lysine PTMs','#70dec5'],function:['Functional sites','#86cafa'],
   binding:['Binding','#edcc7c'],access:['Accessibility','#c0cedc'],overlap:['Same-site marks','#ffdd6d'],
   evidence:['Evidence','#f7eedb'],life:['Protein lifetime'],ms:['Tissue protein'],rna:['Tissue RNA']
 };
 const cellTypes=['B cells','NK cells','Hepatocytes','Monocytes'];
 const observedGrades=new Set(['human','cells','model','indexed']);
-const damageClasses={glycation:'Glycation',redox:'Redox',aging:'Aging / deamidation',carbonyl:'Lipid carbonyls',bridge:'Maturation links',other:'Other chemistry'};
+const damageClasses={glycation:'Glycation',hydroxylation:'Hydroxylation',redox:'Redox',aging:'Aging / deamidation',carbonyl:'Lipid carbonyls',bridge:'Maturation links',other:'Other chemistry'};
+const hydroxyRecords={
+  '3-hydroxyproline':'hyp3','4-hydroxyproline':'hyp4','3-hydroxylysine':'hyl3','4-hydroxylysine':'hyl4','5-hydroxylysine':'hyl',
+  '3-hydroxyarginine':'hyarg',hydroxyarginine:'hyarg','3-hydroxyasparagine':'hyasn','3-hydroxyaspartate':'hyasp',
+  '3-hydroxyhistidine':'hyhis','5-hydroxyleucine':'hyleu'
+};
 const proteinEntries=new Map(humanIndex.entries.map(row=>[row[0],row]));
 const priorityGroups=Object.groupBy(Object.keys(residueIndex.landmarks),id=>residueIndex.landmarks[id].group);
 const curatedSites=Object.groupBy(residueIndex.siteStudies,s=>s.id);
 const proteinLabels=id=>residueIndex.landmarks[id]?.name||proteinEntries.get(id)[1].split(';')[0]||id;
-const siteLane=f=>Object.hasOwn(damageClasses,f.layer)?'damage':f.layer;
+const isModification=f=>Object.hasOwn(damageClasses,f.layer);
+const siteLane=f=>isModification(f)&&f.layer!=='hydroxylation'?'damage':f.layer;
+const observedSite=f=>isModification(f)&&observedGrades.has(f.grade)&&f.start===f.end;
 const siteAt=(all,n)=>all.filter(s=>s.start<=n&&n<=s.end);
 const residueLabel=(seq,n)=>seq[n-1]+n;
 function chainPosition(id,n){
@@ -26,8 +33,16 @@ function residueFeatures(id){
   const {features=[],huvec=[]}=residueIndex.proteins[id];
   const all=[...(curatedSites[id]||[])];
   for(const [start,end,kind,label,pmids] of features){
-    all.push({start,end,layer:kind==='deamidation'?'aging':kind,label,source:'UniProt',
-      grade:pmids.length?'indexed':'annotation',refs:pmids});
+    const feature={start,end,layer:kind==='deamidation'?'aging':kind,label,source:'UniProt',
+      grade:pmids.length?'indexed':'annotation',refs:pmids};
+    if(kind==='hydroxylation'){
+      const species=label.split(';')[0].replace(/^\(\d[RS]\)-/,'').toLowerCase();
+      feature.record=hydroxyRecords[species];
+      feature.note=species==='hydroxyproline'?'Ring position unspecified. Not assigned to 3-Hyp or 4-Hyp.':
+        'The chemistry link describes a product class. This annotation alone does not establish a route or damage.';
+      if(!pmids.length)feature.note+=' No qualifying experimental citation in this annotation.';
+    }
+    all.push(feature);
   }
   for(const [n,row] of huvec)all.push({start:n,end:n,layer:'glycation',label:'Carboxymethyllysine',grade:'cells',
     refs:['34795246'],record:'cml',note:`Human endothelial cells · Supplementary Data 1, HUVEC sheet, row ${row}. Reported accession; a shared peptide need not resolve an isoform. This table pools conditions.`});
@@ -45,7 +60,7 @@ function residueFeatures(id){
 function sameSiteMarks(all){
   // Both sides must have source evidence at the same canonical position.
   const marks=new Set(all.filter(f=>f.layer==='ptm'&&f.grade==='indexed').map(f=>f.start));
-  return new Set(all.filter(f=>siteLane(f)==='damage'&&observedGrades.has(f.grade)&&marks.has(f.start)&&f.start===f.end).map(f=>f.start));
+  return new Set(all.filter(f=>observedSite(f)&&marks.has(f.start)).map(f=>f.start));
 }
 function proteinTime(id){
   const tissue=residueIndex.landmarks[id]?.retention;
@@ -58,13 +73,13 @@ function siteObservations(){
   const result=[];
   for(const [id,gene] of humanIndex.entries){
     const entry=residueIndex.proteins[id];
-    if(!entry.huvec&&!curatedSites[id]&&!entry.features?.some(f=>['redox','deamidation'].includes(f[2])))continue;
+    if(!entry.huvec&&!curatedSites[id]&&!entry.features?.some(f=>['redox','deamidation','hydroxylation'].includes(f[2])))continue;
     const all=residueFeatures(id);
-    const positions=new Set(all.filter(f=>siteLane(f)==='damage'&&f.start===f.end&&observedGrades.has(f.grade)).map(f=>f.start));
+    const positions=new Set(all.filter(observedSite).map(f=>f.start));
     for(const n of positions){
       const at=siteAt(all,n);
       const marks=at.filter(f=>f.layer==='ptm'&&f.grade==='indexed'&&f.start===f.end);
-      const damage=at.filter(f=>siteLane(f)==='damage'&&observedGrades.has(f.grade)&&f.start===f.end);
+      const damage=at.filter(observedSite);
       result.push({id,gene,n,site:residueLabel(entry.seq,n),marks,damage,time:proteinTime(id),
         context:at.filter(f=>['function','access','binding'].includes(f.layer))});
     }
@@ -72,7 +87,8 @@ function siteObservations(){
   return result;
 }
 function filterObservations(rows,{chem,grade,partner,life,cell,days,tissue,proteinTissue,aa,q}){
-  const terms=(q||'').trim().toUpperCase().split(/\s+/);
+  const terms=(q||'').trim().toUpperCase().replaceAll('HYDROXYLPROLINE','HYDROXYPROLINE')
+    .replace(/\b([34])-?HYP\b/g,'$1-HYDROXYPROLINE').replace(/\bHYP\b/g,'HYDROXYPROLINE').split(/\s+/);
   return rows.flatMap(r=>{
     const {id,gene,site,time,context}=r;
     if(aa&&site[0]!==aa)return [];
@@ -90,7 +106,7 @@ function filterObservations(rows,{chem,grade,partner,life,cell,days,tissue,prote
     if(['ptm','acetyl','functional'].includes(partner)&&!marks.length)return [];
     if(['function','binding','access'].includes(partner)&&!context.some(f=>f.layer===partner))return [];
     const search=[id,gene,proteinLabels(id),...damage.flatMap(f=>[f.label,f.record]),...marks.map(f=>f.label),...context.map(f=>f.label)].join(' ').toUpperCase();
-    return terms.every(t=>/^[A-Z]\d+$/.test(t)&&t!==gene?t===site:search.includes(t))?[{...r,damage,marks}]:[];
+    return terms.every(t=>/^[A-Z]\d+$/.test(t)&&t!==gene&&t!==id?t===site:search.includes(t))?[{...r,damage,marks}]:[];
   });
 }
 function residueCitation(ids){
@@ -151,7 +167,7 @@ function siteSearch(params){
   area.innerHTML=`<div class="labChips" id="sitePresets"><button data-preset="lens">Glycation × PTMs in long-lived tissue</button>
     <button data-preset="functional">Only PTMs with functional studies</button>
     <button data-preset="cells">Half-life ≥ 7 days in cells</button><button data-preset="binding">Binding-site hits</button>
-    <button data-preset="all">All observations</button></div>
+    <button data-preset="hyp">Hydroxyproline</button><button data-preset="all">All observations</button></div>
     <div class="labControls" id="siteFilters">${Object.entries(options).map(([k,[label,choices]])=>
       labSelect('rs-'+k,label,choices,labChoice(params,k,choices.map(c=>c[0])))).join('')}
     <label>Minimum days<input type="number" id="rs-days" min="0" max="36500" step="any" value="7"></label>
@@ -196,6 +212,7 @@ function siteSearch(params){
     else filters.cell='';
     $('#siteScope').innerHTML=(filters.life==='retained'?`<p>Long-lived pool = lens nuclear crystallins, skin collagen or lung elastin. This is tissue-level context, not the age of the sampled mark. ${cite(['18231610','10976109','2022748'])}</p>`:
       cells?`<p>Mean of two estimates in the same primary cell type, both R² &gt; 0.85. A modification can come from a different sample. ${cite(['29449567'])}</p>`:'')+
+      (filters.chem==='hydroxylation'?`<p>Includes normal enzymatic modifications. A site does not identify the route. Unspecified hydroxyproline is not assigned to a ring carbon. ${jump('Explore 4-Hyp in 3D',labHref('hyp'))}</p>`:'')+
       (filters.partner==='functional'?'<p>Requires a curated study of the matching mark’s function, including engineered mimics. This is not proof that the modification regulates the protein in human tissue.</p>':'')+
       `<small>${outbound(residueIndex.inputs.uniprot[0],'UniProt Consortium')} · ${outbound('https://v25.proteinatlas.org/humanproteome/tissue/data','Human Protein Atlas v25.1')} ${cite(['25613900'])} · ${outbound(humanIndex.license,'CC BY 4.0')}. Peak = top three positive tissues plus ties per assay. MS: 20 tissues from one donor. RNA: 51 tissues. Neither locates a modification.</small>`;
     $('#investigationHash').hidden=true;
@@ -211,7 +228,9 @@ function siteSearch(params){
     }
     for(const k of Object.keys(options))get(k).value='';
     get('q').value='';get('days').value=7;
-    if(preset==='lens'||preset==='cells'){
+    if(preset==='hyp'){
+      get('chem').value='hydroxylation';get('aa').value='P';
+    }else if(preset==='lens'||preset==='cells'){
       get('chem').value='glycation';get('partner').value='ptm';get('life').value=preset==='lens'?'retained':'cells';
     }else if(preset==='binding')get('partner').value='binding';
     update();
@@ -248,7 +267,7 @@ function sequenceAtlas(id,requested,hidden,peptide,search){
   const features=residueFeatures(id),overlap=sameSiteMarks(features);
   const peptideStart=peptide?seq.indexOf(peptide)+1:0;
   let selected=Number.isInteger(requested)&&requested>0&&requested<=size?requested:
-    peptideStart||profile?.focus||features.find(f=>siteLane(f)==='damage')?.start||features[0]?.start||1;
+    peptideStart||profile?.focus||features.find(isModification)?.start||features[0]?.start||1;
   const layers=Object.keys(siteLayers),display=k=>!hidden.has(k);
   const link='https://www.uniprot.org/uniprotkb/'+id+'/entry';
   const spot=n=>residueLabel(seq,n);
@@ -273,7 +292,7 @@ function sequenceAtlas(id,requested,hidden,peptide,search){
     const raw=layers.filter(k=>display(k)&&siteLayers[k][1]).map(k=>{
       let items=visible.filter(f=>siteLane(f)===k);
       if(k==='overlap')items=[...overlap].map(start=>({start,end:start,label:'Modification + independently cited lysine PTM'}));
-      if(k==='evidence')items=visible.filter(f=>siteLane(f)==='damage');
+      if(k==='evidence')items=visible.filter(isModification);
       const points=new Map();
       for(const item of items){
         const old=points.get(item.start);
@@ -295,7 +314,7 @@ function sequenceAtlas(id,requested,hidden,peptide,search){
     const ticks=[...new Set([1,Math.round(size/2),size])];
     $('#seqLanes').innerHTML=`<div class="seqLane seqTicks"><span>Position</span><div>${ticks.map(n=>`<span>${n}</span>`).join('')}</div></div>
       ${markers||'<small>Enable a layer to see its positions.</small>'}<div class="seqGuide"><i></i></div>`;
-    $('#gradeKey').hidden=!display('evidence')||!display('damage');
+    $('#gradeKey').hidden=!display('evidence')||!display('damage')&&!display('hydroxylation');
     $('#seqPick').innerHTML=positions.length?labSelect('positionPick','Jump to annotation',[['','Choose a position'],...positions.map(n=>
       [String(n),spot(n)+' · '+(visible.find(f=>f.start===n)?.label||'Same-site marks')])],'')+
       `<small>${positions.length} positions in visible layers</small>`:'<small>No annotations in the visible layers.</small>';
@@ -311,6 +330,7 @@ function sequenceAtlas(id,requested,hidden,peptide,search){
       <h3>${esc(f.label)}</h3>${evidence(f)}
       ${f.note?`<p>${esc(f.note)}</p>`:''}${f.source?outbound(link,'UniProt')+' ':''}${residueCitation(f.refs)}
       ${f.record?linkTo(f.record,'Chemistry')+' '+jump('Knowledge profile',labHref('knowledge',f.record)):''}
+      ${f.record==='hyp4'?jump('4-Hyp model',labHref('hyp')):''}
       ${f.key?jump('Open 3D neighborhood',labHref('protein',f.key)+'&site='+f.author)+' '+outbound(mappingURL(f.pdb),'SIFTS'):''}</div>`).join('');
     const el=$('#residueCard');
     const contest=id==='P68431'&&n===80?'H3':id==='P02768'&&n===223?'HSA':seq[n-1];
@@ -325,7 +345,7 @@ function sequenceAtlas(id,requested,hidden,peptide,search){
     $('#sharePosition').onclick=investigationLink;
     $('#savePosition').onclick=()=>downloadFile(`${id}-${spot(n)}.json`,JSON.stringify({
       ...siteBundle([{id,gene,n,site:spot(n),time:proteinTime(id),marks:all.filter(f=>f.layer==='ptm'),
-        damage:all.filter(f=>siteLane(f)==='damage'),context:all.filter(f=>['function','access','binding'].includes(f.layer))}],{allLayers:true}),
+        damage:all.filter(isModification),context:all.filter(f=>['function','access','binding'].includes(f.layer))}],{allLayers:true}),
       sequence:seq
     }),'application/json');
   }

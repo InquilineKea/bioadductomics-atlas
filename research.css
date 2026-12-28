@@ -264,6 +264,35 @@
   .labInputs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .studio .labControls input[type=file]{min-width:0;width:100%}
 }
+.hypPair .labStage{display:flex;flex-direction:column}
+.studio #hypView{height:clamp(306px,22vw,370px);flex:1 0 auto}
+.hypPair .labStage .labChips{margin:0 12px 15px;justify-content:center}
+.hypPair .labStage button{background:transparent;border-color:#719991;color:#cdf6de}
+.hypPair .labStage button:is(:hover,[aria-pressed=true]){background:#d3f4e6;color:#124539}
+#hypAngles{font: .83rem var(--code);padding-bottom:4px}
+#hypCurve [data-hyp-point]{cursor:pointer}
+#hypCurve [data-hyp-point]:hover{fill:#c1812314}
+.hypDial,#hypNumbers,#hypMD button{display:grid;align-items:center;gap:10px}
+.hypDial{grid-template-columns:40px minmax(0,1fr) 40px;margin:12px 0}
+.hypDial button{height:40px;border:1px solid #acbfb3;border-radius:50%;color:var(--green);font-size:1.3rem}
+.hypDial button:disabled{opacity:.4}
+.hypDial input{width:100%;margin:0;accent-color:#137365}
+.hypDial output{font-weight:700;float:right;color:var(--green)}
+#hypNumbers{grid-template-columns:repeat(3,1fr);margin:10px 0;padding:12px 0;border-block:1px solid var(--rule)}
+#hypNumbers b{display:block;font:clamp(1.4rem,2.5vw,2.1rem) var(--title);color:#106658}
+#hypNumbers div:nth-child(2) b{color:#ac3d1e}
+#hypNumbers div:last-child b{color:var(--ink)}
+#hypMD button{grid-template-columns:7.6em 1fr 3.5em;text-align:left;width:100%;padding:10px;border-radius:8px;font-size:.88rem}
+#hypMD button:is(:hover,[aria-pressed=true]){background:#e1eee4}
+#hypMD strong{text-align:right}
+#hypMD i,#hypMD b{display:block;background:#cad6cc;height:10px;border-radius:5px}
+#hypMD b{background:#166a60;min-width:2px}
+@media(max-width:600px){
+  .hypPair .labPaper{padding:12px}
+  #hypNumbers small,#hypAngles{font-size:.72rem}
+  #hypMD button{font-size:.8rem;padding:9px 4px}
+  .studio #hypCurve text{font-size:21px}
+}
 .bridgeShelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .bridgeShelf a{display:block;border:2px solid transparent;border-radius:12px;background:#e9eee4;padding:6px;text-decoration:none;text-align:center;font-size:.92rem;line-height:1.2;overflow-wrap:anywhere}
 .bridgeShelf a:is([aria-current],:hover){border-color:#bc7920;background:#ffe9bc}

@@ -83,7 +83,7 @@ function quantumLab(params){
   const start=labChoice(params,'id',Object.keys(solution),'formaldehyde');
   $('#workArea').innerHTML=`<div class="labControls">${labSelect('dftModel','NIST geometry',options,0)}
     ${labSelect('dftBand','Activity',[[3,'IR · km/mol'],[4,'Raman · Å⁴/u']],3)}
-    ${ranges('vibTemp','Temperature (K)',0,700,298)}${calculated('B3LYP / cc-pVTZ')}${labLink('bench','cml')}</div>
+    ${ranges('vibTemp','Temperature (K)',0,700,298)}${calculated('B3LYP / cc-pVTZ')}${labLink('bench','cml')}${labLink('hyp')}</div>
     <div class="labSplit"><div><div id="dftPlot" class="labPaper"></div><div id="dftTable"></div></div>
     <div><div class="labStage"><div class="stageCaption"><small id="geometrySource"></small><b id="dftTitle"></b></div>
     ${labCanvas('dftView','Selected geometry')}</div>

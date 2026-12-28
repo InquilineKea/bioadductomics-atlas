@@ -2,6 +2,7 @@ const studioTools={
   compare:['Compare in 3D','Before & after','Align two structures, inspect changed bonds and match vibrations across their shared atoms.',comparisonLab],
   universe:['Molecular universe','From knee to quantum motion','Follow cartilage from a human silhouette to a single vibration. Watch the evidence change as the view moves between scales.',universeLab],
   architecture:['Collagen time machine','How old is a crosslink?','Move through the years, select a gold bridge and compare the ages of its parts. Change how the bridges connect two collagen molecules, then cut one backbone.',architectureLab],
+  hyp:['Hydroxyproline','A bend in the ring','Select a point on the energy curve to see how 4-hydroxyproline folds. Compare five force fields with quantum calculations and with each other in water.',hypLab],
   knowledge:['Unknown chemistry','What is still unknown?','Compare eight questions across the collection. Select any symbol to see its evidence, limits and a question to take back to the literature.',knowledgeLab],
   secondary:['Second generation','Damage after damage','Explore ten families of transformations. Separate changes to the original mark from neighboring reactions, analytical artifacts and enzyme comparators.',historyLab],
   fork:['Branch clock','Which marks outlast exposure?','Follow an early mark down two competing paths. Change its removal rate or replace the carrier and see which products persist.',branchClockLab],
@@ -55,6 +56,9 @@ function researchLinks(key){
     add('Evidence','evidence',key);add('Knowledge profile','knowledge',key);add('Connections','graph',key);add('Repair','repair',key);
     if(key==='glucosepane'||key==='glnlys')add('Molecular universe','universe','',key==='glucosepane'?'&scene=7':'&scene=5');
     if(key==='glucosepane')add('Collagen time machine','architecture');
+    if(['hyp4','hyp3','hypox'].includes(key))add('4-Hyp in 3D','hyp');
+    if(Object.values(hydroxyRecords).includes(key))
+      add('Hydroxylation sites','proteome','','&view=sites&chem=hydroxylation&aa='+byId(key).target+'&q='+(key==='hyl'?'5-hydroxylysine':key));
     if(bridgePlates[key])add('Crosslink gallery','architecture',key,'&view=gallery');
     for(const [id,t] of Object.entries(tourCases))if(t.record===key)add('Explore '+id,'tour',id);
     if(['glucosepane','mgh1','mgh2','mgh3',...Object.values(adductBench.quinone.marks)].includes(key))add('AdductBench','bench',key);
@@ -96,6 +100,7 @@ function labDirectory(){
       ['Date the carrier and its mark','clock'],['Let two products compete','fork&id=fl&exposure=0'],
       ['Compare their repair routes','repair&id=fl&against=cmlfl'],['Trace the later reactions','secondary&id=fl']]],
     ['Can a young bridge hold old collagen together?',[
+      ['Compare hydroxyproline ring shapes','hyp'],
       ['Age a pair of collagen molecules','architecture&age=85&bridge=5'],
       ['Cut one backbone at A4','architecture&age=85&cut=4'],
       ['Identify the glucose carbons','architecture&color=source&atom=17'],

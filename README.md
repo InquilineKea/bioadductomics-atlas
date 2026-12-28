@@ -11,6 +11,7 @@
 [Explore the human proteome](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=proteome) ·
 [Find glycation overlaps](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=proteome&view=sites&chem=glycation&partner=functional&life=retained) ·
 [Age a collagen bridge](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=architecture) ·
+[Explore hydroxyproline](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=hyp) ·
 [Crosslink gallery](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=architecture&view=gallery&id=glucosepane) ·
 [Explore 3D molecules](https://inquilinekea.github.io/bioadductomics-atlas/#molecules) ·
 [Explore DNA damage](https://inquilinekea.github.io/bioadductomics-atlas/#bases) ·
@@ -67,9 +68,9 @@ the selected mode in the full 3D lab.
 
 ## Research lab
 
-All 36 tools run in the offline file. No runtime API, plugin or package is
-needed. This edition contains 345 catalogue entries (including 50 DNA-protein
-records), 137 DNA records, 30 RNA records and 470 bibliography entries. Some entries are
+All 37 tools run in the offline file. No runtime API, plugin or package is
+needed. This edition contains 355 catalogue entries (including 50 DNA-protein
+records), 137 DNA records, 30 RNA records and 487 bibliography entries. Some entries are
 comparators, alternate routes or artifacts, not unique damage products.
 
 **Read the labels first.** A reported result belongs to its cited sample or
@@ -80,8 +81,8 @@ result.
 ### Human proteome · damage by residue
 
 Open **Research lab → Human proteome**. All 20,414 reviewed human reference
-sequences (11,414,110 residues) are searchable offline. There are **532
-distinct positions on 244 proteins** in the experimental site search, not
+sequences (11,414,110 residues) are searchable offline. There are **999
+distinct positions on 295 proteins** in the experimental site search, not
 20,414 proteins with measured damage. Counts include cell and model systems
 and selected UniProt annotations with experimental citations. An empty track
 means no matching annotation in this snapshot.
@@ -89,7 +90,7 @@ means no matching annotation in this snapshot.
 - **Sequence atlas** (`#studio?tool=proteome&id=P02511&pos=92`). Search by
   gene, accession, PDB code, featured protein group or an exact substring
   such as `pep:AHDGGR`. The first occurrence is selected. Choose a residue
-  or jump between annotated positions. Toggle modification, lysine PTM,
+  or jump between annotated positions. Toggle modification, hydroxylation, lysine PTM,
   function, binding, accessibility, same-site, evidence, lifetime, tissue
   protein and tissue RNA layers. The nine featured groups are crystallins,
   collagen, elastin, albumin, hemoglobin, histones, aconitase, tubulin and
@@ -118,6 +119,39 @@ means no matching annotation in this snapshot.
   fragment** selects the part beginning with `#studio` for use with another
   copy of this edition. Positions are one-based canonical coordinates;
   mature-chain and PDB author labels are shown separately.
+
+### Hydroxyproline and related modifications
+
+- [Find hydroxyproline](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=proteome&view=sites&chem=hydroxylation&aa=P).
+  The search returns 367 positions on 32 proteins: 274 labeled 4-Hyp,
+  four 3-Hyp and 89 without a ring position. The full hydroxylation
+  filter covers 468 positions across Pro, Lys, Arg, Asn, Asp, His and Leu.
+  The independent sequence layer also shows annotations without qualifying
+  experimental citations; these are excluded from the site search.
+- [COL1A1 P1164](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=proteome&id=P02452&pos=1164)
+  is Pro986 in the collagen helix. The human bone evidence comes from
+  [Weis et al., Fig. 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC2807315/),
+  not the UniProt similarity annotation. At the same proline, 3-Hyp and
+  4-Hyp both add 15.994915 Da, with identical simple b/y mass predictions.
+  [Nonenzymatic Pro/Lys hydroxylation](https://doi.org/10.1038/289310a0)
+  is a separate model result, not the assigned origin of these sites.
+- [Select a 4-Hyp geometry](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=hyp).
+  Explore 52 calculated geometries of capped (2S,4R)-Hyp: a ring pucker
+  scan and four backbone scans. At exo psi = -90 degrees, CHARMM36m is
+  3.79 kcal/mol above gas DFT relative to the respective exo references.
+  Energies are single points on GFN2-xTB geometries, not DFT optimizations.
+  The 13-point ddCOSMO scan is distinct from explicit-water dynamics.
+- Five force fields, two 20 ns simulations each, 19 ns analyzed per run.
+  The two CHARMM variants have very few transitions. The NMR comparison
+  (6% endo for Hyp, 58% for Pro) concerns a triple helix at 310.15 K, not
+  the capped peptide at 300 K. Electronic energies are not MD free energies.
+
+`sources/hyp-benchmark.json` is a compact extract from the
+[pinned calculation archive](https://github.com/InquilineKea/hyp-pucker-benchmark-continuation/tree/df47bb469624631a9212a321085bf3463e556d97).
+Optional `node compile-hyp.mjs` reads four SHA-256-pinned JSON files, checks
+the geometry indices, angles and solvent scan, and rebuilds the extract.
+The upstream ledger reports 73 completed jobs, not 73 independent scan
+points. No external code, trajectory files or new calculations are needed.
 
 ### How old is a crosslink?
 
@@ -163,7 +197,7 @@ measured residue pair. The published skin measurement is separate.
   Rotate the molecule, adjust the density contour, compare HOMO and LUMO,
   then select one of 180 modes and choose **Hear mode**. Sound is opt-in.
 - **Unknown chemistry** (`#studio?tool=knowledge&id=glucosepane`). Explore
-  eight evidence fields for all 512 records. Select a cell for its sources,
+  eight evidence fields for all 522 records. Select a cell for its sources,
   limits and research question. The matrix distinguishes a studied but
   unresolved question, a missing measurement in the indexed sources and
   a field not yet assessed. Descriptions alone are not structural evidence.
@@ -330,7 +364,7 @@ not an independently executed ORCA job.
 Use these fragments with the locally built HTML.
 
 - **Knowledge graph** (`#studio?tool=graph&id=glucosepane`). Navigate
-  1,168 nodes and 2,348 typed relationships. Compare the evidence through
+  1,195 nodes and 2,398 typed relationships. Compare the evidence through
   2005 with the latest snapshot; filter records by missing site, tissue,
   kinetic, repair or claim annotations. Years limit linked sources, not
   the modern interpretation or the node dictionary. Empty fields are
@@ -605,10 +639,10 @@ and positive internal frequencies do not prove a global energy minimum.
   A changed source needs manual review. `residue-data.mjs` adds curated
   observations, source-specific numbering, evidence classes and retention
   contexts. `node build.mjs` checks residue identities and both HTML outputs
-  include the same snapshot (about 21.4 MB per standalone file).
+  include the same snapshot (about 21.6 MB per standalone file).
 - [UniProt Consortium](https://www.uniprot.org/proteomes/UP000005640)
   2026_04, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
-  sequences, versions and selected features on 7,538 entries. Feature rows
+  sequences, versions and selected features on 7,565 entries. Feature rows
   are `[start,end,layer,label,PMIDs]`. Only explicit ECO:0000269 or
   ECO:0007744 PubMed links qualify for the experimental citation filter.
   Site detection does not establish a non-enzymatic route. Uncertain

@@ -148,7 +148,7 @@ try{
     assert(Math.min(...residuals)<.015,`${selector}: expected ${rate} cycles/s, error ${Math.min(...residuals)} A: ${JSON.stringify(samples.filter((_,i)=>i%5===0))}`);
   };
   const studioKeys=await run('Object.keys(studioTools)');
-  assert.equal(studioKeys.length,36);
+  assert.equal(studioKeys.length,37);
   const control=async(key,expression)=>{
     const result=await run(`(async()=>{${expression}})()`,true);
     assert(result,`${key} failed: ${JSON.stringify(issues)}`);
@@ -174,6 +174,38 @@ try{
   for(const key of studioKeys){
     await studioCheck(key);
     await shot('lab-'+key);
+    if(key==='hyp'){
+      await control('Ring pucker and scan state',`
+        if($('#hypPucker').textContent!=='Exo'||!$('#hypDetail').textContent.includes('Water DFT'))return false;
+        const before=$('#hypView').toDataURL();
+        $('#hypCurve [data-hyp-point="1"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));
+        if($('#hypPucker').textContent!=='Endo'||before===$('#hypView').toDataURL())return false;
+        $('#hypMD [data-ff="ff14SB"]').click();
+        if(!$('#hypRuns').textContent.includes('786 transitions')||$('#hypField').value!=='ff14SB')return false;
+        for(const name of Object.keys(hypScans)){
+          $('#hypScan').value=name;$('#hypScan').onchange({target:$('#hypScan')});$('#hypWorst').click();
+          if(!$('#hypNumbers').textContent||$('#hypNumbers').textContent.includes('NaN'))return false;
+        }
+        $('#hypPsi').click();
+        return $('#hypNumbers').textContent.includes('+3.79')&&location.hash.includes('scan=psi_exo')&&
+          $('#hypDetail').textContent.includes('continuation')&&!$('#hypDetail').textContent.includes('Water DFT');`);
+      await captureExport('hypSave',`data.scan==='psi_exo'&&data.points[data.point].index===19&&data.points[data.point].angle===-90&&data.ff==='C36m'`);
+      await captureExport('hypData',`data.completed===73&&data.dynamics.C36m.n_transitions===6&&data.scans.pucker.points.length===13`);
+      await visit('studio?tool=proteome&view=sites&chem=hydroxylation&aa=P');
+      assert(await run(`$('#siteCount').innerText.startsWith('367 ')&&!!$('#siteScope a[href*="tool=hyp"]')`));
+      await visit('studio?tool=proteome&id=P02452&pos=1164');
+      await control('Collagen hydroxylation layer',`
+        if(!$('#residueCard').innerText.includes('Pro986'))return false;
+        $('[data-layer="hydroxylation"]').click();
+        return !$('#residueCard').innerText.includes('Pro986');`);
+      await visit('studio?tool=ms&id=hyp3');
+      assert(await run(`$('#msPosition').value==='7'&&!!$('[data-ms="hyp4"]')&&!!$('[data-ms="hypox"]')`));
+      await visit('index?q=hydroxylproline');
+      assert(await run(`['hyp3','hyp4','hypox'].every(id=>!!$('[data-entry="'+id+'"]'))`));
+      await run(`$('[data-entry="hyp4"]').click()`);
+      assert(await run(`!!$('#detail a[href="#studio?tool=hyp"]')&&$('#detail').textContent.includes('4-Hyp')`));
+      await run(`$('#detail').close()`);
+    }
     if(key==='architecture'){
       await control('Bridge clocks and connectivity',`
         if(!$('#loomPicked').textContent.includes('37 y retained')||!$('#loomTitle').textContent.includes('formed at 52'))return false;
@@ -1066,6 +1098,10 @@ try{
   await metrics(390,844);
   for(const key of studioKeys){
     await studioCheck(key);
+    if(key==='hyp'){
+      await run(`$('.hypPair').scrollIntoView()`);await shot('phone-hyp');
+      assert(await run(`$('#hypNext').click();$('#hypPoint').value==='11'&&$('#hypView').clientWidth>280&&document.body.scrollWidth<=innerWidth`));
+    }
     if(key==='architecture'){
       await run(`$('.loomTransport').scrollIntoView()`);await shot('phone-time-machine');
       await run(`$('#loomBreak').click();$('#loomBars [data-layout=loop]').click();$('#loomInspector').scrollIntoView()`);

@@ -167,7 +167,7 @@ function architectureLab(params){
     </div></div>
     <div class="twoLab"><div class="labPaper"><small>Reported · human skin collagen</small>
       <h3>What was actually measured?</h3><p>At age 90, nondiabetic controls had about ${tissueStudies.find(t=>t.id==='skin').values[0][1].toLocaleString('en-US')} pmol of glucosepane per mg of dermal collagen. ${cite(['15677467'])} This concentration cannot be converted to a bridge count in the drawing.</p>
-      <div class="labChips">${jump('Skin measurements',labHref('aging','skin'))}${jump('Collagen I sites',labHref('proteome','P02452')+'&pos=781')}${labLink('clock','skin')}</div>
+      <div class="labChips">${jump('Skin measurements',labHref('aging','skin'))}${jump('Collagen I sites',labHref('proteome','P02452')+'&pos=781')}${labLink('hyp')}${labLink('clock','skin')}</div>
     </div><div class="labPaper"><small>Scenario · not an individual forecast</small><h3>How to read the timeline</h3>
       <p>${architectureNote}</p><details><summary>Mechanics and atom mapping</summary>
       <p>Two 16-station backbones have unit springs between neighbors and weak 0.02 contacts across rows. Added links have adjustable relative strength. A cut removes one backbone spring. The cut-end test ignores weak contacts. Stations are not residues or a geometric reach test.</p>

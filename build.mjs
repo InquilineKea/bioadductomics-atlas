@@ -4,17 +4,18 @@ import assert from 'node:assert/strict';
 import {shifts,experiments,delta,mass as elementMass} from './measurements.mjs';
 import {rnaRecords,tissueStudies,pathways} from './field-data.mjs';
 import {studySources,surveySources,adductBench,scheckData} from './studies.mjs';
-import {residueSources,landmarks,tissueClocks,siteStudies} from './residue-data.mjs';
+import {residueSources,hydroxySources,landmarks,tissueClocks,siteStudies} from './residue-data.mjs';
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const read = file => fs.readFileSync(file, 'utf8');
 // The portable checkout needs only the cited metadata, not local research downloads.
 const literature=JSON.parse(read('sources/literature.json'));
-for(const [pmid,{doi,pmc,...metadata}] of Object.entries({...studySources,...surveySources,...residueSources})){
+for(const [pmid,{doi,pmc,...metadata}] of Object.entries({...studySources,...surveySources,...residueSources,...hydroxySources})){
   literature.added[pmid]={pmid,...metadata,url:'https://doi.org/'+doi};
   literature.papers[pmid]={doi,pmc};
 }
 const benchmarks=JSON.parse(read('sources/benchmarks.json'));
+const hypBench=JSON.parse(read('sources/hyp-benchmark.json'));
 const solution=JSON.parse(read('sources/solution.json'));
 const dictionary = new Map(Object.entries({...JSON.parse(read('sources/references.json')),...literature.added}));
 const lab = '15548000 16847857 17455901 18683929 21067189 21766813 22667988 26091170 28041930 29792689 30290036 32196905 32943788 34083524 34704056 36820886 37377426 38291002 39214970 38942948 40827554 edu 41069153 PPR1028642 41678812 42018782 42880224'.split(' ');
@@ -118,8 +119,8 @@ console.log(`${rnaRecords.length} RNA records, ${tissueStudies.length} tissue pa
 ids.add(adductBench.hydration.ref);
 for(const d of [...Object.values(adductBench),...Object.values(scheckData),...Object.values(complexes)])assert(ids.has(d.ref),d.ref);
 const refs={};
-const bibliography=[...[...ids].filter(id=>!Object.hasOwn(surveySources,id)&&!Object.hasOwn(residueSources,id)),
-  ...Object.keys(surveySources),...Object.keys(residueSources)];
+const batches=[surveySources,residueSources,hydroxySources];
+const bibliography=[...[...ids].filter(id=>!batches.some(batch=>Object.hasOwn(batch,id))),...batches.flatMap(Object.keys)];
 for(const [i,id] of bibliography.entries()){
   const entry=dictionary.get(id);
   assert(entry?.author && entry.year && entry.journal && entry.title && /^https:\/\//.test(entry.url),id);
@@ -169,12 +170,12 @@ for(const [key,m] of Object.entries(structures)){
   }
 }
 console.log(`${Object.keys(structures).length} structures, ${Object.values(structures).reduce((s,m)=>s+m.modes.length,0)} modes`);
-const embedded={rows,lab,stories,refs,shifts,experiments,lesions,structures,electrons,pockets,rnaRecords,tissueStudies,pathways,elementMass,benchmarks,solution,literature,collagen,adductBench,scheckData,complexes,humanIndex,glucoseDensity,residueIndex};
+const embedded={rows,lab,stories,refs,shifts,experiments,lesions,structures,electrons,pockets,rnaRecords,tissueStudies,pathways,elementMass,benchmarks,hypBench,solution,literature,collagen,adductBench,scheckData,complexes,humanIndex,glucoseDensity,residueIndex};
 const data=JSON.stringify(embedded).replaceAll('<','\\u003c');
 const coverSrc='data:image/svg+xml;base64,'+fs.readFileSync('crosslink.svg').toString('base64');
 const scripts=['illustrations','bonds','omics','lesions','molecular-view','mode-audio','molecules','spatial','field-guide','assays','peptides','mass-splits',
   'lab-math','tracking','resonance','quantum','mechanisms','lifetimes','twins','coordinates','mechanics','landscape','histories','detective','evidence','connections','space',
-  'adduct-bench','force-matrix','force-lab','scheck-lab','structural-tour','residue-map','proteome','knowledge','universe','branch-clock','architecture','bridge-gallery','studio'];
+  'adduct-bench','force-matrix','force-lab','scheck-lab','structural-tour','residue-map','proteome','knowledge','universe','branch-clock','architecture','bridge-gallery','hydroxyproline','studio'];
 const html = read('layout.html').replace('/*STYLES*/',()=>['atlas.css','bonds.css','lesions.css','molecules.css','studio.css','research.css','proteome.css'].map(read).join('\n'))
   .replace('/*DATA*/',()=>`const {${Object.keys(embedded).join(',')}}=${data};`)
   .replace('/*ART*/',()=>scripts.map(name=>read(name+'.js')).join('\n')).replace('/*APP*/',()=>`const coverSrc='${coverSrc}';\n`+read('atlas.js'));

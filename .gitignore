@@ -17,6 +17,7 @@
 !/sources/references.json
 !/sources/literature.json
 !/sources/benchmarks.json
+!/sources/hyp-benchmark.json
 !/sources/solution.json
 *.log
 *.tmp

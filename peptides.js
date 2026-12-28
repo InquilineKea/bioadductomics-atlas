@@ -16,7 +16,8 @@ const isotopes={
 const peptideIds=new Set(`fl cml gala cma ghdh cel gh1 mgh1 mgh2 mgh3 thp apy soh so2 so3 meto meto2 dopa nfk oxohis oxindole
   ssg persulfide deam gln hne acrolein acrma crotonma fdp mda acetyl succinyl glutaryl malonyl formyl nitro sno succination
   ita trpooh tyrooh xylonyl lyxonyl kme1 kme2 kme3 rme1 adma sdma cysme his1me his3me propionyl butyryl isobutyryl
-  crotonyl bhb methylmalonyl hmg mgc mgl d2hg l2hg acetonyl sacetyl dhagly polyacr`.split(/\s+/));
+  crotonyl bhb methylmalonyl hmg mgc mgl d2hg l2hg acetonyl sacetyl dhagly polyacr
+  hyp3 hyp4 hypox hyl hyl3 hyl4 hyasn hyasp hyarg hyhis hyleu`.split(/\s+/));
 const peptideShifts=shifts.filter(s=>peptideIds.has(s.id));
 function composition(formulas){
   const counts={};
@@ -116,7 +117,7 @@ function peptideLab(params){
   const zOptions=Array.from({length:6},(_,i)=>[i+1,'+'+(i+1)]);
   const first=peptideShifts.find(m=>m.id===id);
   const example='PEKTIDEK';
-  const sequence=siteCodes(first).includes('K')?example:'PEP'+siteCodes(first).match(/[ACDEFGHIKLMNPQRSTVWY]/)[0]+'IDEK';
+  const sequence=id==='hyp3'||id==='hyp4'?'GLPGPIGPPGPR':siteCodes(first).includes('K')?example:'PEP'+siteCodes(first).match(/[ACDEFGHIKLMNPQRSTVWY]/)[0]+'IDEK';
   $('#workArea').innerHTML=`<div class="labPaper"><div class="labControls">
     <label>Peptide<input id="sequence" value="${sequence}" maxlength="80" spellcheck="false"></label>
     ${labSelect('precursorZ','Precursor',zOptions,2)}
@@ -149,7 +150,8 @@ function peptideLab(params){
       hitList.innerHTML=`<small>${obs.value?'Observed':'Theoretical'} precursor · ${hits.length} mass candidates</small>
         <div class="labChips">${hits.map(({s,error})=>`<button data-ms="${s.id}" aria-pressed="${s===mod}">${byId(s.id).name} · ${error.toFixed(2)} ppm</button>`).join('')}
         ${jump('All ΔM matches','#omics?mass='+((measured-protonMass)*z-native.mass).toFixed(6))}</div>`;
-      const pos=$('#msPosition'),last=+pos.value,sites=compatible(mod);
+      const pos=$('#msPosition'),sites=compatible(mod);
+      const last=!pos.options.length&&id==='hyp3'?7:+pos.value;
       pos.innerHTML=sites.map(i=>`<option value="${i}">${seq[i]}${i+1}</option>`).join('');
       if(!sites.length)throw Error('No compatible residue. Choose another assignment or sequence.');
       if(sites.includes(last))pos.value=last;

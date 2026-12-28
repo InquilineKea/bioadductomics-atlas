@@ -104,7 +104,7 @@ function matrix(print=false){
     return `<tr><th><b>${short(a)}</b> ${long(a)}</th>${core.map(k=>`<td ${tone(k)}>${cell(k,hits.filter(r=>r.family===k).length)}</td>`).join('')}<td>${cell('',hits.length)}</td></tr>`;
   }).join('')}</tbody></table></div>`;
 }
-const mapNote=`Counts refer to records, not molecules or rates. One bridge can appear in several rows. Lys includes hydroxylysine; Sugar includes glycan sites. All includes three additional comparators. A dot means no entry.`;
+const mapNote=`Counts refer to records, not molecules or rates. One bridge can appear in several rows. Pro and Lys include their hydroxylated forms; Sugar includes glycan sites. All includes the ${subset('B').length} comparator records. A dot means no entry.`;
 function mapPage(){
   return `<section class="wrap">${head('Site directory','Residue map','Which reactions can reach the same amino acid? Select a number to open the matching records.')}<p class="note">${mapNote}</p>${matrix()}<p class="note">N-term marks an amino terminus; Chain marks the peptide backbone. A precursor or partner can be indexed even if it contributes only after an intermediate forms. Some reactions are selective for free amino acids.</p></section>`;
 }
@@ -220,7 +220,7 @@ function searchBox(ph){
 function select(id,title,items,value){
   return `<select aria-label="${title}" id="${id}"><option value="">${title}</option>${Object.entries(items).map(([k,t])=>`<option value="${k}" ${value===k?'selected':''}>${t}</option>`).join('')}</select>`;
 }
-const normalize=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[‐‑–—-]/g,'').replace(/\s+/g,' ').trim();
+const normalize=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[‐‑–—-]/g,'').replaceAll('hydroxylproline','hydroxyproline').replace(/\s+/g,' ').trim();
 const searchable=rows.map(r=>normalize([r.id,r.name,r.driver,r.motif,r.text,r.group,r.type,targets(r),...[...r.target].map(k=>long(k)),families[r.family][0],michaelIds.has(r.id)?'Michael addition':'',isJunction(r)?'crosslink':'',junctions[r.id]?.center,topology(r),...r.refs.map(k=>refs[k].author)].join(' ')));
 function indexPage(isDNA,params){
   const list=isDNA?dnaRows:rows;
