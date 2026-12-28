@@ -6,8 +6,9 @@ import {runInNewContext} from 'node:vm';
 import {forceFixture} from './force-fixture.mjs';
 
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
-const html=fs.readFileSync('index.html','utf8');
-assert.equal(html,fs.readFileSync('Protein Damage Atlas.html','utf8'));
+const html=fs.readFileSync('Protein Damage Atlas.html','utf8');
+const entrance=fs.readFileSync('index.html','utf8');
+assert(entrance.length < html.length/10,'The landing must not embed the large runtime');
 const data=JSON.parse(html.slice(html.indexOf('={"rows":')+1,html.indexOf(';\nconst line')));
 const scripts=['molecular-view','mode-audio','molecules','spatial','field-guide','peptides','lab-math','resonance','quantum',
   'lifetimes','mechanics','mechanisms','landscape','histories','tracking','detective','evidence','connections','space','twins','coordinates',
@@ -34,6 +35,9 @@ const api=runInNewContext(source+`\n({isotopeModel,modeVectors,symmetricModes,vi
   branchTrajectory,forkKeys,markAgeSummary,massSplits,splitPlacements,proteoformIons,contextBranches})`,data);
 const near=(x,y,eps=1e-8)=>assert(Math.abs(x-y)<=eps,`${x} != ${y} within ${eps}`);
 const {structures,rows,lesions,rnaRecords,refs,shifts}=data;
+const landingIds=[...entrance.matchAll(/class="record" data-id="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(landingIds.length,rows.length);
+assert.deepEqual(new Set(landingIds),new Set(rows.map(r=>r.id)));
 const byId=id=>rows.find(r=>r.id===id);
 Object.assign(data,{byId,siteCodes:s=>s.sites||byId(s.id).target,short:k=>k});
 const hyp=data.hypBench,hypModel=api.hypGeometry();
