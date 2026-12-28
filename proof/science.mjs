@@ -11,7 +11,8 @@ assert.equal(html,fs.readFileSync('Protein Damage Atlas.html','utf8'));
 const data=JSON.parse(html.slice(html.indexOf('={"rows":')+1,html.indexOf(';\nconst line')));
 const scripts=['molecular-view','mode-audio','molecules','spatial','field-guide','peptides','lab-math','resonance','quantum',
   'lifetimes','mechanics','mechanisms','landscape','histories','tracking','detective','evidence','connections','space','twins','coordinates',
-  'structural-tour','residue-map','proteome','adduct-bench','force-matrix','knowledge','universe','assays','branch-clock','mass-splits','architecture','bridge-gallery','hydroxyproline'];
+  'structural-tour','residue-map','proteome','adduct-bench','force-matrix','knowledge','universe','assays','branch-clock','mass-splits','architecture','bridge-gallery','hydroxyproline',
+  'chemical-lives','isomers','blood-features','exposome','outcomes'];
 const source=scripts.map(k=>fs.readFileSync(k+'.js','utf8')).join('\n');
 const api=runInNewContext(source+`\n({isotopeModel,modeVectors,symmetricModes,vibrationEnergy,transitionPairs,
   siteFraction,ageScenario,siteHistory,springAnalysis,springGeometry,ledger,mechanismPaths,reactiveFragment,
@@ -28,9 +29,13 @@ const api=runInNewContext(source+`\n({isotopeModel,modeVectors,symmetricModes,vi
   knowledgeAxes,knowledgeScale,knowledgeFilters,knowledgeProfile,knowledgeBundle,knowledgeFindings,
   universeScenes,orbitalGrid,staticPull,localModes,formaldehydeBands,bandErrors,
   collagenEvents,topologyComparison,bridgeHistory,atomOrigins,plateGraph,bridgePlates,hypGeometry,hypFields,
+  derivativeGroups,lifeResidues,lineageEdges,lineagePaths,exposureGroups,artifactCases,bloodTables,bloodCarriers,
+  silentCases,stereoSeries,effectCases,censusStudies,pulseRetention,traceCrowding,accessLayers,
   branchTrajectory,forkKeys,markAgeSummary,massSplits,splitPlacements,proteoformIons,contextBranches})`,data);
 const near=(x,y,eps=1e-8)=>assert(Math.abs(x-y)<=eps,`${x} != ${y} within ${eps}`);
 const {structures,rows,lesions,rnaRecords,refs,shifts}=data;
+const byId=id=>rows.find(r=>r.id===id);
+Object.assign(data,{byId,siteCodes:s=>s.sites||byId(s.id).target,short:k=>k});
 const hyp=data.hypBench,hypModel=api.hypGeometry();
 assert.deepEqual(hyp,JSON.parse(fs.readFileSync('sources/hyp-benchmark.json')));
 assert.equal(hyp.completed,73);
@@ -204,8 +209,74 @@ for(const key of parent.keys()){
 }
 assert.equal(api.ancestry('glucosepane').path.at(-1).carbons,'123456');
 assert.equal(api.ancestry('cmlfl').path.at(-1).carbons,'12');
-assert.equal(api.historyChapters.length,10);
-assert.equal(api.forkKeys.length,16);
+assert.equal(api.historyChapters.length,11);
+assert.equal(api.forkKeys.length,20);
+assert.equal(api.lifeResidues.length,21);
+for(const aa of api.lifeResidues)assert(Object.keys(api.derivativeGroups(aa)).length,aa);
+for(const aa of ['K','R'])assert(api.derivativeGroups(aa).G.some(r=>r.id==='glucosepane'));
+for(const e of api.lineageEdges()){
+  assert((e.input||keys.has(e.from))&&keys.has(e.to)&&api.stepEvidence[e.grade]);
+  assert(e.refs.length&&e.refs.every(id=>refs[id]));
+  for(const path of api.lineagePaths(e.to,true,12))assert(path.length<12,'Unexpected ancestry cycle: '+e.to);
+}
+const cmlPaths=api.lineagePaths('cml',true,5);
+assert.equal(cmlPaths.length,4);
+assert(cmlPaths.some(p=>p[0].from==='fl'&&p[0].carbons==='12'));
+assert(api.lineagePaths('ssg',true,6).some(p=>p[0].from==='thiosulfinate'));
+for(const s of [...api.artifactCases,...api.effectCases]){
+  assert(keys.has(s.record)&&s.refs.every(id=>refs[id]),s.record);
+  if(s.protein)assert(data.residueIndex.proteins[s.protein].seq[s.pos-1]);
+}
+for(const c of api.silentCases)assert(keys.has(c.key),c.key);
+for(const s of shifts.filter(s=>s.da===0))assert(api.silentCases.some(c=>c.key===s.id));
+for(const [,ids,,,citations] of Object.values(api.stereoSeries)){
+  assert(citations.split(' ').every(k=>refs[k]));
+  const values=ids.split(' ').map(id=>shifts.find(m=>m.id===id).da);
+  assert(values.every(v=>v===values[0]));
+}
+for(const {id,carrier,feature} of api.exposureGroups){
+  assert(keys.has(id)&&(!carrier||api.bloodCarriers[carrier]),id);
+  if(feature)assert(api.bloodTables[carrier].features.some(f=>f.id===feature));
+}
+for(const {id,start,end,pos} of Object.values(api.bloodCarriers)){
+  const seq=data.residueIndex.proteins[id].seq;
+  assert.equal(seq.slice(start-1,end),id==='P02768'?'ALVLIAFAQYLQQCPFEDHVK':'VHLTPEEKSAVTA');
+  assert.equal(seq[pos-1],id==='P02768'?'C':'V');
+}
+const {alb,hb}=api.bloodTables;
+assert.equal(alb.features.length,43);
+assert.equal(hb.features.length,25);
+for(const t of [alb,hb]){
+  assert(refs[t.ref]&&t.features.every(f=>Number.isFinite(f.mz+f.minutes+f.added)&&f.mz>0));
+  assert.equal(new Set(t.features.map(f=>f.id)).size,t.features.length);
+}
+assert.equal(alb.features[7].charge,6);
+assert.equal(alb.features[28].pmolPerMg,2470);
+near((alb.features[11].mz-alb.features[6].mz)*3,31.98983,.002);
+assert.equal(hb.features.filter(f=>f.mz===519.1&&f.unresolved).length,2);
+near(hb.features[3].minutes-hb.features[2].minutes,3.4);
+near(api.pulseRetention(20).alb,.5);
+near(api.pulseRetention(60).hb,.5);
+near(api.pulseRetention(160).hb,0);
+for(const s of api.censusStudies()){
+  assert(s.links.every(k=>keys.has(k))&&s.refs.every(k=>refs[k]));
+  assert(s.values.every(([,v])=>v>0));
+}
+const shell=[[1,'A',0,0,0],[2,'A',1,0,0],[3,'A',3,4,0],[4,'A',3,4,1]];
+assert.equal(api.traceCrowding(shell,5)[0],1);
+assert.equal(api.traceCrowding(shell,4)[0],0);
+const hneLayers=api.accessLayers('1AO6','hne');
+assert(hneLayers.eligible.includes(34)&&hneLayers.matched.some(f=>f.author===34&&f.canonical===58&&f.grade==='model'));
+assert(!api.accessLayers('1AO6','fl').eligible.includes(34));
+assert.equal(api.accessLayers('1HK0','gln').matched.length,0,'A mimicked modification is not an observed adduct');
+assert(api.accessLayers('3L1G','fl').matched.some(f=>f.canonical===92&&f.grade==='human'));
+for(const p of Object.values(data.pockets)){
+  const counts=api.traceCrowding(p.trace,10);
+  assert(p.sites.every(s=>p.trace.some(r=>r[0]===s.seq&&r[1]===s.res)));
+  assert.equal(counts.reduce((a,b)=>a+b,0)%2,0);
+}
+console.log('Blood tables:',alb.features.length,hb.features.length,'rows;',api.repairProfiles.length,'repair profiles;',
+  Object.values(data.pockets).reduce((n,p)=>n+p.trace.length,0),'C-alpha coordinates');
 for(const key of api.forkKeys)assert(new Set(api.historyEdges.filter(e=>e.from===key).map(e=>e.to)).size>=2);
 const branchSettings={k:.04,r:.06,a:.025,b:.015,half:40,change:50,frac:.2};
 const noLater=api.branchTrajectory({...branchSettings,a:0,b:0});
@@ -381,8 +452,6 @@ const compare=api.referenceComparison('propionyl,2.9,1.4\nacrma,3.2,',[3,1.2],[.
 assert.equal(compare('acrma').agreements,1);assert.equal(compare('acrma').checks[1],null);
 assert.equal(compare('propionyl').conflicts,1);assert.equal(compare('acetonyl').agreements,0);
 assert.throws(()=>api.referenceComparison('propionyl,0,1.2',[3,1.2],[.2,.01]));
-const byId=id=>rows.find(r=>r.id===id);
-Object.assign(data,{byId,siteCodes:s=>s.sites||byId(s.id).target,short:k=>k});
 const methyl=shifts.find(s=>s.id==='kme1').da;
 const dimethyl=shifts.find(s=>s.id==='kme2').da;
 near(methyl*2,dimethyl);

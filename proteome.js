@@ -67,12 +67,18 @@ function proteomeLab(params){
     const local=Object.keys(proteinAccessions).filter(k=>proteinAccessions[k][0]===id);
     el.innerHTML=`<small>UniProt · ${id}</small><h2>${esc(gene)||id}</h2><p>${length} residues · ${ids.length} PDB cross-references</p>
       <div class="labChips">${outbound('https://www.uniprot.org/uniprotkb/'+id+'/entry','UniProt')}${outbound('https://alphafold.ebi.ac.uk/entry/'+id,'Check AlphaFold DB')}</div>
+      ${['P02452','P08123'].includes(id)?`<h3>Collagen I · Buehler studies</h3>
+        <p>Fourteen glucosepane candidate pairs were predicted from a fibril model. A separate simulation varied crosslink density and mechanics. ${cite(['24060753','25153614'])}</p>
+        <div class="labChips">${jump('Model vs human bone',lifeURL('effects',{id:'glucosepane'}))}${jump('Fibril mechanics',lifeURL('effects',{id:'dehlnl'}))}${labLink('hyp')}</div>`:''}
+      <div class="labChips">${effectCases.filter(c=>c.protein===id).map(c=>jump(c.test,lifeURL('effects',{id:c.record,case:c.index}))).join('')}
+        ${Object.entries(bloodCarriers).filter(([,c])=>c.id===id).map(([carrier])=>jump('Blood recorder',lifeURL('recorders',{carrier}))).join('')}</div>
       ${key?`<h3>Bound modification</h3>${jump(key[0]+' · '+key[1],labHref('tour',key[0]))}<p>The modification is on the binding partner, not on the indexed human protein.</p>`:''}
       ${local.map(k=>{
         const p=pockets[k],positions=proteinAccessions[k][1];
         return `<h3>${p.name} · ${p.pdb}</h3>${finiteTable(['PDB site','UniProt','Site study'],p.sites.map(s=>[
           jump(p.chain+':'+s.res+s.seq,labHref('protein',k)+'&site='+s.seq),positions[s.seq],cite([s.ref])]))}
           <small>Reference coordinates, not solved adducts. Select a PDB site for its chemical context. ${k==='1UBQ'?'One repeat of polyubiquitin C.':''}</small>
+          ${jump('Map local crowding',lifeURL('access',{id:k}))}
           ${twinSystems[k]?labLink('twins',k):''}`;
       }).join('')}
       ${!key&&!local.length?'<p>No local structure for this entry. PDB links alone do not assign a modification.</p>':''}

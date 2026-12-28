@@ -74,7 +74,20 @@ const historyEdges=[
   ['aldol','merodes','Recruit a lysine amine','Model','23375722 6376098','An existing two-aldehyde junction can capture a third residue in an elastin model.'],
   ['r:ceg','r:mgceg','Another methylglyoxal addition','Model','40499652','Double substitution in reaction mixtures is not established cellular burden.'],
   ['r:onepre','r:oneguo','Precursor decomposition','Model','16780360','Sampling time can change the mixture of ethano and etheno products.'],
-  ['r:se2ud','r:se2ul','Deselenation branch','Proposed route','35887319','Oxidized intermediates can lose selenium. Not every detected diselenide must pass through this branch.']
+  ['r:se2ud','r:se2ul','Deselenation branch','Proposed route','35887319','Oxidized intermediates can lose selenium. Not every detected diselenide must pass through this branch.'],
+  ['mgh3','cea','Open the imidazolone','Model','34083524 38942948','Hydrolysis of MG-H3 can produce the open acid. MGH-DH shares its mass.'],
+  ['dha','hal','Capture a histidine','Product evidence','24134651 38983090','Histidine nitrogen supplies the second partner. The original leaving group is not identified by the junction.'],
+  ['rscl','soh','Hydrolyze the S–Cl bond','Review','31672919','Water can replace chlorine at sulfur. Peroxide oxidation is a separate way to reach this state.'],
+  ['soh','ssg','Capture glutathione','Review','24916017 22106817','A mixed disulfide can form at the sulfenic stage. Exchange chemistry is another route.'],
+  ['rme1','adma','Methylate the same nitrogen','Enzyme comparator','37013969','Type I PRMT chemistry concentrates both methyl groups on one terminal nitrogen.'],
+  ['rme1','sdma','Methylate the other nitrogen','Enzyme comparator','37013969','Type II PRMT chemistry distributes the methyl groups between the two terminal nitrogens.'],
+  ['d:oa','d:oag','Capture a guanine partner','Model','33772030','Further oxidation of 8-oxoA can tether another strand. This is not simple base pairing.'],
+  ['d:oa','d:oaa','Capture an adenine partner','Model','33772030','An alternative base partner changes the product. The precise linkage is proposed from analogue studies.'],
+  ['allysine','aldol','Condense two aldehydes','Tissue mapping','30733334 30108173','Two lysine-derived aldehydes contribute. The matrix route can start with lysyl oxidase.'],
+  ['allysine','dehlnl','Form an aldimine with lysine','Model','23375722 27876853','A second lysine contributes its amine, not another aldehyde.'],
+  ['allysine','dehhlnl','Recruit hydroxylysine','Review','27876853 30733334','An aldimine between allysine and hydroxylysine need not survive processing unchanged.'],
+  ['merodes','mdes','Reduce the three-site imine','Preparation risk','4772627 31834666','Reduction retains three participating sites. Recovery after workup does not date the reduction.'],
+  ['aldol','hhmd','Trap histidine during reduction','Preparation risk','30733334','In the reported collagen workup, a more complex aldol-containing precursor underwent histidine addition. The isolated product is not a map of native connectivity.']
 ].map(([from,to,step,grade,sources,note,carbons])=>({from,to,step,grade,refs:sources.split(' '),note,carbons}));
 const historyKeys=[...new Set(historyEdges.flatMap(e=>[e.from,e.to]))];
 const laterSteps=k=>historyEdges.filter(e=>e.from===k);
@@ -90,7 +103,8 @@ const historyChapters=[
   ['Modified DNA','d:mefapy d:apbase mdg ap d:tgly d:mg2 d:cmdg d:opdg d:oz d:hneicl d:acricl','Follow a methylated base into an open ring, an abasic site or a histone link. The same final sugar lesion has multiple possible origins.','Which atoms remain on the DNA when the protein is removed?'],
   ['Modified RNA','r:dimroth r:s4ud r:se2ud r:se2ul r:mgceg r:oneguo','Natural marks, modified nucleoside models and products generated during handling require different interpretations.','Could handling create the apparent second modification?'],
   ['Long-lived matrix','hlknl hp arginoline merodes glucosepane','Ketoamine maturation branches toward normal reinforcement or a proposed derivative. A separate sugar route yields glucosepane.','Which proposed bonds are supported beyond a peptide mass increment?'],
-  ['Enzyme-installed marks','dha dhb pyrophos lal lan kme2 kme1 r:dimroth r:s4ud d:fcy d:cacy fc','In aged human lenses, 34 of 36 mapped Ser/Thr thioether sites overlapped known phosphorylation sites. Phosphopeptides supported spontaneous elimination. Site overlap alone does not prove that sequence on each protein.','Which steps require enzymes, and which have a nonenzymatic alternative?']
+  ['Enzyme-installed marks','dha dhb pyrophos lal lan kme2 kme1 r:dimroth r:s4ud d:fcy d:cacy fc','In aged human lenses, 34 of 36 mapped Ser/Thr thioether sites overlapped known phosphorylation sites. Phosphopeptides supported spontaneous elimination. Site overlap alone does not prove that sequence on each protein.','Which steps require enzymes, and which have a nonenzymatic alternative?'],
+  ['Alternative partners','aldol dehlnl dehhlnl mdes hhmd hal ssg adma sdma d:oag d:oaa cea soh','A second partner can change the final bond, preserve a prior mark or make it difficult to reconstruct. Contrast allysine capture by an aldehyde with capture by an amine.','Which signatures reflect processing rather than native chemistry?']
 ].map(([title,keys,note,question])=>({title,keys:keys.split(' '),note,question}));
 const stepEvidence={
   Model:'Reported in a controlled chemical or molecular system, not a computational prediction.',

@@ -120,7 +120,7 @@ function architectureLab(params){
   if(params.get('view')==='gallery'){
     $('.studioHeading h1').textContent='Crosslink gallery';
     $('.studioHeading p').textContent='Choose a bridge, then select a bond in the drawing. Find the same pair of atoms in 3D, pull them apart or hear the mode that contributes most to their flexibility.';
-    document.title='Crosslink gallery · Residua 2.8';
+    document.title='Crosslink gallery · Residua 3.0';
     return galleryLab(params);
   }
   const integer=(key,min,max,fallback)=>{

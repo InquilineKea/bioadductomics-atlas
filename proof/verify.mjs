@@ -148,7 +148,7 @@ try{
     assert(Math.min(...residuals)<.015,`${selector}: expected ${rate} cycles/s, error ${Math.min(...residuals)} A: ${JSON.stringify(samples.filter((_,i)=>i%5===0))}`);
   };
   const studioKeys=await run('Object.keys(studioTools)');
-  assert.equal(studioKeys.length,37);
+  assert.equal(studioKeys.length,41);
   const control=async(key,expression)=>{
     const result=await run(`(async()=>{${expression}})()`,true);
     assert(result,`${key} failed: ${JSON.stringify(issues)}`);
@@ -171,9 +171,104 @@ try{
     const check=await run(`!!$('#workArea')?.childElementCount&&!$('#workArea').innerText.includes('undefined')`);
     if(!check)assert.fail(`${key} failed: ${JSON.stringify(issues)} ${await run(`$('#workArea')?.innerText.match(/.{0,75}undefined.{0,75}/g) || $('#workArea')?.innerText.slice(0,300)`)}`);
   };
+  const lifeViews=await run(`Object.entries(lifeSections).flatMap(([tool,views])=>Object.keys(views).map(view=>'studio?tool='+tool+'&view='+view))`);
+  const checkLifeLayouts=async()=>{
+    for(const path of lifeViews){
+      await visit(path);
+      assert(await run(`!!$('#lifeBody')?.childElementCount&&!/NaN|undefined/.test($('#lifeBody').innerText)&&
+        [...document.querySelectorAll('#lifeBody .labPaper,#lifeBody .labStage')].every(e=>e.scrollWidth<=e.clientWidth+1)`),path+JSON.stringify(issues));
+    }
+  };
   for(const key of studioKeys){
     await studioCheck(key);
     await shot('lab-'+key);
+    if(key==='lineage'){
+      await run(`$('.lifeTabs').scrollIntoView()`);await shot('chemical-tree');
+      await control('Shared crosslink and residue filtering',`
+        if($('#treeRecords').value!=='glucosepane')return false;
+        $('[data-partner="R"]').click();
+        if($('#treeRecords').value!=='glucosepane'||!location.hash.includes('aa=R'))return false;
+        for(const aa of lifeResidues){
+          $('#lifeAlphabet [data-aa="'+aa+'"]').click();
+          if(!$('#treeRecords').value||!$('#treeEntry .cite'))return false;
+        }
+        $('#treeQuery').value='not a derivative';$('#treeQuery').oninput();
+        return $('#treeRecords').disabled;`);
+      await visit('studio?tool=lineage&view=origins&id=cml');
+      await captureExport('routeSave',`data.paths.length===4&&data.sources['8626637']&&data.reverse`);
+      await visit('studio?tool=lineage&view=later&id=allysine&depth=1');
+      await control('Expand a generation',`
+        if($('#routePick').options.length!==3)return false;
+        $('#routeDepth').value=3;$('#routeDepth').oninput();
+        return $('#routePaths').textContent.includes('Merodesmosine')&&$('#routePaths').textContent.includes('Histidinohydroxymerodesmosine');`);
+    }
+    if(key==='isomers'){
+      await control('Mass-neutral comparisons',`
+        for(const option of $('#silentID').options){
+          $('#silentID').value=option.value;$('#silentID').onchange();
+          if(!$('#silentRead .cite')||!$('#silentRead').textContent.includes('0.000000'))return false;
+        }
+        return true;`);
+      await visit('studio?tool=isomers&view=stereo&id=asp&state=0');
+      await control('Independent linkage and inversion',`
+        $('#stereoLink').click();$('#stereoFlip').click();
+        if(!$('#stereoRead').textContent.includes('D-isoAsp'))return false;
+        for(const option of $('#stereoID').options){
+          $('#stereoID').value=option.value;$('#stereoID').onchange();
+          const before=$('#stereoRead svg').outerHTML;$('#stereoFlip').click();
+          if(before===$('#stereoRead svg').outerHTML)return false;
+        }
+        return true;`);
+    }
+    if(key==='exposome'){
+      await captureExport('exSave',`data.routes.length===26&&data.sources['30857166']`);
+      await visit('studio?tool=exposome&view=recorders&carrier=hb&days=120');
+      assert(await run(`$('#pulseValues').textContent.includes('Red cells 0.0%')&&$('#carrierRead mark').textContent==='V'`));
+      await visit('studio?tool=exposome&view=dark&carrier=alb&id=A12');
+      await captureExport('bloodSave',`data.features.length===43&&data.selected==='A12'&&data.sources['27684351']`);
+      const next=await run(`$('#bloodRead a[href*="delta="]').hash.slice(1)`);
+      await control('Distinct peaks at one m/z',`
+        $('#bloodExample').click();$('#bloodRead [data-feature="H4"]').click();
+        return $('#bloodID').value==='H4'&&$('#bloodRead').textContent.includes('3.4 min apart');`);
+      await run(`$('#lifeBody').scrollIntoView()`);await shot('blood-signals');
+      await visit(next);
+      assert(await run(`Math.abs(+$('#queryDelta').value-31.98983)<.002`));
+      await visit('studio?tool=exposome&view=artifacts');
+      await control('Select reduction',`$('#workupClear').click();[...$('#workupSteps').children].find(b=>b.textContent==='Reduction').click();
+        return $('#workupRead').textContent.includes('A43')&&!$('#workupRead').textContent.includes('FFI');`);
+    }
+    if(key==='outcomes'){
+      await captureExport('censusSave',`data.study.id==='boneLinks'&&data.study.values[0][2]===24.9`);
+      await control('Compare axes',`
+        $('#censusScale').value='log';
+        for(const o of $('#censusPanel').options){
+          $('#censusPanel').value=o.value;$('#censusPanel').onchange();
+          if(!$('#censusNote .cite')||$('#censusBars').innerHTML.includes('NaN'))return false;
+        }
+        return true;`);
+      await visit('studio?tool=outcomes&view=effects&id=glucosepane');
+      await captureExport('effectSave',`data.finding.kind==='Prediction'&&data.sources['24060753']&&data.sources['42035904']`);
+      await visit('studio?tool=outcomes&view=recovery&id=meto2&days=30&half=30');
+      assert(await run(`$('#replacementRead').textContent.startsWith('50%')&&$('#repairProfile').textContent.includes('Sulfone')`));
+      await visit('studio?tool=outcomes&view=access');
+      await captureExport('accessSave',`data.selected===58&&data.anchors[0].author===34&&data.anchors[0].atom==='SG'`);
+      await run(`$('.lifeTabs').scrollIntoView()`);await shot('site-crowding');
+      await control('Observation versus residue compatibility',`
+        if(!$('#accessRead').textContent.includes('Experimental model'))return false;
+        $('#accessAgent').value='fl';$('#accessAgent').onchange();
+        if(!$('#accessRead').textContent.includes('outside the selected'))return false;
+        $('#accessProtein').value='3L1G';$('#accessProtein').onchange();
+        return $('#accessRead').textContent.includes('Human sample');`);
+      await control('Reference chain neighborhoods',`
+        for(const o of $('#accessProtein').options){
+          $('#accessProtein').value=o.value;$('#accessProtein').onchange();
+          for(const s of $('#accessSite').options){
+            $('#accessSite').value=s.value;$('#accessSite').onchange();
+            if(!$('#accessRead .cite')||/NaN|undefined/.test($('#lifeBody').innerHTML))return false;
+          }
+        }
+        return true;`);
+    }
     if(key==='hyp'){
       await control('Ring pucker and scan state',`
         if($('#hypPucker').textContent!=='Exo'||!$('#hypDetail').textContent.includes('Water DFT'))return false;
@@ -331,7 +426,7 @@ try{
       assert(await run(`$('#query').value==='r:ceg'&&$('#auditRead details[open]').textContent.includes('transcript')`));
     }
     if(key==='secondary'){
-      await captureExport('allSteps',`data.historyChapters.length===10&&data.historyEdges.length===74&&data.historyEdges.every(e=>data.records[e.to]&&data.sources[e.refs[0]])`);
+      await captureExport('allSteps',`data.historyChapters.length===11&&data.historyEdges.length===87&&data.historyEdges.every(e=>data.records[e.to]&&data.sources[e.refs[0]])`);
       await control('Branch atlas',`
         for(const b of page.querySelectorAll('[data-chapter]')){
           b.click();
@@ -372,7 +467,7 @@ try{
       await captureExport('forkExport',`data.series.length===101&&data.settings.frac===0&&data.branches[0].to==='cmlfl'&&Math.abs(data.series.at(-1).carried-data.series.at(-1).late)<1e-8`);
       const state=await run('location.hash.slice(1)');
       await visit('studio?tool=fork&id=soh&left=sulfenamide');
-      assert(await run(`$('#forkLeft').value==='sulfenamide'&&$('#forkRight').options.length===3`));
+      assert(await run(`$('#forkLeft').value==='sulfenamide'&&$('#forkRight').options.length===4`));
       await visit(state);
       assert(await run(`$('#forkLeft').value==='cmlfl'&&$('#fork-exposure').value==='0'`));
     }
@@ -1095,7 +1190,10 @@ try{
   await run(`$('.siteSwitches').scrollIntoView()`);await shot('tablet-sequence');
   await visit('studio?tool=architecture&layout=loop&cut=4');
   await run(`$('.loomTransport').scrollIntoView()`);await shot('tablet-loops');
+  await checkLifeLayouts();
   await metrics(390,844);
+  await checkLifeLayouts();
+  await run(`$('#accessMap').scrollIntoView({block:'center'})`);await shot('phone-crowding');
   for(const key of studioKeys){
     await studioCheck(key);
     if(key==='hyp'){

@@ -10,7 +10,15 @@ process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const read = file => fs.readFileSync(file, 'utf8');
 // The portable checkout needs only the cited metadata, not local research downloads.
 const literature=JSON.parse(read('sources/literature.json'));
-for(const [pmid,{doi,pmc,...metadata}] of Object.entries({...studySources,...surveySources,...residueSources,...hydroxySources})){
+const livesSources={
+  27684351:{author:'Grigoryan H et al.',year:'2016',journal:'Anal Chem',doi:'10.1021/acs.analchem.6b02553',pmc:'PMC5555296',
+    title:'Adductomics Pipeline for Untargeted Analysis of Modifications to Cys34 of Human Serum Albumin.'},
+  24060753:{author:'Gautieri A, Redaelli A, Buehler MJ & Vesentini S',year:'2014',journal:'Matrix Biol',doi:'10.1016/j.matbio.2013.09.004',
+    title:'Age- and diabetes-related nonenzymatic crosslinks in collagen fibrils: candidate amino acids involved in Advanced Glycation End-products.'},
+  25153614:{author:'Depalle B, Qin Z, Shefelbine SJ & Buehler MJ',year:'2015',journal:'J Mech Behav Biomed Mater',doi:'10.1016/j.jmbbm.2014.07.008',pmc:'PMC4653952',
+    title:'Influence of cross-link structure, density and mechanical properties in the mesoscale deformation mechanisms of collagen fibrils.'}
+};
+for(const [pmid,{doi,pmc,...metadata}] of Object.entries({...studySources,...surveySources,...residueSources,...hydroxySources,...livesSources})){
   literature.added[pmid]={pmid,...metadata,url:'https://doi.org/'+doi};
   literature.papers[pmid]={doi,pmc};
 }
@@ -119,7 +127,7 @@ console.log(`${rnaRecords.length} RNA records, ${tissueStudies.length} tissue pa
 ids.add(adductBench.hydration.ref);
 for(const d of [...Object.values(adductBench),...Object.values(scheckData),...Object.values(complexes)])assert(ids.has(d.ref),d.ref);
 const refs={};
-const batches=[surveySources,residueSources,hydroxySources];
+const batches=[surveySources,residueSources,hydroxySources,livesSources];
 const bibliography=[...[...ids].filter(id=>!batches.some(batch=>Object.hasOwn(batch,id))),...batches.flatMap(Object.keys)];
 for(const [i,id] of bibliography.entries()){
   const entry=dictionary.get(id);
@@ -175,8 +183,9 @@ const data=JSON.stringify(embedded).replaceAll('<','\\u003c');
 const coverSrc='data:image/svg+xml;base64,'+fs.readFileSync('crosslink.svg').toString('base64');
 const scripts=['illustrations','bonds','omics','lesions','molecular-view','mode-audio','molecules','spatial','field-guide','assays','peptides','mass-splits',
   'lab-math','tracking','resonance','quantum','mechanisms','lifetimes','twins','coordinates','mechanics','landscape','histories','detective','evidence','connections','space',
-  'adduct-bench','force-matrix','force-lab','scheck-lab','structural-tour','residue-map','proteome','knowledge','universe','branch-clock','architecture','bridge-gallery','hydroxyproline','studio'];
-const html = read('layout.html').replace('/*STYLES*/',()=>['atlas.css','bonds.css','lesions.css','molecules.css','studio.css','research.css','proteome.css'].map(read).join('\n'))
+  'adduct-bench','force-matrix','force-lab','scheck-lab','structural-tour','residue-map','proteome','knowledge','universe','branch-clock','architecture','bridge-gallery','hydroxyproline',
+  'chemical-lives','isomers','blood-features','exposome','outcomes','studio'];
+const html = read('layout.html').replace('/*STYLES*/',()=>['atlas.css','bonds.css','lesions.css','molecules.css','studio.css','research.css','proteome.css','chemical-lives.css'].map(read).join('\n'))
   .replace('/*DATA*/',()=>`const {${Object.keys(embedded).join(',')}}=${data};`)
   .replace('/*ART*/',()=>scripts.map(name=>read(name+'.js')).join('\n')).replace('/*APP*/',()=>`const coverSrc='${coverSrc}';\n`+read('atlas.js'));
 // GitHub Pages serves index.html; keep the named download identical.

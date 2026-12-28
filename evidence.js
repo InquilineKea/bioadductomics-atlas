@@ -16,6 +16,7 @@ const claimHistory={
     ['11978796','Standard','Isotope-labelled reference standards; detection in human albumin and lens.'],
     ['12757388','Intermediate','The dicarbonyl was trapped on lysozyme. This does not assign every carbon in human tissue.'],
     ['15677467','Abundance','Human dermal collagen measurements. The kidney age trend differed.'],
+    ['24060753','Structural prediction','Gautieri, Redaelli, Buehler and Vesentini predicted 14 candidate Lys–Arg pairs, not 14 experimentally localized crosslinks.'],
     ['27092586','Published DFT and MP2','Explicit waters at imidazole and hydroxyl sites were compared on a capped glucosepane model. These are not measurements of collagen stiffness.'],
     ['29929535','Joint disease','Circulating glucosepane and cartilage measures were associated in an animal study. Human plasma measurements do not locate a bridge in a knee.'],
     ['42035904','Site and function','Bone collagen I: some site-level mechanical correlations, weak or inconsistent between sexes.']
@@ -26,6 +27,9 @@ const claimHistory={
     ['34795246','Site and function','Tubulin and histone sites were mapped. A phenotype after glyoxal exposure does not isolate the effect of one CML site.'],
     ['35626991','Assay and DFT','Global nucleophilicity ranks CML below lysine, unlike the fitted electrochemical response to 4-MBQ.']
   ],
+  dehlnl:[['25153614','Fibril model','Dehydrolysinonorleucine represented a divalent enzymatic link in the Depalle and Buehler mesoscale study.']],
+  lp:[['25153614','Fibril model','Lysyl pyridinoline represented a trivalent enzymatic link, not an AGE.']],
+  albumin:[['27684351','Plasma measurement','The T3 table includes 43 signals, not 43 distinct Cys34 adducts. Several features localized outside Cys34 or reflected metal ions.']],
   cel:[['21565706','Bound peptide','Solution NMR of a CEL peptide with the RAGE V domain. Not a covalent link to the receptor.'],
     ['35626991','DFT','Global indices were calculated; the paired response area was not tabulated.']],
   pyrr:[['35626991','DFT','A calculated electronic descriptor, not an assay rate.']],
@@ -97,6 +101,7 @@ function atlasDataset(){
     provenance:{structures:methodText,benchmarks:'NIST CCCBDB B3LYP/cc-pVTZ; [symmetry, cm-1, scaled cm-1, IR km/mol, Raman A^4/u]',solution:'OpenMOPAC PM7 fixed geometry single points; heat kcal/mol, charges e, COSMO eps 78.4',experiments:rateNote},
     rows,lesions,rnaRecords,refs,lab,stories,evidenceNotes,claimHistory,shifts,experiments,tissueStudies,pathways,fateGroups,metabolicBranches,downstream,cellularZones,mechanismPaths,
     donorMap,transformations,competitionSites,physicalNotes,experimentalIR,cd2oReference,diagnosticIons,isobarTests,repairProfiles,historyEdges,residenceModels,
+    chemicalLives:{lifeSides,originInputs,endpointAliases,silentCases,stereoSeries,exposureGroups,bloodCarriers,bloodTables,artifactCases,boneCrosslinks,effectCases},
     formaldehydeS1:{source:'29140697',columns:['method','CO_A','CH_A','HCH_deg','out_of_plane_deg'],values:excitedFormaldehyde},
     structures,electrons,pockets,proteinAccessions,collagen,twinSystems,benchmarks,solution,literature,publisherCorrections,
     humanIndex,residueIndex,complexes,adductBench,scheckData,forceAnchors,historyChapters,historyComparisons,stepEvidence,knowledge:knowledgeBundle(allFields().map(knowledgeProfile)),

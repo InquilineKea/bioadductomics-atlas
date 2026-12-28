@@ -22,6 +22,20 @@ const fateGroups=[
 // These are substrate-specific interpretations, not inferred from product
 // class. Unknown entries keep the original record's narrower claim.
 const repairProfiles=[
+  ['sscy','Partner dependent','Thiol exchange','Albumin Cys34 mixed disulfide','A free thiol may return. Sample storage can also change the balance.','Human plasma','16857017 30028086'],
+  ['crphsa','Partner dependent','Disulfide reduction','Oxidant-exposed plasma or isolated partners','A reducible junction need not have a measured clearance rate in circulation.','Ex vivo','33714740'],
+  ['nos','Restricted restoration','Reduction of the NOS bridge','The tested transaldolase switch','Enzyme activity recovered. This redox switch is not necessarily damage.','Enzyme model','33953398'],
+  ['ses','Restricted restoration','Catalytic reduction','Mammalian thioredoxin reductase','NADPH supports reduction in the catalytic cycle. Not a universal selenium repair route.','Enzyme model','10801974'],
+  ['nitrolipid','Chemical release','Reversible thiol addition','Nitro-conjugated linoleic acid','Thiol release is possible. Noncovalent carriage by albumin is a separate observation.','Human + models','27923813'],
+  ['sno','Partner dependent','Denitrosation or transfer','Accessible S-nitrosothiols','Restoring the donor thiol can transfer a nitroso group to another acceptor.','Review','24916017 31672919'],
+  ['proiso','Conformational exchange','Peptide bond rotation','X–Pro in a folding intermediate','Equilibration is not covalent repair. The native state can itself be cis.','NMR model','10386878'],
+  ['mgh3','Chemical release','Oxidation followed by disassembly','Synthetic MG-H3 constructs in water','The oxidized product gave arginine and pyruvate. This is not a general deglycation enzyme or evidence of repair in tissue.','Model','22591136'],
+  ['d:cda d:cdg','Patch excision','Nucleotide excision repair','Cyclopurines with a second sugar–base tether','A DNA segment is removed. Glycosidic bond cleavage alone would not release the base.','Review','31141888 22353689'],
+  ['d:tt d:uv64','Patch excision','Nucleotide excision repair','Human DNA with a UV photoproduct','Repair removes a patch, unlike photolyase reversal in other organisms.','Review','21209706 28485537'],
+  ['d:fapyg','Excision','OGG1 and other glycosylases','Ring-opened guanine','Further processing must restore the sugar-phosphate backbone and base.','Review','28342455 22353689'],
+  ['d:tgly','Excision','NTHL1 and NEIL glycosylases','Thymine glycol','A tandem lesion may be processed differently from an isolated lesion.','Review','28342455 31860280'],
+  ['d:hx d:n3ma','Excision','AAG / MPG','Hypoxanthine or 3-methyladenine in mammalian DNA','The resulting abasic sugar still requires processing.','Review','26519467 16464003 17173371'],
+  ['d:apbase','Remnant possible','APE1 incision','Uncrosslinked abasic site','Incision creates a strand break for further processing. Do not generalize to an AP–protein link.','Review','22353689 28459528'],
   ['schiff hneimine','Chemical release','Hydrolysis','Amine before maturation','Free amine can return; carbonyl remains.','Review','38942948 17145694'],
   ['hemithio','Chemical release','Dissociation','Labile thiol adduct','Precursor depletion can pull the equilibrium back without direct enzymatic repair.','Kinetic model','31653696 37060572'],
   ['midal','Chemical release','Link loss','Arg–Arg model peptides','Bridge loss was observed. Full function and tissue clearance were not measured by that observation.','Model','41678812'],
@@ -69,7 +83,8 @@ function repairComparison(keys){
 function fateOf(key){
   const r=fieldRecord(key);
   if(key.includes(':')){
-    const route=profileByKey.get(key)?.outcome==='Excision'?'Base excision':['d:n1ma','d:n1mg','d:o6mg','r:m1ar'].includes(key)?'Direct enzyme':'Record-specific';
+    const outcome=profileByKey.get(key)?.outcome;
+    const route=outcome==='Excision'?'Base excision':outcome==='Patch excision'?outcome:['d:n1ma','d:n1mg','d:o6mg','r:m1ar'].includes(key)?'Direct enzyme':'Record-specific';
     return [route,r.fate,r.refs];
   }
   const match=fateGroups.find(([,ids])=>ids.split(' ').includes(key));

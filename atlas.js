@@ -53,9 +53,9 @@ const countText=`${rows.length} protein records &nbsp; / &nbsp; ${lesions.length
 
 function home(){
   return `<div class="hero"><div class="wrap spread"><div class="heroCopy">
-    <div class="eyebrow">Residua 2.8 &nbsp; / &nbsp; An interactive molecular atlas</div>
+    <div class="eyebrow">Residua 3.0 &nbsp; / &nbsp; The Chemical Lives of Amino Acids</div>
     <h1>The Protein<br><em>Damage</em> Atlas</h1><p>Explore damage to proteins, DNA and RNA. Zoom from knee cartilage to the atoms of a crosslink and hear a calculated vibration.</p>
-    <div class="actions"><a class="primary" href="${labHref('universe')}">Explore 11 scales <span>→</span></a>${jump('Human proteome',labHref('proteome'))}${jump('3D lab','#molecules')}</div>
+    <div class="actions"><a class="primary" href="${labHref('universe')}">Explore 11 scales <span>→</span></a>${jump('Human proteome',labHref('proteome'))}${jump('Chemical lives',labHref('lineage'))}${jump('3D lab','#molecules')}</div>
     </div><a class="cover" href="#links?group=bridge&id=diTyr">${proteinCover}<div class="fig"><b>Fig. 01</b> &nbsp; Explore the dityrosine crosslink &nbsp; ↗</div></a></div></div>
     <section class="wrap chapters">${labDirectory()}${dnaInvitation()}<div class="sectionHead"><h2>Browse by chemistry</h2><small>${countText}</small></div>
     <div class="plates">${core.map((k,i)=>`<a href="${k==='D'?'#dna':'#index?f='+k}" class="plate" ${tone(k)}>
@@ -267,7 +267,7 @@ function route(){
   const params=new URLSearchParams(query);
   if(dialog.open)dialog.close();
   $('nav').innerHTML=Object.entries(tabs).map(([id,t])=>`<a href="#${id}" ${k===id?'aria-current="page"':''}>${t}</a>`).join('');
-  document.title=tabs[k]+' · Residua 2.8 · The Protein Damage Atlas';
+  document.title=tabs[k]+' · Residua 3.0 · The Protein Damage Atlas';
   const dna=k==='dna';
   if(k==='studio')openStudio(params);
   else if(k==='index'||dna){

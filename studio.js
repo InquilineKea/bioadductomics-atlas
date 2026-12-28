@@ -1,6 +1,10 @@
 const studioTools={
   compare:['Compare in 3D','Before & after','Align two structures, inspect changed bonds and match vibrations across their shared atoms.',comparisonLab],
   universe:['Molecular universe','From knee to quantum motion','Follow cartilage from a human silhouette to a single vibration. Watch the evidence change as the view moves between scales.',universeLab],
+  lineage:['Chemical lives','The lives of amino acids','Start with a residue, trace a product back to competing origins, or follow what happens to a molecule already carrying a mark.',params=>lifeLab('lineage',params)],
+  isomers:['Invisible damage','Same mass, different molecule','Follow a change that weighs nothing, or compare products whose added mass is identical. Switch configurations without mistaking an isomer for a new atom.',params=>lifeLab('isomers',params)],
+  exposome:['Exposome','What blood remembers','Follow an electrophile to its molecular recorder. Inspect measured features, unresolved signals and the traces left by sample handling.',params=>lifeLab('exposome',params)],
+  outcomes:['Consequences','Does the mark matter?','Separate measured abundance from functional effects, chemical repair and structural opportunity. Follow the evidence down to a single residue.',params=>lifeLab('outcomes',params)],
   architecture:['Collagen time machine','How old is a crosslink?','Move through the years, select a gold bridge and compare the ages of its parts. Change how the bridges connect two collagen molecules, then cut one backbone.',architectureLab],
   hyp:['Hydroxyproline','A bend in the ring','Select a point on the energy curve to see how 4-hydroxyproline folds. Compare five force fields with quantum calculations and with each other in water.',hypLab],
   knowledge:['Unknown chemistry','What is still unknown?','Compare eight questions across the collection. Select any symbol to see its evidence, limits and a question to take back to the literature.',knowledgeLab],
@@ -53,6 +57,15 @@ function researchLinks(key){
   const output=[];
   const add=(title,tool,id,extra='')=>output.push(jump(title,labHref(tool,id)+extra));
   if(fieldRecord(key)){
+    if(byId(key)&&lifeResidues.some(a=>byId(key).target.includes(a)))add('Derivative tree','lineage',key);
+    if(lineageEdges().some(e=>e.to===key))add('Trace origins','lineage',key,'&view=origins');
+    if(laterSteps(key).length)add('Generations','lineage',key,'&view=later');
+    if(silentCases.some(c=>c.key===key))add('Zero-mass comparison','isomers',key);
+    const stereo=Object.keys(stereoSeries).find(id=>stereoSeries[id][1].split(' ').includes(key));
+    if(stereo)add('Isomer switch','isomers',stereo,'&view=stereo');
+    if(exposureCases().some(c=>c.id===key))add('Exposome','exposome',key);
+    if(effectCases.some(c=>c.record===key))add('Functional evidence','outcomes',key,'&view=effects');
+    if(artifactCases.some(c=>c.record===key))add('Workup risks','exposome',key,'&view=artifacts');
     add('Evidence','evidence',key);add('Knowledge profile','knowledge',key);add('Connections','graph',key);add('Repair','repair',key);
     if(key==='glucosepane'||key==='glnlys')add('Molecular universe','universe','',key==='glucosepane'?'&scene=7':'&scene=5');
     if(key==='glucosepane')add('Collagen time machine','architecture');
@@ -92,6 +105,10 @@ function researchLinks(key){
 }
 function labDirectory(){
   const investigations=[
+    ['What can happen to one residue?',[
+      ['Browse amino acid family trees','lineage'],['Work backward from CML','lineage&view=origins&id=cml'],
+      ['Look for mass-invisible changes','isomers'],['Compare blood recorders','exposome&view=recorders'],
+      ['Inspect unidentified signals','exposome&view=dark'],['Test a functional claim','outcomes&view=effects']]],
     ['Where does glycation overlap a regulatory mark?',[
       ['Find long-lived candidates','proteome&view=sites&chem=glycation&partner=functional&life=retained'],
       ['Compare the evidence at αB-crystallin K92','proteome&id=P02511&pos=92'],
@@ -125,7 +142,7 @@ function labDirectory(){
 function openStudio(params){
   const keys=Object.keys(studioTools),tool=labChoice(params,'tool',keys);
   const [,title,description,open]=studioTools[tool];
-  document.title=title+' · Residua 2.8';
+  document.title=title+' · Residua 3.0';
   page.innerHTML=`<section class="wrap studio"><div class="studioMenu" aria-label="Research tools">
     ${keys.map(k=>`<a href="${labHref(k)}" ${k===tool?'aria-current="true"':''}>${studioTools[k][0]}</a>`).join('')}</div>
     <div class="studioHeading"><div>${labSelect('labJump','Research lab',keys.map((k,i)=>[k,pad(i+1)+' / '+studioTools[k][0]]),tool)}<h1>${title}</h1></div><p>${description}</p></div>

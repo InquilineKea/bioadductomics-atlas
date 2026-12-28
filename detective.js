@@ -164,9 +164,11 @@ function defectPlot(values){
 }
 function unknownLab(params){
   const requested=shifts.find(s=>s.id===params.get('id'));
+  const delta=Number(params.get('delta'));
+  const initial=params.get('delta')&&Number.isFinite(delta)&&delta>=-500&&delta<=1000?delta.toFixed(6):requested?.da.toFixed(6)??56.026215;
   const bridges=shifts.filter(s=>['ss','diTyr','diTrp','tyrtrp','glucosepane','pentosidine','midal','gola','dopa5','nos'].includes(s.id));
   $('#workArea').innerHTML=`<div class="labChips" id="ambiguityCases">${ambiguityExamples.map(([k,n])=>`<button data-case="${k}">${n}</button>`).join('')}</div>
-    <div class="labControls">${numberInput('queryDelta','Neutral Δ mass / Da',requested?.da.toFixed(6)??56.026215,-500,1000)}
+    <div class="labControls">${numberInput('queryDelta','Neutral Δ mass / Da',initial,-500,1000)}
     ${numberInput('absoluteError','± mDa',5,.001,250)}${labSelect('knownSite','Localize to',[['','Any'],...Object.entries(names)],'')}
     ${labSelect('knownKind','Attachment',[['','All classes'],...[...new Set(shifts.map(shiftClass))].map(x=>[x,x])],'')}
     ${numberInput('heavyCount','¹³C replacing ¹²C',0,0,24)}

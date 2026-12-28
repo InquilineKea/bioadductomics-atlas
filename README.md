@@ -1,4 +1,9 @@
-# Residua 2.8 — The Protein Damage Atlas
+# Residua 3.0 — The Protein Damage Atlas
+
+**[The Chemical Lives of Amino Acids](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=lineage)** ·
+[Invisible damage](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=isomers) ·
+[Blood adducts](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=exposome&view=dark) ·
+[Site susceptibility](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=outcomes&view=access)
 
 **[Launch the interactive atlas](https://inquilinekea.github.io/bioadductomics-atlas/)**
 
@@ -68,15 +73,57 @@ the selected mode in the full 3D lab.
 
 ## Research lab
 
-All 37 tools run in the offline file. No runtime API, plugin or package is
+All 41 tools run in the offline file. No runtime API, plugin or package is
 needed. This edition contains 355 catalogue entries (including 50 DNA-protein
-records), 137 DNA records, 30 RNA records and 487 bibliography entries. Some entries are
+records), 137 DNA records, 30 RNA records and 490 bibliography entries. Some entries are
 comparators, alternate routes or artifacts, not unique damage products.
 
 **Read the labels first.** A reported result belongs to its cited sample or
 model system. A calculation is a derived quantity, not an observation.
 Scenarios use editable assumptions. A missing assignment is not a negative
 result.
+
+### Chemical lives · 13 connected views
+
+Choose **Chemical lives** on the overview. The following fragments work
+on either standalone HTML file. The selected view, filters and record can
+be revisited from the address bar. **Evidence → Atlas JSON** includes a
+`chemicalLives` section; the individual JSON downloads include their own
+source dictionaries.
+
+| Tool | Views and examples |
+| --- | --- |
+| Chemical lives (`#studio?tool=lineage`) | **Derivative trees** for the 20 standard residues and selenocysteine. Switch glucosepane from lysine to arginine. **Reverse genealogy** follows four routes to CML. **Secondary chemistry** traces up to six steps forward. |
+| Invisible damage (`#studio?tool=isomers`) | **Mass-invisible changes** compares ten pairs, including rearrangements and conformational controls. **Stereochemistry** separates inversion from linkage and substitution position. The Asp family uses Asp, not Asn, as its mass reference. |
+| Exposome (`#studio?tool=exposome`) | Filter **Electrophile routes** by origin and evidence. Compare albumin and red-cell persistence under **Blood recorders**. Explore measured peaks under **Chemical dark matter** or select sample-history steps under **Preparation artifacts**. |
+| Consequences (`#studio?tool=outcomes`) | **Damage census** preserves study denominators and ranges. **Protein function** separates assays, associations, mimics and models. **Repair landscape** distinguishes chemical restoration from replacement. **Site susceptibility** compares five target filters, measured sites and calculated neighborhoods. |
+
+The residue tree groups records by indexed participation, including
+partners and enzyme comparators. It does not infer reaction edges from
+similarity. Reverse paths merge the CML and glutathionylation route-specific
+endpoints without adding a fictitious reaction between identical products.
+Edges from different systems are not a measured joint trajectory.
+
+**Blood data.** `blood-features.js` transcribes selected columns in table
+order from [Grigoryan et al., Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC5555296/)
+(43 T3 signals) and [Carlsson et al., Table 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC6473736/)
+(25 valine derivative signals). The 13 unresolved albumin features include
+five unknowns, seven features outside Cys34 and a labile signal. The review
+lists 11 unknown hemoglobin entries. These are the publications' assessments,
+not a current claim of 24 novel structures. Use
+`#studio?tool=exposome&view=dark&carrier=hb&id=H3` to compare the two
+519.1 peaks. Never pool the source-convention additions. Only compatible
+3+ T3 ions offer a neutral difference from the measured A7 reference.
+
+**Structural scope.** The neighborhood view uses 1,243 C-alpha positions
+in seven chain traces from six structures, with 21 mapped anchors. It
+counts same-chain neighbors at a chosen radius and highlights compatible
+residue types, not calibrated reaction risk. Observations require a separate
+match at a canonical coordinate. In type I collagen the Buehler group’s
+[14 candidate pairs](https://pubmed.ncbi.nlm.nih.gov/24060753/) and
+[fibril mechanics model](https://pubmed.ncbi.nlm.nih.gov/25153614/) are
+not site matches to [the human bone data](https://pubmed.ncbi.nlm.nih.gov/42035904/).
+No chain-resolved retrospective validation is inferred.
 
 ### Human proteome · damage by residue
 
@@ -203,12 +250,12 @@ measured residue pair. The published skin measurement is separate.
   a field not yet assessed. Descriptions alone are not structural evidence.
   Six filters identify examples, not a systematic census. One-team support
   refers to the specified finding in this collection, not all literature.
-- **Second generation** (`#studio?tool=secondary&chapter=1`). Browse ten
+- **Second generation** (`#studio?tool=secondary&chapter=1`). Browse eleven
   chapters, move forward or back along a chemical history, and export a
-  path or the whole register. Each of the 74 steps has independent sources
+  path or the whole register. Each of the 87 steps has independent sources
   and a label for its evidence. Comparisons are not reaction arrows.
 - **[Branch clock](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=fork&id=fl&exposure=0)**.
-  Pick one of 16 branch points, then two sourced exits. Switch off new marks
+  Pick one of 20 branch points, then two sourced exits. Switch off new marks
   and ask how many later products still descend from marks present at the
   switch. The model tracks one tagged site. Initial marking, early return,
   competing conversions and whole-carrier renewal are hypothetical Poisson
@@ -364,7 +411,7 @@ not an independently executed ORCA job.
 Use these fragments with the locally built HTML.
 
 - **Knowledge graph** (`#studio?tool=graph&id=glucosepane`). Navigate
-  1,195 nodes and 2,398 typed relationships. Compare the evidence through
+  1,200 nodes and 2,432 typed relationships. Compare the evidence through
   2005 with the latest snapshot; filter records by missing site, tissue,
   kinetic, repair or claim annotations. Years limit linked sources, not
   the modern interpretation or the node dictionary. Empty fields are
@@ -439,10 +486,10 @@ AlphaFold prediction.
   projection onto a nearby band of modes when individual directions mix.
   Neither a large local cosine nor a forced pair proves a common assignment.
 - **Repair** (`#studio?tool=repair&id=fl`). Compare the substrate, access
-  limits, fate and evidence of two marks. Forty curated profiles supplement
+  limits, fate and evidence of two marks. The 57 curated profiles supplement
   record-specific notes. Unprofiled is not equivalent to irreparable.
-- **Second generation** (`#studio?tool=secondary&id=fl&carbon=4`). Inspect 74 sourced
-  steps involving 112 records. Follow glucose C4 toward cleavage or a bridge.
+- **Second generation** (`#studio?tool=secondary&id=fl&carbon=4`). Inspect 87 sourced
+  steps involving 128 records. Follow glucose C4 toward cleavage or a bridge.
   Only the glucose example maps individual carbons; other steps describe
   retained groups qualitatively. The tree does not infer a joint trajectory
   or kinetics from separate studies. The original route notes include
