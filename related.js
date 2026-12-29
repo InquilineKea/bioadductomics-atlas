@@ -12,12 +12,12 @@
   "use strict";
   var LINKS = [
   [
-    "https://github.com/InquilineKea/quinone-atlas#readme",
+    "https://inquilinekea.github.io/quinone-atlas/",
     "Quinone atlas",
     "The reactive molecules that make many of these adducts, with their kinetics."
   ],
   [
-    "https://github.com/InquilineKea/hyp-pucker-benchmark-continuation#readme",
+    "https://inquilinekea.github.io/hyp-pucker-benchmark-continuation/",
     "Hydroxyproline force-field benchmark",
     "How badly force fields get hydroxyproline's ring wrong, which this atlas also covers."
   ],
@@ -137,7 +137,18 @@
   }
 
   // Wait for the app to draw itself before deciding whether the page scrolls.
-  function arm() { setTimeout(go, 400); }
+  function arm() {
+    // A page that already scrolls is not a canvas app, so show the footer at
+    // once; only wait when the page still fits the window and may be drawing.
+    try {
+      if (document.body &&
+          document.documentElement.scrollHeight > window.innerHeight + 8) {
+        go();
+        return;
+      }
+    } catch (e) { /* fall through to the wait */ }
+    setTimeout(go, 400);
+  }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", arm);
   } else {
