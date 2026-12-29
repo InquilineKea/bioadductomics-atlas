@@ -1,0 +1,452 @@
+{
+  "schema": "residua/expanded-chemistry/1",
+  "scope": "Additional source-linked evidence records; not 29 unique structures. Original atlas unchanged.",
+  "families": [
+    [
+      "aromatic",
+      "Aromatic electrophiles",
+      "Environmental quinones and epoxides",
+      "Distinguish the source molecule from its reactive metabolite and the observed adduct."
+    ],
+    [
+      "exposure",
+      "Industrial and pesticide adducts",
+      "Isocyanates, nitriles, epoxides, phosphorus adducts",
+      "Human biomonitoring measures a chemical exposure record, not a direct count of tissue injury."
+    ],
+    [
+      "carbonyl",
+      "Small-carbonyl and thiol capture",
+      "Metabolic carbonyls and mixed disulfides",
+      "These include reversible mixed disulfides and covalent carbonyl products outside the glycation catalogue."
+    ],
+    [
+      "drug",
+      "Drug haptenation",
+      "Covalent drug-derived antigens",
+      "A detected hapten is not a diagnosis of drug allergy."
+    ],
+    [
+      "nucleotide",
+      "Nucleotide-derived regulatory PTMs",
+      "Transfer of ADP-ribose or AMP",
+      "Biological, often reversible signaling chemistry rather than necessarily damage."
+    ],
+    [
+      "lipid",
+      "Enzyme-directed lipidation",
+      "Fatty acylation and prenylation",
+      "Compare these controlled membrane-targeting modifications with spontaneous lipoxidation."
+    ],
+    [
+      "protein",
+      "Protein-conjugation comparators",
+      "Ubiquitin-like protein conjugation",
+      "Protein conjugation is not an indiscriminate age-related crosslink."
+    ],
+    [
+      "chemreg",
+      "Other regulated chemistry",
+      "Arginine deimination and tyrosine sulfation",
+      "Important comparators for interpretation of mass shifts and residue occupancy."
+    ]
+  ],
+  "entries": [
+    {
+      "id": "bq",
+      "family": "aromatic",
+      "title": "1,4-Benzoquinone–albumin",
+      "target": "Cys",
+      "bond": "Protein–S–quinone-derived ring",
+      "evidence": "Human blood",
+      "observation": "Workers and controls: cysteinyl serum albumin adducts of benzene-derived benzoquinone were observed.",
+      "limit": "The oxidative metabolite can have dietary or endogenous sources; detection is not source-specific injury.",
+      "pmids": [
+        "11888901",
+        "15935805"
+      ]
+    },
+    {
+      "id": "benzene-oxide",
+      "family": "aromatic",
+      "title": "Benzene oxide–albumin",
+      "target": "Cys",
+      "bond": "Protein–S–aryl-derived product",
+      "evidence": "Human blood",
+      "observation": "A distinct cysteinyl albumin adduct was measured alongside benzoquinone-derived adducts in an occupational cohort.",
+      "limit": "Do not equate the epoxide-derived and quinone-derived products.",
+      "pmids": [
+        "11888901",
+        "15935805"
+      ]
+    },
+    {
+      "id": "npq12",
+      "family": "aromatic",
+      "title": "1,2-Naphthoquinone–albumin",
+      "target": "Cys",
+      "bond": "Protein–S–naphthoquinone-derived ring",
+      "evidence": "Human blood",
+      "observation": "Cysteinyl albumin adducts were measured in coke-oven workers and controls.",
+      "limit": "A PAH exposure marker; positional isomer is not a generic oxidation signal.",
+      "pmids": [
+        "14744742",
+        "19505452"
+      ]
+    },
+    {
+      "id": "npq14",
+      "family": "aromatic",
+      "title": "1,4-Naphthoquinone–albumin",
+      "target": "Cys",
+      "bond": "Protein–S–naphthoquinone-derived ring",
+      "evidence": "Human blood",
+      "observation": "The 1,4 isomer was also measured in human albumin.",
+      "limit": "Occupational study did not establish a significant exposed-control difference for this isomer.",
+      "pmids": [
+        "14744742",
+        "19505452"
+      ]
+    },
+    {
+      "id": "e23",
+      "family": "aromatic",
+      "title": "Estradiol-2,3-quinone cysteinyl adducts",
+      "target": "Cys",
+      "bond": "Protein–S–estrogen-derived ring",
+      "evidence": "Human blood",
+      "observation": "Human albumin adducts at positions 1 and 4 of the estradiol-derived ring were distinguished in serum.",
+      "limit": "Does not imply pathology in an individual or exclusive estrogen-metabolism causation.",
+      "pmids": [
+        "21354283",
+        "26342215"
+      ]
+    },
+    {
+      "id": "e34",
+      "family": "aromatic",
+      "title": "Estradiol-3,4-quinone cysteinyl adduct",
+      "target": "Cys",
+      "bond": "Protein–S–estrogen-derived ring",
+      "evidence": "Human blood",
+      "observation": "The distinct 3,4-quinone-derived 2-S albumin product was measured in human serum.",
+      "limit": "Position of attachment on the ring is not the sequence coordinate of the modified cysteine.",
+      "pmids": [
+        "21354283",
+        "26342215"
+      ]
+    },
+    {
+      "id": "styrene",
+      "family": "aromatic",
+      "title": "Styrene oxide cysteinyl adducts",
+      "target": "Cys",
+      "bond": "Protein–S–hydroxyalkyl",
+      "evidence": "Human blood",
+      "observation": "Cysteinyl hemoglobin and albumin adducts were measured in occupationally exposed humans.",
+      "limit": "Background levels occurred in controls; a bulk adduct measurement is not a particular residue assignment.",
+      "pmids": [
+        "10511253"
+      ]
+    },
+    {
+      "id": "mdi",
+      "family": "exposure",
+      "title": "MDI–lysine adduct",
+      "target": "Lys",
+      "bond": "Lys–NH–CO–NH–aryl-derived group",
+      "evidence": "Human blood",
+      "observation": "Isocyanate-specific albumin lysine products were measured in exposed workers.",
+      "limit": "Occupational biomarker, not evidence of sensitization in a specific person.",
+      "pmids": [
+        "20553091",
+        "27521498"
+      ]
+    },
+    {
+      "id": "hdi",
+      "family": "exposure",
+      "title": "HDI–lysine adduct",
+      "target": "Lys",
+      "bond": "Lys–NH–CO–NH–alkyl-derived group",
+      "evidence": "Human blood",
+      "observation": "An HDI-derived lysine product was characterized and detected after albumin digestion in exposed workers.",
+      "limit": "The detected hydrolysate does not localize an individual albumin peptide.",
+      "pmids": [
+        "36413493"
+      ]
+    },
+    {
+      "id": "diisocyanate-keratin",
+      "family": "exposure",
+      "title": "Diisocyanate keratin conjugation",
+      "target": "Lys",
+      "bond": "Protein–urea-type linkage(s)",
+      "evidence": "Experimental tissue",
+      "observation": "Exposed human callus yielded mono- and di-adducts on keratin lysine side chains.",
+      "limit": "Ex vivo model; di-adducts are not automatically proven intermolecular crosslinks.",
+      "pmids": [
+        "26070416"
+      ]
+    },
+    {
+      "id": "glycidamide",
+      "family": "exposure",
+      "title": "Glycidamide–N-terminal valine",
+      "target": "N-terminus",
+      "bond": "Hb–N–hydroxycarbamoylalkyl",
+      "evidence": "Human blood",
+      "observation": "A distinct epoxide-metabolite adduct was identified on hemoglobin N-terminal valine from exposed people.",
+      "limit": "Separate from existing acrylamide carbamoylethylvaline; exposure and toxic outcome are distinct.",
+      "pmids": [
+        "8511782",
+        "12876686"
+      ]
+    },
+    {
+      "id": "acrylonitrile",
+      "family": "exposure",
+      "title": "Acrylonitrile–N-terminal valine",
+      "target": "N-terminus",
+      "bond": "Hb–N–cyanoethyl",
+      "evidence": "Human blood",
+      "observation": "Acrylonitrile-derived hemoglobin adducts were measured in an occupational exposure study.",
+      "limit": "Exposure biomarker with no implied individual diagnosis.",
+      "pmids": [
+        "8511782"
+      ]
+    },
+    {
+      "id": "phosphyl",
+      "family": "exposure",
+      "title": "Pesticide-derived BChE serine conjugate",
+      "target": "Ser",
+      "bond": "Protein–O–P conjugate",
+      "evidence": "Human blood",
+      "observation": "Covalent butyrylcholinesterase adducts supported retrospective identification of agricultural pesticide exposure in case studies.",
+      "limit": "Distinct from regulated kinase phosphorylation; no kinetic or exposure prediction supplied.",
+      "pmids": [
+        "23123253",
+        "22444575"
+      ]
+    },
+    {
+      "id": "aldehyde-pair",
+      "family": "carbonyl",
+      "title": "Formaldehyde lysine-pair crosslink products",
+      "target": "Lys",
+      "bond": "Lys–formaldehyde-derived covalent bridge–Lys",
+      "evidence": "Chemical model",
+      "observation": "NMR and MS characterized multiple formaldehyde-induced lysine-pair products in peptides and cytochrome c.",
+      "limit": "Do not assume the simple methylene structure or endogenous prevalence from a fixation/model experiment.",
+      "pmids": [
+        "33017153"
+      ]
+    },
+    {
+      "id": "ethyllysine",
+      "family": "carbonyl",
+      "title": "Nε-Ethyllysine",
+      "target": "Lys",
+      "bond": "Lys–NH–CH₂CH₃",
+      "evidence": "Human blood",
+      "observation": "Nε-ethyllysine was measured in plasma proteins from control and alcohol-exposed patient cohorts.",
+      "limit": "No unique assignment of a source or modified protein from total hydrolysate.",
+      "pmids": [
+        "22309940"
+      ]
+    },
+    {
+      "id": "s-hcy",
+      "family": "carbonyl",
+      "title": "S-Homocysteinylation",
+      "target": "Cys",
+      "bond": "Protein–S–S–homocysteine",
+      "evidence": "Human blood",
+      "observation": "Protein-bound mixed disulfides containing homocysteine were measured in human plasma; albumin Cys34 chemistry studied independently.",
+      "limit": "Reversible disulfide exchange; chemically distinct from existing N-homocysteinylation of Lys.",
+      "pmids": [
+        "17937608",
+        "11371573",
+        "30869815"
+      ]
+    },
+    {
+      "id": "amoxicillin",
+      "family": "drug",
+      "title": "Amoxicillin–albumin hapten",
+      "target": "Lys",
+      "bond": "Lys–N–opened β-lactam-derived group",
+      "evidence": "Human blood",
+      "observation": "Mass spectrometry detected and characterized albumin adducts after prescribed amoxicillin administration.",
+      "limit": "Covalent binding is not sufficient to infer a clinical allergy.",
+      "pmids": [
+        "25088930",
+        "23041134"
+      ]
+    },
+    {
+      "id": "clavulanate",
+      "family": "drug",
+      "title": "Clavulanate–albumin haptens",
+      "target": "Lys",
+      "bond": "Lys–drug-derived carbonyl adduct(s)",
+      "evidence": "Human blood",
+      "observation": "Patient and cell experiments characterized chemically distinct protein haptens of amoxicillin and clavulanate.",
+      "limit": "Multiple products are grouped; a single exact structural formula is not assumed for the family.",
+      "pmids": [
+        "27603302"
+      ]
+    },
+    {
+      "id": "ser-adpr",
+      "family": "nucleotide",
+      "title": "Serine ADP-ribosylation",
+      "target": "Ser",
+      "bond": "Ser–O–ADP-ribose",
+      "evidence": "Regulated PTM",
+      "observation": "Histone and other protein modification depends on HPF1 in PARP1/2-driven DNA damage signaling; ARH3 reverses the serine mark.",
+      "limit": "Not persistent covalent damage; mono- and polymer-associated states are different.",
+      "pmids": [
+        "28190768",
+        "28650317",
+        "34625544"
+      ]
+    },
+    {
+      "id": "tyr-adpr",
+      "family": "nucleotide",
+      "title": "Tyrosine ADP-ribosylation",
+      "target": "Tyr",
+      "bond": "Tyr–O–ADP-ribose",
+      "evidence": "Regulated PTM",
+      "observation": "Study expanded the O-linked ADP-ribose repertoire to include tyrosine on HPF1 and other proteins.",
+      "limit": "Do not infer occupancy or prevalence for all tyrosine residues.",
+      "pmids": [
+        "30257210"
+      ]
+    },
+    {
+      "id": "ampylation",
+      "family": "nucleotide",
+      "title": "BiP Thr518 AMPylation",
+      "target": "Thr",
+      "bond": "Thr–O–AMP",
+      "evidence": "Regulated PTM",
+      "observation": "FICD-dependent covalent modification regulates the ER Hsp70 chaperone BiP according to unfolded-protein load.",
+      "limit": "An enzyme-controlled activity switch; not an irreversible age-related adduct.",
+      "pmids": [
+        "26673894"
+      ]
+    },
+    {
+      "id": "s-palmitoyl",
+      "family": "lipid",
+      "title": "S-Fatty acylation / palmitoylation",
+      "target": "Cys",
+      "bond": "Cys–S–CO–fatty acyl",
+      "evidence": "Regulated PTM",
+      "observation": "Chemical proteomics mapped protein S-fatty-acylation sites in human cells.",
+      "limit": "Fatty acyl identity and site occupancy require separate evidence; compare HNE Michael thioether, not the same bond.",
+      "pmids": [
+        "31152394",
+        "41528742"
+      ]
+    },
+    {
+      "id": "n-myristoyl",
+      "family": "lipid",
+      "title": "N-Myristoylation",
+      "target": "N-terminus",
+      "bond": "Gly–NH–CO–myristoyl",
+      "evidence": "Regulated PTM",
+      "observation": "Global chemical proteomics characterized N-myristoylated human proteins during normal growth and apoptosis.",
+      "limit": "Usually enzyme-directed attachment to N-terminal glycine, not spontaneous lipid-carbonyl capture.",
+      "pmids": [
+        "25255805"
+      ]
+    },
+    {
+      "id": "farnesyl",
+      "family": "lipid",
+      "title": "S-Farnesylation",
+      "target": "Cys",
+      "bond": "Cys–S–farnesyl",
+      "evidence": "Regulated PTM",
+      "observation": "Specific labeling distinguished farnesylated Ras from geranylgeranylated Rap1 in human cells.",
+      "limit": "C-terminal prenylation is usually regulated membrane-targeting chemistry.",
+      "pmids": [
+        "7826382"
+      ]
+    },
+    {
+      "id": "geranylgeranyl",
+      "family": "lipid",
+      "title": "S-Geranylgeranylation",
+      "target": "Cys",
+      "bond": "Cys–S–geranylgeranyl",
+      "evidence": "Regulated PTM",
+      "observation": "Human cell labeling differentiated geranylgeranyl modification of Rap1.",
+      "limit": "Distinct from farnesylation in chain size and enzyme specificity.",
+      "pmids": [
+        "7826382"
+      ]
+    },
+    {
+      "id": "sumo",
+      "family": "protein",
+      "title": "SUMOylation",
+      "target": "Lys",
+      "bond": "Lys–NH–CO–SUMO C-terminus",
+      "evidence": "Regulated PTM",
+      "observation": "Site-level human SUMO proteomics documents extensive lysine conjugation and nearby phosphorylation.",
+      "limit": "Large regulated protein conjugate; do not score as a spontaneous protein crosslink.",
+      "pmids": [
+        "28112733",
+        "29079793"
+      ]
+    },
+    {
+      "id": "isg",
+      "family": "protein",
+      "title": "ISGylation",
+      "target": "Lys",
+      "bond": "Lys–NH–CO–ISG15 C-terminus",
+      "evidence": "Regulated PTM",
+      "observation": "Interferon-associated ISG15 conjugation is mediated by HERC5; PP2Cβ has experimentally interrogated modification sites.",
+      "limit": "Distinguish conjugation from free ISG15 and ubiquitination.",
+      "pmids": [
+        "16815975",
+        "16872604"
+      ]
+    },
+    {
+      "id": "citrulline",
+      "family": "chemreg",
+      "title": "Arginine citrullination",
+      "target": "Arg",
+      "bond": "Arg guanidino group → citrulline ureido group",
+      "evidence": "Regulated PTM",
+      "observation": "MS-based human tissue work maps endogenous protein citrullination; PAD-catalyzed modification of TFPI was studied mechanistically.",
+      "limit": "Deimination changes charge; the small mass shift can be confused with deamidation. It is not necessarily damaging.",
+      "pmids": [
+        "29610271",
+        "36716968"
+      ]
+    },
+    {
+      "id": "sulfotyrosine",
+      "family": "chemreg",
+      "title": "Tyrosine O-sulfation",
+      "target": "Tyr",
+      "bond": "Tyr–O–SO₃⁻",
+      "evidence": "Regulated PTM",
+      "observation": "Site-resolved sulfoproteomics differentiated sulfated peptides from nominally isobaric phosphopeptides.",
+      "limit": "Golgi-directed regulatory modification; not cysteine sulfonic acid or oxidative nitration.",
+      "pmids": [
+        "37939282",
+        "2479556"
+      ]
+    }
+  ]
+}
