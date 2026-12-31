@@ -831,3 +831,7 @@ The [target-reactivity map](https://inquilinekea.github.io/bioadductomics-atlas/
 ## Research console
 
 [Research console](https://inquilinekea.github.io/bioadductomics-atlas/research-console.html) joins canonical gallery, target, descriptor, curated fate and mass ambiguity files at runtime using catalogue IDs. It includes family × target coverage counts and up to three pinned aligned record comparisons. Optional descriptors/fates never imply absence when missing, and relations are explicitly labelled as shared reference graph, formula, source, or family/target—not inferred biochemical connections. No browser analytics.
+
+## Audited crosslink topology atlas
+
+[Crosslink Atlas](https://inquilinekea.github.io/bioadductomics-atlas/crosslink-atlas.html) includes 191 candidate and comparator entries (145 non-mark/change protein junction records plus 46 selected additional entries), with split partner scopes, uncertainty, and source evidence. This is not a count of verified crosslinks. The site retains legacy collagen navigation and distinguishes residue positions from chain count, true DPCs from protective/trapped intermediates and residual analytical artifacts. Two independent agent reviews formed the audit, with the 2026 MIDAL and COSMIc primary studies, a model half-life plot and illustrative pair-vs-spectrum aggregation exercise.
