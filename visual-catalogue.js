@@ -10,33 +10,66 @@ const label=(s,x,y,size=12,fill='#516b62')=>lines(s,x,y,size,38,2,fill);
 const arrow=(x1,y1,x2,y2,col='#527b70',dash=false)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="2.5" '+(dash?'stroke-dasharray="4 4"':'')+'/>';
 function pretty(s){return s.split('/').map(a=>names[a]||a).join(' / ')}
 function schematic(r){
- const col=mapColor[r.kind]||'#287866',kind=r.kind;
- let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" role="img" aria-label="'+esc(r.name)+' reaction-site schematic; not atom-resolved molecular structure"><rect width="560" height="260" rx="8" fill="#fff"/><rect x="0" y="0" width="560" height="29" rx="7" fill="'+col+'"/>'+lines("REACTION-SITE SCHEMATIC · not atom-resolved",280,19,11,64,1,'white');
- if(r.junction&&r.junction.arms.length>=2){
-  const arms=r.junction.arms, n=arms.length,center= r.junction.center||r.motif,cy=135;
-  const left=arms.slice(0,Math.ceil(n/2)),right=arms.slice(Math.ceil(n/2));
-  function nodes(a,x,side){return a.map((v,i)=>{let y=a.length===1?135:66+i*142/(a.length-1);return arrow(x+(side==='left'?70:-70),y,side==='left'?196:364,cy,col,r.junction.kind==='change')+box(x-69,y-27,138,54,'#edf5ef',col)+lines(pretty(v),x,y-2,13,18,2)}).join('')}
-  s+=nodes(left,76,'left')+nodes(right,484,'right')+box(192,97,176,76,'#fff1dd','#c39350')+lines(center,280,124,14,21,3)+label(r.junction.kind==='change'?'Chemical change; connectors show relation':'Named linkage / partners; no atomic bridge asserted',280,223,10,r.junction.kind==='change'?'#6d5c3d':'#526c62');
- } else if(kind==='DNA'||kind==='RNA'){
-  const site=r.target,produ=r.motif;
-  s+='<path d="M25 102 Q90 79 155 102 T285 102 T415 102 T535 102" stroke="#749cb7" stroke-width="5" fill="none"/>';
-  if(kind==='DNA')s+='<path d="M25 185 Q90 162 155 185 T285 185 T415 185 T535 185" stroke="#749cb7" stroke-width="5" fill="none"/>'+[45,112,180,380,448,515].map(x=>arrow(x,109,x,179,'#bdd3df',true)).join('');
-  s+=box(35,55,145,64,'#e7f1f8','#789fbe')+lines(kind==='DNA'?String(site).split('').map(c=>bases[c]||c).join(' '):site,107,79,13,21,3);
-  s+=arrow(182,87,375,87,col)+ '<path d="M365 82L375 87L365 92" fill="none" stroke="'+col+'" stroke-width="2.5"/>';
-  s+=box(378,55,146,64,'#ffe9d8','#c49057')+lines(produ,451,81,14,19,2);
-  s+=box(190,140,180,52,'#f0f5f7','#c5d6de')+lines(r.driver,280,160,12,25,2);
-  s+=label(kind==='DNA'?'Base/site annotation; strand geometry is schematic':'Starting RNA unit → reported product; not polymer structure',280,231,10);
- }else{
-  let t=kind==='Protein'?String(r.target).split('').map(v=>names[v]||v).join(' / '):r.target;
-  s+=box(24,76,154,90,'#e7f2eb','#8bb6a1')+lines('Site: '+t,101,101,13,20,3);
-  s+=arrow(178,121,205,121,col)+'<path d="M197 115L207 121L197 127" fill="none" stroke="'+col+'" stroke-width="2.5"/>';
-  s+=box(210,63,326,116,'#fff5e8','#c9a26c')+lines(r.motif,373,90,15,36,4);
-  s+=label('Reaction / product motif from the source catalogue',373,197,11)+label('Site letters may represent alternatives, not simultaneous attachments.',280,231,10);
+ const kind=r.kind,col=mapColor[kind]||'#287866',j=r.junction;
+ const e=esc,baseKind=kind==='DNA'||kind==='RNA';
+ const atoms=Object.keys(names).filter(v=>v.length===1&&/[A-Z]/.test(v));
+ const ext={Lys:'K',Arg:'R',Cys:'C',His:'H',Met:'M',Trp:'W',Tyr:'Y',Phe:'F',Asn:'N',Asp:'D',Gln:'Q',Glu:'E',Ser:'S',Thr:'T',Val:'V',Pro:'P',Sec:'U'};
+ const refBase={G:'Guanine',A:'Adenine',C:'Cytosine',T:'Thymine',U:'Uracil',M:'5-methylcytosine',Z:'6-thioguanine',S:'2-deoxyribose',P:'Phosphate'};
+ function fromSite(raw,forceBase=false){
+  let v=String(raw).trim(),k=forceBase?v:null;
+  if(forceBase&&Object.hasOwn(refBase,k))return {key:'base-'+k,label:refBase[k]};
+  if(!forceBase){
+   const gly={GlcNAc:['square','#2c75c7'],GalNAc:['square','#f4c344'],Gal:['circle','#f4c344'],GlcN:['square','#2c75c7'],Mannose:['circle','#41a66d'],Sialic:['diamond','#8e63a8'],PolySia:['diamond','#8e63a8']};
+   if(gly[v])return {label:v,shape:gly[v][0],color:gly[v][1]};
+   const known={Hyl:'p-hyl',Allysine:null};if(v==='Hyl')return {path:'catalogue-structures/reassessed-p-hyl.svg',label:'Hydroxylysine'};
+   if(v==='Allysine')return {path:'catalogue-structures/model-allysine.svg',label:'Allysine'};
+   if(v==='LysSite')return {key:'K',label:'Lys-derived site (parent)'};
+   if(v==='N-Cys')return {key:'C',label:'N-terminal Cys'};
+   if(v==='N-Pro')return {key:'P',label:'N-terminal Pro'};
+   if(v==='Thymine'||v==='G-N7'||v==='6-TG'||v==='AP')return {key:'base-'+({Thymine:'T','G-N7':'G','6-TG':'Z',AP:'S'}[v]),label:v==='AP'?'Abasic sugar reference':v};
+   if(atoms.includes(v))return {key:v,label:names[v]};
+   let p=Object.keys(ext).find(a=>v===a||new RegExp('^'+a+'[0-9]+$').test(v));
+   if(p)return {key:ext[p],label:v};
+   if(['FreeCys','FreeArg','Nterm','EndAsp'].includes(v)){
+    if(v==='Nterm')return {label:'N-terminus',formula:'H₂N–CH(R)–C(=O)–'};
+    return {key:v==='FreeCys'?'C':v==='FreeArg'?'R':'D',label:v};
+   }
+   if(v==='^')return {label:'N-terminus',formula:'H₂N–CH(R)–C(=O)–'};
+   if(v==='*')return {label:'Peptide backbone',formula:'–C(=O)–NH–CH(R)–'};
+  }
+  return {label:v==='?'?'Site unresolved':v};
  }
- return s+'</svg>';
+ let sites=[];
+ if(j&&j.arms?.length>=2){sites=j.arms.map(a=>{if(!a.includes('/'))return fromSite(a,false);let alt=a.split('/'),example=alt.map(v=>fromSite(v,false)).find(v=>v.key||v.path);return { ...(example||{}),label:alt.map(v=>names[v]||v).join(' / ')+(example?' · '+example.label+' shown':''),alternatives:true};});}
+ else if(baseKind){
+  let t=String(r.target),parts=t.replace(/^\^/,'').split(/[=+~\/!:\s]+/).filter(Boolean);sites=parts.map(p=>fromSite(p,true));
+ }else if(kind==='Expanded'){sites=[fromSite(r.target==='N-terminus'?'Nterm':r.target,false)];}
+ else {let t=String(r.target);sites=[...t].filter(v=>v!=='!').map(v=>fromSite(v,false));if(t.includes('!'))sites.push({label:'Free amino acid'});}
+ if(!sites.length)sites=[{label:'Site unresolved'}];
+ const isBridge=!!j&&j.arms.length>=2&&j.kind!=='change',isMulti=!j&&sites.length>1;
+ const unique=sites.length>4?sites.slice(0,3).concat([{label:'+'+(sites.length-3)+' other sites'}]):sites;
+ const n=unique.length, W=560, H=288, start=14, span=(W-2*start)/n;
+ let out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 288" class="vc-site-svg" role="img" aria-label="'+e(r.name)+'; reference site and reported chemistry, not a resolved product"><rect width="560" height="288" rx="7" fill="#fff"/>';
+ out+='<path d="M18 29 H542" stroke="#dde4e0" stroke-width="1"/>'+lines(isBridge?'LINKAGE PARTNERS':j?.kind==='change'?'STARTING / COMPARISON STATES':'SITE REFERENCE'+(n>1?'S':''),280,19,11,50,1,col);
+ unique.forEach((site,i)=>{
+  let x=start+i*span+span/2, iw=Math.min(span-8,190), ih=100;
+  if(site.key||site.path)out+='<image href="'+e(site.path||('site-reference/'+site.key+'.svg'))+'" x="'+(x-iw/2)+'" y="39" width="'+iw+'" height="'+ih+'" preserveAspectRatio="xMidYMid meet"/>';
+  else if(site.shape){let q=site.shape==='square'?'<rect x="'+(x-21)+'" y="60" width="42" height="42" rx="2"':site.shape==='diamond'?'<path d="M'+x+' 53 l28 28 -28 28 -28 -28Z"':'<circle cx="'+x+'" cy="81" r="23"';out+=q+' fill="'+site.color+'" stroke="#294238" stroke-width="1.5"/>'+lines('Glycan symbol',x,126,10,22,1,'#516b62');}
+  else if(site.formula)out+=lines(site.formula,x,91,Math.min(15,span/7),Math.max(8,Math.floor(span/8)),2,'#263d36');
+  else{
+   out+=lines('No single structure assigned',x,82,12,Math.max(12,Math.floor(span/8)),2,'#697974');
+  }
+  out+=lines(site.label,x,153,Math.min(15,Math.max(10,span/9)),Math.max(11,Math.floor(span/8)),2,'#233b33');
+  if(i<n-1)out+='<path d="M'+(start+(i+1)*span)+' 44 V174" stroke="#edf0ee"/>';
+ });
+ out+='<path d="M18 183 H542" stroke="#dfe6e2"/><rect x="18" y="193" width="5" height="69" rx="2" fill="'+col+'"/>';
+ let motif=j?.center&&j.center!==r.motif?j.center+'  ·  '+r.motif:r.motif;
+ out+=lines(j?.kind==='change'?'REPORTED CHANGE':isBridge?'REPORTED LINKAGE':'REPORTED PRODUCT / MOTIF',280,206,11,54,1,col)+lines(motif,280,230,17,44,2,'#152e26');
+ out+=lines(isBridge?'Partner references only; attachment positions not depicted.':isMulti?'Site references may be alternatives; no shared product graph is assigned.':'Reference structure above is not the modified product.',280,282,10,78,1,'#596b64');
+ return out+'</svg>';
 }
 function picture(r,compact=false){
- let model=r.model;let labelText=model?model.kind:'Reaction-site schematic (not a resolved molecular structure)';
+ let model=r.model;let labelText=model?model.kind:'Chemical site reference · reported motif, not a product structure';
  let primary=model?'<img loading="lazy" decoding="async" src="'+esc(model.path)+'" alt="'+esc(r.name+' — '+model.relationship)+'" width="560" height="260">':schematic(r);
  let target='visual-catalogue.html#'+encodeURIComponent(r.id);
  if(!compact)target=model?model.path:'#'+r.id;
@@ -55,6 +88,9 @@ function rootThumbs(d){
  if('IntersectionObserver'in window){obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){insert(e.target);obs.unobserve(e.target)}}),{rootMargin:'400px'});articles.forEach(a=>obs.observe(a))}else articles.forEach(insert)
 }
 function gallery(d){
+ const dialog=document.createElement('dialog');dialog.className='vc-zoom';dialog.innerHTML='<button class="vc-close" type="button" aria-label="Close enlarged image">×</button><h2></h2><div class="vc-zoom-art"></div><p></p>';document.body.appendChild(dialog);dialog.querySelector('button').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+ document.getElementById('vc-list').addEventListener('click',ev=>{const a=ev.target.closest('.vc-visual-link');if(!a)return;const r=d.find(x=>x.id===a.closest('.vc-card')?.id);if(!r)return;ev.preventDefault();dialog.querySelector('h2').textContent=r.name;dialog.querySelector('.vc-zoom-art').innerHTML=r.model?'<img src="'+esc(r.model.path)+'" alt="'+esc(r.name)+'">':schematic(r);dialog.querySelector('p').textContent=(r.model?r.model.relationship:'Unmodified site reference(s). The reported motif does not assert an atom-resolved product.')+' '+r.motif+(r.junction?.detail?' · '+r.junction.detail:'');dialog.showModal();});
+
  const g=id=>document.getElementById(id);let limit=48,selected=null,last=[];
  function render(){let q=g('vc-query').value.toLowerCase().trim().split(/\s+/).filter(Boolean),k=g('vc-kind').value,v=g('vc-visual').value;last=d.filter(r=>(!k||r.kind===k)&&(!v||(v==='model'?!!r.model:!r.model))&&q.every(t=>JSON.stringify(r).toLowerCase().includes(t)));if(selected){let r=d.find(r=>r.id===selected);if(r&&!last.includes(r)){last=[r,...last]}else if(r){last=[r,...last.filter(t=>t!==r)]}}g('vc-list').innerHTML=last.slice(0,limit).map(card).join('');g('vc-count').textContent=last.length+' / '+d.length+' records · '+last.filter(r=>r.model).length+' with molecular reference or residue model';g('vc-more').hidden=last.length<=limit}
  function fromHash(){let id=decodeURIComponent(location.hash.slice(1));selected=d.find(v=>v.id===id)?.id||null;if(selected){const r=d.find(x=>x.id===selected);g('vc-query').value='';g('vc-kind').value=r.kind;g('vc-visual').value=''}render();if(selected)requestAnimationFrame(()=>g(selected)?.scrollIntoView({block:'start'}))}
