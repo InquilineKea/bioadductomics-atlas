@@ -16,3 +16,18 @@ The original 551 record IDs and underlying literature remain separate from cover
 Reported individual tests include 1,296 numerical measurement-grid cases, 120 mechanistic parameter cases, 16 visual interaction checks, and a reconciliation of the original catalogue identifiers. Full integrated verification is separate from branch-local checks.
 
 Integrated checkout: 551/551 original records, 28 coverage priorities (55 distinct source identifiers), 251 unique checked local assets, no validation failures; 1,296 measurement parameter cases passed. All seven linked entry pages had no missing local file paths or duplicate HTML IDs. The generated landing page rebuilt byte-for-byte. Non-PMID source keys are retained but not independently verified by the structural checker. Browser checks follow deployment.
+
+## Second independent pass
+
+| Workstream | Change | Source commit |
+|---|---|---|
+| navigation-second-pass | Earlier workbench choice, consolidated reference rows and worked 4-HNE–PE handoff, preserving the original card corpus. | [e2858d5](https://github.com/InquilineKea/bioadductomics-atlas/commit/e2858d5834eb472a0362dfae834ee21f95260f41) |
+| visual-second-pass | Nine contrast axes, exact matched-record discovery, seven presets, shareable comparison links, optional graph descriptors and JSON export. | [ea7ad07](https://github.com/InquilineKea/bioadductomics-atlas/commit/ea7ad077d0c1c47031c513ed25a987741dc2f28c) |
+| measurement-second-pass | Measured 8-oxodG matrix calibration, 19,440 bounded-uncertainty cases, orthogonal checks and eight troubleshooting trees. | [34e7ffc](https://github.com/InquilineKea/bioadductomics-atlas/commit/34e7ffc9d72bf4f88c536969d2c97c1c4a48a8e4) |
+| network-second-pass | 13 routes, 90 nodes, 76 evidence-scoped edges and 61 studies; coupled secondary-product and sensitivity-identifiability lab. | [e23839a](https://github.com/InquilineKea/bioadductomics-atlas/commit/e23839a21edbdcb95472b4e5dd831330ca768025) |
+| chemistry-second-pass | 30 records refined, 23 molecular references from 22 CIDs and seven improved local product plates. | [8ad4bf4](https://github.com/InquilineKea/bioadductomics-atlas/commit/8ad4bf4761b4f9f1390cd76fd58923c556e97f3b) |
+| coverage-second-pass | 45 priorities, 89 primary-paper identifiers, 18 human-specimen records and 27 native-human validation priorities; eleven cached official PubChem depictions. | [1f690b1](https://github.com/InquilineKea/bioadductomics-atlas/commit/1f690b15108c2d06d8a788a50940f5e14443d5ec) |
+
+Deterministic RDKit descriptors were computed for 192 valid, source-linked illustrated molecular reference graphs; all declared formulas matched. These are properties of the graph represented by the source picture, not adduct mass shifts, concentrations, reactivity, kinetics or protein-level geometry. The measurement calibration example explicitly preserves the paper’s reported results separately from calculations based on the printed fits. 
+
+Second-pass branch tests include 573 regression evaluations, 19,440 bounded-model combinations, 360 mechanistic parameter cases, 74 coverage filter checks and 21 visual behavior checks. All workstream branch commits remain intact and traceable. The integrated checkout receives separate validation before deployment.

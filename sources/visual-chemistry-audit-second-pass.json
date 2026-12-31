@@ -1,0 +1,370 @@
+{
+  "baseCommit": "4f4580ef7085e6dd63391517db02203ac327348d",
+  "scope": "Second pass structural identity and visual depictions only.",
+  "date": "2026-12-31",
+  "stats": {
+    "total": 551,
+    "models": 192,
+    "plates": 167,
+    "unresolved": 192,
+    "precursorMetadata": 32,
+    "molecularUpgradeRecords": 23,
+    "localUpgradeRecords": 7,
+    "touched": 30,
+    "newAssets": 29
+  },
+  "checks": {
+    "all551": true,
+    "unique": true,
+    "idOrder": true,
+    "citationsPreserved": true,
+    "previousFieldsPreserved": true,
+    "missingAssetPaths": [],
+    "modelPlateOverlap": [],
+    "newAssetsInTree": true,
+    "localSVGRender": 7,
+    "officialImageCount": 22,
+    "nonVisualDiffs": []
+  },
+  "provenance": "22 unique official PubChem CIDs verified by PUG property and source pages. Official PubChem image service PNGs cropped, background normalized, embedded locally in SVG. 7 local diagrams drawn from exact named connectivity cited in primary literature. Database tautomer/protomer/stereo is not necessarily biological or complete polymer. No new empirical data.",
+  "limitations": [
+    "Free base and free amino acid references are explicitly distinguished from incorporated nucleosides or protein residues.",
+    "FFI is a sample preparation artifact, not an established physiological crosslink; CID 130202 properties independently verified on PubChem after the PUG result was truncated.",
+    "MICA, MIDAL, and other difficult structures omitted rather than guessed where source connectivity was not sufficiently inspectable.",
+    "Structure depiction establishes neither physiological abundance nor reaction kinetics."
+  ],
+  "changes": [
+    {
+      "id": "p-glap",
+      "priorPath": "chemical-plates/pyridinium.svg",
+      "newPath": "chemical-plates/audit2-p-glap.svg",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/12784645/",
+      "reason": "Ring unsubstituted at C4; R₁ is the lysine side-chain tether. NMR/MS-defined GLAP constitution; isolated Nα-acetyl model is not direct native protein abundance.",
+      "form": "local constitutional diagram"
+    },
+    {
+      "id": "p-gap",
+      "priorPath": "chemical-plates/pyridinium.svg",
+      "newPath": "chemical-plates/audit2-p-gap.svg",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/18079488/",
+      "reason": "Ring substitution differs from GLAP: hydroxymethyl at C4, not C5. R₁ is the lysine side-chain tether; not a generic antibody signal.",
+      "form": "local constitutional diagram"
+    },
+    {
+      "id": "p-thp",
+      "priorPath": null,
+      "newPath": "chemical-plates/audit2-p-thp.svg",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/41069153/",
+      "reason": "Named THP connectivity supported by published chemical name and AGE literature; ring stereocenters unassigned. This representation is not an assignment of every +144 signal to THP; R₁ abbreviates the Arg tether.",
+      "form": "local constitutional diagram"
+    },
+    {
+      "id": "p-gla",
+      "priorPath": "chemical-plates/amidine.svg",
+      "newPath": "chemical-plates/audit2-p-gla.svg",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/34240860/",
+      "reason": "Corrected from a generic amidine: both lysyl attachments are on nitrogens and the central carbon bears CH₂OH. Amidinium protonation and tautomer not specified by the physiological environment; this is one neutral tautomer.",
+      "form": "local constitutional diagram"
+    },
+    {
+      "id": "p-ffi",
+      "priorPath": null,
+      "newPath": "catalogue-structures/audit2-pubchem-130202.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/130202",
+      "reason": "The isolated FFI preparation artifact, not a native physiological covalent crosslink. Primary chemistry traced its imidazole nitrogens to free ammonia in the workup (PMID 3392032).",
+      "form": "molecular reference",
+      "imageDimensions": [
+        248,
+        116
+      ]
+    },
+    {
+      "id": "p-lystrio",
+      "priorPath": "chemical-plates/pyridinium.svg",
+      "newPath": "chemical-plates/audit2-p-lystrio.svg",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/12379150/",
+      "reason": "Both lysyl attachments are explicit: R₁ attaches to the pyridinium N; R₂ via the C3 aminomethyl group. R labels abbreviate lysine side chains, not a whole protein.",
+      "form": "local constitutional diagram"
+    },
+    {
+      "id": "p-oxssg",
+      "priorPath": "chemical-plates/disulfide.svg",
+      "newPath": "catalogue-structures/audit2-pubchem-10455148.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/10455148",
+      "reason": "S-glutathionyl-L-cysteine product reference. The structure gives a mixed disulfide endpoint, not evidence for the route of its formation.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        292,
+        202
+      ]
+    },
+    {
+      "id": "p-isodityr",
+      "priorPath": "chemical-plates/aryl-ether.svg",
+      "newPath": "catalogue-structures/audit2-pubchem-134162.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/134162",
+      "reason": "Isodityrosine aryl-ether crosslink reference, distinct from C–C dityrosine; one amino-acid stereocenter is unassigned in the deposited structure.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        214,
+        292
+      ]
+    },
+    {
+      "id": "p-ssg",
+      "priorPath": "chemical-plates/disulfide.svg",
+      "newPath": "catalogue-structures/audit2-pubchem-10455148.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/10455148",
+      "reason": "S-glutathionyl-L-cysteine isolated mixed-disulfide reference. Protein residue replaces the free cysteine, not an intact protein.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        292,
+        202
+      ]
+    },
+    {
+      "id": "p-nfk",
+      "priorPath": null,
+      "newPath": "catalogue-structures/audit2-pubchem-439788.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/439788",
+      "reason": "N-formyl-L-kynurenine isolated product of Trp oxidative ring opening, not intact protein; not the downstream kynurenine metabolite.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        230,
+        234
+      ]
+    },
+    {
+      "id": "p-oxohis",
+      "priorPath": null,
+      "newPath": "catalogue-structures/audit2-pubchem-127761.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/127761",
+      "reason": "2-Oxohistidine isolated amino-acid product; α stereocenter unspecified in deposited structure, not a stereoisomer assignment in proteins.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        246,
+        126
+      ]
+    },
+    {
+      "id": "p-gsa",
+      "priorPath": null,
+      "newPath": "catalogue-structures/audit2-pubchem-193305.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/193305",
+      "reason": "Glutamate γ/5-semialdehyde amino-acid product (2S)-2-amino-5-oxopentanoic acid; not the distinct glutamate-1-semialdehyde.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        159,
+        176
+      ]
+    },
+    {
+      "id": "p-nitrow",
+      "priorPath": "chemical-plates/nitro.svg",
+      "newPath": "catalogue-structures/audit2-pubchem-3246256.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/3246256",
+      "reason": "6-nitro-L-tryptophan regioisomer reference; nitration can yield multiple indole positions, and this image does not claim 6-nitro is universal.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        265,
+        218
+      ]
+    },
+    {
+      "id": "d-fapyg",
+      "priorPath": null,
+      "newPath": "catalogue-structures/audit2-pubchem-122328.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/122328",
+      "reason": "Free FapyG base; ring-opened guanine product, not a nucleoside or DNA. The database-selected tautomer is shown; the glycosidic anomer/formamide rotamer is not assigned.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        160,
+        220
+      ]
+    },
+    {
+      "id": "d-ih",
+      "priorPath": null,
+      "newPath": "chemical-plates/audit2-d-ih.svg",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/35960780/",
+      "reason": "Named free-base connectivity, new C5 stereocenter unspecified. 2Ih reversibly interconverts with other regioisomeric species; the conventional structure does not exhaust the equilibrium. No glycosidic attachment or anomer is assigned.",
+      "form": "local constitutional diagram"
+    },
+    {
+      "id": "d-iz",
+      "priorPath": null,
+      "newPath": "chemical-plates/audit2-d-iz.svg",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC102781/",
+      "reason": "The intact named small imidazolone ring is shown; R₁ denotes the deoxyribosyl tether attached via the C5 exocyclic amino group. Not generic imidazolone; no polymer conformation inferred.",
+      "form": "local constitutional diagram"
+    },
+    {
+      "id": "d-oz",
+      "priorPath": null,
+      "newPath": "catalogue-structures/audit2-pubchem-90880380.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/90880380",
+      "reason": "Free 2,2,4-triamino-5(2H)-oxazolone product base; not glycoside or DNA polymer.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        123,
+        170
+      ]
+    },
+    {
+      "id": "d-fapya",
+      "priorPath": null,
+      "newPath": "catalogue-structures/audit2-pubchem-114926.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/114926",
+      "reason": "Free ring-opened FapyA base, not a nucleoside or DNA. Glycosidic anomer and formamide rotamer not assigned.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        177,
+        174
+      ]
+    },
+    {
+      "id": "d-cdg",
+      "priorPath": null,
+      "newPath": "catalogue-structures/audit2-pubchem-135783053.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/135783053",
+      "reason": "(5′R)-5′,8-cyclo-2′-deoxyguanosine; one explicit stereoisomer of the cyclic nucleoside. The 5′S isomer exists and is not represented.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        225,
+        224
+      ]
+    },
+    {
+      "id": "d-oxa",
+      "priorPath": null,
+      "newPath": "catalogue-structures/audit2-pubchem-128909.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/128909",
+      "reason": "2′-deoxyoxanosine ring-expanded nucleoside with deposited sugar stereochemistry; DNA polymer not depicted.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        251,
+        282
+      ]
+    },
+    {
+      "id": "d-alpha",
+      "priorPath": null,
+      "newPath": "catalogue-structures/audit2-pubchem-12800099.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/12800099",
+      "reason": "α-2′-deoxyadenosine (anomeric carbon inverted relative to conventional β-dA); isolated nucleoside.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        203,
+        294
+      ]
+    },
+    {
+      "id": "d-nimi",
+      "priorPath": null,
+      "newPath": "catalogue-structures/audit2-pubchem-135742030.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/135742030",
+      "reason": "Free 5-guanidino-4-nitroimidazole base reference; nitro and guanidino groups explicit, not site-resolved DNA.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        133,
+        204
+      ]
+    },
+    {
+      "id": "d-mefapy",
+      "priorPath": null,
+      "newPath": "catalogue-structures/audit2-pubchem-135398708.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/135398708",
+      "reason": "N-methylformamidopyrimidine lesion base; methyl is on the formamide nitrogen. Free base, not deoxyriboside or DNA.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        189,
+        164
+      ]
+    },
+    {
+      "id": "d-o6cm",
+      "priorPath": "chemical-plates/o-carboxymethyl.svg",
+      "newPath": "catalogue-structures/audit2-pubchem-54047369.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/54047369",
+      "reason": "O6-carboxymethyl-2′-deoxyguanosine nucleoside; explicitly O6 rather than isobaric N² attachment, not polymer.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        200,
+        292
+      ]
+    },
+    {
+      "id": "d-o4mt",
+      "priorPath": "chemical-plates/o-methyl.svg",
+      "newPath": "catalogue-structures/audit2-pubchem-65353.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/65353",
+      "reason": "Free O4-methylthymine reference; explicitly O4 not O2 or N3 methylation.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        142,
+        117
+      ]
+    },
+    {
+      "id": "d-o2et",
+      "priorPath": "chemical-plates/o-ethyl.svg",
+      "newPath": "catalogue-structures/audit2-pubchem-13845018.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/13845018",
+      "reason": "2-O-ethylthymidine with deposited deoxyribose stereochemistry; O2 attachment is distinct from N3 or O4.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        195,
+        286
+      ]
+    },
+    {
+      "id": "d-cedg",
+      "priorPath": "chemical-plates/n-carboxyethyl.svg",
+      "newPath": "catalogue-structures/audit2-pubchem-135970739.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/135970739",
+      "reason": "N²-carboxyethyl-dG nucleoside with standard deoxyribose stereochemistry; new carboxyethyl stereocenter deliberately unspecified (R and S adducts exist).",
+      "form": "molecular reference",
+      "imageDimensions": [
+        293,
+        234
+      ]
+    },
+    {
+      "id": "d-m1",
+      "priorPath": null,
+      "newPath": "catalogue-structures/audit2-pubchem-72746762.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/72746762",
+      "reason": "M₁dG cyclic malondialdehyde product connectivity shown as nucleoside. The deposited sugar stereochemistry is unassigned; not a claim about natural deoxyribose stereochemistry or duplex conformation.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        256,
+        280
+      ]
+    },
+    {
+      "id": "d-lact",
+      "priorPath": null,
+      "newPath": "catalogue-structures/audit2-pubchem-161815.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/161815",
+      "reason": "Free 2-deoxy-D-ribono-1,4-lactone molecular reference; the corresponding AP lesion in DNA has phosphodiester attachments not pictured.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        170,
+        154
+      ]
+    },
+    {
+      "id": "d-poolfu",
+      "priorPath": null,
+      "newPath": "catalogue-structures/audit2-pubchem-5790.svg",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/5790",
+      "reason": "Floxuridine (5-fluoro-2′-deoxyuridine) molecular reference for incorporated 5-FU moiety; incoming triphosphate and polymer not depicted.",
+      "form": "molecular reference",
+      "imageDimensions": [
+        164,
+        252
+      ]
+    }
+  ]
+}

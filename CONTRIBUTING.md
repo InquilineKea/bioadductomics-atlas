@@ -18,3 +18,5 @@ Run `node validate-visual-catalogue.mjs` in a checkout. It reconciles the galler
 When changing visual data, also test the actual entry page, gallery search, evidence filters, deep links, enlargement, and small-screen layout. For additions to `chemical-plates/`, retain a reproducible SMILES manifest and explain the scope of each local model. Prefer exact compound identity and evidence over sheer picture count.
 
 When adding companion sections, include a concrete question the section answers; link to exact existing records and source papers. Avoid decorative cross-links and duplicate pages. Preserve unlisted pages and `noindex` choices in the sitemap.
+
+When the molecular catalogue changes, regenerate `structure-descriptors.json` with `python compute-structure-descriptors.py` (RDKit installed). Match the descriptor to the exact depiction path and SMILES. Do not apply a computed property to a different tautomer, isomer or product, or treat the reference graph mass as the adduct addition mass. Local R-group illustrations are excluded.

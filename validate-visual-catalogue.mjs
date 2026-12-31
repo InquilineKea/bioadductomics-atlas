@@ -27,6 +27,7 @@ function asset(p,id){
  const fn=path.join(root,p);
  if(!fs.existsSync(fn)||!fs.statSync(fn).isFile())return fail(id+' missing asset '+p);
  if(p.endsWith('.svg')&&!read(p).includes('<svg'))fail(id+' invalid SVG '+p);
+ if(p.endsWith('.png')&&!fs.readFileSync(fn).subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))fail(id+' invalid PNG '+p);
  assetPaths.add(p);
 }
 for(const r of data){
@@ -71,8 +72,18 @@ if(fs.existsSync(path.join(root,manifest))){
 }
 if(fs.existsSync(path.join(root,'coverage-audit-data.json'))){
  const more=jread('coverage-audit-data.json').records;const ids=new Set(),pmids=new Set();
- for(const r of more){if(ids.has(r.id))fail('Duplicate coverage ID '+r.id);ids.add(r.id);if(!seen.has(r.related))fail('Missing related catalogue record '+r.related);for(const p of r.pmids||[]){if(!/^\d+$/.test(p))fail('Invalid coverage PMID '+p);pmids.add(p)}for(const v of r.structures||[])if(v.asset)asset(v.asset,r.id)}
+ for(const r of more){if(ids.has(r.id))fail('Duplicate coverage ID '+r.id);ids.add(r.id);if(!seen.has(r.related))fail('Missing related catalogue record '+r.related);for(const p of r.pmids||[]){if(!/^\d+$/.test(p))fail('Invalid coverage PMID '+p);pmids.add(p)}for(const v of r.structures||[]){if(v.asset)asset(v.asset,r.id);if(v.image)asset(v.image,r.id)}}
  counts.coveragePriorities=ids.size;counts.coverageSourcePMIDs=pmids.size;
+}
+if(fs.existsSync(path.join(root,'structure-descriptors.json'))){
+ const v=jread('structure-descriptors.json'),byId=new Map(data.map(r=>[r.id,r]));
+ if(v.schema!=='adductome-reference-descriptors/1')fail('Unexpected descriptor schema');
+ for(const [id,q] of Object.entries(v.records||{})){
+  const r=byId.get(id);if(!r?.model)fail('Descriptor without molecular reference '+id);
+  else if(r.model.path!==q.path||(r.model.smiles&&r.model.smiles!==q.smiles))fail('Stale or mismatched descriptor graph '+id);
+  if(!Number.isFinite(q.exactMassDa)||q.exactMassDa<=0||!Number.isInteger(q.formalCharge)||!Number.isInteger(q.heavyAtoms)||!q.formula||!q.graphSource)fail('Invalid graph descriptor '+id);
+ }
+ counts.graphDescriptors=Object.keys(v.records||{}).length;
 }
 if(counts.otherReferenceKeys)warn('Non-PMID source keys retained: '+counts.otherReferenceKeys+'. These are not validated literature identifiers by this script.');
 console.log(JSON.stringify({ok:failures.length===0,...counts,uniqueCheckedAssets:assetPaths.size,failures,warnings},null,2));
