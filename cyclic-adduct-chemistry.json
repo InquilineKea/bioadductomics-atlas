@@ -11,7 +11,23 @@
     "evidence": "Reference parent, not modified peptide.",
     "refs": [
       "https://pubchem.ncbi.nlm.nih.gov/compound/91552"
-    ]
+    ],
+    "depiction": {
+      "id": "hcy",
+      "path": "deleteriome-structures/hcy.svg",
+      "status": "Database structure",
+      "examples": [
+        {
+          "smiles": "C(CS)[C@@H](C(=O)O)N",
+          "caption": "PubChem source structure",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/91552",
+          "kind": "database structure",
+          "expected_formula": "C4H9NO2S",
+          "formula": "C4H9NO2S",
+          "canonical_smiles": "N[C@@H](CCS)C(=O)O"
+        }
+      ]
+    }
   },
   {
     "id": "htl",
@@ -34,7 +50,23 @@
       "hba": 3,
       "rot": 0
     },
-    "sourceSmiles": "C1CSC(=O)[C@H]1N"
+    "sourceSmiles": "C1CSC(=O)[C@H]1N",
+    "depiction": {
+      "id": "htl",
+      "path": "deleteriome-structures/htl.svg",
+      "status": "Database structure",
+      "examples": [
+        {
+          "smiles": "C1CSC(=O)[C@H]1N",
+          "caption": "PubChem source structure",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/134505",
+          "kind": "database structure",
+          "expected_formula": "C4H7NOS",
+          "formula": "C4H7NOS",
+          "canonical_smiles": "N[C@H]1CCSC1=O"
+        }
+      ]
+    }
   },
   {
     "id": "htl-hcl",
@@ -48,7 +80,23 @@
     "evidence": "Database formula.",
     "refs": [
       "https://pubchem.ncbi.nlm.nih.gov/compound/10313226"
-    ]
+    ],
+    "depiction": {
+      "id": "htl-hcl",
+      "path": "deleteriome-structures/htl-hcl.svg",
+      "status": "Database structure",
+      "examples": [
+        {
+          "smiles": "C1CSC(=O)[C@H]1N.Cl",
+          "caption": "Hydrochloride salt as deposited (dot-separated fragments), not peptide mass increment",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10313226",
+          "kind": "database structure",
+          "expected_formula": "C4H8ClNOS",
+          "formula": "C4H8ClNOS",
+          "canonical_smiles": "Cl.N[C@H]1CCSC1=O"
+        }
+      ]
+    }
   },
   {
     "id": "hcy-n-lys",
@@ -63,7 +111,22 @@
     "refs": [
       "https://pubmed.ncbi.nlm.nih.gov/10884371/",
       "https://pubmed.ncbi.nlm.nih.gov/24292153/"
-    ]
+    ],
+    "depiction": {
+      "id": "hcy-n-lys",
+      "path": "deleteriome-structures/hcy-n-lys.svg",
+      "status": "Literature-derived connectivity model",
+      "examples": [
+        {
+          "smiles": "N[C@@H](CCCCNC(=O)C(N)CCS)C(=O)O",
+          "caption": "Free Lys–Hcy amide model; Hcy stereo unspecified",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24292153/",
+          "kind": "literature-derived connectivity",
+          "formula": "C10H21N3O3S",
+          "canonical_smiles": "NC(CCS)C(=O)NCCCC[C@H](N)C(=O)O"
+        }
+      ]
+    }
   },
   {
     "id": "hcy-s-cys",
@@ -78,7 +141,22 @@
     "refs": [
       "https://pubmed.ncbi.nlm.nih.gov/15691507/",
       "https://doi.org/10.1152/physrev.00003.2018"
-    ]
+    ],
+    "depiction": {
+      "id": "hcy-s-cys",
+      "path": "deleteriome-structures/hcy-s-cys.svg",
+      "status": "Literature-derived connectivity model",
+      "examples": [
+        {
+          "smiles": "NC(CSSCCC(N)C(=O)O)C(=O)O",
+          "caption": "Cys–S–S–Hcy free amino-acid model (stereo unspecified)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15691507/",
+          "kind": "literature-derived connectivity",
+          "formula": "C7H14N2O4S2",
+          "canonical_smiles": "NC(CCSSCC(N)C(=O)O)C(=O)O"
+        }
+      ]
+    }
   },
   {
     "id": "homocystine",
@@ -92,7 +170,23 @@
     "evidence": "Database formula.",
     "refs": [
       "https://pubchem.ncbi.nlm.nih.gov/compound/439579"
-    ]
+    ],
+    "depiction": {
+      "id": "homocystine",
+      "path": "deleteriome-structures/homocystine.svg",
+      "status": "Database structure",
+      "examples": [
+        {
+          "smiles": "C(CSSCC[C@@H](C(=O)O)N)[C@@H](C(=O)O)N",
+          "caption": "PubChem source structure",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/439579",
+          "kind": "database structure",
+          "expected_formula": "C8H16N2O4S2",
+          "formula": "C8H16N2O4S2",
+          "canonical_smiles": "N[C@@H](CCSSCC[C@H](N)C(=O)O)C(=O)O"
+        }
+      ]
+    }
   },
   {
     "id": "thiazine",
@@ -106,7 +200,22 @@
     "evidence": "Formula derived from balanced model reaction; primary kinetic paper reports product.",
     "refs": [
       "https://pubmed.ncbi.nlm.nih.gov/16952131/"
-    ]
+    ],
+    "depiction": {
+      "id": "thiazine",
+      "path": "deleteriome-structures/thiazine.svg",
+      "status": "Literature-derived connectivity model",
+      "examples": [
+        {
+          "smiles": "O=C(O)C1CCSCN1",
+          "caption": "Formaldehyde-derived six-member ring",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16952131/",
+          "kind": "literature-derived connectivity",
+          "formula": "C5H9NO2S",
+          "canonical_smiles": "O=C(O)C1CCSCN1"
+        }
+      ]
+    }
   },
   {
     "id": "methylthiazine",
@@ -120,7 +229,22 @@
     "evidence": "Formula derived from balanced model reaction; 2-substituted product in primary study.",
     "refs": [
       "https://pubmed.ncbi.nlm.nih.gov/16952131/"
-    ]
+    ],
+    "depiction": {
+      "id": "methylthiazine",
+      "path": "deleteriome-structures/methylthiazine.svg",
+      "status": "Literature-derived connectivity model",
+      "examples": [
+        {
+          "smiles": "O=C(O)C1CCSC(C)N1",
+          "caption": "Acetaldehyde-derived 2-methyl ring, stereo unspecified",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16952131/",
+          "kind": "literature-derived connectivity",
+          "formula": "C6H11NO2S",
+          "canonical_smiles": "CC1NC(C(=O)O)CCS1"
+        }
+      ]
+    }
   },
   {
     "id": "plp-thiazine",
@@ -134,7 +258,22 @@
     "evidence": "Proposed composition for aldehyde-condensation branch, not a quantitative human adduct assay.",
     "refs": [
       "https://pubmed.ncbi.nlm.nih.gov/16952131/"
-    ]
+    ],
+    "depiction": {
+      "id": "plp-thiazine",
+      "path": "deleteriome-structures/plp-thiazine.svg",
+      "status": "Literature-derived connectivity model",
+      "examples": [
+        {
+          "smiles": "O=C(O)C1CCSC(c2c(COP(=O)(O)O)cnc(C)c2O)N1",
+          "caption": "PLP-derived ring connectivity model, stereo unspecified",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16952131/",
+          "kind": "literature-derived connectivity",
+          "formula": "C12H17N2O7PS",
+          "canonical_smiles": "Cc1ncc(COP(=O)(O)O)c(C2NC(C(=O)O)CCS2)c1O"
+        }
+      ]
+    }
   },
   {
     "id": "nadh",
@@ -148,7 +287,23 @@
     "evidence": "Database free-acid composition.",
     "refs": [
       "https://pubchem.ncbi.nlm.nih.gov/compound/439153"
-    ]
+    ],
+    "depiction": {
+      "id": "nadh",
+      "path": "deleteriome-structures/nadh.svg",
+      "status": "Database structure",
+      "examples": [
+        {
+          "smiles": "C1C=CN(C=C1C(=O)N)[C@H]2[C@@H]([C@@H]([C@H](O2)COP(=O)(O)OP(=O)(O)OC[C@@H]3[C@H]([C@H]([C@@H](O3)N4C=NC5=C(N=CN=C54)N)O)O)O)O",
+          "caption": "PubChem source structure",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/439153",
+          "kind": "database structure",
+          "expected_formula": "C21H29N7O14P2",
+          "formula": "C21H29N7O14P2",
+          "canonical_smiles": "NC(=O)C1=CN([C@@H]2O[C@H](COP(=O)(O)OP(=O)(O)OC[C@H]3O[C@@H](n4cnc5c(N)ncnc54)[C@H](O)[C@@H]3O)[C@@H](O)[C@H]2O)C=CC1"
+        }
+      ]
+    }
   },
   {
     "id": "s-nadhx",
@@ -170,6 +325,22 @@
       "hbd": 9,
       "hba": 20,
       "rot": 11
+    },
+    "depiction": {
+      "id": "s-nadhx",
+      "path": "deleteriome-structures/s-nadhx.svg",
+      "status": "Database structure",
+      "examples": [
+        {
+          "smiles": "C1CC(=CN([C@H]1O)[C@H]2[C@@H]([C@@H]([C@H](O2)COP(=O)(O)OP(=O)(O)OC[C@@H]3[C@H]([C@H]([C@@H](O3)N4C=NC5=C(N=CN=C54)N)O)O)O)O)C(=O)N",
+          "caption": "PubChem source structure",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/440516",
+          "kind": "database structure",
+          "expected_formula": "C21H31N7O15P2",
+          "formula": "C21H31N7O15P2",
+          "canonical_smiles": "NC(=O)C1=CN([C@@H]2O[C@H](COP(=O)(O)OP(=O)(O)OC[C@H]3O[C@@H](n4cnc5c(N)ncnc54)[C@H](O)[C@@H]3O)[C@@H](O)[C@H]2O)[C@@H](O)CC1"
+        }
+      ]
     }
   },
   {
@@ -185,7 +356,23 @@
     "refs": [
       "https://pubchem.ncbi.nlm.nih.gov/compound/56927861",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC3308837/"
-    ]
+    ],
+    "depiction": {
+      "id": "r-nadhx",
+      "path": "deleteriome-structures/r-nadhx.svg",
+      "status": "Database structure",
+      "examples": [
+        {
+          "smiles": "C1CC(=CN([C@@H]1O)[C@H]2[C@@H]([C@@H]([C@H](O2)COP(=O)(O)OP(=O)(O)OC[C@@H]3[C@H]([C@H]([C@@H](O3)N4C=NC5=C(N=CN=C54)N)O)O)O)O)C(=O)N",
+          "caption": "PubChem source structure",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/56927861",
+          "kind": "database structure",
+          "expected_formula": "C21H31N7O15P2",
+          "formula": "C21H31N7O15P2",
+          "canonical_smiles": "NC(=O)C1=CN([C@@H]2O[C@H](COP(=O)(O)OP(=O)(O)OC[C@H]3O[C@@H](n4cnc5c(N)ncnc54)[C@H](O)[C@@H]3O)[C@@H](O)[C@H]2O)[C@H](O)CC1"
+        }
+      ]
+    }
   },
   {
     "id": "cyclic-nadhx",
@@ -201,7 +388,22 @@
       "https://www.sciencedirect.com/science/article/abs/pii/0003986176901661",
       "https://www.sciencedirect.com/science/article/pii/S0092867426001091",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC7317782/"
-    ]
+    ],
+    "depiction": {
+      "id": "cyclic-nadhx",
+      "path": "deleteriome-structures/cyclic-nadhx.svg",
+      "status": "Literature-derived connectivity model",
+      "examples": [
+        {
+          "smiles": "C1CC(=CN(C16)C2[C@@H]([C@@H]([C@H](O2)COP(=O)(O)OP(=O)(O)OC[C@@H]3[C@H]([C@H]([C@@H](O3)N4C=NC5=C(N=CN=C54)N)O)O)O)O6)C(=O)N",
+          "caption": "C6–O2′ cyclic graph; anomer and C6 stereo unspecified",
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/0003986176901661",
+          "kind": "literature-derived connectivity",
+          "formula": "C21H29N7O14P2",
+          "canonical_smiles": "NC(=O)C1=CN2C(CC1)O[C@H]1C2O[C@H](COP(=O)(O)OP(=O)(O)OC[C@H]2O[C@@H](n3cnc4c(N)ncnc43)[C@H](O)[C@@H]2O)[C@H]1O"
+        }
+      ]
+    }
   },
   {
     "id": "nadph",
@@ -215,7 +417,23 @@
     "evidence": "Free-acid formula from primary NAXD mass table.",
     "refs": [
       "https://pubmed.ncbi.nlm.nih.gov/30576410/"
-    ]
+    ],
+    "depiction": {
+      "id": "nadph",
+      "path": "deleteriome-structures/nadph.svg",
+      "status": "Database structure",
+      "examples": [
+        {
+          "smiles": "C1C=CN(C=C1C(=O)N)[C@H]2[C@@H]([C@@H]([C@H](O2)COP(=O)(O)OP(=O)(O)OC[C@@H]3[C@H]([C@H]([C@@H](O3)N4C=NC5=C(N=CN=C54)N)OP(=O)(O)O)O)O)O",
+          "caption": "PubChem source structure",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5884",
+          "kind": "database structure",
+          "expected_formula": "C21H30N7O17P3",
+          "formula": "C21H30N7O17P3",
+          "canonical_smiles": "NC(=O)C1=CN([C@@H]2O[C@H](COP(=O)(O)OP(=O)(O)OC[C@H]3O[C@@H](n4cnc5c(N)ncnc54)[C@H](OP(=O)(O)O)[C@@H]3O)[C@@H](O)[C@H]2O)C=CC1"
+        }
+      ]
+    }
   },
   {
     "id": "s-nadphx",
@@ -234,6 +452,22 @@
     "sourceSmiles": "C1CC(=CN([C@H]1O)[C@H]2[C@@H]([C@@H]([C@H](O2)COP(=O)(O)OP(=O)(O)OC[C@@H]3[C@H]([C@H]([C@@H](O3)N4C=NC5=C(N=CN=C54)N)OP(=O)(O)O)O)O)O)C(=O)N",
     "pubchemComputed": {
       "tpsa": 384
+    },
+    "depiction": {
+      "id": "s-nadphx",
+      "path": "deleteriome-structures/s-nadphx.svg",
+      "status": "Database structure",
+      "examples": [
+        {
+          "smiles": "C1CC(=CN([C@H]1O)[C@H]2[C@@H]([C@@H]([C@H](O2)COP(=O)(O)OP(=O)(O)OC[C@@H]3[C@H]([C@H]([C@@H](O3)N4C=NC5=C(N=CN=C54)N)OP(=O)(O)O)O)O)O)C(=O)N",
+          "caption": "PubChem source structure",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/440536",
+          "kind": "database structure",
+          "expected_formula": "C21H32N7O18P3",
+          "formula": "C21H32N7O18P3",
+          "canonical_smiles": "NC(=O)C1=CN([C@@H]2O[C@H](COP(=O)(O)OP(=O)(O)OC[C@H]3O[C@@H](n4cnc5c(N)ncnc54)[C@H](OP(=O)(O)O)[C@@H]3O)[C@@H](O)[C@H]2O)[C@@H](O)CC1"
+        }
+      ]
     }
   },
   {
@@ -250,7 +484,23 @@
       "https://pubchem.ncbi.nlm.nih.gov/compound/56927827",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC3308837/"
     ],
-    "sourceSmiles": "C1CC(=CN([C@@H]1O)[C@H]2[C@@H]([C@@H]([C@H](O2)COP(=O)(O)OP(=O)(O)OC[C@@H]3[C@H]([C@H]([C@@H](O3)N4C=NC5=C(N=CN=C54)N)OP(=O)(O)O)O)O)O)C(=O)N"
+    "sourceSmiles": "C1CC(=CN([C@@H]1O)[C@H]2[C@@H]([C@@H]([C@H](O2)COP(=O)(O)OP(=O)(O)OC[C@@H]3[C@H]([C@H]([C@@H](O3)N4C=NC5=C(N=CN=C54)N)OP(=O)(O)O)O)O)O)C(=O)N",
+    "depiction": {
+      "id": "r-nadphx",
+      "path": "deleteriome-structures/r-nadphx.svg",
+      "status": "Database structure",
+      "examples": [
+        {
+          "smiles": "C1CC(=CN([C@@H]1O)[C@H]2[C@@H]([C@@H]([C@H](O2)COP(=O)(O)OP(=O)(O)OC[C@@H]3[C@H]([C@H]([C@@H](O3)N4C=NC5=C(N=CN=C54)N)OP(=O)(O)O)O)O)O)C(=O)N",
+          "caption": "PubChem source structure",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/56927827",
+          "kind": "database structure",
+          "expected_formula": "C21H32N7O18P3",
+          "formula": "C21H32N7O18P3",
+          "canonical_smiles": "NC(=O)C1=CN([C@@H]2O[C@H](COP(=O)(O)OP(=O)(O)OC[C@H]3O[C@@H](n4cnc5c(N)ncnc54)[C@H](OP(=O)(O)O)[C@@H]3O)[C@@H](O)[C@H]2O)[C@H](O)CC1"
+        }
+      ]
+    }
   },
   {
     "id": "cyclic-nadphx",
@@ -266,7 +516,22 @@
       "https://pubmed.ncbi.nlm.nih.gov/30576410/",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC3308837/",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC7317782/"
-    ]
+    ],
+    "depiction": {
+      "id": "cyclic-nadphx",
+      "path": "deleteriome-structures/cyclic-nadphx.svg",
+      "status": "Literature-derived connectivity model",
+      "examples": [
+        {
+          "smiles": "C1CC(=CN(C16)C2[C@@H]([C@@H]([C@H](O2)COP(=O)(O)OP(=O)(O)OC[C@@H]3[C@H]([C@H]([C@@H](O3)N4C=NC5=C(N=CN=C54)N)OP(=O)(O)O)O)O)O6)C(=O)N",
+          "caption": "Phosphorylated cyclic graph; anomer and C6 stereo unspecified",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7317782/",
+          "kind": "literature-derived connectivity",
+          "formula": "C21H30N7O17P3",
+          "canonical_smiles": "NC(=O)C1=CN2C(CC1)O[C@H]1C2O[C@H](COP(=O)(O)OP(=O)(O)OC[C@H]2O[C@@H](n3cnc4c(N)ncnc43)[C@H](OP(=O)(O)O)[C@@H]2O)[C@H]1O"
+        }
+      ]
+    }
   },
   {
     "id": "gsh",
@@ -280,7 +545,23 @@
     "evidence": "Database free-acid composition.",
     "refs": [
       "https://pubchem.ncbi.nlm.nih.gov/compound/124886"
-    ]
+    ],
+    "depiction": {
+      "id": "gsh",
+      "path": "deleteriome-structures/gsh.svg",
+      "status": "Database structure",
+      "examples": [
+        {
+          "smiles": "C(CC(=O)N[C@@H](CS)C(=O)NCC(=O)O)[C@@H](C(=O)O)N",
+          "caption": "PubChem source structure",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/124886",
+          "kind": "database structure",
+          "expected_formula": "C10H17N3O6S",
+          "formula": "C10H17N3O6S",
+          "canonical_smiles": "N[C@@H](CCC(=O)N[C@@H](CS)C(=O)NCC(=O)O)C(=O)O"
+        }
+      ]
+    }
   },
   {
     "id": "dgsh",
@@ -299,7 +580,23 @@
     "pubchemComputed": {
       "tpsa": 151
     },
-    "sourceSmiles": "C(CC(=O)N[C@@H](CS)C(=O)NCC(=O)O)C(=O)C(=O)O"
+    "sourceSmiles": "C(CC(=O)N[C@@H](CS)C(=O)NCC(=O)O)C(=O)C(=O)O",
+    "depiction": {
+      "id": "dgsh",
+      "path": "deleteriome-structures/dgsh.svg",
+      "status": "Database structure",
+      "examples": [
+        {
+          "smiles": "C(CC(=O)N[C@@H](CS)C(=O)NCC(=O)O)C(=O)C(=O)O",
+          "caption": "PubChem source structure",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/71620685",
+          "kind": "database structure",
+          "expected_formula": "C10H14N2O7S",
+          "formula": "C10H14N2O7S",
+          "canonical_smiles": "O=C(O)CNC(=O)[C@H](CS)NC(=O)CCC(=O)C(=O)O"
+        }
+      ]
+    }
   },
   {
     "id": "dgsh-ring",
@@ -314,7 +611,22 @@
     "refs": [
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC5402446/",
       "https://air.unipr.it/retrieve/e177fbc5-60e6-50b0-e053-d805fe0adaee/PNAS-Nit1-2017.pdf"
-    ]
+    ],
+    "depiction": {
+      "id": "dgsh-ring",
+      "path": "deleteriome-structures/dgsh-ring.svg",
+      "status": "Literature-derived connectivity model",
+      "examples": [
+        {
+          "smiles": "O=C1CCC(O)(C(=O)O)N1[C@@H](CS)C(=O)NCC(=O)O",
+          "caption": "Cyclic hemiaminal connectivity; anomer center unspecified",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5402446/",
+          "kind": "literature-derived connectivity",
+          "formula": "C10H14N2O7S",
+          "canonical_smiles": "O=C(O)CNC(=O)[C@H](CS)N1C(=O)CCC1(O)C(=O)O"
+        }
+      ]
+    }
   },
   {
     "id": "dgsh-ssg",
@@ -328,7 +640,22 @@
     "evidence": "Derived neutral formula; disulfide peak reported by source.",
     "refs": [
       "https://air.unipr.it/retrieve/e177fbc5-60e6-50b0-e053-d805fe0adaee/PNAS-Nit1-2017.pdf"
-    ]
+    ],
+    "depiction": {
+      "id": "dgsh-ssg",
+      "path": "deleteriome-structures/dgsh-ssg.svg",
+      "status": "Literature-derived connectivity model",
+      "examples": [
+        {
+          "smiles": "O=C(O)C(=O)CCC(=O)N[C@@H](CSSC[C@@H](NC(=O)CC[C@H](N)C(=O)O)C(=O)NCC(=O)O)C(=O)NCC(=O)O",
+          "caption": "dGSH–GSH disulfide; open-chain model",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5402446/",
+          "kind": "literature-derived connectivity",
+          "formula": "C20H29N5O13S2",
+          "canonical_smiles": "N[C@@H](CCC(=O)N[C@H](CSSC[C@H](NC(=O)CCC(=O)C(=O)O)C(=O)NCC(=O)O)C(=O)NCC(=O)O)C(=O)O"
+        }
+      ]
+    }
   },
   {
     "id": "dgsh-dimer",
@@ -342,7 +669,22 @@
     "evidence": "Derived formula, product peak reported.",
     "refs": [
       "https://air.unipr.it/retrieve/e177fbc5-60e6-50b0-e053-d805fe0adaee/PNAS-Nit1-2017.pdf"
-    ]
+    ],
+    "depiction": {
+      "id": "dgsh-dimer",
+      "path": "deleteriome-structures/dgsh-dimer.svg",
+      "status": "Literature-derived connectivity model",
+      "examples": [
+        {
+          "smiles": "O=C(O)C(=O)CCC(=O)N[C@@H](CSSC[C@@H](NC(=O)CCC(=O)C(=O)O)C(=O)NCC(=O)O)C(=O)NCC(=O)O",
+          "caption": "dGSH disulfide dimer; open-chain model",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5402446/",
+          "kind": "literature-derived connectivity",
+          "formula": "C20H26N4O14S2",
+          "canonical_smiles": "O=C(O)CNC(=O)[C@H](CSSC[C@@H](NC(=O)CCC(=O)C(=O)O)C(=O)NCC(=O)O)NC(=O)CCC(=O)C(=O)O"
+        }
+      ]
+    }
   },
   {
     "id": "4pe",
@@ -363,6 +705,22 @@
     "pubchemComputed": {
       "tpsa": 145,
       "avgMolarMass": 216.08
+    },
+    "depiction": {
+      "id": "4pe",
+      "path": "deleteriome-structures/4pe.svg",
+      "status": "Database structure",
+      "examples": [
+        {
+          "smiles": "C([C@H]([C@H](C(=O)O)O)O)OP(=O)(O)O",
+          "caption": "PubChem source structure",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/449304",
+          "kind": "database structure",
+          "expected_formula": "C4H9O8P",
+          "formula": "C4H9O8P",
+          "canonical_smiles": "O=C(O)[C@H](O)[C@H](O)COP(=O)(O)O"
+        }
+      ]
     }
   },
   {
@@ -382,6 +740,22 @@
     "pubchemComputed": {
       "tpsa": 106,
       "xlogp": -2.2
+    },
+    "depiction": {
+      "id": "kyn",
+      "path": "deleteriome-structures/kyn.svg",
+      "status": "Database structure",
+      "examples": [
+        {
+          "smiles": "C1=CC=C(C(=C1)C(=O)C[C@@H](C(=O)O)N)N",
+          "caption": "PubChem source structure",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/161166",
+          "kind": "database structure",
+          "expected_formula": "C10H12N2O3",
+          "formula": "C10H12N2O3",
+          "canonical_smiles": "Nc1ccccc1C(=O)C[C@H](N)C(=O)O"
+        }
+      ]
     }
   },
   {
@@ -404,6 +778,22 @@
       "hbd": 4,
       "hba": 6,
       "rot": 4
+    },
+    "depiction": {
+      "id": "3ohkyn",
+      "path": "deleteriome-structures/3ohkyn.svg",
+      "status": "Database structure",
+      "examples": [
+        {
+          "smiles": "C1=CC(=C(C(=C1)O)N)C(=O)C[C@@H](C(=O)O)N",
+          "caption": "PubChem source structure",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11811",
+          "kind": "database structure",
+          "expected_formula": "C10H12N2O4",
+          "formula": "C10H12N2O4",
+          "canonical_smiles": "Nc1c(O)cccc1C(=O)C[C@H](N)C(=O)O"
+        }
+      ]
     }
   },
   {
@@ -419,7 +809,23 @@
     "refs": [
       "https://pubchem.ncbi.nlm.nih.gov/compound/10960012",
       "https://pubmed.ncbi.nlm.nih.gov/10551806/"
-    ]
+    ],
+    "depiction": {
+      "id": "3ohkg",
+      "path": "deleteriome-structures/3ohkg.svg",
+      "status": "Database structure",
+      "examples": [
+        {
+          "smiles": "C1=CC(=C(C(=C1)O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O)O)O)N)C(=O)CC(C(=O)O)N",
+          "caption": "Aryl O-beta-D-glucoside; alpha-amino carbon stereochemistry unspecified in record",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10960012",
+          "kind": "database structure",
+          "expected_formula": "C16H22N2O9",
+          "formula": "C16H22N2O9",
+          "canonical_smiles": "Nc1c(O[C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)cccc1C(=O)CC(N)C(=O)O"
+        }
+      ]
+    }
   },
   {
     "id": "dkyn",
@@ -434,7 +840,22 @@
     "refs": [
       "https://pubmed.ncbi.nlm.nih.gov/11726659/",
       "https://pubmed.ncbi.nlm.nih.gov/17652742/"
-    ]
+    ],
+    "depiction": {
+      "id": "dkyn",
+      "path": "deleteriome-structures/dkyn.svg",
+      "status": "Literature-derived connectivity model",
+      "examples": [
+        {
+          "smiles": "O=C(O)C=CC(=O)c1ccccc1N",
+          "caption": "Deaminated Kyn; alkene geometry unspecified",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11726659/",
+          "kind": "literature-derived connectivity",
+          "formula": "C10H9NO3",
+          "canonical_smiles": "Nc1ccccc1C(=O)C=CC(=O)O"
+        }
+      ]
+    }
   },
   {
     "id": "d3ohkyn",
@@ -449,7 +870,22 @@
     "refs": [
       "https://pubmed.ncbi.nlm.nih.gov/17389504/",
       "https://pubmed.ncbi.nlm.nih.gov/10551806/"
-    ]
+    ],
+    "depiction": {
+      "id": "d3ohkyn",
+      "path": "deleteriome-structures/d3ohkyn.svg",
+      "status": "Literature-derived connectivity model",
+      "examples": [
+        {
+          "smiles": "O=C(O)C=CC(=O)c1cccc(O)c1N",
+          "caption": "Deaminated 3OHKyn; alkene geometry unspecified",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17389504/",
+          "kind": "literature-derived connectivity",
+          "formula": "C10H9NO4",
+          "canonical_smiles": "Nc1c(O)cccc1C(=O)C=CC(=O)O"
+        }
+      ]
+    }
   },
   {
     "id": "d3ohkg",
@@ -463,7 +899,22 @@
     "evidence": "Formula derived; measured nominal mass, distinct from reduced deaminated UV filter.",
     "refs": [
       "https://pubmed.ncbi.nlm.nih.gov/18436210/"
-    ]
+    ],
+    "depiction": {
+      "id": "d3ohkg",
+      "path": "deleteriome-structures/d3ohkg.svg",
+      "status": "Literature-derived connectivity model",
+      "examples": [
+        {
+          "smiles": "O=C(O)/C=C/C(=O)c1cccc(O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O)O)O)c1N",
+          "caption": "Deaminated 3OHKG, E depiction (geometry illustrative)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18436210/",
+          "kind": "literature-derived connectivity",
+          "formula": "C16H19NO9",
+          "canonical_smiles": "Nc1c(O[C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)cccc1C(=O)/C=C/C(=O)O"
+        }
+      ]
+    }
   },
   {
     "id": "gsh-3ohkg",
@@ -477,7 +928,22 @@
     "evidence": "Calculated neutral formula, measured nominal mass and structural evidence.",
     "refs": [
       "https://pubmed.ncbi.nlm.nih.gov/10409626/"
-    ]
+    ],
+    "depiction": {
+      "id": "gsh-3ohkg",
+      "path": "deleteriome-structures/gsh-3ohkg.svg",
+      "status": "Literature-derived connectivity model",
+      "examples": [
+        {
+          "smiles": "O=C(O)C(SC[C@@H](NC(=O)CC[C@H](N)C(=O)O)C(=O)NCC(=O)O)CC(=O)c1cccc(O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O)O)O)c1N",
+          "caption": "GSH–3OHKG connectivity, attachment stereocenter unspecified",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10409626/",
+          "kind": "literature-derived connectivity",
+          "formula": "C26H36N4O15S",
+          "canonical_smiles": "Nc1c(O[C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)cccc1C(=O)CC(SC[C@@H](NC(=O)CC[C@H](N)C(=O)O)C(=O)NCC(=O)O)C(=O)O"
+        }
+      ]
+    }
   },
   {
     "id": "cys-3ohkg",
@@ -491,6 +957,21 @@
     "evidence": "Calculated composition; independent synthesis confirmed lens metabolite.",
     "refs": [
       "https://pubmed.ncbi.nlm.nih.gov/16949076/"
-    ]
+    ],
+    "depiction": {
+      "id": "cys-3ohkg",
+      "path": "deleteriome-structures/cys-3ohkg.svg",
+      "status": "Literature-derived connectivity model",
+      "examples": [
+        {
+          "smiles": "O=C(O)C(SCC(N)C(=O)O)CC(=O)c1cccc(O[C@H]2[C@@H]([C@H]([C@@H]([C@H](O2)CO)O)O)O)c1N",
+          "caption": "Cys–3OHKG connectivity, attachment stereocenter unspecified",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16949076/",
+          "kind": "literature-derived connectivity",
+          "formula": "C19H26N2O11S",
+          "canonical_smiles": "Nc1c(O[C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)cccc1C(=O)CC(SCC(N)C(=O)O)C(=O)O"
+        }
+      ]
+    }
   }
 ]
