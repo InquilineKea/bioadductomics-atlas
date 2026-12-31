@@ -60,7 +60,9 @@
           "formula": "C37H74NO8P",
           "kind": "Database structure reference"
         }
-      ]
+      ],
+      "nextGate": "Identity/MS standard",
+      "pass": 1
     },
     {
       "id": "age-pe",
@@ -86,7 +88,9 @@
           "source": "https://pubmed.ncbi.nlm.nih.gov/20386060/",
           "kind": "Literature-derived local connectivity"
         }
-      ]
+      ],
+      "nextGate": "Identity/MS standard",
+      "pass": 1
     },
     {
       "id": "hydroxyalkenal-pe",
@@ -105,7 +109,9 @@
         "9870558",
         "12324234"
       ],
-      "related": "p-hne"
+      "related": "p-hne",
+      "nextGate": "Native biological detection",
+      "pass": 1
     },
     {
       "id": "aldehyde-pe",
@@ -123,7 +129,9 @@
         "22898174",
         "28222263"
       ],
-      "related": "p-isolg"
+      "related": "p-isolg",
+      "nextGate": "Identity/MS standard",
+      "pass": 1
     },
     {
       "id": "plasmalogen-pe",
@@ -140,7 +148,9 @@
       "pmids": [
         "15210368"
       ],
-      "related": "p-hne"
+      "related": "p-hne",
+      "nextGate": "Native biological detection",
+      "pass": 1
     },
     {
       "id": "chlorofald-gsh",
@@ -166,7 +176,9 @@
           "source": "https://pubmed.ncbi.nlm.nih.gov/25814023/",
           "kind": "Literature-derived local connectivity"
         }
-      ]
+      ],
+      "nextGate": "Native biological detection",
+      "pass": 1
     },
     {
       "id": "chlorofald-protein",
@@ -184,7 +196,9 @@
         "35624804",
         "36830062"
       ],
-      "related": "p-chloro"
+      "related": "p-chloro",
+      "nextGate": "Site/occupancy",
+      "pass": 1
     },
     {
       "id": "chlorofa",
@@ -216,7 +230,9 @@
           "formula": "C16H31ClO2",
           "kind": "Database structure reference"
         }
-      ]
+      ],
+      "nextGate": "Source attribution",
+      "pass": 1
     },
     {
       "id": "seco-ab",
@@ -235,7 +251,9 @@
         "27703007",
         "19358613"
       ],
-      "related": "p-hne"
+      "related": "p-hne",
+      "nextGate": "Native biological detection",
+      "pass": 1
     },
     {
       "id": "hel",
@@ -267,7 +285,9 @@
           "formula": "C12H24N2O3",
           "kind": "Database structure reference"
         }
-      ]
+      ],
+      "nextGate": "Site/occupancy",
+      "pass": 1
     },
     {
       "id": "prl-route",
@@ -284,7 +304,9 @@
       "pmids": [
         "19272447"
       ],
-      "related": "p-propionyl"
+      "related": "p-propionyl",
+      "nextGate": "Source attribution",
+      "pass": 1
     },
     {
       "id": "hde-dg",
@@ -316,7 +338,9 @@
           "formula": "C16H30O",
           "kind": "Database structure reference"
         }
-      ]
+      ],
+      "nextGate": "Native biological detection",
+      "pass": 1
     },
     {
       "id": "hde-gsh-protein",
@@ -343,7 +367,9 @@
           "formula": "C16H30O",
           "kind": "Database structure reference"
         }
-      ]
+      ],
+      "nextGate": "Repair flux/perturbation",
+      "pass": 1
     },
     {
       "id": "co-alation",
@@ -362,7 +388,9 @@
         "31375973",
         "35883853"
       ],
-      "related": "p-ssg"
+      "related": "p-ssg",
+      "nextGate": "Site/occupancy",
+      "pass": 1
     },
     {
       "id": "gsa",
@@ -390,7 +418,9 @@
           "source": "https://pubmed.ncbi.nlm.nih.gov/18447396/",
           "kind": "Literature-derived full connectivity"
         }
-      ]
+      ],
+      "nextGate": "Repair flux/perturbation",
+      "pass": 1
     },
     {
       "id": "slg",
@@ -425,7 +455,9 @@
           "formula": "C13H21N3O8S",
           "kind": "Database structure reference"
         }
-      ]
+      ],
+      "nextGate": "Repair flux/perturbation",
+      "pass": 1
     },
     {
       "id": "itp",
@@ -453,7 +485,9 @@
           "formula": "C10H15N4O14P3",
           "kind": "Database structure reference"
         }
-      ]
+      ],
+      "nextGate": "Repair flux/perturbation",
+      "pass": 1
     },
     {
       "id": "idp",
@@ -487,7 +521,9 @@
           "formula": "C10H14N4O10P2",
           "kind": "Database structure reference"
         }
-      ]
+      ],
+      "nextGate": "Repair flux/perturbation",
+      "pass": 1
     },
     {
       "id": "m6amp",
@@ -514,7 +550,9 @@
           "formula": "C11H16N5O7P",
           "kind": "Database structure reference"
         }
-      ]
+      ],
+      "nextGate": "Repair flux/perturbation",
+      "pass": 1
     },
     {
       "id": "m6datp",
@@ -542,7 +580,9 @@
           "formula": "C11H14N5O12P3−4",
           "kind": "Database structure reference"
         }
-      ]
+      ],
+      "nextGate": "Repair flux/perturbation",
+      "pass": 1
     },
     {
       "id": "o6mdgtp",
@@ -568,7 +608,9 @@
           "formula": "C11H18N5O13P3",
           "kind": "Database structure reference"
         }
-      ]
+      ],
+      "nextGate": "Repair flux/perturbation",
+      "pass": 1
     },
     {
       "id": "8oxogtp",
@@ -596,7 +638,9 @@
           "formula": "C10H12N5O15P3−4",
           "kind": "Database structure reference"
         }
-      ]
+      ],
+      "nextGate": "Native biological detection",
+      "pass": 1
     },
     {
       "id": "2ohatp",
@@ -622,7 +666,9 @@
           "formula": "C10H16N5O14P3",
           "kind": "Database structure reference"
         }
-      ]
+      ],
+      "nextGate": "Native biological detection",
+      "pass": 1
     },
     {
       "id": "fn3k",
@@ -641,7 +687,9 @@
         "11975663",
         "15102834"
       ],
-      "related": "p-fl"
+      "related": "p-fl",
+      "nextGate": "Repair flux/perturbation",
+      "pass": 1
     },
     {
       "id": "fn3krp",
@@ -659,7 +707,9 @@
         "15137908",
         "15331600"
       ],
-      "related": "p-r5p"
+      "related": "p-r5p",
+      "nextGate": "Repair flux/perturbation",
+      "pass": 1
     },
     {
       "id": "acp1",
@@ -676,7 +726,9 @@
       "pmids": [
         "17472574"
       ],
-      "related": "p-r5p"
+      "related": "p-r5p",
+      "nextGate": "Repair flux/perturbation",
+      "pass": 1
     },
     {
       "id": "mdp1",
@@ -693,7 +745,9 @@
       "pmids": [
         "16670083"
       ],
-      "related": "p-fl"
+      "related": "p-fl",
+      "nextGate": "Repair flux/perturbation",
+      "pass": 1
     },
     {
       "id": "8formylfad",
@@ -710,7 +764,471 @@
       "pmids": [
         "29301933"
       ],
-      "related": "p-formyl"
+      "related": "p-formyl",
+      "nextGate": "Native biological detection",
+      "pass": 1
+    },
+    {
+      "id": "dhp-val",
+      "area": "Exposure biomarkers",
+      "name": "Glycidol: N-(2,3-dihydroxypropyl)valine (DHP-Val)",
+      "kind": "Hemoglobin N-terminal alkylation",
+      "gap": "new",
+      "tier": "H",
+      "context": "Human whole blood / Hb; modified Edman UPLC-MS",
+      "chemistry": "Hb-Val–NH–CH₂–CH(OH)–CH₂OH",
+      "observation": "Twelve volunteers had DHP-Val levels of 2.2–4.9 pmol/g Hb; a controlled dietary-exposure study tracked the same biomarker over time.",
+      "boundary": "DHP-Val integrates hemoglobin exposure rather than demonstrating DNA injury, and background sources may differ. Distinguish glycidol from glycidamide.",
+      "measurement": "Measure DHP-Val Edman derivative with an isotope-labeled standard; compare repeated samples with glycidamide-Val and source/exposure metadata.",
+      "pmids": [
+        "28554062",
+        "30535712"
+      ],
+      "related": "x-glycidamide",
+      "nextGate": "Source attribution",
+      "structures": [
+        {
+          "cid": "23088918",
+          "formula": "C8H17NO4",
+          "caption": "Free DHP-Val reference connectivity; side-chain stereochemistry unspecified, not intact Hb.",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/23088918",
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/23088918/PNG",
+          "kind": "PubChem 2D depiction"
+        }
+      ],
+      "pass": 2
+    },
+    {
+      "id": "hpa-val",
+      "area": "Exposure biomarkers",
+      "name": "N-(hydroxypropanoic acid)valine (HPA-Val)",
+      "kind": "Hemoglobin adduct with open precursor assignment",
+      "gap": "new",
+      "tier": "H",
+      "context": "Human hemoglobin adductomics; 51 samples",
+      "chemistry": "N-terminal Val with a hydroxylated carboxyalkyl substituent",
+      "observation": "A previously unresolved Hb feature was structurally assigned and quantified in 51 blood samples.",
+      "boundary": "Chemical identity of the adduct does not uniquely identify the source electrophile. Glycidic acid is a hypothesis, not an established native route.",
+      "measurement": "Replicate retention and fragment spectra using synthesized isotope standards; trace proposed precursor independently rather than classifying source by mass alone.",
+      "pmids": [
+        "36395356"
+      ],
+      "related": "p-hbv",
+      "nextGate": "Source attribution",
+      "structures": [],
+      "pass": 2
+    },
+    {
+      "id": "butadiene-thb",
+      "area": "Exposure biomarkers",
+      "name": "1,3-Butadiene: THB-Val and N7-THBG",
+      "kind": "Paired protein and DNA alkylation",
+      "gap": "new",
+      "tier": "H",
+      "context": "Human occupational cohorts; Hb and leukocyte DNA in independent studies",
+      "chemistry": "Val–NH–CH₂–CH(OH)–CH(OH)–CH₂OH; guanine N7 analogue",
+      "observation": "THB-Val was measured in workers; N7-THBG was quantified in isolated leukocyte DNA using isotope-assisted mass spectrometry, with overlapping exposure-group results.",
+      "boundary": "Hemoglobin integration and leukocyte DNA lesion levels are not exchangeable. The studies do not establish a universal Hb-to-DNA conversion factor.",
+      "measurement": "Measure both markers in paired specimens from the same donors, normalize to their matrices, include exposure metadata and stereoisomer sensitivity.",
+      "pmids": [
+        "11397406",
+        "23937706"
+      ],
+      "related": "p-hbv",
+      "nextGate": "Site/occupancy",
+      "structures": [
+        {
+          "cid": "53485386",
+          "formula": "C9H19NO5",
+          "caption": "THB-Val free L-valine derivative; side-chain stereochemistry unspecified.",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/53485386",
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/53485386/PNG",
+          "kind": "PubChem 2D depiction"
+        },
+        {
+          "cid": "135743962",
+          "formula": "C9H13N5O4",
+          "caption": "N7-THBG free modified guanine; not intact DNA.",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/135743962",
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/135743962/PNG",
+          "kind": "PubChem 2D depiction"
+        }
+      ],
+      "pass": 2
+    },
+    {
+      "id": "eb-gii",
+      "area": "Nucleic-acid exposure",
+      "name": "Butadiene monoepoxide: EB-GII urinary guanine adduct",
+      "kind": "Released nucleobase / DNA exposure biomarker",
+      "gap": "new",
+      "tier": "H",
+      "context": "Human urine; isotope-dilution nanoLC-MS³",
+      "chemistry": "Guanine N7–CH(CH₂OH)–CH=CH₂",
+      "observation": "Occupationally exposed workers had greater urinary EB-GII than controls in the reported cohort.",
+      "boundary": "Released urinary base is not a measurement of current tissue DNA occupancy or a unique source assignment.",
+      "measurement": "Pair validated urine EB-GII with an independently quantified DNA-adduct panel; track collection interval and urine dilution.",
+      "pmids": [
+        "27997139"
+      ],
+      "related": "d-n7mg",
+      "nextGate": "Site/occupancy",
+      "structures": [],
+      "pass": 2
+    },
+    {
+      "id": "n7-heg",
+      "area": "Nucleic-acid exposure",
+      "name": "Ethylene oxide: N7-(2-hydroxyethyl)guanine",
+      "kind": "DNA N7 alkylation",
+      "gap": "new",
+      "tier": "H",
+      "context": "Human blood DNA; GC/MS-based adduct analyses",
+      "chemistry": "Guanine N7–CH₂–CH₂OH",
+      "observation": "Human DNA measurements documented broad background variation; an occupational comparison did not establish a significant adjusted group difference.",
+      "boundary": "Endogenous and external sources complicate attribution; do not conflate this with Hb hydroxyethylvaline.",
+      "measurement": "Use matched DNA N7-HEG and Hb HEV with isotope standards and exposure records; include RNA/DNA discrimination and analytical blanks.",
+      "pmids": [
+        "15651851",
+        "17354254"
+      ],
+      "related": "p-hbv",
+      "nextGate": "Source attribution",
+      "structures": [
+        {
+          "cid": "135484986",
+          "formula": "C7H9N5O2",
+          "caption": "Hydroxyethylguanine nucleobase released from DNA; not a whole nucleotide.",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/135484986",
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/135484986/PNG",
+          "kind": "PubChem 2D depiction"
+        }
+      ],
+      "pass": 2
+    },
+    {
+      "id": "po-ade-hpv",
+      "area": "Nucleic-acid exposure",
+      "name": "Propylene oxide: 1-hydroxypropyladenine / HP-Val",
+      "kind": "DNA and Hb alkylation panel",
+      "gap": "new",
+      "tier": "H",
+      "context": "Human workers and controls; white-cell DNA and Hb",
+      "chemistry": "Adenine N1 and Hb terminal amine hydroxypropyl adducts",
+      "observation": "A small occupational study measured both DNA and Hb biomarkers and reported correlation.",
+      "boundary": "Sample size was small and other exposures complicate attribution. Postlabeling does not by itself provide modern isotope-dilution confirmation.",
+      "measurement": "Reassay with regioisomer/stereo-defined LC-MS standards, individual-level paired DNA/Hb data and confounding-source controls.",
+      "pmids": [
+        "11895884"
+      ],
+      "related": "p-hbv",
+      "nextGate": "Identity/MS standard",
+      "structures": [],
+      "pass": 2
+    },
+    {
+      "id": "n7-etg",
+      "area": "Nucleic-acid exposure",
+      "name": "N7-ethylguanine in human lung DNA",
+      "kind": "DNA N7 alkylation",
+      "gap": "new",
+      "tier": "H",
+      "context": "Human lung specimens; modified nucleotide measurement",
+      "chemistry": "Guanine N7–CH₂CH₃",
+      "observation": "A human tissue study assayed 7-ethyl and 7-methyl deoxyguanosine monophosphate derivatives in lung.",
+      "boundary": "N7-ethyl adducts do not uniquely identify a nitrosamine source; released base and intact DNA lesion must not be mixed.",
+      "measurement": "Reproduce with modern isotope-dilution LC-MS/MS, authentic regioisomers, tissue-specific DNA normalization and source metadata.",
+      "pmids": [
+        "8625485"
+      ],
+      "related": "d-n7mg",
+      "nextGate": "Identity/MS standard",
+      "structures": [],
+      "pass": 2
+    },
+    {
+      "id": "hpb",
+      "area": "Nucleic-acid exposure",
+      "name": "Tobacco nitrosamines: HPB-releasing adduct family",
+      "kind": "Hydrolysis-defined DNA and Hb class",
+      "gap": "new",
+      "tier": "H",
+      "context": "Human lung DNA and Hb; hydrolytic release assay",
+      "chemistry": "Pyridyloxobutylated biomolecules → 4-hydroxy-1-(3-pyridyl)-1-butanone on hydrolysis",
+      "observation": "The study reported more HPB-releasing DNA adducts among smokers than nonsmokers; Hb comparison did not show a significant parallel difference.",
+      "boundary": "Released HPB maps to a class of precursors, not the intact graph or each nucleotide site. Specific O2-POB-dT lesion chemistry has separate model evidence.",
+      "measurement": "Measure hydrolyzed HPB and site-resolved intact lesions independently, with standards; do not count pooled HPB as individual modified residues.",
+      "pmids": [
+        "17321028",
+        "1912321",
+        "26460881"
+      ],
+      "related": "d-o6mg",
+      "nextGate": "Site/occupancy",
+      "structures": [
+        {
+          "cid": "107819",
+          "formula": "C9H11NO2",
+          "caption": "HPB hydrolysis reporter; not the intact tobacco nitrosamine-derived lesion.",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/107819",
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/107819/PNG",
+          "kind": "PubChem 2D depiction"
+        }
+      ],
+      "pass": 2
+    },
+    {
+      "id": "arylamine-paired",
+      "area": "Exposure biomarkers",
+      "name": "4-ABP/AαC Hb sulfinamide versus WBC DNA",
+      "kind": "Cross-matrix evidence extension",
+      "gap": "expand",
+      "tier": "H",
+      "context": "Human Hb and matched white blood cell DNA",
+      "chemistry": "Hb β93 Cys–S(=O)–NH–aryl",
+      "observation": "Paired human adduct analysis identified aromatic amine Hb measures while WBC DNA adducts were below quantification in that study; earlier Hb work tracked smoking-related differences.",
+      "boundary": "Below quantification in white cells is neither zero nor a statement about organ DNA. Hydrolytically released amine is not a picture of the intact sulfinamide.",
+      "measurement": "Match β93-specific peptide data, hydrolysis-release controls and DNA measurements using isotope-labelled standards in the same donors.",
+      "pmids": [
+        "28493705",
+        "3791245"
+      ],
+      "related": "p-arylamine",
+      "nextGate": "Site/occupancy",
+      "structures": [],
+      "pass": 2
+    },
+    {
+      "id": "acrolein-mercapturate",
+      "area": "Conjugation and clearance",
+      "name": "Acrolein: 3-HPMA and 2-carboxyethyl mercapturate",
+      "kind": "Urinary conjugation and clearance products",
+      "gap": "new",
+      "tier": "H",
+      "context": "Human urine; LC-MS/MS and smoking-cessation measurement",
+      "chemistry": "N-acetylcysteine–S–CH₂CH₂CH₂OH or –S–CH₂CH₂COOH",
+      "observation": "3-HPMA is measured in urine and changes after smoking cessation; carboxyethyl mercapturate is a separate sulfur-linked acid.",
+      "boundary": "Urinary conjugates are clearance indicators, not modified protein counts. CEMA can also mean a different cyanoethyl mercapturate: use full name and structure.",
+      "measurement": "Measure both molecules separately with isotope standards, resolve 2-HPMA from 3-HPMA, and record source context and urine normalization.",
+      "pmids": [
+        "17559234",
+        "31752044",
+        "18666198"
+      ],
+      "related": "p-acrolein",
+      "nextGate": "Source attribution",
+      "structures": [
+        {
+          "cid": "119083",
+          "formula": "C8H15NO4S",
+          "caption": "3-HPMA, N-acetyl-S-(3-hydroxypropyl)-L-cysteine.",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/119083",
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/119083/PNG",
+          "kind": "PubChem 2D depiction"
+        },
+        {
+          "cid": "108073",
+          "formula": "C8H13NO5S",
+          "caption": "N-acetyl-S-(2-carboxyethyl)-L-cysteine; not cyanoethyl mercapturate.",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/108073",
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/108073/PNG",
+          "kind": "PubChem 2D depiction"
+        }
+      ],
+      "pass": 2
+    },
+    {
+      "id": "hne-one-mercapturate",
+      "area": "Conjugation and clearance",
+      "name": "HNE / ONE mercapturate routes (DHN-MA, HNE-MA, ONO-MA)",
+      "kind": "Lipid electrophile conjugation products",
+      "gap": "new",
+      "tier": "H",
+      "context": "Human urine; stereoisomer-sensitive and isotope-dilution measurements",
+      "chemistry": "GSH addition followed by reductive/oxidative metabolism, then mercapturate formation",
+      "observation": "Human urinary DHN-MA stereoisomers were identified; a later study measured multiple HNE/ONE-related urinary products.",
+      "boundary": "Signal depends on formation, GSH metabolism, competing transformations and excretion. It is not the amount of HNE on proteins.",
+      "measurement": "Use individual authentic regio-/stereochemical standards, classify products by parent electrophile, use parallel protein-adduct and urine-flux measurements.",
+      "pmids": [
+        "9511904",
+        "19819328"
+      ],
+      "related": "p-hne",
+      "nextGate": "Repair flux/perturbation",
+      "structures": [],
+      "pass": 2
+    },
+    {
+      "id": "hsmgsh",
+      "area": "Conjugation and clearance",
+      "name": "Formaldehyde: S-hydroxymethylglutathione and S-formylglutathione",
+      "kind": "Hemithioacetal detoxification intermediate",
+      "gap": "new",
+      "tier": "C",
+      "context": "Human cell analysis and purified human enzyme studies",
+      "chemistry": "GSH–S–CH₂OH → GSH–S–C(=O)H → GSH + formate",
+      "observation": "A targeted assay examined the labile formaldehyde–GSH species in human cells; enzyme studies established S-hydroxymethylglutathione oxidation.",
+      "boundary": "An extraction equilibrium can create or remove hemithioacetals; these are intermediates, not necessarily damage or persistent tissue burden.",
+      "measurement": "Rapid quench with labeled formaldehyde/GSH standards, time-resolved formate and hemithioacetal measurement; test ADH5-dependent flux.",
+      "pmids": [
+        "37258760",
+        "7213635",
+        "20737071"
+      ],
+      "related": "p-dglys",
+      "nextGate": "Native biological detection",
+      "structures": [
+        {
+          "cid": "447123",
+          "formula": "C11H19N3O7S",
+          "caption": "S-hydroxymethylglutathione; authentic γ-Glu-Cys-Gly peptide linkage, cysteine sulfur substituted.",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/447123",
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/447123/PNG",
+          "kind": "PubChem 2D depiction"
+        }
+      ],
+      "pass": 2
+    },
+    {
+      "id": "rna-5clc",
+      "area": "RNA and nucleotide signaling",
+      "name": "5-Chlorocytidine: free pool versus RNA incorporation",
+      "kind": "RNA nucleoside chlorination",
+      "gap": "new",
+      "tier": "H",
+      "context": "Free plasma nucleoside in humans; mechanistic cell assays",
+      "chemistry": "Cytidine pyrimidine C5–Cl (ribose intact)",
+      "observation": "A study quantified free chlorocytidine in human plasma; separate cell work demonstrated uptake and RNA incorporation.",
+      "boundary": "Human plasma detection of the free nucleoside does not establish native human RNA occupancy or site-specific translational harm.",
+      "measurement": "Measure nucleoside and rigorously purified RNA independently with isotope standards, remove free pool and test modification site/translation effects.",
+      "pmids": [
+        "27154681",
+        "28074342"
+      ],
+      "related": "d-clc",
+      "nextGate": "Site/occupancy",
+      "structures": [
+        {
+          "cid": "14308791",
+          "formula": "C9H12ClN3O5",
+          "caption": "5-chlorocytidine, base C5 chlorination; not 5′-chlorocytidine or DNA chlorocytosine.",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14308791",
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/14308791/PNG",
+          "kind": "PubChem 2D depiction"
+        }
+      ],
+      "pass": 2
+    },
+    {
+      "id": "rna-8nog",
+      "area": "RNA and nucleotide signaling",
+      "name": "RNA 8-nitroguanosine (8-NO₂-Guo)",
+      "kind": "RNA nucleotide nitration",
+      "gap": "new",
+      "tier": "C",
+      "context": "Human carcinoma cell RNA challenged ex vivo; HPLC measurements",
+      "chemistry": "Guanosine purine C8–NO₂",
+      "observation": "Experimental reactive nitrogen exposure produced the nitrated ribonucleoside in RNA; analytical work also characterized related nitrated bases.",
+      "boundary": "Cell challenge is not a human tissue measurement. Total nitrated guanine liberated from mixed material cannot establish RNA origin alone.",
+      "measurement": "Use isotope-dilution LC-MS/MS on separate RNA/DNA/free pools in native specimens; include nuclease, extraction and in-source fragmentation controls.",
+      "pmids": [
+        "11823006",
+        "27989752"
+      ],
+      "related": "d-nitrog",
+      "nextGate": "Native biological detection",
+      "structures": [
+        {
+          "cid": "135771852",
+          "formula": "C10H12N6O7",
+          "caption": "8-nitroguanosine ribonucleoside, not free 8-nitroguanine.",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/135771852",
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/135771852/PNG",
+          "kind": "PubChem 2D depiction"
+        }
+      ],
+      "pass": 2
+    },
+    {
+      "id": "s-guanylation",
+      "area": "RNA and nucleotide signaling",
+      "name": "8-Nitro-cGMP and cysteine S-guanylation",
+      "kind": "Reactive nucleotide signaling / covalent Cys modification",
+      "gap": "new",
+      "tier": "M",
+      "context": "Cell model and rodent brain protein studies",
+      "chemistry": "8-NO₂-cGMP + protein–S⁻ → protein–S–C8(cGMP)",
+      "observation": "Cell studies support endogenous electrophilic 8-nitro-cGMP formation and protein S-guanylation; model brain studies identified SNAP25 modification.",
+      "boundary": "The reactive parent is not the protein product. Redox signaling may be adaptive and must not be labeled injury by default.",
+      "measurement": "Use site-resolved peptide MS/MS with authentic cGMP-adduct reference; measure free 8-nitro-cGMP and target occupancy independently in native human specimens.",
+      "pmids": [
+        "17906641",
+        "20498371",
+        "26221773"
+      ],
+      "related": "p-ssg",
+      "nextGate": "Native biological detection",
+      "structures": [
+        {
+          "cid": "135475930",
+          "formula": "C10H11N6O9P",
+          "caption": "8-nitro-cGMP electrophilic precursor; not protein-bound S-guanylation.",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/135475930",
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/135475930/PNG",
+          "kind": "PubChem 2D depiction"
+        }
+      ],
+      "pass": 2
+    },
+    {
+      "id": "neu5ac-adoa",
+      "area": "Glycan and glycolipid oxidation",
+      "name": "ADOA: oxidative fragmentation of Neu5Ac",
+      "kind": "Sialic-acid oxidation product",
+      "gap": "new",
+      "tier": "B",
+      "context": "Chemical reaction and HPLC-fluorescence biological-sample methods",
+      "chemistry": "Neu5Ac oxidation → 4-(acetylamino)-2,4-dideoxy-D-glycero-D-galacto-octonic acid",
+      "observation": "Experiments characterized a distinct oxidation product and developed biological-sample detection methods.",
+      "boundary": "The selected references do not establish a site-resolved oxidized human glycan or human population burden; assay of released sugar is not glycoprotein occupancy.",
+      "measurement": "Authenticate product stereochemistry and compare free versus glycan-released pools using isotope standards; control oxidation during sample processing.",
+      "pmids": [
+        "15013770",
+        "17329860",
+        "23831708"
+      ],
+      "related": "p-siaox",
+      "nextGate": "Native biological detection",
+      "structures": [],
+      "pass": 2
+    },
+    {
+      "id": "gm1-oxid",
+      "area": "Glycan and glycolipid oxidation",
+      "name": "GM1 oxidative glycan cleavage and oxygenated gangliosides",
+      "kind": "Oxidative glycolipid structure remodeling",
+      "gap": "new",
+      "tier": "B",
+      "context": "In-vitro hydroxyl-radical model; high-resolution mass spectrometry",
+      "chemistry": "GM1 → shorter glycan products and oxygenated glyco/ceramide species",
+      "observation": "A targeted oxidation experiment characterized cleavage and keto/hydroxy derivatives of GM1.",
+      "boundary": "GM2/GM3 or asialo abundance can also reflect enzymatic remodeling. Oxygenated mass alone does not establish oxidation position or an oxidative mechanism in vivo.",
+      "measurement": "Resolve glycan fragments and ceramide by MS/MS against site-defined standards; use isotope tracing, enzyme controls and unperturbed human tissue.",
+      "pmids": [
+        "27576485"
+      ],
+      "related": "p-siaox",
+      "nextGate": "Native biological detection",
+      "structures": [],
+      "pass": 2
     }
-  ]
+  ],
+  "gates": {
+    "Identity/MS standard": "Authenticate the chemical identity, standard, regio-/stereoisomer and measurement workflow.",
+    "Source attribution": "Distinguish source or formation route from chemical identity; compare independent exposure or tracer data.",
+    "Site/occupancy": "Resolve location, intact product, protein/DNA/RNA occupancy or compartment rather than a proxy.",
+    "Native biological detection": "Seek non-artifactual native specimens and independently quantified intact product before asserting burden.",
+    "Repair flux/perturbation": "Compare formation and disappearance, perturbation/rescue and competing routes; abundance is not a rate."
+  },
+  "secondPassBase": "4f4580ef7085e6dd63391517db02203ac327348d"
 }
