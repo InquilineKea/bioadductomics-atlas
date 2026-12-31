@@ -1,8 +1,8 @@
 import json,math,pathlib,hashlib,re,numpy as np
 root=pathlib.Path(__file__).resolve().parent
-# Run with Python and NumPy; public original PDBs are downloaded on demand.
+# Run with Python and NumPy; fetch public original PDB files if absent.
 import urllib.request
-for entry in ['1LI1','6ZWJ','6ZWF','7B0L','6OE7','6NUA','8D2M']:
+for entry in ['1LI1','6ZWJ','6ZWF','7B0L','6OE7','6NUA','8D2M','1TRZ','3LPV','1A2E','1FHZ','1VAS','1A31']:
  p=root/(entry+'.pdb')
  if not p.exists(): p.write_bytes(urllib.request.urlopen('https://files.rcsb.org/download/'+entry+'.pdb',timeout=45).read())
 def parse(p):
@@ -14,7 +14,7 @@ def parse(p):
    except:continue
    atoms.append(a)
  return s,atoms
-raw={p:parse(p) for p in ['1LI1','6ZWJ','6ZWF','7B0L','6OE7','6NUA','8D2M']}
+raw={p:parse(p) for p in ['1LI1','6ZWJ','6ZWF','7B0L','6OE7','6NUA','8D2M','1TRZ','3LPV','1A2E','1FHZ','1VAS','1A31']}
 def atom(p,ch,seq,an,alt=''):
  m=[a for a in raw[p][1] if a['chain']==ch and a['seq']==seq and a['atom']==an and not a['ins'] and a['alt']==alt]
  if not m and alt:m=[a for a in raw[p][1] if a['chain']==ch and a['seq']==seq and a['atom']==an and not a['ins'] and not a['alt']]
@@ -79,6 +79,32 @@ for p,key,title,chain,seq,n in [('6OE7','hmces','Human HMCES · AP DNA thiazolid
  desc='Two deposited links from Cys2 backbone N and side-chain sulfur to the AP sugar carbon close a thiazolidine.' if n=='CYS' else 'Mutant homolog structure trapping a Schiff-base intermediate: one deposited N–C1′ linkage; sulfur absent in Ala. A distinct construct, not a filmed native trajectory or the human protein.'
  study='https://www.rcsb.org/structure/'+p
  sc.append(scene(p,key,title,'p-hmces',desc,[('A',2),(chain,seq)],ps,0,study,['A',chain]))
+# Append explicit source-backed disulfide, metal coordination and nucleic-acid junctions.
+p='1TRZ';ps=[];sites=[]
+for a,i,b,j,scope in [('A',6,'A',11,'intrachain'),('A',7,'B',7,'interchain'),('A',20,'B',19,'interchain'),('C',6,'C',11,'intrachain'),('C',7,'D',7,'interchain'),('C',20,'D',19,'interchain')]:
+ rec=[l.rstrip() for l in raw[p][0].splitlines() if l.startswith('SSBOND') and l[15].strip()==a and l[17:21].strip()==str(i) and l[29].strip()==b and l[31:35].strip()==str(j)]
+ if len(rec)!=1:raise Exception((p,a,i,b,j,rec))
+ ps.append(pair(p,f'{a}:Cys{i} SG – {b}:Cys{j} SG', (a,i,'SG'),(b,j,'SG'),'Deposited SSBOND — '+scope,rec[0]));sites.extend([(a,i),(b,j)])
+sc.append(scene(p,'insulin','Human insulin · physiological disulfides','p-ss','Two insulin copies in the asymmetric unit: each has one intrachain and two interchain disulfides. Normal structural bridges, not a representative sample of pathological non-native disulfides. The deposited SSBOND records are shown.',sites,ps,0,'https://www.rcsb.org/structure/1TRZ',['A','B','C','D']))
+for p,k,title,record,L,R,Z,desc in [
+ ('3LPV','cis-intra','Cisplatin · adjacent intrastrand GG coordination','d-ptgg',('A',6,'N7'),('A',7,'N7'),('A',49,'PT1'),'Both guanines are on chain A, adjacent residue positions 6 and 7; two deposited Pt–N7 coordination links. Not an ordinary organic covalent bridge.'),
+ ('1A2E','cis-inter','Cisplatin · opposing-strand GG coordination','d-cisicl',('A',5,'N7'),('B',15,'N7'),('A',101,'PT1'),'Guanines are on distinct DNA chains A and B; two deposited Pt–N7 coordination links. Different assemblies/sequences from the intrastrand model; not a controlled paired comparison.')]:
+ # LINK records can list platinum first or last.
+ def either(a,b):
+  try:return link(p,*a,*b)
+  except:return link(p,*b,*a)
+ ps=[pair(p,'First guanine N7 – platinum',L,Z,'Deposited metal coordination LINK',either(L,Z)),pair(p,'Second guanine N7 – platinum',R,Z,'Deposited metal coordination LINK',either(R,Z)),pair(p,'Guanine N7 – N7 separation',L,R,'Geometry only; metal-mediated')]
+ s=scene(p,k,title,record,desc,[L[:2],R[:2],Z[:2]],ps,0,'https://www.rcsb.org/structure/'+p,['A','B']);s['showAllSites']=True;sc.append(s)
+p='1FHZ';pairs=[];sites=[('A',5),('B',15),('B',21)]
+for A,B in [(('A',5,'C5'),('B',21,'C4')),(('A',5,'C6'),('B',21,'C3')),(('B',15,'C5'),('B',21,"C4'")),(('B',15,'C6'),('B',21,"C5'"))]:
+ pairs.append(pair(p,f'{A[0]}:{A[1]} {A[2]} – PSO {B[2]}',A,B,'Deposited covalent LINK',link(p,*A,*B)))
+pairs.append(pair(p,'Crosslinked thymine C5 – C5',('A',5,'C5'),('B',15,'C5'),'Geometry only; psoralen-mediated'))
+s=scene(p,'psoralen','Psoralen · interstrand thymine crosslink','d-psoral','Covalent HMT psoralen adduct crystallized in a Holliday-junction construct. Four deposited thymine–PSO LINK records across the two DNA chains; not a simple undistorted duplex or a native spontaneous lesion.',sites,pairs,0,'https://www.rcsb.org/structure/1FHZ',['A','B']);s['showAllSites']=True;sc.append(s)
+p='1VAS';ps=[pair(p,'Adjacent thymine C5 – C5',('B',207,'C5'),('B',208,'C5'),'Deposited covalent LINK',link(p,'B',207,'C5','B',208,'C5')),pair(p,'Adjacent thymine C6 – C6',('B',207,'C6'),('B',208,'C6'),'Deposited covalent LINK',link(p,'B',207,'C6','B',208,'C6'))]
+s=scene(p,'cpd','Cyclobutane thymine photodimer · DNA-bound repair complex','d-tt','Adjacent thymines on chain B joined by two deposited C–C LINK records. The structure is a T4 endonuclease V repair complex, not free DNA; repair enzyme backbone retained as context.',[('B',207),('B',208)],ps,0,'https://www.rcsb.org/structure/1VAS');sc.append(s)
+p='1A31';ps=[pair(p,"DNA 5IU C3′ – phosphotyrosine O3P",('C',10,"C3'"),('A',723,'O3P'),'Deposited DNA–protein LINK',link(p,'C',10,"C3'",'A',723,'O3P')),pair(p,'PTR O3P – phosphate P',('A',723,'O3P'),('A',723,'P'),'Within modified residue; geometry'),pair(p,'PTR phosphate P – Tyr OH',('A',723,'P'),('A',723,'OH'),'Phosphotyrosine local geometry')]
+s=scene(p,'top1','Human topoisomerase I · captured phosphotyrosyl intermediate','p-top1','Deposited reconstituted human Top1 covalent DNA complex. Tyr723 is modeled as PTR; LINK attaches DNA 3′ carbon via the phosphate oxygen. Normal catalytic connectivity captured structurally, not evidence that every Top1-DNA intermediate is persistent damage.',[('C',10),('A',723)],ps,0,'https://www.rcsb.org/structure/1A31');sc.append(s)
+
 # default 1LI1 A/E pair is index 4
 out={'schemaVersion':1,'scope':'Selected public deposited coordinates; local heavy atoms and backbone C-alpha or DNA phosphate trace, not full assembly unless indicated. No inferred bond from distance. No energetic, solvent, repair or occupancy prediction. Rigid alignment preserves distances approximately (3 decimal output). PDB files accessible via cited raw links.','scenes':sc}
 (root/'crosslink-geometry-data.json').write_text(json.dumps(out,separators=(',',':'))+'\n')
