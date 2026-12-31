@@ -827,3 +827,7 @@ The [target-reactivity map](https://inquilinekea.github.io/bioadductomics-atlas/
 ## Mass ambiguity
 
 [Mass ambiguity lab](https://inquilinekea.github.io/bioadductomics-atlas/mass-ambiguity-lab.html): exact-mass search of 161 neutral reference graph representations (187 linked records); 18 same-formula families, 17 separate peptide mass-delta candidates, synthetic resolving-power comparison and six source-linked cases. Charged graphs are excluded from simplified protonation matching; isomers, shareable reference structures and peptide deltas are not confused with confirmed biological products.
+
+## Research console
+
+[Research console](https://inquilinekea.github.io/bioadductomics-atlas/research-console.html) joins canonical gallery, target, descriptor, curated fate and mass ambiguity files at runtime using catalogue IDs. It includes family × target coverage counts and up to three pinned aligned record comparisons. Optional descriptors/fates never imply absence when missing, and relations are explicitly labelled as shared reference graph, formula, source, or family/target—not inferred biochemical connections. No browser analytics.
