@@ -1,0 +1,3 @@
+# Local chemical drawings
+
+These are chemically explicit local functional-group or linkage illustrations drawn with RDKit from the catalogue's named motifs. They are not full identified products; R1, R2 and R3 indicate unspecified attachments, with no implied residue or positional assignment. Some drawings are representative members of a class (e.g. cyclobutane dimers), not all regioisomers or stereoisomers. Each associated record retains its original citation and motif in `visual-catalogue-data.json`. For reproducibility see `manifest.json`; it specifies the exact illustrative SMILES. Parent-only drawings remain separate and are not counted as bond models.

@@ -1,0 +1,367 @@
+{
+  "hemiacetal": {
+    "path": "chemical-plates/hemiacetal.svg",
+    "smiles": "[*:1]C(O)O[*:2]",
+    "label": "Hemiacetal functional group"
+  },
+  "imidazolium": {
+    "path": "chemical-plates/imidazolium.svg",
+    "smiles": "[*:1][n+]1ccn([*:2])c1",
+    "label": "1,3-substituted imidazolium core"
+  },
+  "pyridinium": {
+    "path": "chemical-plates/pyridinium.svg",
+    "smiles": "[*:1][n+]1ccccc1",
+    "label": "N-substituted pyridinium core"
+  },
+  "gola": {
+    "path": "chemical-plates/gola.svg",
+    "smiles": "[*:1]NCC(=O)N[*:2]",
+    "label": "Amine–methylene–amide bridge"
+  },
+  "amidine": {
+    "path": "chemical-plates/amidine.svg",
+    "smiles": "[*:1]C(=N)N[*:2]",
+    "label": "Amidine group"
+  },
+  "thiosulfinate": {
+    "path": "chemical-plates/thiosulfinate.svg",
+    "smiles": "[*:1]S(=O)S[*:2]",
+    "label": "Thiosulfinate"
+  },
+  "disulfide": {
+    "path": "chemical-plates/disulfide.svg",
+    "smiles": "[*:1]SS[*:2]",
+    "label": "Disulfide"
+  },
+  "aryl-ether": {
+    "path": "chemical-plates/aryl-ether.svg",
+    "smiles": "c1ccc(Oc2ccccc2)cc1",
+    "label": "Diaryl ether core"
+  },
+  "aryl-cc": {
+    "path": "chemical-plates/aryl-cc.svg",
+    "smiles": "c1ccc(-c2ccccc2)cc1",
+    "label": "Biaryl bond"
+  },
+  "sulfenamide": {
+    "path": "chemical-plates/sulfenamide.svg",
+    "smiles": "[*:1]SN[*:2]",
+    "label": "Sulfenamide linkage (one member)"
+  },
+  "nos": {
+    "path": "chemical-plates/nos.svg",
+    "smiles": "[*:1]NOS[*:2]",
+    "label": "N–O–S bridge"
+  },
+  "sonos": {
+    "path": "chemical-plates/sonos.svg",
+    "smiles": "[*:1]SON([*:2])OS[*:3]",
+    "label": "Bis-N–O–S bridge"
+  },
+  "ses": {
+    "path": "chemical-plates/ses.svg",
+    "smiles": "[*:1][Se]S[*:2]",
+    "label": "Selenosulfide"
+  },
+  "thioether": {
+    "path": "chemical-plates/thioether.svg",
+    "smiles": "[*:1]S[*:2]",
+    "label": "Thioether connection"
+  },
+  "michael-croton": {
+    "path": "chemical-plates/michael-croton.svg",
+    "smiles": "[*:1]C(C)CC=O",
+    "label": "Crotonaldehyde conjugate-addition motif"
+  },
+  "povpc": {
+    "path": "chemical-plates/povpc.svg",
+    "smiles": "[*:1]N=CCCCC(=O)O[*:2]",
+    "label": "C5 lipid Schiff-base motif"
+  },
+  "ponpc": {
+    "path": "chemical-plates/ponpc.svg",
+    "smiles": "[*:1]N=CCCCCCCCC(=O)O[*:2]",
+    "label": "C9 lipid Schiff-base motif"
+  },
+  "pyrrole": {
+    "path": "chemical-plates/pyrrole.svg",
+    "smiles": "[*:1]n1cccc1",
+    "label": "N-substituted pyrrole core"
+  },
+  "amide": {
+    "path": "chemical-plates/amide.svg",
+    "smiles": "[*:1]C(=O)N[*:2]",
+    "label": "Amide bond"
+  },
+  "ester": {
+    "path": "chemical-plates/ester.svg",
+    "smiles": "[*:1]C(=O)O[*:2]",
+    "label": "Ester bond"
+  },
+  "acetonyl": {
+    "path": "chemical-plates/acetonyl.svg",
+    "smiles": "[*:1]NCC(C)=O",
+    "label": "N-acetonyl motif"
+  },
+  "methylene": {
+    "path": "chemical-plates/methylene.svg",
+    "smiles": "[*:1]C[*:2]",
+    "label": "Methylene bridge"
+  },
+  "ethylene": {
+    "path": "chemical-plates/ethylene.svg",
+    "smiles": "[*:1]CC[*:2]",
+    "label": "Ethylene bridge"
+  },
+  "imino": {
+    "path": "chemical-plates/imino.svg",
+    "smiles": "[*:1]C=N[*:2]",
+    "label": "Imine linkage"
+  },
+  "thioester": {
+    "path": "chemical-plates/thioester.svg",
+    "smiles": "[*:1]C(=O)S[*:2]",
+    "label": "Thioester bond"
+  },
+  "phosphoester": {
+    "path": "chemical-plates/phosphoester.svg",
+    "smiles": "[*:1]OP(=O)(O)O[*:2]",
+    "label": "Phosphodiester core"
+  },
+  "reduced-imine": {
+    "path": "chemical-plates/reduced-imine.svg",
+    "smiles": "[*:1]CN[*:2]",
+    "label": "Reduced imine"
+  },
+  "sulfilimine": {
+    "path": "chemical-plates/sulfilimine.svg",
+    "smiles": "[*:1]S(=[N][*:2])[*:3]",
+    "label": "Sulfilimine core"
+  },
+  "peroxide": {
+    "path": "chemical-plates/peroxide.svg",
+    "smiles": "[*:1]OO",
+    "label": "Hydroperoxide group"
+  },
+  "nitro": {
+    "path": "chemical-plates/nitro.svg",
+    "smiles": "[*:1][N+](=O)[O-]",
+    "label": "Nitro group"
+  },
+  "s-nitro": {
+    "path": "chemical-plates/s-nitro.svg",
+    "smiles": "[*:1]S[N+](=O)[O-]",
+    "label": "S-nitro motif"
+  },
+  "scl": {
+    "path": "chemical-plates/scl.svg",
+    "smiles": "[*:1]SCl",
+    "label": "Sulfenyl chloride"
+  },
+  "ncl": {
+    "path": "chemical-plates/ncl.svg",
+    "smiles": "[*:1]NCl",
+    "label": "Chloramine example"
+  },
+  "carbamate": {
+    "path": "chemical-plates/carbamate.svg",
+    "smiles": "[*:1]NC(=O)[O-]",
+    "label": "Carbamate"
+  },
+  "diphosphate": {
+    "path": "chemical-plates/diphosphate.svg",
+    "smiles": "[*:1]OP(=O)(O)OP(=O)(O)O",
+    "label": "O-diphosphate"
+  },
+  "sulfinamide": {
+    "path": "chemical-plates/sulfinamide.svg",
+    "smiles": "[*:1]S(=O)N[*:2]",
+    "label": "Sulfinamide"
+  },
+  "urea": {
+    "path": "chemical-plates/urea.svg",
+    "smiles": "[*:1]NC(=O)N[*:2]",
+    "label": "Substituted urea"
+  },
+  "cyanoethyl": {
+    "path": "chemical-plates/cyanoethyl.svg",
+    "smiles": "[*:1]NCCC#N",
+    "label": "N-cyanoethyl motif"
+  },
+  "glycidamide": {
+    "path": "chemical-plates/glycidamide.svg",
+    "smiles": "[*:1]NCC(O)C(N)=O",
+    "label": "One hydroxycarbamoylalkyl regioisomer"
+  },
+  "hydroxyalkyl": {
+    "path": "chemical-plates/hydroxyalkyl.svg",
+    "smiles": "[*:1]SCC(O)c1ccccc1",
+    "label": "One styrene oxide ring-opened regioisomer"
+  },
+  "aryl-thio": {
+    "path": "chemical-plates/aryl-thio.svg",
+    "smiles": "[*:1]Sc1ccccc1",
+    "label": "Aryl sulfide motif"
+  },
+  "thiazolidine": {
+    "path": "chemical-plates/thiazolidine.svg",
+    "smiles": "C1CSCN1",
+    "label": "Thiazolidine ring class"
+  },
+  "cpd-tt": {
+    "path": "chemical-plates/cpd-tt.svg",
+    "smiles": "CC12C(=O)NC(=O)NC1C1NC(=O)NC(=O)C12C",
+    "label": "Representative T–T C5–C5/C6–C6 cyclobutane linkage; stereochemistry unspecified"
+  },
+  "cpd-tc": {
+    "path": "chemical-plates/cpd-tc.svg",
+    "smiles": "CC12C(=O)NC(=O)NC1C1NC(=O)N=C(N)C12",
+    "label": "Representative T–C C5–C5/C6–C6 cyclobutane linkage; stereochemistry unspecified"
+  },
+  "cpd-cc": {
+    "path": "chemical-plates/cpd-cc.svg",
+    "smiles": "NC1=NC(=O)NC2C3NC(=O)N=C(N)C3C12",
+    "label": "Representative C–C C5–C5/C6–C6 cyclobutane linkage; stereochemistry unspecified"
+  },
+  "cpd-tm": {
+    "path": "chemical-plates/cpd-tm.svg",
+    "smiles": "CC12C(=O)NC(=O)NC1C1NC(=O)N=C(N)C12C",
+    "label": "Representative T–M C5–C5/C6–C6 cyclobutane linkage; stereochemistry unspecified"
+  },
+  "cpd-uu": {
+    "path": "chemical-plates/cpd-uu.svg",
+    "smiles": "O=C1NC(=O)C2C(N1)C1NC(=O)NC(=O)C12",
+    "label": "Representative U–U C5–C5/C6–C6 cyclobutane linkage; stereochemistry unspecified"
+  },
+  "hydantoin": {
+    "path": "chemical-plates/hydantoin.svg",
+    "smiles": "O=C1NC(=O)NC1",
+    "label": "Hydantoin ring core"
+  },
+  "hydroxyhydantoin": {
+    "path": "chemical-plates/hydroxyhydantoin.svg",
+    "smiles": "O=C1NC(=O)NC1O",
+    "label": "5-Hydroxyhydantoin"
+  },
+  "hydroxymethylhydantoin": {
+    "path": "chemical-plates/hydroxymethylhydantoin.svg",
+    "smiles": "O=C1NC(=O)NC1(O)C",
+    "label": "5-Hydroxy-5-methylhydantoin"
+  },
+  "phosphoglycolate": {
+    "path": "chemical-plates/phosphoglycolate.svg",
+    "smiles": "[*:1]OP(=O)(O)OCC(=O)O",
+    "label": "3′-Phosphoglycolate terminus motif"
+  },
+  "phosphate": {
+    "path": "chemical-plates/phosphate.svg",
+    "smiles": "[*:1]OP(=O)(O)O",
+    "label": "Phosphate end group"
+  },
+  "phosphotriester": {
+    "path": "chemical-plates/phosphotriester.svg",
+    "smiles": "[*:1]OP(=O)(OCC)O[*:2]",
+    "label": "Ethyl phosphotriester"
+  },
+  "butanediol": {
+    "path": "chemical-plates/butanediol.svg",
+    "smiles": "[*:1]CC(O)C(O)C[*:2]",
+    "label": "Butanediol linker"
+  },
+  "n7-bridge": {
+    "path": "chemical-plates/n7-bridge.svg",
+    "smiles": "[*:1]CCN([*:3])CC[*:2]",
+    "label": "Nitrogen-mustard-derived linker"
+  },
+  "o-carboxymethyl": {
+    "path": "chemical-plates/o-carboxymethyl.svg",
+    "smiles": "[*:1]OCC(=O)O",
+    "label": "O-carboxymethyl group"
+  },
+  "o-methyl": {
+    "path": "chemical-plates/o-methyl.svg",
+    "smiles": "[*:1]OC",
+    "label": "O-methyl group"
+  },
+  "o-ethyl": {
+    "path": "chemical-plates/o-ethyl.svg",
+    "smiles": "[*:1]OCC",
+    "label": "O-ethyl group"
+  },
+  "n-carboxyethyl": {
+    "path": "chemical-plates/n-carboxyethyl.svg",
+    "smiles": "[*:1]NC(C)C(=O)O",
+    "label": "N-carboxyethyl group"
+  },
+  "n-carboxymethyl": {
+    "path": "chemical-plates/n-carboxymethyl.svg",
+    "smiles": "[*:1]NCC(=O)O",
+    "label": "N-carboxymethyl group"
+  },
+  "n-hydroxymethyl": {
+    "path": "chemical-plates/n-hydroxymethyl.svg",
+    "smiles": "[*:1]NCO",
+    "label": "N-hydroxymethyl group"
+  },
+  "n-ethylidene": {
+    "path": "chemical-plates/n-ethylidene.svg",
+    "smiles": "[*:1]N=CC",
+    "label": "N-ethylidene group"
+  },
+  "n-methyl": {
+    "path": "chemical-plates/n-methyl.svg",
+    "smiles": "[*:1]NC",
+    "label": "N-methyl amino group"
+  },
+  "diselenide": {
+    "path": "chemical-plates/diselenide.svg",
+    "smiles": "[*:1][Se][Se][*:2]",
+    "label": "Diselenide bond"
+  },
+  "sulfonate": {
+    "path": "chemical-plates/sulfonate.svg",
+    "smiles": "[*:1]S(=O)(=O)[O-]",
+    "label": "Sulfonate group"
+  },
+  "n-oxopropenyl": {
+    "path": "chemical-plates/n-oxopropenyl.svg",
+    "smiles": "[*:1]NC=CC=O",
+    "label": "N-oxopropenyl motif"
+  },
+  "ribosyl": {
+    "path": "chemical-plates/ribosyl.svg",
+    "smiles": "[*:1]OC1OC(CO)C(O)C1O",
+    "label": "O-ribosyl linkage (anomer not assigned)"
+  },
+  "sugar-n": {
+    "path": "chemical-plates/sugar-n.svg",
+    "smiles": "[*:1]NC1OC(CO)C(O)C(O)C1O",
+    "label": "N-glycosidic reference (stereochemistry not assigned)"
+  },
+  "sugar-o": {
+    "path": "chemical-plates/sugar-o.svg",
+    "smiles": "[*:1]OC1OC(CO)C(O)C(O)C1O",
+    "label": "O-glycosidic reference (stereochemistry not assigned)"
+  },
+  "sugar-c": {
+    "path": "chemical-plates/sugar-c.svg",
+    "smiles": "[*:1]C1OC(CO)C(O)C(O)C1O",
+    "label": "C-glycosidic reference (stereochemistry not assigned)"
+  },
+  "aldol": {
+    "path": "chemical-plates/aldol.svg",
+    "smiles": "[*:1]CC(O)C[*:2]",
+    "label": "Aldol addition local motif"
+  },
+  "pentoamide": {
+    "path": "chemical-plates/pentoamide.svg",
+    "smiles": "[*:1]NC(=O)C(O)C(O)C(O)CO",
+    "label": "Pentonyl-amide connectivity (stereochemistry not assigned)"
+  },
+  "dideoxy": {
+    "path": "chemical-plates/dideoxy.svg",
+    "smiles": "[*:1]NCC(O)C(O)CC(=O)C=O",
+    "label": "Lys-bound dideoxyosone connectivity"
+  }
+}

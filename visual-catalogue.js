@@ -46,40 +46,37 @@ function schematic(r){
  }else if(kind==='Expanded'){sites=[fromSite(r.target==='N-terminus'?'Nterm':r.target,false)];}
  else {let t=String(r.target);sites=[...t].filter(v=>v!=='!').map(v=>fromSite(v,false));if(t.includes('!'))sites.push({label:'Free amino acid'});}
  if(!sites.length)sites=[{label:'Site unresolved'}];
- const isBridge=!!j&&j.arms.length>=2&&j.kind!=='change',isMulti=!j&&sites.length>1;
- const unique=sites.length>4?sites.slice(0,3).concat([{label:'+'+(sites.length-3)+' other sites'}]):sites;
- const n=unique.length, W=560, H=288, start=14, span=(W-2*start)/n;
- let out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 288" class="vc-site-svg" role="img" aria-label="'+e(r.name)+'; reference site and reported chemistry, not a resolved product"><rect width="560" height="288" rx="7" fill="#fff"/>';
- out+='<path d="M18 29 H542" stroke="#dde4e0" stroke-width="1"/>'+lines(isBridge?'LINKAGE PARTNERS':j?.kind==='change'?'STARTING / COMPARISON STATES':'SITE REFERENCE'+(n>1?'S':''),280,19,11,50,1,col);
- unique.forEach((site,i)=>{
-  let x=start+i*span+span/2, iw=Math.min(span-8,190), ih=100;
-  if(site.key||site.path)out+='<image href="'+e(site.path||('site-reference/'+site.key+'.svg'))+'" x="'+(x-iw/2)+'" y="39" width="'+iw+'" height="'+ih+'" preserveAspectRatio="xMidYMid meet"/>';
-  else if(site.shape){let q=site.shape==='square'?'<rect x="'+(x-21)+'" y="60" width="42" height="42" rx="2"':site.shape==='diamond'?'<path d="M'+x+' 53 l28 28 -28 28 -28 -28Z"':'<circle cx="'+x+'" cy="81" r="23"';out+=q+' fill="'+site.color+'" stroke="#294238" stroke-width="1.5"/>'+lines('Glycan symbol',x,126,10,22,1,'#516b62');}
-  else if(site.formula)out+=lines(site.formula,x,91,Math.min(15,span/7),Math.max(8,Math.floor(span/8)),2,'#263d36');
-  else{
-   out+=lines('No single structure assigned',x,82,12,Math.max(12,Math.floor(span/8)),2,'#697974');
-  }
-  out+=lines(site.label,x,153,Math.min(15,Math.max(10,span/9)),Math.max(11,Math.floor(span/8)),2,'#233b33');
-  if(i<n-1)out+='<path d="M'+(start+(i+1)*span)+' 44 V174" stroke="#edf0ee"/>';
+ const unique=sites.length>3?sites.slice(0,2).concat([{label:'+'+(sites.length-2)+' other sites'}]):sites;
+ const visible=unique.filter(s=>s.key||s.path||s.formula||s.shape);
+ if(!visible.length)return '<div class="vc-unassigned"><span>Structure not assigned</span><small>'+e(r.motif)+'</small></div>';
+ const n=visible.length,span=540/n;
+ let out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 195" class="vc-site-svg" role="img" aria-label="'+e(r.name)+': starting-site references, not the modified product">';
+ visible.forEach((site,i)=>{
+  let x=10+i*span+span/2,iw=Math.min(span-5,310),ih=151;
+  if(site.key||site.path)out+='<image href="'+e(site.path||('site-reference/'+site.key+'.svg'))+'" x="'+(x-iw/2)+'" y="3" width="'+iw+'" height="'+ih+'" preserveAspectRatio="xMidYMid meet"/>';
+  else if(site.shape){let q=site.shape==='square'?'<rect x="'+(x-34)+'" y="38" width="68" height="68" rx="2"':site.shape==='diamond'?'<path d="M'+x+' 28 l44 44 -44 44 -44 -44Z"':'<circle cx="'+x+'" cy="72" r="33"';out+=q+' fill="'+site.color+'" stroke="#32473e" stroke-width="1.5"/>';}
+  else if(site.formula)out+=lines(site.formula,x,80,Math.min(21,span/7),Math.max(8,Math.floor(span/10)),2,'#233b33');
+  out+=lines(site.label,x,169,Math.min(17,Math.max(12,span/10)),Math.max(12,Math.floor(span/8)),2,'#233b33');
  });
- out+='<path d="M18 183 H542" stroke="#dfe6e2"/><rect x="18" y="193" width="5" height="69" rx="2" fill="'+col+'"/>';
- let motif=j?.center&&j.center!==r.motif?j.center+'  ·  '+r.motif:r.motif;
- out+=lines(j?.kind==='change'?'REPORTED CHANGE':isBridge?'REPORTED LINKAGE':'REPORTED PRODUCT / MOTIF',280,206,11,54,1,col)+lines(motif,280,230,17,44,2,'#152e26');
- out+=lines(isBridge?'Partner references only; attachment positions not depicted.':isMulti?'Site references may be alternatives; no shared product graph is assigned.':'Reference structure above is not the modified product.',280,282,10,78,1,'#596b64');
  return out+'</svg>';
 }
-function picture(r,compact=false){
- let model=r.model;let labelText=model?model.kind:'Chemical site reference · reported motif, not a product structure';
- let primary=model?'<img loading="lazy" decoding="async" src="'+esc(model.path)+'" alt="'+esc(r.name+' — '+model.relationship)+'" width="560" height="260">':schematic(r);
- let target='visual-catalogue.html#'+encodeURIComponent(r.id);
- if(!compact)target=model?model.path:'#'+r.id;
- let extra='';
- if(!compact&&model)extra='<small>'+esc(model.relationship)+'</small> <a href="'+esc(model.source)+'">Structure / source ↗</a>';
- return '<figure class="vc-picture"><a class="vc-visual-link" href="'+esc(target)+'">'+primary+'</a><figcaption>'+esc(labelText)+(compact?' · <a href="visual-catalogue.html#'+esc(r.id)+'">View picture &amp; evidence ↗</a>':'')+'</figcaption>'+extra+'</figure>';
+function art(r){
+ if(r.model)return '<img loading="lazy" decoding="async" src="'+esc(r.model.path)+'" alt="'+esc(r.name+' — '+r.model.relationship)+'" width="560" height="260">';
+ if(r.plate)return '<img class="vc-local-art" loading="lazy" decoding="async" src="'+esc(r.plate.path)+'" alt="'+esc(r.plate.label+'; local connectivity only')+'" width="520" height="230">';
+ return schematic(r);
 }
+function picture(r,compact=false){
+ const p=r.plate,model=r.model,kind=model?'resolved':p?'local':'reference';
+ const tag=model?'Molecular reference':p?'Local bond / group':'Starting site only';
+ const title=model?model.kind:p?p.label:'No atom-resolved product assigned';
+ const note=model?model.relationship:p?'Local connectivity only; any R labels are unspecified substituents.':'Parent moiety shown when identified; not the modified product.';
+ const href=compact?'visual-catalogue.html#'+encodeURIComponent(r.id):model?model.path:p?p.path:'#'+encodeURIComponent(r.id);
+ return '<figure class="vc-picture vc-'+kind+'"><a class="vc-visual-link" href="'+esc(href)+'">'+art(r)+'</a><figcaption><span class="vc-figure-tag">'+esc(tag)+'</span><strong>'+esc(title)+'</strong><small>'+esc(note)+'</small>'+(compact?' <a href="visual-catalogue.html#'+esc(r.id)+'">Inspect ↗</a>':model?' <a href="'+esc(model.source)+'">Source ↗</a>':'')+'</figcaption></figure>';
+}
+
 function card(r){
  let ref=r.refs.filter(v=>/^\d+$/.test(v)).map(v=>'<a href="https://pubmed.ncbi.nlm.nih.gov/'+esc(v)+'/">PMID '+esc(v)+'</a>').join(' · ');
- return '<article class="vc-card" id="'+esc(r.id)+'"><div class="vc-meta"><span>'+esc(r.kind)+' · '+esc(r.family)+'</span><span>'+esc(r.evidence)+'</span></div><h3>'+esc(r.name)+'</h3>'+picture(r)+ (r.model?'<details><summary>Reaction-site diagram and model notes</summary>'+schematic(r)+(r.model.smiles?'<p class="vc-smiles">'+esc(r.model.formula||'')+' · '+esc(r.model.smiles)+'</p>':'')+'</details>':'')+'<p><b>Site:</b> '+esc(r.target)+' · <b>Motif:</b> '+esc(r.motif)+'</p><p>'+esc(r.description)+'</p>'+(r.extra?'<details><summary>Interpretation</summary><p>'+esc(r.extra)+'</p></details>':'')+'<p class="vc-refs">'+ref+' · <a href="'+esc(r.original)+'">Original record ↗</a></p></article>';
+ return '<article class="vc-card" id="'+esc(r.id)+'"><div class="vc-meta"><span>'+esc(r.kind)+' · '+esc(r.family)+'</span><span>'+esc(r.evidence)+'</span></div><h3>'+esc(r.name)+'</h3>'+picture(r)+ (r.model?'<details><summary>Starting reference and model notes</summary>'+schematic(r)+(r.model.smiles?'<p class="vc-smiles">'+esc(r.model.formula||'')+' · '+esc(r.model.smiles)+'</p>':'')+'</details>':'')+'<p><b>Site:</b> '+esc(r.target)+' · <b>Motif:</b> '+esc(r.motif)+'</p><p>'+esc(r.description)+'</p>'+(r.extra?'<details><summary>Interpretation</summary><p>'+esc(r.extra)+'</p></details>':'')+'<p class="vc-refs">'+ref+' · <a href="'+esc(r.original)+'">Original record ↗</a></p></article>';
 }
 const base='visual-catalogue-data.json';
 function rootThumbs(d){
@@ -89,12 +86,12 @@ function rootThumbs(d){
 }
 function gallery(d){
  const dialog=document.createElement('dialog');dialog.className='vc-zoom';dialog.innerHTML='<button class="vc-close" type="button" aria-label="Close enlarged image">×</button><h2></h2><div class="vc-zoom-art"></div><p></p>';document.body.appendChild(dialog);dialog.querySelector('button').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
- document.getElementById('vc-list').addEventListener('click',ev=>{const a=ev.target.closest('.vc-visual-link');if(!a)return;const r=d.find(x=>x.id===a.closest('.vc-card')?.id);if(!r)return;ev.preventDefault();dialog.querySelector('h2').textContent=r.name;dialog.querySelector('.vc-zoom-art').innerHTML=r.model?'<img src="'+esc(r.model.path)+'" alt="'+esc(r.name)+'">':schematic(r);dialog.querySelector('p').textContent=(r.model?r.model.relationship:'Unmodified site reference(s). The reported motif does not assert an atom-resolved product.')+' '+r.motif+(r.junction?.detail?' · '+r.junction.detail:'');dialog.showModal();});
+ document.getElementById('vc-list').addEventListener('click',ev=>{const a=ev.target.closest('.vc-visual-link');if(!a)return;const r=d.find(x=>x.id===a.closest('.vc-card')?.id);if(!r)return;ev.preventDefault();dialog.querySelector('h2').textContent=r.name;dialog.querySelector('.vc-zoom-art').innerHTML=art(r);dialog.querySelector('p').textContent=(r.model?r.model.relationship:r.plate?r.plate.label+' — local group only, R labels are unspecified substituents.':'Unmodified site reference(s), not the product.')+' '+r.motif+(r.junction?.detail?' · '+r.junction.detail:'');dialog.showModal();});
 
  const g=id=>document.getElementById(id);let limit=48,selected=null,last=[];
- function render(){let q=g('vc-query').value.toLowerCase().trim().split(/\s+/).filter(Boolean),k=g('vc-kind').value,v=g('vc-visual').value;last=d.filter(r=>(!k||r.kind===k)&&(!v||(v==='model'?!!r.model:!r.model))&&q.every(t=>JSON.stringify(r).toLowerCase().includes(t)));if(selected){let r=d.find(r=>r.id===selected);if(r&&!last.includes(r)){last=[r,...last]}else if(r){last=[r,...last.filter(t=>t!==r)]}}g('vc-list').innerHTML=last.slice(0,limit).map(card).join('');g('vc-count').textContent=last.length+' / '+d.length+' records · '+last.filter(r=>r.model).length+' with molecular reference or residue model';g('vc-more').hidden=last.length<=limit}
+ function render(){let q=g('vc-query').value.toLowerCase().trim().split(/\s+/).filter(Boolean),k=g('vc-kind').value,v=g('vc-visual').value;last=d.filter(r=>(!k||r.kind===k)&&(!v||(v==='model'?!!r.model:v==='local'?!!r.plate:!r.model&&!r.plate))&&q.every(t=>JSON.stringify(r).toLowerCase().includes(t)));if(g('vc-sort').value==='picture')last.sort((a,b)=>(b.model?2:b.plate?1:0)-(a.model?2:a.plate?1:0));if(selected){let r=d.find(r=>r.id===selected);if(r&&!last.includes(r)){last=[r,...last]}else if(r){last=[r,...last.filter(t=>t!==r)]}}g('vc-list').innerHTML=last.slice(0,limit).map(card).join('');g('vc-count').textContent=last.length+' / '+d.length+' records · '+last.filter(r=>r.model).length+' molecular references · '+last.filter(r=>r.plate).length+' local bond drawings · '+last.filter(r=>!r.model&&!r.plate).length+' unresolved / starting sites';g('vc-more').hidden=last.length<=limit}
  function fromHash(){let id=decodeURIComponent(location.hash.slice(1));selected=d.find(v=>v.id===id)?.id||null;if(selected){const r=d.find(x=>x.id===selected);g('vc-query').value='';g('vc-kind').value=r.kind;g('vc-visual').value=''}render();if(selected)requestAnimationFrame(()=>g(selected)?.scrollIntoView({block:'start'}))}
- ['vc-query','vc-kind','vc-visual'].forEach(id=>g(id).addEventListener('input',()=>{selected=null;limit=48;render()}));g('vc-more').onclick=()=>{limit+=48;render()};g('vc-reset').onclick=()=>{selected=null;limit=48;g('vc-query').value='';g('vc-kind').value='';g('vc-visual').value='';history.replaceState(null,'',location.pathname+location.search);render()};g('vc-download').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='adductome-visual-records.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};window.addEventListener('hashchange',fromHash);fromHash();
+ ['vc-query','vc-kind','vc-visual','vc-sort'].forEach(id=>g(id).addEventListener('input',()=>{selected=null;limit=48;render()}));g('vc-more').onclick=()=>{limit+=48;render()};g('vc-reset').onclick=()=>{selected=null;limit=48;g('vc-query').value='';g('vc-kind').value='';g('vc-visual').value='';g('vc-sort').value='picture';history.replaceState(null,'',location.pathname+location.search);render()};g('vc-download').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='adductome-visual-records.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};window.addEventListener('hashchange',fromHash);fromHash();
 }
 fetch(base).then(r=>{if(!r.ok)throw Error('Data unavailable');return r.json()}).then(d=>{if(document.getElementById('vc-list'))gallery(d);else rootThumbs(d)}).catch(e=>{let x=document.getElementById('vc-count');if(x)x.textContent='Unable to load catalogue data: '+e.message;console.error(e)})
 })();
