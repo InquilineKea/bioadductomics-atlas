@@ -815,3 +815,7 @@ See [the audit and integration log](SWARM-AUDIT.md) for the changes, limits, and
 
 
 The structure comparison now includes exact matched-record discovery, graph-specific descriptors computed by RDKit (192 source-linked molecular graphs, no inferred native adduct mass increments), published matrix calibration, and coupled byproduct/repair sensitivity. Regenerate the descriptor file with `python compute-structure-descriptors.py` (RDKit installed). See the second-pass section in [SWARM-AUDIT.md](SWARM-AUDIT.md).
+
+## Target reactivity and calibration
+
+The [target-reactivity map](https://inquilinekea.github.io/bioadductomics-atlas/target-reactivity.html) connects 551 catalogue records to susceptible target groups, conditional selectivity evidence and 13 kinetic datasets. The [carbonyl hydration lab](https://inquilinekea.github.io/bioadductomics-atlas/carbonyl-hydration-kinetics.html) includes four completed matched calculations, downloadable atom-index data and a measured-rate model. Electronic indices are not experimental rate constants.

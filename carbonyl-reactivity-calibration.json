@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "observed": "2026-12-31 UTC",
+  "source": "Four completed Rowan Fukui workflows, values transcribed from outputs; geometry files not included.",
+  "method": {
+    "geometry": "GFN2-xTB optimization; solvent not indicated in optimization line",
+    "fukui": "GFN1-xTB, ALPB water",
+    "charge": 0,
+    "multiplicity": 1,
+    "documentation": "https://docs.rowansci.com/workflows/fukui"
+  },
+  "limitations": "One optimized input per state, not a conformer ensemble or hydration equilibrium. Atom indices are Rowan output indices, not an independently verified atom mapping. Global electrophilicity and Fukui indices are computed descriptors, not rates or affinities.",
+  "states": [
+    {
+      "species": "Methylglyoxal",
+      "state": "Free",
+      "smiles": "CC(=O)C=O",
+      "formula": "C3H4O2",
+      "electrophilicity_eV": 1.981,
+      "atoms": [
+        {
+          "rowan_index": 1,
+          "element": "C",
+          "f_plus": -0.00482
+        },
+        {
+          "rowan_index": 2,
+          "element": "C",
+          "f_plus": 0.1343
+        },
+        {
+          "rowan_index": 3,
+          "element": "O",
+          "f_plus": 0.19653
+        },
+        {
+          "rowan_index": 4,
+          "element": "C",
+          "f_plus": 0.14793
+        },
+        {
+          "rowan_index": 5,
+          "element": "O",
+          "f_plus": 0.20923
+        },
+        {
+          "rowan_index": 6,
+          "element": "H",
+          "f_plus": 0.07173
+        },
+        {
+          "rowan_index": 7,
+          "element": "H",
+          "f_plus": 0.06648
+        },
+        {
+          "rowan_index": 8,
+          "element": "H",
+          "f_plus": 0.06648
+        },
+        {
+          "rowan_index": 9,
+          "element": "H",
+          "f_plus": 0.11214
+        }
+      ]
+    },
+    {
+      "species": "Methylglyoxal",
+      "state": "Aldehyde monohydrate",
+      "smiles": "CC(=O)C(O)O",
+      "formula": "C3H6O3",
+      "electrophilicity_eV": 1.047,
+      "atoms": [
+        {
+          "rowan_index": 1,
+          "element": "C",
+          "f_plus": -0.01106
+        },
+        {
+          "rowan_index": 2,
+          "element": "C",
+          "f_plus": 0.26243
+        },
+        {
+          "rowan_index": 3,
+          "element": "O",
+          "f_plus": 0.23381
+        },
+        {
+          "rowan_index": 4,
+          "element": "C",
+          "f_plus": 0.01074
+        },
+        {
+          "rowan_index": 5,
+          "element": "O",
+          "f_plus": 0.0217
+        },
+        {
+          "rowan_index": 6,
+          "element": "O",
+          "f_plus": 0.04421
+        },
+        {
+          "rowan_index": 7,
+          "element": "H",
+          "f_plus": 0.0942
+        },
+        {
+          "rowan_index": 8,
+          "element": "H",
+          "f_plus": 0.08667
+        },
+        {
+          "rowan_index": 9,
+          "element": "H",
+          "f_plus": 0.07223
+        },
+        {
+          "rowan_index": 10,
+          "element": "H",
+          "f_plus": 0.07829
+        },
+        {
+          "rowan_index": 11,
+          "element": "H",
+          "f_plus": 0.07629
+        },
+        {
+          "rowan_index": 12,
+          "element": "H",
+          "f_plus": 0.03047
+        }
+      ]
+    },
+    {
+      "species": "Glyoxal",
+      "state": "Free",
+      "smiles": "O=CC=O",
+      "formula": "C2H2O2",
+      "electrophilicity_eV": 2.171,
+      "atoms": [
+        {
+          "rowan_index": 1,
+          "element": "O",
+          "f_plus": 0.22846
+        },
+        {
+          "rowan_index": 2,
+          "element": "C",
+          "f_plus": 0.15144
+        },
+        {
+          "rowan_index": 3,
+          "element": "C",
+          "f_plus": 0.15144
+        },
+        {
+          "rowan_index": 4,
+          "element": "O",
+          "f_plus": 0.22846
+        },
+        {
+          "rowan_index": 5,
+          "element": "H",
+          "f_plus": 0.1201
+        },
+        {
+          "rowan_index": 6,
+          "element": "H",
+          "f_plus": 0.1201
+        }
+      ]
+    },
+    {
+      "species": "Glyoxal",
+      "state": "Monohydrate",
+      "smiles": "O=CC(O)O",
+      "formula": "C2H4O3",
+      "electrophilicity_eV": 1.16,
+      "atoms": [
+        {
+          "rowan_index": 1,
+          "element": "O",
+          "f_plus": 0.25954
+        },
+        {
+          "rowan_index": 2,
+          "element": "C",
+          "f_plus": 0.28197
+        },
+        {
+          "rowan_index": 3,
+          "element": "C",
+          "f_plus": 0.01207
+        },
+        {
+          "rowan_index": 4,
+          "element": "O",
+          "f_plus": 0.04949
+        },
+        {
+          "rowan_index": 5,
+          "element": "O",
+          "f_plus": 0.04441
+        },
+        {
+          "rowan_index": 6,
+          "element": "H",
+          "f_plus": 0.13677
+        },
+        {
+          "rowan_index": 7,
+          "element": "H",
+          "f_plus": 0.10082
+        },
+        {
+          "rowan_index": 8,
+          "element": "H",
+          "f_plus": 0.03381
+        },
+        {
+          "rowan_index": 9,
+          "element": "H",
+          "f_plus": 0.08111
+        }
+      ]
+    }
+  ]
+}

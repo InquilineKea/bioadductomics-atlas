@@ -1,0 +1,867 @@
+{
+  "schemaVersion": 1,
+  "title": "Source-scoped experimental target kinetics",
+  "warning": "Do not rank across studies, pH, temperature, molecular models, concentration basis, forward/reverse/terminal steps or rate dimensions. A null value is unknown, not zero. A shared comparisonGroup is necessary but not sufficient for biological inference. Errors are source-reported where present; unspecified error convention is not converted to SD. These are model-system data, not in vivo occupancy.",
+  "datasets": [
+    {
+      "id": "lo94-mgo-arg-lys",
+      "title": "Methylglyoxal initial reversible glycosylamine formation",
+      "electrophile": "MGO",
+      "source": {
+        "pmid": "7798230",
+        "doi": "10.1016/S0021-9258(18)31635-1",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7798230/",
+        "locator": "Figures 2 and 5; fitted models"
+      },
+      "conditions": {
+        "ph": 7,
+        "temperatureC": 37,
+        "matrix": "100 mM sodium phosphate, 50% D2O, 80 mM each model compound and MGO",
+        "method": "NMR kinetic fit"
+      },
+      "comparisonScope": "First-step forward constants can be compared to one another; reverse constants form their own group.",
+      "notes": "Figure legends specify pH 7.0; prose elsewhere uses 7.4. Acetylated amino acids approximate side chains and are not protein sites.",
+      "measurements": [
+        {
+          "target": "Nα-acetylarginine",
+          "targetClass": "Arg",
+          "step": "Glycosylamine formation",
+          "value": 0.0085,
+          "error": null,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "total solution MGO",
+          "comparisonGroup": "mgo-initial-forward",
+          "qualifier": ""
+        },
+        {
+          "target": "Nα-acetyllysine",
+          "targetClass": "Lys",
+          "step": "Glycosylamine formation",
+          "value": 0.0068,
+          "error": null,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "total solution MGO",
+          "comparisonGroup": "mgo-initial-forward",
+          "qualifier": ""
+        },
+        {
+          "target": "Nα-acetylarginine",
+          "targetClass": "Arg",
+          "step": "Glycosylamine dissociation",
+          "value": 0.0000044,
+          "error": null,
+          "unit": "s^-1",
+          "kind": "first_order_reverse",
+          "concentrationBasis": "glycosylamine",
+          "comparisonGroup": "mgo-initial-reverse",
+          "qualifier": ""
+        },
+        {
+          "target": "Nα-acetyllysine",
+          "targetClass": "Lys",
+          "step": "Glycosylamine dissociation",
+          "value": 0.0005,
+          "error": null,
+          "unit": "s^-1",
+          "kind": "first_order_reverse",
+          "concentrationBasis": "glycosylamine",
+          "comparisonGroup": "mgo-initial-reverse",
+          "qualifier": ""
+        },
+        {
+          "target": "Nα-acetylarginine",
+          "targetClass": "Arg",
+          "step": "Imidazolidine formation",
+          "value": 0.00067,
+          "error": null,
+          "unit": "s^-1",
+          "kind": "first_order_conversion",
+          "concentrationBasis": "glycosylamine",
+          "comparisonGroup": null,
+          "qualifier": ""
+        },
+        {
+          "target": "Nα-acetyllysine",
+          "targetClass": "Lys",
+          "step": "Second acetyllysine addition",
+          "value": 0.019,
+          "error": null,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "glycosylamine + acetyllysine",
+          "comparisonGroup": null,
+          "qualifier": "Model species assignment tentative"
+        }
+      ],
+      "evidenceType": "primary"
+    },
+    {
+      "id": "lo94-mgo-cys",
+      "title": "Methylglyoxal–cysteine hemithioacetal",
+      "electrophile": "MGO",
+      "source": {
+        "pmid": "7798230",
+        "doi": "10.1016/S0021-9258(18)31635-1",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7798230/",
+        "locator": "Figure 4; hydration and hemithioacetal model"
+      },
+      "conditions": {
+        "ph": 7,
+        "temperatureC": 37,
+        "matrix": "100 mM sodium phosphate; equimolar 0.25–2 mM",
+        "method": "Stopped-flow absorbance 288 nm"
+      },
+      "comparisonScope": "Only the unhydrated MGO reaction is modeled; no direct ranking against total-MGO Arg/Lys values.",
+      "notes": "Reversible capture is not permanent damage. Hydration and subsequent glyoxalase activity change fate.",
+      "measurements": [
+        {
+          "target": "Nα-acetylcysteine",
+          "targetClass": "Cys",
+          "step": "Hemithioacetal formation",
+          "value": 41000,
+          "error": 9000,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "unhydrated MGO",
+          "comparisonGroup": null,
+          "qualifier": ""
+        },
+        {
+          "target": "Nα-acetylcysteine",
+          "targetClass": "Cys",
+          "step": "Hemithioacetal dissociation",
+          "value": 0.0075,
+          "error": 0.0033,
+          "unit": "s^-1",
+          "kind": "first_order_reverse",
+          "concentrationBasis": "hemithioacetal",
+          "comparisonGroup": null,
+          "qualifier": ""
+        },
+        {
+          "target": "Nα-acetylcysteine",
+          "targetClass": "Cys",
+          "step": "Overall equilibrium",
+          "value": 73000,
+          "error": null,
+          "unit": "M^-1",
+          "kind": "equilibrium",
+          "concentrationBasis": "total solution MGO",
+          "comparisonGroup": null,
+          "qualifier": ""
+        }
+      ],
+      "evidenceType": "primary"
+    },
+    {
+      "id": "lo94-mgo-arg-endpoint",
+      "title": "MGO long-term imidazolone formation",
+      "electrophile": "MGO",
+      "source": {
+        "pmid": "7798230",
+        "doi": "10.1016/S0021-9258(18)31635-1",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7798230/",
+        "locator": "HPLC apparent final imidazolone formation"
+      },
+      "conditions": {
+        "ph": 7,
+        "temperatureC": 37,
+        "matrix": "Nα-acetylarginine model",
+        "method": "HPLC over 10 days"
+      },
+      "comparisonScope": "A terminal product appearance rate, not initial association.",
+      "notes": "No comparison to first glycosylamine or hemithioacetal formation.",
+      "measurements": [
+        {
+          "target": "Nα-acetylarginine",
+          "targetClass": "Arg",
+          "step": "Apparent imidazolone formation",
+          "value": 0.0000024,
+          "error": null,
+          "unit": "M^-1 s^-1",
+          "kind": "apparent_terminal_formation",
+          "concentrationBasis": "total solution MGO and acetylarginine",
+          "comparisonGroup": null,
+          "qualifier": ""
+        }
+      ],
+      "evidenceType": "primary"
+    },
+    {
+      "id": "lo94-mgo-protein-competition",
+      "title": "MGO protein binding: direct scavenger competition",
+      "electrophile": "MGO",
+      "source": {
+        "pmid": "7798230",
+        "doi": "10.1016/S0021-9258(18)31635-1",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7798230/",
+        "locator": "Figure 7; initial irreversible radiolabel binding competition"
+      },
+      "conditions": {
+        "ph": 7,
+        "temperatureC": 37,
+        "matrix": "100 mM sodium phosphate, BSA 0.1 mM, MGO 1.0 mM",
+        "method": "Radiolabeled MGO protein binding"
+      },
+      "comparisonScope": "Fitted rate ratios share a BSA reference; not isolated amino-acid reaction constants.",
+      "notes": "BSA empirical orders were not both unity; ratios are model-specific.",
+      "measurements": [
+        {
+          "target": "Aminoguanidine",
+          "targetClass": "scavenger",
+          "step": "Scavenger/BSA fitted relative rate",
+          "value": 0.178,
+          "error": null,
+          "unit": "ratio",
+          "kind": "relative_rate",
+          "concentrationBasis": "study BSA reference",
+          "comparisonGroup": "mgo-bsa-competition",
+          "qualifier": ""
+        },
+        {
+          "target": "L-arginine",
+          "targetClass": "Arg",
+          "step": "Scavenger/BSA fitted relative rate",
+          "value": 0.0044,
+          "error": null,
+          "unit": "ratio",
+          "kind": "relative_rate",
+          "concentrationBasis": "study BSA reference",
+          "comparisonGroup": "mgo-bsa-competition",
+          "qualifier": ""
+        },
+        {
+          "target": "L-lysine",
+          "targetClass": "Lys",
+          "step": "Scavenger/BSA fitted relative rate",
+          "value": 0.0015,
+          "error": null,
+          "unit": "ratio",
+          "kind": "relative_rate",
+          "concentrationBasis": "study BSA reference",
+          "comparisonGroup": "mgo-bsa-competition",
+          "qualifier": ""
+        }
+      ],
+      "evidenceType": "primary"
+    },
+    {
+      "id": "schwarz08-go",
+      "title": "Glyoxal target switching in cysteine-containing mixtures",
+      "electrophile": "GO",
+      "source": {
+        "pmid": "18448824",
+        "doi": "10.1196/annals.1433.021",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18448824/",
+        "locator": "Primary abstract"
+      },
+      "conditions": {
+        "ph": null,
+        "temperatureC": null,
+        "matrix": "Nα-hippurylarginine, Nα-hippuryllysine; ± Nα-acetylcysteine; ambient pressure and 400 MPa",
+        "method": "Model mixture product determination"
+      },
+      "comparisonScope": "Direct mixture comparison, qualitative only.",
+      "notes": "Without acetylcysteine, arginine products predominated; adding it strongly protected Arg and lysine-derived products (primarily CML) became detectable. Conditions not completely exposed in abstract.",
+      "measurements": [
+        {
+          "target": "Nα-hippurylarginine",
+          "targetClass": "Arg",
+          "step": "Reaction with/without acetylcysteine",
+          "value": null,
+          "error": null,
+          "unit": null,
+          "kind": "qualitative",
+          "concentrationBasis": "model mixture",
+          "comparisonGroup": null,
+          "qualifier": ""
+        },
+        {
+          "target": "Nα-hippuryllysine",
+          "targetClass": "Lys",
+          "step": "CML formation with acetylcysteine",
+          "value": null,
+          "error": null,
+          "unit": null,
+          "kind": "qualitative",
+          "concentrationBasis": "model mixture",
+          "comparisonGroup": null,
+          "qualifier": ""
+        }
+      ],
+      "evidenceType": "primary"
+    },
+    {
+      "id": "dehaan09-go",
+      "title": "GO reactive-form rates versus bulk consumption",
+      "electrophile": "GO",
+      "source": {
+        "pmid": "19475956",
+        "doi": "10.1021/es803534f",
+        "url": "https://cires1.colorado.edu/jimenez/Papers/es803534f_Pub_Complete.pdf#page=5",
+        "locator": "Table 1"
+      },
+      "conditions": {
+        "ph": 6,
+        "temperatureC": null,
+        "matrix": "Room-temperature D2O aqueous aerosol model; very concentrated free amino acids",
+        "method": "NMR initial loss and estimated reactive fractions"
+      },
+      "comparisonScope": "Reactive-form coefficients compared separately from bulk observed depletion.",
+      "notes": "Free α-amino acids and aerosol chemistry, not protein residue selectivity; reactant concentrations differed. pH approximate.",
+      "measurements": [
+        {
+          "target": "Glycine",
+          "targetClass": "Gly",
+          "step": "Reactive-form reaction coefficient",
+          "value": 0.12,
+          "error": 0.04,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "estimated reactive GO and AA fractions",
+          "comparisonGroup": "go-reactive-aa",
+          "qualifier": ""
+        },
+        {
+          "target": "Serine",
+          "targetClass": "Ser",
+          "step": "Reactive-form reaction coefficient",
+          "value": 0.09,
+          "error": 0.01,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "estimated reactive GO and AA fractions",
+          "comparisonGroup": "go-reactive-aa",
+          "qualifier": ""
+        },
+        {
+          "target": "Arginine",
+          "targetClass": "Arg",
+          "step": "Reactive-form reaction coefficient",
+          "value": 0.00045,
+          "error": 0.00006,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "estimated reactive GO and AA fractions",
+          "comparisonGroup": "go-reactive-aa",
+          "qualifier": ""
+        },
+        {
+          "target": "Glycine",
+          "targetClass": "Gly",
+          "step": "Initial bulk depletion",
+          "value": 1.9,
+          "error": 0.6,
+          "unit": "mM day^-1",
+          "kind": "bulk_loss",
+          "concentrationBasis": "1 M GO, 1 M glycine",
+          "comparisonGroup": null,
+          "qualifier": ""
+        },
+        {
+          "target": "Serine",
+          "targetClass": "Ser",
+          "step": "Initial bulk depletion",
+          "value": 2,
+          "error": 0.2,
+          "unit": "mM day^-1",
+          "kind": "bulk_loss",
+          "concentrationBasis": "1 M GO, 0.48 M serine",
+          "comparisonGroup": null,
+          "qualifier": ""
+        },
+        {
+          "target": "Arginine",
+          "targetClass": "Arg",
+          "step": "Initial bulk depletion",
+          "value": 24,
+          "error": 3,
+          "unit": "mM day^-1",
+          "kind": "bulk_loss",
+          "concentrationBasis": "1 M GO, 0.86 M arginine",
+          "comparisonGroup": null,
+          "qualifier": ""
+        }
+      ],
+      "evidenceType": "primary"
+    },
+    {
+      "id": "doorn03-hne",
+      "title": "4-HNE cysteine and glutathione kinetics",
+      "electrophile": "4-HNE",
+      "source": {
+        "pmid": "12604193",
+        "doi": "10.1016/S0009-2797(02)00178-3",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12604193/",
+        "locator": "Primary abstract; kinetic coefficients"
+      },
+      "conditions": {
+        "ph": null,
+        "temperatureC": null,
+        "matrix": "Cys model and glutathione; separate peptide mapping performed pH 7.4/37 °C",
+        "method": "Measured reaction coefficients"
+      },
+      "comparisonScope": "Same study and electrophile, Cys vs GSH.",
+      "notes": "Abstract provides numerical constants but does not separately specify kinetic-assay temperature/pH; do not substitute peptide mapping conditions.",
+      "measurements": [
+        {
+          "target": "Cysteine model",
+          "targetClass": "Cys",
+          "step": "Reaction",
+          "value": 1.21,
+          "error": null,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "reported nucleophile molarity",
+          "comparisonGroup": "hne-direct",
+          "qualifier": ""
+        },
+        {
+          "target": "Glutathione",
+          "targetClass": "GSH",
+          "step": "Reaction",
+          "value": 1.33,
+          "error": null,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "reported nucleophile molarity",
+          "comparisonGroup": "hne-direct",
+          "qualifier": ""
+        }
+      ],
+      "evidenceType": "primary"
+    },
+    {
+      "id": "doorn03-one",
+      "title": "4-ONE cysteine and glutathione kinetics",
+      "electrophile": "4-ONE",
+      "source": {
+        "pmid": "12604193",
+        "doi": "10.1016/S0009-2797(02)00178-3",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12604193/",
+        "locator": "Primary abstract; kinetic coefficients"
+      },
+      "conditions": {
+        "ph": null,
+        "temperatureC": null,
+        "matrix": "Cys model and glutathione; separate peptide mapping performed pH 7.4/37 °C",
+        "method": "Measured reaction coefficients"
+      },
+      "comparisonScope": "Same study and electrophile, Cys vs GSH.",
+      "notes": "No assumption about in vivo reactive site concentration or terminal product fate.",
+      "measurements": [
+        {
+          "target": "Cysteine model",
+          "targetClass": "Cys",
+          "step": "Reaction",
+          "value": 186,
+          "error": null,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "reported nucleophile molarity",
+          "comparisonGroup": "one-direct",
+          "qualifier": ""
+        },
+        {
+          "target": "Glutathione",
+          "targetClass": "GSH",
+          "step": "Reaction",
+          "value": 145,
+          "error": null,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "reported nucleophile molarity",
+          "comparisonGroup": "one-direct",
+          "qualifier": ""
+        }
+      ],
+      "evidenceType": "primary"
+    },
+    {
+      "id": "doorn02-hne-one-his-lys",
+      "title": "HNE/ONE nucleophile scope (secondary numerical transcription)",
+      "electrophile": "4-HNE / 4-ONE",
+      "source": {
+        "pmid": "12437335",
+        "doi": "10.1021/tx025590o",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12437335/",
+        "locator": "Primary abstract verifies ordering; secondary handbook rate table, p. 89"
+      },
+      "conditions": {
+        "ph": 7.4,
+        "temperatureC": 23,
+        "matrix": "50 mM sodium phosphate; model His/Lys compounds according to handbook",
+        "method": "Kinetic table reproduced in handbook"
+      },
+      "comparisonScope": "Compare His and Lys within each electrophile only; do not merge with direct abstract Cys rates without full-text methods.",
+      "notes": "Exact numerical table was not independently verified in primary full text. Secondary source: https://api.pageplace.de/preview/DT0400.9781315314433_A36202375/preview-9781315314433_A36202375.pdf#page=89 . Primary abstract establishes Cys >> His > Lys and additional Arg reactivity for ONE.",
+      "measurements": [
+        {
+          "target": "Histidine model",
+          "targetClass": "His",
+          "step": "Reaction",
+          "value": 0.00214,
+          "error": null,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "reported nucleophile molarity",
+          "comparisonGroup": "hne-secondary",
+          "qualifier": "Secondary transcription",
+          "electrophile": "4-HNE"
+        },
+        {
+          "target": "Lysine model",
+          "targetClass": "Lys",
+          "step": "Reaction",
+          "value": 0.00133,
+          "error": null,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "reported nucleophile molarity",
+          "comparisonGroup": "hne-secondary",
+          "qualifier": "Secondary transcription",
+          "electrophile": "4-HNE"
+        },
+        {
+          "target": "Histidine model",
+          "targetClass": "His",
+          "step": "Reaction",
+          "value": 0.0221,
+          "error": null,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "reported nucleophile molarity",
+          "comparisonGroup": "one-secondary",
+          "qualifier": "Secondary transcription",
+          "electrophile": "4-ONE"
+        },
+        {
+          "target": "Lysine model",
+          "targetClass": "Lys",
+          "step": "Reaction",
+          "value": 0.00746,
+          "error": null,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "reported nucleophile molarity",
+          "comparisonGroup": "one-secondary",
+          "qualifier": "Secondary transcription",
+          "electrophile": "4-ONE"
+        }
+      ],
+      "evidenceType": "secondary-transcription"
+    },
+    {
+      "id": "jameson04-daq",
+      "title": "Dopamine quinone: pre-complex conversion",
+      "electrophile": "dopamine-o-quinone",
+      "source": {
+        "pmid": "14985818",
+        "doi": "10.1039/b316294j",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/14985818/",
+        "locator": "Primary abstract; decomposition of reversible initial complex"
+      },
+      "conditions": {
+        "ph": null,
+        "temperatureC": null,
+        "matrix": "Dopamine quinone and competing thiol models",
+        "method": "Kinetic complex decomposition fit"
+      },
+      "comparisonScope": "Two fitted first-order conversion constants, not bimolecular interception constants.",
+      "notes": "Cysteine yields predominantly 5-cysteinyl dopamine. Mercaptoacetic acid lacks cysteine's amino group. No isolated GSH number from this paper.",
+      "measurements": [
+        {
+          "target": "L-cysteine",
+          "targetClass": "Cys",
+          "step": "Complex decomposition",
+          "value": 1830,
+          "error": 50,
+          "unit": "s^-1",
+          "kind": "first_order_conversion",
+          "concentrationBasis": "formed reversible complex",
+          "comparisonGroup": "daq-complex-decay",
+          "qualifier": ""
+        },
+        {
+          "target": "Mercaptoacetic acid",
+          "targetClass": "thiol",
+          "step": "Mono-complex decomposition",
+          "value": 69.3,
+          "error": 0.02,
+          "unit": "s^-1",
+          "kind": "first_order_conversion",
+          "concentrationBasis": "formed reversible complex",
+          "comparisonGroup": "daq-complex-decay",
+          "qualifier": ""
+        }
+      ],
+      "evidenceType": "primary"
+    },
+    {
+      "id": "li16-mbq-proteins",
+      "title": "4-methylbenzoquinone protein capture and thiol blockade",
+      "electrophile": "4-methyl-1,2-benzoquinone",
+      "source": {
+        "pmid": "27212016",
+        "doi": null,
+        "url": "https://www.sciencedirect.com/science/article/pii/S0891584916302556",
+        "locator": "Table 4; protein and protein-SH normalized coefficients"
+      },
+      "conditions": {
+        "ph": 7,
+        "temperatureC": 25,
+        "matrix": "0.2 M phosphate; nucleophile ≥5-fold excess",
+        "method": "Stopped-flow 401 nm disappearance"
+      },
+      "comparisonScope": "Protein molarity comparison; normalized thiol rates form separate group.",
+      "notes": "Not dopamine quinone. BSA and HSA differ in thiol availability, accessibility and other residues; NEM blocking does not isolate a single chemical species.",
+      "measurements": [
+        {
+          "target": "BSA",
+          "targetClass": "protein",
+          "step": "Quinone disappearance",
+          "value": 31000,
+          "error": 2000,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "protein molarity",
+          "comparisonGroup": "mbq-protein",
+          "qualifier": ""
+        },
+        {
+          "target": "HSA",
+          "targetClass": "protein",
+          "step": "Quinone disappearance",
+          "value": 4800,
+          "error": 200,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "protein molarity",
+          "comparisonGroup": "mbq-protein",
+          "qualifier": ""
+        },
+        {
+          "target": "NEM-treated BSA",
+          "targetClass": "protein",
+          "step": "Quinone disappearance",
+          "value": 10000,
+          "error": 1000,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "protein molarity",
+          "comparisonGroup": "mbq-protein",
+          "qualifier": ""
+        },
+        {
+          "target": "α-lactalbumin",
+          "targetClass": "protein",
+          "step": "Quinone disappearance",
+          "value": 400,
+          "error": 20,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "protein molarity",
+          "comparisonGroup": "mbq-protein",
+          "qualifier": ""
+        },
+        {
+          "target": "BSA",
+          "targetClass": "protein",
+          "step": "SH-normalized quinone disappearance",
+          "value": 83000,
+          "error": 5000,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "measured free SH molarity",
+          "comparisonGroup": "mbq-protein-sh",
+          "qualifier": ""
+        },
+        {
+          "target": "HSA",
+          "targetClass": "protein",
+          "step": "SH-normalized quinone disappearance",
+          "value": 23000,
+          "error": 1000,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "measured free SH molarity",
+          "comparisonGroup": "mbq-protein-sh",
+          "qualifier": ""
+        }
+      ],
+      "evidenceType": "primary"
+    },
+    {
+      "id": "li16-mbq-lys-pH",
+      "title": "4-methylbenzoquinone amine site/blocking and pH",
+      "electrophile": "4-methyl-1,2-benzoquinone",
+      "source": {
+        "pmid": "27212016",
+        "doi": null,
+        "url": "https://www.sciencedirect.com/science/article/pii/S0891584916302556",
+        "locator": "Table 3; 401 nm disappearance and secondary adduct measurements"
+      },
+      "conditions": {
+        "ph": [
+          7,
+          8
+        ],
+        "temperatureC": 25,
+        "matrix": "0.2 M phosphate; nucleophile ≥5-fold excess",
+        "method": "Stopped-flow UV-vis"
+      },
+      "comparisonScope": "Groups separated by pH and readout; parent Lys has both amines.",
+      "notes": "Acetylation controls distinguish free α- versus ε-amino group. No comparison to thiol rates at another pH.",
+      "measurements": [
+        {
+          "target": "L-lysine",
+          "targetClass": "Lys",
+          "step": "Quinone disappearance pH 7",
+          "value": 8.4,
+          "error": 0.5,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "nucleophile molarity",
+          "comparisonGroup": "mbq-amine-pH7",
+          "qualifier": ""
+        },
+        {
+          "target": "Nε-acetyl-L-lysine (α free)",
+          "targetClass": "Lys",
+          "step": "Quinone disappearance pH 7",
+          "value": 4,
+          "error": 0.4,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "nucleophile molarity",
+          "comparisonGroup": "mbq-amine-pH7",
+          "qualifier": ""
+        },
+        {
+          "target": "Nα-acetyl-L-lysine (ε free)",
+          "targetClass": "Lys",
+          "step": "Quinone disappearance pH 7",
+          "value": 0.9,
+          "error": 0.1,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "nucleophile molarity",
+          "comparisonGroup": "mbq-amine-pH7",
+          "qualifier": ""
+        },
+        {
+          "target": "L-lysine",
+          "targetClass": "Lys",
+          "step": "Quinone disappearance pH 8",
+          "value": 45.7,
+          "error": 3.5,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "nucleophile molarity",
+          "comparisonGroup": "mbq-amine-pH8",
+          "qualifier": ""
+        },
+        {
+          "target": "Nε-acetyl-L-lysine (α free)",
+          "targetClass": "Lys",
+          "step": "Quinone disappearance pH 8",
+          "value": 25.8,
+          "error": 0.8,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "nucleophile molarity",
+          "comparisonGroup": "mbq-amine-pH8",
+          "qualifier": ""
+        },
+        {
+          "target": "Nα-acetyl-L-lysine (ε free)",
+          "targetClass": "Lys",
+          "step": "Quinone disappearance pH 8",
+          "value": 24.8,
+          "error": 2,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "nucleophile molarity",
+          "comparisonGroup": "mbq-amine-pH8",
+          "qualifier": ""
+        }
+      ],
+      "evidenceType": "primary"
+    },
+    {
+      "id": "li16-mbq-thiols",
+      "title": "4-methylbenzoquinone small-thiol rate coefficients",
+      "electrophile": "4-methyl-1,2-benzoquinone",
+      "source": {
+        "pmid": "27212016",
+        "doi": null,
+        "url": "https://www.sciencedirect.com/science/article/pii/S0891584916302556",
+        "locator": "Low-thiol limit model coefficients; results and discussion"
+      },
+      "conditions": {
+        "ph": [
+          6,
+          6.5
+        ],
+        "temperatureC": 25,
+        "matrix": "0.2 M phosphate",
+        "method": "Stopped-flow quinone disappearance"
+      },
+      "comparisonScope": "Only Cys and GSH pH 6.0 are directly grouped.",
+      "notes": "At pH 7 the small-thiol capture exceeded the practical rate measurement; pH dependence cannot be removed by treating these as physiological rates.",
+      "measurements": [
+        {
+          "target": "L-cysteine",
+          "targetClass": "Cys",
+          "step": "Low-thiol limit pH 6.0",
+          "value": 700000,
+          "error": null,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "thiol molarity",
+          "comparisonGroup": "mbq-small-thiol-pH6",
+          "qualifier": ""
+        },
+        {
+          "target": "Glutathione",
+          "targetClass": "GSH",
+          "step": "Low-thiol limit pH 6.0",
+          "value": 540000,
+          "error": null,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "thiol molarity",
+          "comparisonGroup": "mbq-small-thiol-pH6",
+          "qualifier": ""
+        },
+        {
+          "target": "N-acetylcysteine",
+          "targetClass": "Cys",
+          "step": "Low-thiol limit pH 6.5",
+          "value": 520000,
+          "error": null,
+          "unit": "M^-1 s^-1",
+          "kind": "second_order_formation",
+          "concentrationBasis": "thiol molarity",
+          "comparisonGroup": null,
+          "qualifier": ""
+        }
+      ],
+      "evidenceType": "primary"
+    }
+  ],
+  "gaps": [
+    {
+      "electrophile": "dopamine-o-quinone",
+      "source": {
+        "pmid": "1246050",
+        "doi": "10.1021/jm00223a008",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/1246050/",
+        "locator": "Primary article; original quantitative comparison not independently recovered"
+      },
+      "note": "Published relative-rate numbers for Cys/GSH/lysine versus cyclization circulate in later reviews. Excluded pending original concentrations and kinetic definitions."
+    }
+  ]
+}
