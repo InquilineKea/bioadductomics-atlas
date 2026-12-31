@@ -1,0 +1,716 @@
+{
+  "schema": "adductome/coverage-expansion/1",
+  "baseline": {
+    "repository": "InquilineKea/bioadductomics-atlas",
+    "commit": "bacf17b6dbab56a47259b1993af793ebd25b3675",
+    "checked": [
+      "visual-catalogue-data.json (551 records)",
+      "deleteriome-metabolites.json (62 records)",
+      "cyclic-adduct-chemistry.json (31 records)",
+      "expanded-chemistry.json (29 entries)",
+      "records.txt",
+      "lesions.txt",
+      "README.md",
+      "glycation-inhibition-roadmap.html",
+      "taurine-conjugation.html"
+    ],
+    "method": "Name, synonym, target and chemical-route comparison with existing records; primary PubMed abstract/research-paper verification. A targeted gap analysis, not a systematic review or an exhaustive search of every source file."
+  },
+  "tiers": {
+    "H": {
+      "title": "Human specimen",
+      "text": "Direct detection in human samples; does not establish causal harm or age dependence."
+    },
+    "C": {
+      "title": "Human cells / ex vivo",
+      "text": "Perturbed, challenged cells or isolated human cells; no population burden implied."
+    },
+    "M": {
+      "title": "Mammalian in vivo model",
+      "text": "Animal or mammalian tissue model plus mechanistic studies; species/context limits."
+    },
+    "B": {
+      "title": "Biochemical / cell-free",
+      "text": "Purified enzymes, reaction models or characterized standards; requires biological quantification."
+    }
+  },
+  "records": [
+    {
+      "id": "amadori-pe",
+      "area": "Membrane headgroup",
+      "name": "Schiff-PE / Amadori-PE",
+      "kind": "Covalent lipid glycation",
+      "gap": "new",
+      "tier": "H",
+      "context": "Human erythrocytes and plasma; LC-MS; diabetic/control cohorts",
+      "chemistry": "PE–NH₂ + reducing sugar → reversible imine → ketoamine at ethanolamine headgroup",
+      "observation": "Both early adduct classes were quantified in human erythrocytes; later LC-MS/MS found higher early glycated PE in diabetic blood.",
+      "boundary": "An association is not proof of membrane dysfunction; acyl-chain composition matters. Do not count glycated PE molecules as modified protein lysines.",
+      "measurement": "Measure intact acyl-species-resolved PE and authenticated glycation standards; distinguish Schiff and Amadori isomers and avoid extraction-induced reactions.",
+      "pmids": [
+        "11437356",
+        "23454716"
+      ],
+      "related": "p-fl",
+      "structures": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/445468",
+          "cid": "445468",
+          "caption": "Unmodified PE(16:0/16:0), starting substrate; not an Amadori adduct",
+          "formula": "C37H74NO8P",
+          "kind": "Database structure reference"
+        }
+      ]
+    },
+    {
+      "id": "age-pe",
+      "area": "Membrane headgroup",
+      "name": "N-carboxymethyl-PE / N-carboxyethyl-PE",
+      "kind": "Covalent lipid glycation",
+      "gap": "new",
+      "tier": "H",
+      "context": "Human plasma and erythrocytes; LC-MS/MS",
+      "chemistry": "PE–NH–CH₂–COOH or PE–NH–CH(CH₃)–COOH",
+      "observation": "Targeted neutral-loss/MRM assays detected multiple intact CM-PE and CE-PE molecular species in human blood. The published cohort did not detect a significant diabetic/control difference in these advanced adducts.",
+      "boundary": "Detection is not evidence of age accumulation; hydrolysed carboxymethylethanolamine cannot resolve the original phospholipid acyl chains.",
+      "measurement": "Track PE species and analyte-specific standards; distinguish CM-PE/CE-PE from protein CML/CEL and early glycated PE.",
+      "pmids": [
+        "20386060",
+        "23454716"
+      ],
+      "related": "p-cml",
+      "structures": [
+        {
+          "asset": "coverage-structures/cm-pe.svg",
+          "caption": "CM-PE headgroup; R = glycerol/acyl-chain remainder. Not a whole lipid or CE regioisomer.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/20386060/",
+          "kind": "Literature-derived local connectivity"
+        }
+      ]
+    },
+    {
+      "id": "hydroxyalkenal-pe",
+      "area": "Membrane headgroup",
+      "name": "4-HNE-, 4-HHE- and 4-HDDE–PE",
+      "kind": "Covalent lipid lipoxidation",
+      "gap": "new",
+      "tier": "C",
+      "context": "Oxidatively stressed human platelets ex vivo; diabetic rat retina; GC-MS",
+      "chemistry": "α,β-unsaturated lipid aldehyde + ethanolamine nitrogen → Michael addition; HNE may also yield an imine/pyrrole in models",
+      "observation": "PE headgroup hydroxyalkenal conjugates were characterized in platelets and rat retina; 4-HNE, 4-HHE and 4-HDDE extend lipid electrophile coverage to ω-3 and ω-6 chemistry.",
+      "boundary": "Rat retinal and stimulated platelet evidence is not a human brain burden or a direct measure of native dietary exposure. Headgroup analysis may obscure intact PE species.",
+      "measurement": "Use intact-lipid LC-HRMS/MS plus matched hydroxyalkenal standards; track damaged/plasmalogen PE separately; include handling controls.",
+      "pmids": [
+        "17220481",
+        "9870558",
+        "12324234"
+      ],
+      "related": "p-hne"
+    },
+    {
+      "id": "aldehyde-pe",
+      "area": "Membrane headgroup",
+      "name": "IsoLG-, MDA-, ONE–PE and N-(carboxy)acyl-PE families",
+      "kind": "Covalent lipid lipoxidation",
+      "gap": "new",
+      "tier": "B",
+      "context": "Oxidized liposomes; cell adhesion assay",
+      "chemistry": "Reactive carbonyls modify the PE headgroup rather than attaching to protein Lys",
+      "observation": "Oxidized liposomes contained several characterized aldehyde-modified and acyl-modified PE species. Defined MDA-, HNE- and ONE-PE preparations promoted monocyte adhesion in culture.",
+      "boundary": "This is chemistry and bioactivity in models, not evidence of endogenous abundance or common in vivo inflammation. Isomer/family assignments are not all equivalent.",
+      "measurement": "Authenticate each headgroup product and measure in unperturbed biological samples against matrix blanks and same-acyl-chain controls.",
+      "pmids": [
+        "22898174",
+        "28222263"
+      ],
+      "related": "p-isolg"
+    },
+    {
+      "id": "plasmalogen-pe",
+      "area": "Membrane headgroup",
+      "name": "Plasmalogen-derived fatty aldehyde–PE imines",
+      "kind": "Covalent lipid lipoxidation",
+      "gap": "new",
+      "tier": "B",
+      "context": "Oxidized rat brain homogenate; GC-MS",
+      "chemistry": "Vinyl ether cleavage → fatty aldehyde; aldehyde + PE–NH₂ ⇌ imine",
+      "observation": "GC-MS identified PE modification by fatty aldehydes in experimentally oxidized brain homogenate.",
+      "boundary": "Ex vivo oxidation is not a basal brain lesion measurement; imines can reversibly exchange or form during extraction.",
+      "measurement": "Preserve cold-handling and isotopic aldehyde controls, compare intact vs reduced imine aliquots; do not confuse analytical stabilization with native product.",
+      "pmids": [
+        "15210368"
+      ],
+      "related": "p-hne"
+    },
+    {
+      "id": "chlorofald-gsh",
+      "area": "Halolipid & sterol",
+      "name": "2-Chlorofatty aldehyde–GSH conjugates",
+      "kind": "Metabolite thioether / peptidoaldehyde",
+      "gap": "new",
+      "tier": "C",
+      "context": "Activated primary human neutrophils ex vivo; mouse arthritis plasma; isotope LC-MS/MS",
+      "chemistry": "2-ClHDA or 2-ClODA + GSH → sulfur substitution at α-carbon; free aldehyde remains",
+      "observation": "Isotope standards authenticated fatty-aldehyde GSH conjugates in activated human neutrophils and mouse plasma. Brominated aldehyde can yield the same product.",
+      "boundary": "Loss of halide means a final conjugate cannot alone identify whether chloride or bromide was the precursor. It is not necessarily terminal detoxification; aldehyde remains reactive.",
+      "measurement": "Measure FALD-GSH along with ClFALD/BrFALD and 2-ClFA, using standards and peroxidase/source perturbations.",
+      "pmids": [
+        "25814023",
+        "29444934"
+      ],
+      "related": "p-ssg",
+      "structures": [
+        {
+          "asset": "coverage-structures/hdagsh.svg",
+          "caption": "HDA-GSH: retained aldehyde and sulfur substitution. G = remainder of GSH attached at cysteinyl carbon; C2 stereochemistry omitted.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/25814023/",
+          "kind": "Literature-derived local connectivity"
+        }
+      ]
+    },
+    {
+      "id": "chlorofald-protein",
+      "area": "Halolipid & sterol",
+      "name": "2-Chlorofatty aldehyde protein adducts",
+      "kind": "Protein lipoxidation",
+      "gap": "new",
+      "tier": "C",
+      "context": "Cultured human endothelial cells exposed to an alkynyl analogue; proteomics",
+      "chemistry": "HOCl-targeted plasmalogen → α-chloroaldehyde; thiol substitution or reversible amine imine are distinct possibilities",
+      "observation": "A probe-based study reported stronger protein modification by the aldehyde than the corresponding acid and identified endothelial junction-associated targets.",
+      "boundary": "Probe enrichments are not quantitative site occupancy of native 2-ClFALD. A Schiff-base assay and nonreducing cysteine capture select different species.",
+      "measurement": "Native isotope-labeled adducts and parallel nonreducing/reductive workflows; distinguish site assignment from protein enrichment.",
+      "pmids": [
+        "35624804",
+        "36830062"
+      ],
+      "related": "p-chloro"
+    },
+    {
+      "id": "chlorofa",
+      "area": "Halolipid & sterol",
+      "name": "Very-long-chain 2-chlorofatty acids (VLC 2-ClFA)",
+      "kind": "Oxidized-lipid companion, not a protein adduct",
+      "gap": "new",
+      "tier": "H",
+      "context": "Activated human neutrophils; human sepsis plasma; ESI-MS",
+      "chemistry": "Plasmalogen oxidation produces α-chloroaldehydes, subsequently oxidized to α-chlorofatty acids",
+      "observation": "Very-long-chain plasmalogens and MPO-related products were identified; circulating VLC 2-ClFA was elevated in the sepsis cohort.",
+      "boundary": "This is a stable damage-route marker, not a covalent protein adduct count or population aging trend.",
+      "measurement": "Normalize to specific parent plasmalogen pools; compare precursor aldehyde and GSH conjugates; separate chain length and chlorination.",
+      "pmids": [
+        "34902676"
+      ],
+      "related": "p-chloro",
+      "structures": [
+        {
+          "asset": "coverage-structures/2clfa-c22.svg",
+          "caption": "2-Chlorodocosanoic acid (C22 representative of the VLC class); alpha stereochemistry unassigned.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/34902676/",
+          "kind": "Literature-derived chain-length exemplar"
+        },
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/11087559",
+          "cid": "11087559",
+          "caption": "C16 2-chlorofatty acid homolog (not the C22 example)",
+          "formula": "C16H31ClO2",
+          "kind": "Database structure reference"
+        }
+      ]
+    },
+    {
+      "id": "seco-ab",
+      "area": "Halolipid & sterol",
+      "name": "Cholesterol secosterol A/B protein adduction",
+      "kind": "Sterol-carbonyl adduct",
+      "gap": "new",
+      "tier": "B",
+      "context": "Model peptide/protein adduction; LC-MS/MS; human bronchial cell exposure model",
+      "chemistry": "Oxidized cholesterol secosterol aldehydes exchange with amines; Schiff-base and dehydrated species may coexist",
+      "observation": "Secosterol A/B were among the most reactive oxysterols in the model assay; a separate bronchial-cell study linked secosterol exposure to LXR adduction and altered signaling.",
+      "boundary": "Secosterols do not uniquely prove ozone chemistry: singlet oxygen can yield related products. Product detection and site-resolved human tissue burden are different questions.",
+      "measurement": "Use authentic A/B, dehydration-product standards and independent product confirmation; do not infer in vivo ozone from one sterol aldehyde.",
+      "pmids": [
+        "25185119",
+        "27703007",
+        "19358613"
+      ],
+      "related": "p-hne"
+    },
+    {
+      "id": "hel",
+      "area": "Halolipid & sterol",
+      "name": "Nε-Hexanoyllysine (HEL)",
+      "kind": "Lipid-hydroperoxide lysine amide",
+      "gap": "new",
+      "tier": "H",
+      "context": "Human urine; LC-MS/MS precursor/product ions",
+      "chemistry": "Lys–NH–C(O)–(CH₂)₄–CH₃; oxidation-derived acyl transfer",
+      "observation": "Nε-HEL was identified in human urine; α-amino hexanoyllysine was rarely detected in that assay.",
+      "boundary": "Urinary free/peptide/end-product concentrations are not tissue occupancy. Other origins must be excluded before attributing every HEL molecule to a specific dietary lipid.",
+      "measurement": "Use isotope-dilution LC-MS/MS, separate Nα/Nε and measure released versus protein-bound pools.",
+      "pmids": [
+        "15528045"
+      ],
+      "related": "p-propionyl",
+      "structures": [
+        {
+          "asset": "coverage-structures/hel.svg",
+          "caption": "Free Nε-hexanoyllysine connectivity; lysine alpha stereochemistry not drawn. Not an intact modified protein.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/15528045/",
+          "kind": "Literature-derived full connectivity"
+        },
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/54463764",
+          "cid": "54463764",
+          "caption": "N6-caproyl-L-lysine, including L configuration",
+          "formula": "C12H24N2O3",
+          "kind": "Database structure reference"
+        }
+      ]
+    },
+    {
+      "id": "prl-route",
+      "area": "Halolipid & sterol",
+      "name": "Propionyllysine as a lipid-hydroperoxide product (PRL)",
+      "kind": "Source distinction for existing Kpr structure",
+      "gap": "expand",
+      "tier": "H",
+      "context": "Human urine; isotope dilution LC-MS/MS; model oxidized ω-3 lipids",
+      "chemistry": "Kpr structure is already represented; alternative formation from oxidized ω-3 lipid species",
+      "observation": "Urinary PRL and HEL were quantified together and differed between the reported diabetic and control groups.",
+      "boundary": "An identical propionyllysine structure can also arise from acyl-CoA-associated PTMs; this is a source-specific route, not a new chemical structure or unique ω-3 intake marker.",
+      "measurement": "Use labeled lipid versus propionyl-CoA substrate tracing and intact peptide/occupancy data before assigning formation route.",
+      "pmids": [
+        "19272447"
+      ],
+      "related": "p-propionyl"
+    },
+    {
+      "id": "hde-dg",
+      "area": "Sphingolipid aldehyde",
+      "name": "trans-2-Hexadecenal cyclic dG adducts",
+      "kind": "DNA adduct",
+      "gap": "new",
+      "tier": "B",
+      "context": "Purified nucleoside and DNA reaction model; characterized diastereomers",
+      "chemistry": "Sphingosine-1-phosphate lyase yields (2E)-hexadecenal; dG can yield cyclic 1,N²-propano-type adducts with a long alkyl chain",
+      "observation": "Two diastereomeric cyclic deoxyguanosine products were characterized in vitro.",
+      "boundary": "An endogenous source enzyme is established, but native tissue DNA adduct frequency and mutagenicity in humans were not established here.",
+      "measurement": "Match both diastereomeric standards in DNA-digest assays with isotope dilution, sample-formation blanks and enzyme perturbation.",
+      "pmids": [
+        "22727907"
+      ],
+      "related": "d-hneg",
+      "structures": [
+        {
+          "asset": "coverage-structures/hde.svg",
+          "caption": "(E)-2-Hexadecenal, reactive precursor; the cyclic DNA adduct is not shown.",
+          "source": "https://pubchem.ncbi.nlm.nih.gov/compound/5280541",
+          "kind": "Verified precursor connectivity"
+        },
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5280541",
+          "cid": "5280541",
+          "caption": "(2E)-2-hexadecenal precursor",
+          "formula": "C16H30O",
+          "kind": "Database structure reference"
+        }
+      ]
+    },
+    {
+      "id": "hde-gsh-protein",
+      "area": "Sphingolipid aldehyde",
+      "name": "2E-Hexadecenal–GSH and amino-acid/protein conjugates",
+      "kind": "Protein / small-molecule adduct",
+      "gap": "new",
+      "tier": "C",
+      "context": "Cell-free LC-MS/MS; treated HepG2 lysates; recombinant HDAC1",
+      "chemistry": "α,β-unsaturated sphingolipid-derived aldehyde forms Michael-type adducts and other products",
+      "observation": "Stable-isotope references identified seven amino acid products and two GSH conjugates in models; both GSH conjugates were observed in treated HepG2 lysates. Histidine Michael product was prominent in the protein studies.",
+      "boundary": "Exogenously treated lysate is not intact-cell basal abundance. HDAC1 in vitro adduction is not evidence of a universal epigenetic injury mechanism.",
+      "measurement": "Measure native HDE and individual product isomers; use ALDH/SGPL1 perturbations and isotope tracing to resolve production and removal.",
+      "pmids": [
+        "28588048",
+        "34085165"
+      ],
+      "related": "p-hne",
+      "structures": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5280541",
+          "cid": "5280541",
+          "caption": "(2E)-2-hexadecenal precursor; not the conjugated product",
+          "formula": "C16H30O",
+          "kind": "Database structure reference"
+        }
+      ]
+    },
+    {
+      "id": "co-alation",
+      "area": "Redox conjugate",
+      "name": "Protein CoAlation (Cys–S–S–CoA)",
+      "kind": "Reversible mixed disulfide",
+      "gap": "new",
+      "tier": "M",
+      "context": "Mammalian cells/tissues under oxidant/metabolic stress; antibody enrichment and MS; human PRDX5",
+      "chemistry": "Oxidized protein thiol + CoA thiol → mixed disulfide",
+      "observation": "Stress-responsive protein-bound CoA and altered activity of selected targets were observed. Human peroxiredoxin 5 was studied as one substrate.",
+      "boundary": "Reversibility and protection from overoxidation make this a regulated/adaptive comparator, not automatically permanent damage or a direct measure of age.",
+      "measurement": "Nonreducing preparation, reduction control, site-level LC-MS/MS for intact CoA remnant, compare S-glutathionylation and changes in total protein.",
+      "pmids": [
+        "28341808",
+        "31375973",
+        "35883853"
+      ],
+      "related": "p-ssg"
+    },
+    {
+      "id": "gsa",
+      "area": "Redox conjugate",
+      "name": "Glutathione sulfonamide (GSA)",
+      "kind": "Intramolecular irreversible GSH oxidation product",
+      "gap": "new",
+      "tier": "H",
+      "context": "Pediatric human bronchoalveolar lavage; LC-MS/MS; oxidant controls",
+      "chemistry": "GSH thiol and γ-glutamyl amino group join via an intramolecular S(O)₂–N bond",
+      "observation": "Validated isotope-dilution LC-MS/MS identified GSA in biological specimens; elevated GSA was observed in cystic-fibrosis airways.",
+      "boundary": "GSA is strongly associated with HOCl chemistry, but other oxidants can make it in models. Disease-associated detection does not establish an aging effect. Structure caution: PubChem CID 129709678 uses the same name but depicts a different O-sulfamate with two sulfur atoms; do not substitute it for the nine-member cyclic GSH sulfonamide. NMR/MS supports two Glu-alpha epimers.",
+      "measurement": "Simultaneously assay GSH/GSSG/GSA with fast thiol blocking and isotope standards; record matrix, MPO and infection context.",
+      "pmids": [
+        "19414284",
+        "24659542",
+        "16846394",
+        "18447396"
+      ],
+      "related": "p-sulfenamide",
+      "structures": [
+        {
+          "asset": "coverage-structures/gsa.svg",
+          "caption": "Nine-membered cyclic sulfonamide connectivity established by NMR/MS; the equilibrium Glu alpha epimers and Cys stereochemistry are not drawn.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/18447396/",
+          "kind": "Literature-derived full connectivity"
+        }
+      ]
+    },
+    {
+      "id": "slg",
+      "area": "Redox conjugate",
+      "name": "S-D-Lactoylglutathione (SLG/LGSH)",
+      "kind": "Thioester intermediate and acyl-donor species",
+      "gap": "expand",
+      "tier": "C",
+      "context": "GLO2 knockout cell systems; stable isotope tracing; macrophage studies",
+      "chemistry": "MG–GSH hemithioacetal → GLO1 → S-D-lactoyl-GSH; GLO2 hydrolysis or competing acyl transfer",
+      "observation": "LGSH accumulation and protein lactoylation were linked by perturbation; PHGDH activity and serine flux were reduced in a GLO2 knockout model; a cysteine-assisted transfer route was reported.",
+      "boundary": "The protein D-lactoyllysine record already exists, but the donor/repair node lacks a dedicated small-molecule record. Distinguish D-lactoyllysine, L-lactyllysine and CEL; studies report different inflammatory outcomes by context.",
+      "measurement": "Quantify LGSH, GSH, MGO and D-lactate with rapid quench; use site- and stereo-specific product measurements, GLO2 rescue and flux tracing.",
+      "pmids": [
+        "31767537",
+        "39988553",
+        "39757301",
+        "38307385"
+      ],
+      "related": "p-lactyl",
+      "structures": [
+        {
+          "asset": "coverage-structures/slg.svg",
+          "caption": "S-lactoyl thioester motif: G = GSH remainder attached to explicit cysteinyl sulfur. D configuration is provided in the full reference, not depicted locally.",
+          "source": "https://pubmed.ncbi.nlm.nih.gov/31767537/",
+          "kind": "Literature-derived local connectivity"
+        },
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/440018",
+          "cid": "440018",
+          "caption": "S-D-lactoylglutathione with (2R)-lactoyl group",
+          "formula": "C13H21N3O8S",
+          "kind": "Database structure reference"
+        }
+      ]
+    },
+    {
+      "id": "itp",
+      "area": "Nucleotide-pool sanitation",
+      "name": "ITP/dITP and ITPA",
+      "kind": "Noncanonical nucleotide pool, not necessarily a DNA adduct",
+      "gap": "new",
+      "tier": "C",
+      "context": "Human enzymes and mammalian cell perturbations",
+      "chemistry": "Deamination or off-path phosphorylation produces inosine triphosphates; ITPA hydrolyses them to monophosphates",
+      "observation": "Human ITPA hydrolysis and challenged-cell phenotypes were reported; ITPA-deficient human and mouse cells exhibited DNA instability and growth arrest with MLH1/PMS2 dependence.",
+      "boundary": "Normal inosine in RNA (e.g. editing) is not proof of nucleotide-pool misincorporation; ITP/dITP abundance and site-level lesion assignment are different quantities.",
+      "measurement": "Individually quantify ITP/dITP and IMP/dIMP with nucleotide standards; track genomic insertion versus RNA editing and ITPA expression/function.",
+      "pmids": [
+        "20542141",
+        "22384212",
+        "27618981"
+      ],
+      "related": "d-hx",
+      "structures": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/135398643",
+          "cid": "135398643",
+          "caption": "Inosine 5′-triphosphate (neutral reference; not dITP)",
+          "formula": "C10H15N4O14P3",
+          "kind": "Database structure reference"
+        }
+      ]
+    },
+    {
+      "id": "idp",
+      "area": "Nucleotide-pool sanitation",
+      "name": "IDP/dIDP and NUDT16",
+      "kind": "Noncanonical nucleotide diphosphates",
+      "gap": "new",
+      "tier": "C",
+      "context": "Recombinant NUDT16; knockdown in HeLa cells",
+      "chemistry": "IDP/dIDP → IMP/dIMP + phosphate",
+      "observation": "NUDT16 preferentially hydrolyzed inosine diphosphates among the substrates tested; knockdown increased measured RNA inosine and DNA strand breaks.",
+      "boundary": "The reported RNA inosine increase does not itself distinguish editing from incorporation. NUDT16 has other activities; a viability phenotype alone does not assign mechanism.",
+      "measurement": "Resolve mono-/di-/triphosphates, compare catalytic rescue and ITPA controls, determine incorporation versus downstream repair.",
+      "pmids": [
+        "20385596",
+        "20542141"
+      ],
+      "related": "d-hx",
+      "structures": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/135398651",
+          "cid": "135398651",
+          "caption": "Inosine diphosphate",
+          "formula": "C10H14N4O11P2",
+          "kind": "Database structure reference"
+        },
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/135398667",
+          "cid": "135398667",
+          "caption": "2′-Deoxyinosine diphosphate",
+          "formula": "C10H14N4O10P2",
+          "kind": "Database structure reference"
+        }
+      ]
+    },
+    {
+      "id": "m6amp",
+      "area": "Nucleotide-pool sanitation",
+      "name": "RNA-derived m⁶AMP, m⁶,⁶AMP and i⁶AMP",
+      "kind": "Modified nucleoside/monophosphate turnover; comparator",
+      "gap": "new",
+      "tier": "M",
+      "context": "Human and plant cellular metabolism; knockout mouse study (2025)",
+      "chemistry": "RNA catabolism releases modified adenosines; ADK phosphorylation followed by ADAL-dependent conversion to IMP",
+      "observation": "ADAL-dependent m⁶AMP catabolism was shown previously; the 2025 study extended the route to dimethyl- and isopentenyladenosine metabolites and linked accumulation with altered AMPK/lysosomal function in models.",
+      "boundary": "The modifications are legitimate RNA marks before catabolism, not spontaneous RNA damage. Mouse KO toxicity is not normal-human accumulation.",
+      "measurement": "Track the three monophosphates plus free nucleosides and IMP using authenticated species, compare ADK/ADAL perturbation and rescue.",
+      "pmids": [
+        "29884623",
+        "40840445"
+      ],
+      "related": "r-m1ar",
+      "structures": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/16760025",
+          "cid": "16760025",
+          "caption": "N6-methyl-AMP representative of the monophosphate panel; does not depict dimethyl or isopentenyl analogs",
+          "formula": "C11H16N5O7P",
+          "kind": "Database structure reference"
+        }
+      ]
+    },
+    {
+      "id": "m6datp",
+      "area": "Nucleotide-pool sanitation",
+      "name": "N⁶-Methyl-dATP/dAMP (free pool)",
+      "kind": "Aberrant nucleotide-recycling substrate",
+      "gap": "new",
+      "tier": "C",
+      "context": "Human MTH1 structure/kinetics and human cell isotope tracing; zebrafish embryo challenge",
+      "chemistry": "MTH1 converts N⁶-methyl-dATP to monophosphate; ADAL-mediated metabolism of modified purine nucleotides limits aberrant DNA incorporation",
+      "observation": "Biochemical hydrolysis and zebrafish incorporation under challenge were reported; isotope tracing in mammalian cell lines showed that most tested lines excluded DNA incorporation from RNA turnover, whereas ADAL depletion exposed a route.",
+      "boundary": "Mammalian DNA 6mA assays are highly vulnerable to bacterial/RNA contamination and sensitivity problems. This is a sanitization mechanism, not a claim of widespread mammalian DNA methylation.",
+      "measurement": "Use stable isotope tracing from RNA, rigorous nuclease/microbial contamination controls, and ultra-sensitive LC-MS/MS validated against blanks.",
+      "pmids": [
+        "32144205",
+        "37366109",
+        "32206710"
+      ],
+      "related": "d-poola",
+      "structures": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/155920204",
+          "cid": "155920204",
+          "caption": "N6-methyl-dATP tetra-anion, not the monophosphate",
+          "formula": "C11H14N5O12P3−4",
+          "kind": "Database structure reference"
+        }
+      ]
+    },
+    {
+      "id": "o6mdgtp",
+      "area": "Nucleotide-pool sanitation",
+      "name": "O⁶-Methyl-dGTP (MTH1 before MGMT)",
+      "kind": "Damaged DNA precursor pool",
+      "gap": "new",
+      "tier": "C",
+      "context": "Human/zebrafish MTH1 structure and biochemistry; zebrafish embryo and human cell exposure models",
+      "chemistry": "O⁶-Me-dGTP → O⁶-Me-dGMP via NUDT1/MTH1; MGMT repairs incorporated O⁶-methylguanine",
+      "observation": "MTH1 hydrolysis was demonstrated with structural substrate-product evidence; embryo studies linked MTH1 activity and MGMT to survival after challenge.",
+      "boundary": "Challenge experiments do not establish ordinary tissue frequency. Hydrolysis of a free triphosphate is distinct from direct lesion reversal in DNA.",
+      "measurement": "Quantify precursor and DNA-lesion pools separately; compare enzyme and alkylation challenge controls with matched matrices.",
+      "pmids": [
+        "30304478"
+      ],
+      "related": "d-o6mg",
+      "structures": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/115311",
+          "cid": "115311",
+          "caption": "2′-Deoxy-6-O-methylguanosine triphosphate (neutral reference)",
+          "formula": "C11H18N5O13P3",
+          "kind": "Database structure reference"
+        }
+      ]
+    },
+    {
+      "id": "8oxogtp",
+      "area": "Nucleotide-pool sanitation",
+      "name": "8-Oxo-GTP/GDP (ribonucleotides)",
+      "kind": "Oxidized RNA precursor pool",
+      "gap": "new",
+      "tier": "B",
+      "context": "Human enzyme assays and mammalian biochemical studies; heterologous cellular experiments",
+      "chemistry": "Oxidation of GTP/GDP → 8-oxo-GTP/GDP; MTH1/NUDT5-mediated hydrolysis limits precursor recycling",
+      "observation": "Mammalian precursor interconversion and hydrolysis were measured; oxidized GDP can be phosphorylated and 8-oxo-GTP can be accepted during RNA synthesis.",
+      "boundary": "Do not confuse ribonucleotides with existing 8-oxo-dGTP/dGDP. Probe-specific bacterial rescue or biochemical activity does not quantify endogenous neuronal RNA burden.",
+      "measurement": "Resolve ribose/deoxyribose and phosphorylation states; minimize extraction oxidation and assay RNA incorporation separately.",
+      "pmids": [
+        "10090747",
+        "16002790",
+        "19362141"
+      ],
+      "related": "d-poolg",
+      "structures": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/135871106",
+          "cid": "135871106",
+          "caption": "8-Oxo-GTP tetra-anion (ribonucleotide)",
+          "formula": "C10H12N5O15P3−4",
+          "kind": "Database structure reference"
+        }
+      ]
+    },
+    {
+      "id": "2ohatp",
+      "area": "Nucleotide-pool sanitation",
+      "name": "2-Hydroxy-ATP (ribonucleotide)",
+      "kind": "Oxidized adenine precursor pool",
+      "gap": "new",
+      "tier": "B",
+      "context": "Purified human MTH1; HPLC pyrophosphatase assay",
+      "chemistry": "2-OH-ATP → monophosphate + PPi by MTH1",
+      "observation": "Purified human MTH1 preferentially hydrolyzed 2-hydroxy-ATP among tested oxidized purine ribotriphosphates.",
+      "boundary": "ATP differs from dATP; enzyme activity in vitro is not a measured endogenous 2-OH-ATP concentration or proof of signaling effects.",
+      "measurement": "Include 2-oxo/isoguanine-related standards with ribose specificity, fast anaerobic extraction controls and activity measurements.",
+      "pmids": [
+        "11139615"
+      ],
+      "related": "d-poola",
+      "structures": [
+        {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/12942934",
+          "cid": "12942934",
+          "caption": "2-Hydroxy-ATP neutral tautomeric reference (ribonucleotide)",
+          "formula": "C10H16N5O14P3",
+          "kind": "Database structure reference"
+        }
+      ]
+    },
+    {
+      "id": "fn3k",
+      "area": "Glycation repair",
+      "name": "Protein-bound fructosamine 3-phosphate (FN3K)",
+      "kind": "Transient repair intermediate",
+      "gap": "expand",
+      "tier": "C",
+      "context": "Purified human FN3K; intact human erythrocytes under elevated glucose; peptide mapping",
+      "chemistry": "Fructoselysine → FN3K(ATP) → fructosamine 3-P → amine + 3-deoxyglucosone + Pi",
+      "observation": "Human erythrocyte studies supported intracellular processing of early glycated Hb and mapped several susceptible lysine sites; a downstream 3DG oxidation product was measured.",
+      "boundary": "This is repair of accessible early ketoamine adducts, not reversal of mature AGE crosslinks. Some experiments used high glucose. Repair can release another reactive metabolite (3DG).",
+      "measurement": "Measure both substrate and phosphorylated intermediate with rapid quench; track 3DG fate and peptide-site occupancy; compare FN3K perturbation.",
+      "pmids": [
+        "11522682",
+        "11975663",
+        "15102834"
+      ],
+      "related": "p-fl"
+    },
+    {
+      "id": "fn3krp",
+      "area": "Glycation repair",
+      "name": "Protein ribulosamine / psicosamine 3-phosphates (FN3KRP)",
+      "kind": "Transient repair intermediates",
+      "gap": "new",
+      "tier": "C",
+      "context": "Human erythrocytes, purified enzyme and phosphorylated model compounds",
+      "chemistry": "Ribulosamine or psicosamine → C3-phosphorylation → unstable ketoamine intermediate",
+      "observation": "Human erythrocyte FN3KRP recognized these ketoamines, but not fructosamines; in vitro lability differed between products.",
+      "boundary": "The native intracellular substrate distribution and tissue concentrations remain uncertain. A compound reacting in vitro may not have a dominant physiological role.",
+      "measurement": "Keep C3, C5/C6 phosphoisomers separate; use matched model standards and rapid handling; monitor ATP hydrolysis vs net deglycation.",
+      "pmids": [
+        "15137908",
+        "15331600"
+      ],
+      "related": "p-r5p"
+    },
+    {
+      "id": "acp1",
+      "area": "Glycation repair",
+      "name": "Protein ribulosamine 5-phosphates (ACP1/LMW-PTP-A)",
+      "kind": "Phosphorylated glycation product / repair candidate",
+      "gap": "expand",
+      "tier": "B",
+      "context": "Human erythrocyte enzyme purification; recombinant ACP1",
+      "chemistry": "Ribose-5-P glycation → ribulosamine-5-P → ACP1 dephosphorylation → FN3KRP substrate",
+      "observation": "Purification and recombinant assays identified LMW-PTP-A as protein-RN5P phosphatase, providing a mechanistic bridge from R5P glycation.",
+      "boundary": "Biochemical activity is established, but native target-level turnover and extent in vivo are not established by the cited assay.",
+      "measurement": "Measure protein-bound R5P-derived ketoamine phosphoisomers; use knockdown/catalytic rescue and control for phosphotyrosine activity.",
+      "pmids": [
+        "17472574"
+      ],
+      "related": "p-r5p"
+    },
+    {
+      "id": "mdp1",
+      "area": "Glycation repair",
+      "name": "Protein fructosamine 6-phosphates (MDP1)",
+      "kind": "Phosphorylated glycation product / repair candidate",
+      "gap": "new",
+      "tier": "B",
+      "context": "Rat tissue enzyme purification; recombinant human MDP1 and glycated protein assays",
+      "chemistry": "Glucose-6-P glycation yields fructosamine-6-P; MDP1 removes the 6-P group before FN3K processing",
+      "observation": "Human recombinant MDP1 strongly preferred protein-bound fructosamine-6-P over phosphotyrosine and rendered model glycated lysozyme susceptible to FN3K.",
+      "boundary": "Biochemical specificity supports the route, not endogenous human tissue abundance or a proven dominant in vivo flux.",
+      "measurement": "Quantify phosphorylated/unphosphorylated ketoamines and enzyme activities using matched standards, avoiding decomposition and handling-dependent 3DG release.",
+      "pmids": [
+        "16670083"
+      ],
+      "related": "p-fl"
+    },
+    {
+      "id": "8formylfad",
+      "area": "Cofactor chemistry",
+      "name": "8-Formyl-FAD bound in human electron-transfer flavoprotein",
+      "kind": "Cofactor alteration; functional comparator, not proven damage",
+      "gap": "new",
+      "tier": "B",
+      "context": "Purified human ETF, spectroscopic/structural and client-binding assays",
+      "chemistry": "Flavin 8α-methyl group → formyl group; distinct from redox FAD/FADH₂ cycling",
+      "observation": "8-formyl-FAD was characterized as a pH-dependent alteration in ETF; it changed the interaction with a client enzyme in the assay.",
+      "boundary": "This alteration enhanced one binding interaction, so it is not necessarily damage. Extent and relevance in native human tissues are unresolved.",
+      "measurement": "Distinguish native from storage-induced cofactor transformation; measure extracted bound cofactor, apo/holo occupancy and orthogonal enzyme kinetics.",
+      "pmids": [
+        "29301933"
+      ],
+      "related": "p-formyl"
+    }
+  ]
+}

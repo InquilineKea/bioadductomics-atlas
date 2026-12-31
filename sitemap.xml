@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://inquilinekea.github.io/bioadductomics-atlas/</loc></url>
+  <url><loc>https://inquilinekea.github.io/bioadductomics-atlas/visual-catalogue.html</loc></url>
   <url><loc>https://inquilinekea.github.io/bioadductomics-atlas/expanded-chemistry.html</loc></url>
+  <url><loc>https://inquilinekea.github.io/bioadductomics-atlas/deleteriome-metabolites.html</loc></url>
+  <url><loc>https://inquilinekea.github.io/bioadductomics-atlas/cyclic-adduct-chemistry.html</loc></url>
+  <url><loc>https://inquilinekea.github.io/bioadductomics-atlas/protein-lipidation.html</loc></url>
+  <url><loc>https://inquilinekea.github.io/bioadductomics-atlas/taurine-conjugation.html</loc></url>
+  <url><loc>https://inquilinekea.github.io/bioadductomics-atlas/measurement-rigor.html</loc></url>
+  <url><loc>https://inquilinekea.github.io/bioadductomics-atlas/damage-control-network.html</loc></url>
+  <url><loc>https://inquilinekea.github.io/bioadductomics-atlas/coverage-audit.html</loc></url>
 </urlset>
