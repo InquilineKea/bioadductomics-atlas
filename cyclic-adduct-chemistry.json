@@ -1,0 +1,496 @@
+[
+  {
+    "id": "hcy",
+    "family": "Hcy",
+    "name": "L-Homocysteine",
+    "formula": "C4H9NO2S",
+    "cid": "91552",
+    "neutralMonoisotopicMass": 135.035399708,
+    "structure": "Open-chain α-amino acid; free thiol and carboxylate",
+    "chemistry": "Zwitterionic backbone; thiol oxidation and mixed disulfides; not the activated acyl donor.",
+    "evidence": "Reference parent, not modified peptide.",
+    "refs": [
+      "https://pubchem.ncbi.nlm.nih.gov/compound/91552"
+    ]
+  },
+  {
+    "id": "htl",
+    "family": "Hcy",
+    "name": "L-Homocysteine thiolactone",
+    "formula": "C4H7NOS",
+    "cid": "134505",
+    "neutralMonoisotopicMass": 117.024835024,
+    "structure": "Five-membered cyclic thioester; α-amino group; S-configured C3",
+    "chemistry": "Hcy − H2O; amine pKa 6.67±0.05; electrophilic carbonyl, no free thiol before ring opening.",
+    "evidence": "Database formula; pKa experimentally reported.",
+    "refs": [
+      "https://pubchem.ncbi.nlm.nih.gov/compound/134505",
+      "https://pubmed.ncbi.nlm.nih.gov/16952131/"
+    ],
+    "pubchemComputed": {
+      "xlogp": -0.1,
+      "tpsa": 68.4,
+      "hbd": 1,
+      "hba": 3,
+      "rot": 0
+    },
+    "sourceSmiles": "C1CSC(=O)[C@H]1N"
+  },
+  {
+    "id": "htl-hcl",
+    "family": "Hcy",
+    "name": "L-Homocysteine thiolactone hydrochloride",
+    "formula": "C4H8ClNOS",
+    "cid": "10313226",
+    "neutralMonoisotopicMass": 153.001512738,
+    "structure": "Acid addition salt",
+    "chemistry": "Not the free neutral precursor and never use the intact salt formula as a peptide mass shift.",
+    "evidence": "Database formula.",
+    "refs": [
+      "https://pubchem.ncbi.nlm.nih.gov/compound/10313226"
+    ]
+  },
+  {
+    "id": "hcy-n-lys",
+    "family": "Hcy",
+    "name": "Nε-homocysteinyl-L-lysine",
+    "formula": "C10H21N3O3S",
+    "cid": null,
+    "neutralMonoisotopicMass": 263.130362723,
+    "structure": "Lys side-chain amide plus a new α-amino group and free terminal thiol",
+    "chemistry": "Lys + HTL; protein Lys increment C4H7NOS, +117.024835 Da. Not a cyclic ring in product.",
+    "evidence": "Free amino-acid conjugate formula derived by balanced addition; peptide-site identity verified in primary studies.",
+    "refs": [
+      "https://pubmed.ncbi.nlm.nih.gov/10884371/",
+      "https://pubmed.ncbi.nlm.nih.gov/24292153/"
+    ]
+  },
+  {
+    "id": "hcy-s-cys",
+    "family": "Hcy",
+    "name": "S-homocysteinyl-L-cysteine",
+    "formula": "C7H14N2O4S2",
+    "cid": null,
+    "neutralMonoisotopicMass": 254.039499287,
+    "structure": "Mixed disulfide between Cys and Hcy",
+    "chemistry": "Cys + Hcy − H2. Protein Cys increment C4H7NO2S +133.019749 Da; reducible disulfide, not N-amide.",
+    "evidence": "Free amino-acid conjugate formula derived; albumin Cys34 context documented.",
+    "refs": [
+      "https://pubmed.ncbi.nlm.nih.gov/15691507/",
+      "https://doi.org/10.1152/physrev.00003.2018"
+    ]
+  },
+  {
+    "id": "homocystine",
+    "family": "Hcy",
+    "name": "L-Homocystine",
+    "formula": "C8H16N2O4S2",
+    "cid": "439579",
+    "neutralMonoisotopicMass": 268.055149352,
+    "structure": "Symmetric disulfide; two α-amino acid moieties",
+    "chemistry": "2 Hcy − H2; oxidation state differs from thiolactone.",
+    "evidence": "Database formula.",
+    "refs": [
+      "https://pubchem.ncbi.nlm.nih.gov/compound/439579"
+    ]
+  },
+  {
+    "id": "thiazine",
+    "family": "Hcy",
+    "name": "1,3-Tetrahydrothiazine-4-carboxylic acid",
+    "formula": "C5H9NO2S",
+    "cid": null,
+    "neutralMonoisotopicMass": 147.035399708,
+    "structure": "Six-member N,S-heterocycle; free carboxyl group",
+    "chemistry": "HTL + formaldehyde; same net composition as open Hcy + aldehyde − H2O. New ring is not retained thiolactone.",
+    "evidence": "Formula derived from balanced model reaction; primary kinetic paper reports product.",
+    "refs": [
+      "https://pubmed.ncbi.nlm.nih.gov/16952131/"
+    ]
+  },
+  {
+    "id": "methylthiazine",
+    "family": "Hcy",
+    "name": "2-Methyl-1,3-tetrahydrothiazine-4-carboxylic acid",
+    "formula": "C6H11NO2S",
+    "cid": null,
+    "neutralMonoisotopicMass": 161.051049772,
+    "structure": "Six-member N,S-heterocycle; additional C2 stereochemistry possible",
+    "chemistry": "HTL + acetaldehyde; exact relative configuration not assigned here.",
+    "evidence": "Formula derived from balanced model reaction; 2-substituted product in primary study.",
+    "refs": [
+      "https://pubmed.ncbi.nlm.nih.gov/16952131/"
+    ]
+  },
+  {
+    "id": "plp-thiazine",
+    "family": "Hcy",
+    "name": "Pyridoxal 5′-phosphate-derived tetrahydrothiazine",
+    "formula": "C12H17N2O7PS",
+    "cid": null,
+    "neutralMonoisotopicMass": 364.049409067,
+    "structure": "Phosphorylated substituted N,S-heterocycle",
+    "chemistry": "Formal HTL + PLP composition, calculated neutral formula; individual stereoisomer/ion state not assigned.",
+    "evidence": "Proposed composition for aldehyde-condensation branch, not a quantitative human adduct assay.",
+    "refs": [
+      "https://pubmed.ncbi.nlm.nih.gov/16952131/"
+    ]
+  },
+  {
+    "id": "nadh",
+    "family": "NAD",
+    "name": "NADH",
+    "formula": "C21H29N7O14P2",
+    "cid": "439153",
+    "neutralMonoisotopicMass": 665.124772636,
+    "structure": "Reduced 1,4-dihydronicotinamide dinucleotide, pyrophosphate",
+    "chemistry": "Highly polar; biologically relevant deprotonated phosphates; redox cofactor.",
+    "evidence": "Database free-acid composition.",
+    "refs": [
+      "https://pubchem.ncbi.nlm.nih.gov/compound/439153"
+    ]
+  },
+  {
+    "id": "s-nadhx",
+    "family": "NAD",
+    "name": "(6S)-NADHX",
+    "formula": "C21H31N7O15P2",
+    "cid": "440516",
+    "neutralMonoisotopicMass": 683.135337321,
+    "structure": "Hydrate at nicotinamide C6; additional stereocenter",
+    "chemistry": "NADH + H2O; NAXD accepts S epimer, redox inactive; major dianion at physiological pH.",
+    "evidence": "Database free-acid formula; biochemical repair pathway.",
+    "refs": [
+      "https://pubchem.ncbi.nlm.nih.gov/compound/440516",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3308837/"
+    ],
+    "pubchemComputed": {
+      "xlogp": -6.3,
+      "tpsa": 338,
+      "hbd": 9,
+      "hba": 20,
+      "rot": 11
+    }
+  },
+  {
+    "id": "r-nadhx",
+    "family": "NAD",
+    "name": "(6R)-NADHX",
+    "formula": "C21H31N7O15P2",
+    "cid": "56927861",
+    "neutralMonoisotopicMass": 683.135337321,
+    "structure": "C6 epimer of S hydrate",
+    "chemistry": "Same exact mass, different geometry; NAXE interconverts epimers.",
+    "evidence": "Database free-acid formula; biochemical repair pathway.",
+    "refs": [
+      "https://pubchem.ncbi.nlm.nih.gov/compound/56927861",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3308837/"
+    ]
+  },
+  {
+    "id": "cyclic-nadhx",
+    "family": "NAD",
+    "name": "Cyclic NADHX (A/B stereoisomers)",
+    "formula": "C21H29N7O14P2",
+    "cid": null,
+    "neutralMonoisotopicMass": 665.124772636,
+    "structure": "Additional C6–O2′ connection to nicotinamide ribose via cyclodehydration",
+    "chemistry": "Hydrate − H2O, same formula as NADH; chromatographic/NMR distinction important, not normal NAXD substrate.",
+    "evidence": "Primary NMR identity; LC–MS source formula; no single isomer asserted.",
+    "refs": [
+      "https://www.sciencedirect.com/science/article/abs/pii/0003986176901661",
+      "https://www.sciencedirect.com/science/article/pii/S0092867426001091",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7317782/"
+    ]
+  },
+  {
+    "id": "nadph",
+    "family": "NAD",
+    "name": "NADPH",
+    "formula": "C21H30N7O17P3",
+    "cid": null,
+    "neutralMonoisotopicMass": 745.091103526,
+    "structure": "NADH with 2′-phosphate on adenosine ribose",
+    "chemistry": "Additional HPO3 vs NADH; very polar polyanion.",
+    "evidence": "Free-acid formula from primary NAXD mass table.",
+    "refs": [
+      "https://pubmed.ncbi.nlm.nih.gov/30576410/"
+    ]
+  },
+  {
+    "id": "s-nadphx",
+    "family": "NAD",
+    "name": "(S)-NADPHX",
+    "formula": "C21H32N7O18P3",
+    "cid": "440536",
+    "neutralMonoisotopicMass": 763.10166821,
+    "structure": "Hydrated reduced nicotinamide ring plus additional phosphate",
+    "chemistry": "S-form NAXD substrate, expected −4 at physiological pH; hydration +H2O.",
+    "evidence": "Database free-acid composition.",
+    "refs": [
+      "https://pubchem.ncbi.nlm.nih.gov/compound/440536",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3308837/"
+    ],
+    "sourceSmiles": "C1CC(=CN([C@H]1O)[C@H]2[C@@H]([C@@H]([C@H](O2)COP(=O)(O)OP(=O)(O)OC[C@@H]3[C@H]([C@H]([C@@H](O3)N4C=NC5=C(N=CN=C54)N)OP(=O)(O)O)O)O)O)C(=O)N",
+    "pubchemComputed": {
+      "tpsa": 384
+    }
+  },
+  {
+    "id": "r-nadphx",
+    "family": "NAD",
+    "name": "(R)-NADPHX",
+    "formula": "C21H32N7O18P3",
+    "cid": "56927827",
+    "neutralMonoisotopicMass": 763.10166821,
+    "structure": "Epimer of S-NADPHX",
+    "chemistry": "NAXE epimerizes; same mass as S-form.",
+    "evidence": "Database free-acid composition.",
+    "refs": [
+      "https://pubchem.ncbi.nlm.nih.gov/compound/56927827",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3308837/"
+    ],
+    "sourceSmiles": "C1CC(=CN([C@@H]1O)[C@H]2[C@@H]([C@@H]([C@H](O2)COP(=O)(O)OP(=O)(O)OC[C@@H]3[C@H]([C@H]([C@@H](O3)N4C=NC5=C(N=CN=C54)N)OP(=O)(O)O)O)O)O)C(=O)N"
+  },
+  {
+    "id": "cyclic-nadphx",
+    "family": "NAD",
+    "name": "Cyclic NADPHX",
+    "formula": "C21H30N7O17P3",
+    "cid": null,
+    "neutralMonoisotopicMass": 745.091103526,
+    "structure": "Cyclodehydrated hydrate carrying adenosine phosphate",
+    "chemistry": "Same elemental formula as NADPH, different ring connectivity.",
+    "evidence": "Primary NAXD mass table and pathway; no single cyclic stereo form assigned.",
+    "refs": [
+      "https://pubmed.ncbi.nlm.nih.gov/30576410/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3308837/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7317782/"
+    ]
+  },
+  {
+    "id": "gsh",
+    "family": "dGSH",
+    "name": "Reduced glutathione",
+    "formula": "C10H17N3O6S",
+    "cid": "124886",
+    "neutralMonoisotopicMass": 307.083806453,
+    "structure": "γ-Glutamyl-cysteinyl-glycine; thiol, peptide amides, two carboxyl groups",
+    "chemistry": "Normal reduced redox buffer; gamma peptide linkage.",
+    "evidence": "Database free-acid composition.",
+    "refs": [
+      "https://pubchem.ncbi.nlm.nih.gov/compound/124886"
+    ]
+  },
+  {
+    "id": "dgsh",
+    "family": "dGSH",
+    "name": "Deaminated glutathione (linear form)",
+    "formula": "C10H14N2O7S",
+    "cid": "71620685",
+    "neutralMonoisotopicMass": 306.052171971,
+    "structure": "α-Ketoacid in place of γ-glutamyl α-amino group; free cysteine thiol",
+    "chemistry": "Transamination −NH3 +O formal atom change; linear species minor, NIT1 hydrolysis.",
+    "evidence": "Database formula; enzyme paper identifies cyclic forms.",
+    "refs": [
+      "https://pubchem.ncbi.nlm.nih.gov/compound/71620685",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5402446/"
+    ],
+    "pubchemComputed": {
+      "tpsa": 151
+    },
+    "sourceSmiles": "C(CC(=O)N[C@@H](CS)C(=O)NCC(=O)O)C(=O)C(=O)O"
+  },
+  {
+    "id": "dgsh-ring",
+    "family": "dGSH",
+    "name": "Cyclic dGSH (two potential anomers)",
+    "formula": "C10H14N2O7S",
+    "cid": null,
+    "neutralMonoisotopicMass": 306.052171971,
+    "structure": "Cyclized carbonyl adduct equilibrium; keto carbon becomes a new stereocenter",
+    "chemistry": "Ring-chain isomers share composition; source reports two peaks, no detectable linear peak under assay conditions.",
+    "evidence": "Same formula inferred from intramolecular non-dehydrative ring closure; anomers not independent concentrations.",
+    "refs": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5402446/",
+      "https://air.unipr.it/retrieve/e177fbc5-60e6-50b0-e053-d805fe0adaee/PNAS-Nit1-2017.pdf"
+    ]
+  },
+  {
+    "id": "dgsh-ssg",
+    "family": "dGSH",
+    "name": "dGSH–GSH mixed disulfide",
+    "formula": "C20H29N5O13S2",
+    "cid": null,
+    "neutralMonoisotopicMass": 611.12032836,
+    "structure": "Mixed disulfide; one deaminated and one intact glutathione unit",
+    "chemistry": "dGSH + GSH − H2; redox product can confound free dGSH quantitation.",
+    "evidence": "Derived neutral formula; disulfide peak reported by source.",
+    "refs": [
+      "https://air.unipr.it/retrieve/e177fbc5-60e6-50b0-e053-d805fe0adaee/PNAS-Nit1-2017.pdf"
+    ]
+  },
+  {
+    "id": "dgsh-dimer",
+    "family": "dGSH",
+    "name": "dGSH disulfide dimer",
+    "formula": "C20H26N4O14S2",
+    "cid": null,
+    "neutralMonoisotopicMass": 610.088693878,
+    "structure": "Two oxidized dGSH thiols connected by S–S",
+    "chemistry": "2 dGSH − H2; may have multiple ring-chain states.",
+    "evidence": "Derived formula, product peak reported.",
+    "refs": [
+      "https://air.unipr.it/retrieve/e177fbc5-60e6-50b0-e053-d805fe0adaee/PNAS-Nit1-2017.pdf"
+    ]
+  },
+  {
+    "id": "4pe",
+    "family": "4PE",
+    "name": "4-Phospho-D-erythronic acid",
+    "formula": "C4H9O8P",
+    "cid": "449304",
+    "neutralMonoisotopicMass": 216.003504245,
+    "structure": "Acidic sugar phosphate; vicinal diol, carboxyl group",
+    "chemistry": "(2R,3R) D form; trianion C4H6O8P³⁻; highly polar, stereospecific enzyme inhibition.",
+    "evidence": "Database acid formula and separate trianion CID 45266760.",
+    "refs": [
+      "https://pubchem.ncbi.nlm.nih.gov/compound/449304",
+      "https://pubchem.ncbi.nlm.nih.gov/compound/45266760",
+      "https://pubmed.ncbi.nlm.nih.gov/27294321/"
+    ],
+    "sourceSmiles": "C([C@H]([C@H](C(=O)O)O)O)OP(=O)(O)O",
+    "pubchemComputed": {
+      "tpsa": 145,
+      "avgMolarMass": 216.08
+    }
+  },
+  {
+    "id": "kyn",
+    "family": "Kyn",
+    "name": "L-Kynurenine",
+    "formula": "C10H12N2O3",
+    "cid": "161166",
+    "neutralMonoisotopicMass": 208.084792254,
+    "structure": "Aromatic amine, aryl ketone, α-amino acid",
+    "chemistry": "Measured macroscopic pKa 1.19, 2.49, 9.33 (NMR); mostly zwitterionic near neutral pH.",
+    "evidence": "Database formula; experimental 2025 pKa table.",
+    "refs": [
+      "https://pubchem.ncbi.nlm.nih.gov/compound/161166",
+      "https://doi.org/10.3390/antiox14050589"
+    ],
+    "pubchemComputed": {
+      "tpsa": 106,
+      "xlogp": -2.2
+    }
+  },
+  {
+    "id": "3ohkyn",
+    "family": "Kyn",
+    "name": "3-Hydroxy-L-kynurenine",
+    "formula": "C10H12N2O4",
+    "cid": "11811",
+    "neutralMonoisotopicMass": 224.079706874,
+    "structure": "Aminophenol, aryl ketone, α-amino acid",
+    "chemistry": "Macro pKa 1.56, 2.69 (NMR), 8.65, 9.55 (potentiometry, lower-confidence separation); redox and UV chemistry distinct.",
+    "evidence": "Chiral database record; measured titration study with caveats.",
+    "refs": [
+      "https://pubchem.ncbi.nlm.nih.gov/compound/11811",
+      "https://doi.org/10.3390/antiox14050589"
+    ],
+    "pubchemComputed": {
+      "tpsa": 127,
+      "xlogp": -2.5,
+      "hbd": 4,
+      "hba": 6,
+      "rot": 4
+    }
+  },
+  {
+    "id": "3ohkg",
+    "family": "Kyn",
+    "name": "3-Hydroxykynurenine O-β-D-glucoside",
+    "formula": "C16H22N2O9",
+    "cid": "10960012",
+    "neutralMonoisotopicMass": 386.132530294,
+    "structure": "Phenolic oxygen glycoside, polyol, aryl ketone, α-amino acid",
+    "chemistry": "CID 10960012 shows aryl O-glucoside connectivity but does not resolve α-carbon stereo in record. Source study concerns natural L form; not the side-chain-glucoside or misnamed steroid record.",
+    "evidence": "Formula checked; stereochemistry limitation noted.",
+    "refs": [
+      "https://pubchem.ncbi.nlm.nih.gov/compound/10960012",
+      "https://pubmed.ncbi.nlm.nih.gov/10551806/"
+    ]
+  },
+  {
+    "id": "dkyn",
+    "family": "Kyn",
+    "name": "Deaminated kynurenine (unsaturated ketone)",
+    "formula": "C10H9NO3",
+    "cid": null,
+    "neutralMonoisotopicMass": 191.058243153,
+    "structure": "Conjugated aryl ketone/alkenoic acid, Michael acceptor",
+    "chemistry": "Loss of NH3 from parent; no original α-amino stereocenter, alkene geometry unspecified.",
+    "evidence": "Calculated neutral composition from reported reaction, not spectral assignment.",
+    "refs": [
+      "https://pubmed.ncbi.nlm.nih.gov/11726659/",
+      "https://pubmed.ncbi.nlm.nih.gov/17652742/"
+    ]
+  },
+  {
+    "id": "d3ohkyn",
+    "family": "Kyn",
+    "name": "Deaminated 3-hydroxykynurenine",
+    "formula": "C10H9NO4",
+    "cid": null,
+    "neutralMonoisotopicMass": 207.053157773,
+    "structure": "Aminophenol plus unsaturated side-chain ketone",
+    "chemistry": "Formal loss of NH3; oxidative and conjugate-addition chemistry are distinct.",
+    "evidence": "Calculated composition, family reaction evidence.",
+    "refs": [
+      "https://pubmed.ncbi.nlm.nih.gov/17389504/",
+      "https://pubmed.ncbi.nlm.nih.gov/10551806/"
+    ]
+  },
+  {
+    "id": "d3ohkg",
+    "family": "Kyn",
+    "name": "Deaminated 3OHKG (3OHCKAG)",
+    "formula": "C16H19NO9",
+    "cid": null,
+    "neutralMonoisotopicMass": 369.105981193,
+    "structure": "Glycosylated aryl unsaturated ketone",
+    "chemistry": "Formal loss NH3; 2008 study found chromophore at nominal 369 Da and absorbance max 410 nm in cataractous lenses.",
+    "evidence": "Formula derived; measured nominal mass, distinct from reduced deaminated UV filter.",
+    "refs": [
+      "https://pubmed.ncbi.nlm.nih.gov/18436210/"
+    ]
+  },
+  {
+    "id": "gsh-3ohkg",
+    "family": "Kyn",
+    "name": "Glutathionyl-3OHKG",
+    "formula": "C26H36N4O15S",
+    "cid": null,
+    "neutralMonoisotopicMass": 676.189787646,
+    "structure": "GSH thiol Michael addition product of deaminated 3OHKG",
+    "chemistry": "Formal sum of electrophile and GSH; 676 Da reported, orthogonal authentic standard matching.",
+    "evidence": "Calculated neutral formula, measured nominal mass and structural evidence.",
+    "refs": [
+      "https://pubmed.ncbi.nlm.nih.gov/10409626/"
+    ]
+  },
+  {
+    "id": "cys-3ohkg",
+    "family": "Kyn",
+    "name": "Cysteine–3OHKG",
+    "formula": "C19H26N2O11S",
+    "cid": null,
+    "neutralMonoisotopicMass": 490.125730837,
+    "structure": "Cysteine addition product, free small molecule rather than peptide site",
+    "chemistry": "Formal sum of electrophile and cysteine; new stereochemical possibilities; unstable product.",
+    "evidence": "Calculated composition; independent synthesis confirmed lens metabolite.",
+    "refs": [
+      "https://pubmed.ncbi.nlm.nih.gov/16949076/"
+    ]
+  }
+]

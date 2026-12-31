@@ -13,7 +13,8 @@
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC3308837/",
       "https://pubmed.ncbi.nlm.nih.gov/30576410/",
       "https://pubmed.ncbi.nlm.nih.gov/30098110/"
-    ]
+    ],
+    "monograph": "s-nadhx"
   },
   {
     "id": "r-nadhx",
@@ -28,7 +29,8 @@
     "sources": [
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC3308837/",
       "https://pubmed.ncbi.nlm.nih.gov/27616477/"
-    ]
+    ],
+    "monograph": "r-nadhx"
   },
   {
     "id": "s-nadphx",
@@ -43,7 +45,8 @@
     "sources": [
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC3308837/",
       "https://pubmed.ncbi.nlm.nih.gov/30098110/"
-    ]
+    ],
+    "monograph": "s-nadphx"
   },
   {
     "id": "r-nadphx",
@@ -57,7 +60,8 @@
     "priority": "P2",
     "sources": [
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC3308837/"
-    ]
+    ],
+    "monograph": "r-nadphx"
   },
   {
     "id": "cyclic-nadhx",
@@ -72,7 +76,8 @@
     "sources": [
       "https://pubmed.ncbi.nlm.nih.gov/27616477/",
       "https://pubmed.ncbi.nlm.nih.gov/30098110/"
-    ]
+    ],
+    "monograph": "cyclic-nadhx"
   },
   {
     "id": "dgsh",
@@ -86,7 +91,8 @@
     "priority": "P1",
     "sources": [
       "https://pubmed.ncbi.nlm.nih.gov/28373563/"
-    ]
+    ],
+    "monograph": "dgsh"
   },
   {
     "id": "4pe",
@@ -101,7 +107,8 @@
     "sources": [
       "https://pubmed.ncbi.nlm.nih.gov/27294321/",
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC9652372/"
-    ]
+    ],
+    "monograph": "4pe"
   },
   {
     "id": "2pl",
@@ -275,7 +282,8 @@
       "https://pubmed.ncbi.nlm.nih.gov/10884371/",
       "https://pubmed.ncbi.nlm.nih.gov/10660550/",
       "https://pubmed.ncbi.nlm.nih.gov/10593875/"
-    ]
+    ],
+    "monograph": "htl"
   },
   {
     "id": "nhcylys",
@@ -290,7 +298,8 @@
     "sources": [
       "https://pubmed.ncbi.nlm.nih.gov/10884371/",
       "https://pubmed.ncbi.nlm.nih.gov/10593875/"
-    ]
+    ],
+    "monograph": "hcy-n-lys"
   },
   {
     "id": "cyanate",
@@ -421,7 +430,8 @@
       "https://pubmed.ncbi.nlm.nih.gov/11726659/",
       "https://pubmed.ncbi.nlm.nih.gov/17652742/",
       "https://pubmed.ncbi.nlm.nih.gov/17389504/"
-    ]
+    ],
+    "monograph": "kyn"
   },
   {
     "id": "3ohkyn",
@@ -435,7 +445,8 @@
     "priority": "P1",
     "sources": [
       "https://pubmed.ncbi.nlm.nih.gov/17389504/"
-    ]
+    ],
+    "monograph": "3ohkyn"
   },
   {
     "id": "3ohkg",
@@ -450,7 +461,8 @@
     "sources": [
       "https://pubmed.ncbi.nlm.nih.gov/10551806/",
       "https://pubmed.ncbi.nlm.nih.gov/17389504/"
-    ]
+    ],
+    "monograph": "3ohkg"
   },
   {
     "id": "kynlys",
@@ -465,7 +477,8 @@
     "sources": [
       "https://pubmed.ncbi.nlm.nih.gov/11726659/",
       "https://pubmed.ncbi.nlm.nih.gov/17652742/"
-    ]
+    ],
+    "monograph": "dkyn"
   },
   {
     "id": "4hne",
@@ -743,5 +756,176 @@
     "sources": [
       "https://www.biorxiv.org/content/10.64898/2026.03.31.713900v1"
     ]
+  },
+  {
+    "id": "hcy-mixed-disulfide",
+    "name": "S-Homocysteinylated cysteine / albumin Cys34",
+    "role": "Covalent product",
+    "family": "Aminoacyl-tRNA proofreading",
+    "route": "Open Hcy forms a mixed disulfide with a protein cysteine; chemically distinct from thiolactone-derived Lys amide.",
+    "evidence": "Human serum chemistry and published mechanistic review.",
+    "caveat": "Reducible linkage, exact site and sample preparation must be distinguished.",
+    "calculation": "Compare S- versus N-linked products, thiol exchange and measured peptide modification.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/15691507/",
+      "https://doi.org/10.1152/physrev.00003.2018"
+    ],
+    "monograph": "hcy-s-cys"
+  },
+  {
+    "id": "homocystine",
+    "name": "L-Homocystine",
+    "role": "Context-dependent metabolite",
+    "family": "Aminoacyl-tRNA proofreading",
+    "route": "Disulfide dimer of Hcy, no activated cyclic thioester.",
+    "evidence": "PubChem exact L structure; thiol oxidation chemistry.",
+    "caveat": "Free Hcy disulfide pool is not an irreversibly modified protein.",
+    "calculation": "Quantify redox pools with validated extraction and reduction controls.",
+    "priority": "P2",
+    "sources": [
+      "https://pubchem.ncbi.nlm.nih.gov/compound/439579",
+      "https://doi.org/10.1152/physrev.00003.2018"
+    ],
+    "monograph": "homocystine"
+  },
+  {
+    "id": "hcy-thiazine",
+    "name": "1,3-Tetrahydrothiazine-4-carboxylic acid",
+    "role": "Covalent product",
+    "family": "Aminoacyl-tRNA proofreading",
+    "route": "Thiolactone condensation with formaldehyde, opening of thioester followed by new six-member N,S ring closure.",
+    "evidence": "2006 primary kinetics/mechanistic study.",
+    "caveat": "In-vitro reaction product, not demonstrated population-level human accumulation.",
+    "calculation": "Compare carbinolamine, ring-opened and cyclic product states; inspect solvent and pH effects.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/16952131/"
+    ],
+    "monograph": "thiazine"
+  },
+  {
+    "id": "hcy-methylthiazine",
+    "name": "2-Methyl-tetrahydrothiazine-4-carboxylic acid",
+    "role": "Covalent product",
+    "family": "Aminoacyl-tRNA proofreading",
+    "route": "HTL reaction with acetaldehyde gives a substituted six-member N,S ring.",
+    "evidence": "2006 primary chemical reaction study.",
+    "caveat": "Individual stereoisomers and human concentrations not assigned.",
+    "calculation": "Resolve stereo branches; verify structures and identity before quantum comparison.",
+    "priority": "P2",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/16952131/"
+    ],
+    "monograph": "methylthiazine"
+  },
+  {
+    "id": "hcy-plp-ring",
+    "name": "PLP-derived tetrahydrothiazine",
+    "role": "Covalent product",
+    "family": "Aminoacyl-tRNA proofreading",
+    "route": "Pyridoxal phosphate aldehyde participates in analogous cyclic condensation chemistry.",
+    "evidence": "Kinetics of PLP reaction investigated in 2006 study.",
+    "caveat": "In-vitro mechanism; no estimate of cellular PLP depletion or in-vivo abundance.",
+    "calculation": "Define structural/ionic state, report competing chemistry with other PLP reactions only if experimentally grounded.",
+    "priority": "P2",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/16952131/"
+    ],
+    "monograph": "plp-thiazine"
+  },
+  {
+    "id": "cyclic-nadphx",
+    "name": "Cyclic NADPHX",
+    "role": "Repair substrate",
+    "family": "Cofactor degradation",
+    "route": "Cyclodehydration of NADPH hydrate; cyclic product is formula-isomeric with NADPH and not a normal NAXD substrate.",
+    "evidence": "Nucleotide repair biochemistry and NAXD LC–MS source table.",
+    "caveat": "Labelled under damaged cofactor family; not directly repairable by known NAXD pathway.",
+    "calculation": "Separate isomer peaks and authentic structures; inspect water loss/solvent, not mass alone.",
+    "priority": "P1",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3308837/",
+      "https://pubmed.ncbi.nlm.nih.gov/30576410/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7317782/"
+    ],
+    "monograph": "cyclic-nadphx"
+  },
+  {
+    "id": "dgsh-anomers",
+    "name": "Cyclic deaminated glutathione anomers",
+    "role": "Repair substrate",
+    "family": "Glutathione proofreading",
+    "route": "Intramolecular ring-chain equilibrium; NIT1 substrate is low-abundance open dGSH.",
+    "evidence": "2017 paper reports two anomer peaks and non-detectable linear peak under stated conditions.",
+    "caveat": "Anomers and linear form share formula; do not infer separate measured concentrations.",
+    "calculation": "Conformer and anomer-specific ensemble and ring opening; calibrated enzyme kinetics.",
+    "priority": "P1",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5402446/",
+      "https://air.unipr.it/retrieve/e177fbc5-60e6-50b0-e053-d805fe0adaee/PNAS-Nit1-2017.pdf"
+    ],
+    "monograph": "dgsh-ring"
+  },
+  {
+    "id": "dgsh-disulfides",
+    "name": "dGSH–GSH mixed disulfide / dGSH dimer",
+    "role": "Covalent product",
+    "family": "Glutathione proofreading",
+    "route": "Oxidation of cysteine thiols of dGSH and GSH/dGSH.",
+    "evidence": "Additional chromatography peaks reported by NIT1 primary work.",
+    "caveat": "Laboratory oxidation may change measured pools; not a protein adduct.",
+    "calculation": "Oxidation state and sample-preparation controls; compare free vs bound pools.",
+    "priority": "P2",
+    "sources": [
+      "https://air.unipr.it/retrieve/e177fbc5-60e6-50b0-e053-d805fe0adaee/PNAS-Nit1-2017.pdf"
+    ],
+    "monograph": "dgsh-ssg"
+  },
+  {
+    "id": "d3ohkg",
+    "name": "Deaminated 3OHKG (3OHCKAG)",
+    "role": "Reactive precursor",
+    "family": "Lens UV-filter chemistry",
+    "route": "Loss of NH3 from amino-acid side chain, creating unsaturated Michael acceptor.",
+    "evidence": "2008 cataract lens study, 369 Da chromophore and 410 nm absorption maximum.",
+    "caveat": "Cataract-specific observation; not all free filters increase with age.",
+    "calculation": "Authenticate alkene identity and attachment pathway; model GSH competition.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/18436210/",
+      "https://pubmed.ncbi.nlm.nih.gov/10551806/"
+    ],
+    "monograph": "d3ohkg"
+  },
+  {
+    "id": "gsh-3ohkg",
+    "name": "Glutathionyl-3OHKG",
+    "role": "Covalent product",
+    "family": "Lens UV-filter chemistry",
+    "route": "GSH capture of deaminated UV filter; independent small-molecule conjugate.",
+    "evidence": "Human lens metabolite matched synthetic standard, spectra and NMR; nominal 676 Da.",
+    "caveat": "Interception may be protective or a new chromophore; not a peptide-site assignment.",
+    "calculation": "Conformer/identity, reversal and photochemistry; compare exact product measured.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/10409626/"
+    ],
+    "monograph": "gsh-3ohkg"
+  },
+  {
+    "id": "cys-3ohkg",
+    "name": "Cysteine–3OHKG",
+    "role": "Covalent product",
+    "family": "Lens UV-filter chemistry",
+    "route": "Cysteine conjugate of deaminated UV filter.",
+    "evidence": "Human older normal lens product confirmed by independent synthesis; unstable, not detected in advanced cataract lenses in source.",
+    "caveat": "Free amino-acid adduct distinct from protein Cys attachment.",
+    "calculation": "Determine pH-sensitive stability and competing reversal; exact standards.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/16949076/"
+    ],
+    "monograph": "cys-3ohkg"
   }
 ]
