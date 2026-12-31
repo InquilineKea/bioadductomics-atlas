@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "groups": [
+    {
+      "id": "mgo-initial-forward",
+      "title": "Methylglyoxal · Arg vs Lys (first association)",
+      "electrophile": "MGO",
+      "conditions": {
+        "ph": 7,
+        "temperatureC": 37,
+        "matrix": "100 mM sodium phosphate, 50% D2O, 80 mM each model compound and MGO",
+        "method": "NMR kinetic fit"
+      },
+      "limitations": "Initial apparent total-MGO glycosylamine formation; reversible. Figure legends specify pH 7.0; prose elsewhere uses 7.4. Acetylated amino acids approximate side chains and are not protein sites.",
+      "source": {
+        "pmid": "7798230",
+        "doi": "10.1016/S0021-9258(18)31635-1",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7798230/",
+        "locator": "Figures 2 and 5; fitted models"
+      },
+      "targets": [
+        {
+          "name": "Nα-acetylarginine",
+          "k": 0.0085,
+          "error": null,
+          "step": "Glycosylamine formation"
+        },
+        {
+          "name": "Nα-acetyllysine",
+          "k": 0.0068,
+          "error": null,
+          "step": "Glycosylamine formation"
+        }
+      ]
+    },
+    {
+      "id": "hne-direct",
+      "title": "4-HNE · cysteine vs glutathione",
+      "electrophile": "4-HNE",
+      "conditions": {
+        "ph": null,
+        "temperatureC": null,
+        "matrix": "Cys model and glutathione; separate peptide mapping performed pH 7.4/37 °C",
+        "method": "Measured reaction coefficients"
+      },
+      "limitations": "Cys and GSH coefficients from the same paper; detailed kinetic pH/temperature not independently confirmed. Abstract provides numerical constants but does not separately specify kinetic-assay temperature/pH; do not substitute peptide mapping conditions.",
+      "source": {
+        "pmid": "12604193",
+        "doi": "10.1016/S0009-2797(02)00178-3",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12604193/",
+        "locator": "Primary abstract; kinetic coefficients"
+      },
+      "targets": [
+        {
+          "name": "Cysteine model",
+          "k": 1.21,
+          "error": null,
+          "step": "Reaction"
+        },
+        {
+          "name": "Glutathione",
+          "k": 1.33,
+          "error": null,
+          "step": "Reaction"
+        }
+      ]
+    },
+    {
+      "id": "one-direct",
+      "title": "4-ONE · cysteine vs glutathione",
+      "electrophile": "4-ONE",
+      "conditions": {
+        "ph": null,
+        "temperatureC": null,
+        "matrix": "Cys model and glutathione; separate peptide mapping performed pH 7.4/37 °C",
+        "method": "Measured reaction coefficients"
+      },
+      "limitations": "Same caveat as HNE; do not merge with HNE in a single shared-electrophile calculation. No assumption about in vivo reactive site concentration or terminal product fate.",
+      "source": {
+        "pmid": "12604193",
+        "doi": "10.1016/S0009-2797(02)00178-3",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12604193/",
+        "locator": "Primary abstract; kinetic coefficients"
+      },
+      "targets": [
+        {
+          "name": "Cysteine model",
+          "k": 186,
+          "error": null,
+          "step": "Reaction"
+        },
+        {
+          "name": "Glutathione",
+          "k": 145,
+          "error": null,
+          "step": "Reaction"
+        }
+      ]
+    },
+    {
+      "id": "mbq-protein",
+      "title": "4-methylbenzoquinone · protein preparations",
+      "electrophile": "4-methyl-1,2-benzoquinone",
+      "conditions": {
+        "ph": 7,
+        "temperatureC": 25,
+        "matrix": "0.2 M phosphate; nucleophile ≥5-fold excess",
+        "method": "Stopped-flow 401 nm disappearance"
+      },
+      "limitations": "Per mole of whole protein; NEM-blocked BSA is a separate preparation. Measures quinone disappearance, not assigned durable adducts. Not dopamine quinone. BSA and HSA differ in thiol availability, accessibility and other residues; NEM blocking does not isolate a single chemical species.",
+      "source": {
+        "pmid": "27212016",
+        "doi": null,
+        "url": "https://www.sciencedirect.com/science/article/pii/S0891584916302556",
+        "locator": "Table 4; protein and protein-SH normalized coefficients"
+      },
+      "targets": [
+        {
+          "name": "BSA",
+          "k": 31000,
+          "error": 2000,
+          "step": "Quinone disappearance"
+        },
+        {
+          "name": "HSA",
+          "k": 4800,
+          "error": 200,
+          "step": "Quinone disappearance"
+        },
+        {
+          "name": "NEM-treated BSA",
+          "k": 10000,
+          "error": 1000,
+          "step": "Quinone disappearance"
+        },
+        {
+          "name": "α-lactalbumin",
+          "k": 400,
+          "error": 20,
+          "step": "Quinone disappearance"
+        }
+      ]
+    },
+    {
+      "id": "mbq-amine-pH7",
+      "title": "4-methylbenzoquinone · amine controls, pH 7",
+      "electrophile": "4-methyl-1,2-benzoquinone",
+      "conditions": {
+        "ph": [
+          7,
+          8
+        ],
+        "temperatureC": 25,
+        "matrix": "0.2 M phosphate; nucleophile ≥5-fold excess",
+        "method": "Stopped-flow UV-vis"
+      },
+      "limitations": "Whole lysine and two acetylated model compounds; do not treat as independent sites in one lysine molecule. Acetylation controls distinguish free α- versus ε-amino group. No comparison to thiol rates at another pH.",
+      "source": {
+        "pmid": "27212016",
+        "doi": null,
+        "url": "https://www.sciencedirect.com/science/article/pii/S0891584916302556",
+        "locator": "Table 3; 401 nm disappearance and secondary adduct measurements"
+      },
+      "targets": [
+        {
+          "name": "L-lysine",
+          "k": 8.4,
+          "error": 0.5,
+          "step": "Quinone disappearance pH 7"
+        },
+        {
+          "name": "Nε-acetyl-L-lysine (α free)",
+          "k": 4,
+          "error": 0.4,
+          "step": "Quinone disappearance pH 7"
+        },
+        {
+          "name": "Nα-acetyl-L-lysine (ε free)",
+          "k": 0.9,
+          "error": 0.1,
+          "step": "Quinone disappearance pH 7"
+        }
+      ]
+    },
+    {
+      "id": "mbq-amine-pH8",
+      "title": "4-methylbenzoquinone · amine controls, pH 8",
+      "electrophile": "4-methyl-1,2-benzoquinone",
+      "conditions": {
+        "ph": [
+          7,
+          8
+        ],
+        "temperatureC": 25,
+        "matrix": "0.2 M phosphate; nucleophile ≥5-fold excess",
+        "method": "Stopped-flow UV-vis"
+      },
+      "limitations": "Different pH; separate scenario, not pooled with pH 7. Acetylation controls distinguish free α- versus ε-amino group. No comparison to thiol rates at another pH.",
+      "source": {
+        "pmid": "27212016",
+        "doi": null,
+        "url": "https://www.sciencedirect.com/science/article/pii/S0891584916302556",
+        "locator": "Table 3; 401 nm disappearance and secondary adduct measurements"
+      },
+      "targets": [
+        {
+          "name": "L-lysine",
+          "k": 45.7,
+          "error": 3.5,
+          "step": "Quinone disappearance pH 8"
+        },
+        {
+          "name": "Nε-acetyl-L-lysine (α free)",
+          "k": 25.8,
+          "error": 0.8,
+          "step": "Quinone disappearance pH 8"
+        },
+        {
+          "name": "Nα-acetyl-L-lysine (ε free)",
+          "k": 24.8,
+          "error": 2,
+          "step": "Quinone disappearance pH 8"
+        }
+      ]
+    },
+    {
+      "id": "mbq-small-thiol-pH6",
+      "title": "4-methylbenzoquinone · thiols, pH 6",
+      "electrophile": "4-methyl-1,2-benzoquinone",
+      "conditions": {
+        "ph": [
+          6,
+          6.5
+        ],
+        "temperatureC": 25,
+        "matrix": "0.2 M phosphate",
+        "method": "Stopped-flow quinone disappearance"
+      },
+      "limitations": "Only low-thiol-limit apparent coefficients at pH 6. Excludes NAC measured at pH 6.5. At pH 7 the small-thiol capture exceeded the practical rate measurement; pH dependence cannot be removed by treating these as physiological rates.",
+      "source": {
+        "pmid": "27212016",
+        "doi": null,
+        "url": "https://www.sciencedirect.com/science/article/pii/S0891584916302556",
+        "locator": "Low-thiol limit model coefficients; results and discussion"
+      },
+      "targets": [
+        {
+          "name": "L-cysteine",
+          "k": 700000,
+          "error": null,
+          "step": "Low-thiol limit pH 6.0"
+        },
+        {
+          "name": "Glutathione",
+          "k": 540000,
+          "error": null,
+          "step": "Low-thiol limit pH 6.0"
+        }
+      ]
+    }
+  ],
+  "equilibrium": {
+    "source": "https://doi.org/10.1016/S0021-9258(18)31635-1",
+    "condition": "Lo et al. 1994, Figs. 2 and 5: NMR, 100 mM phosphate, pH 7.0, 37 °C, 50% D₂O, initial individual 80 mM MGO/80 mM amino acid. Values are fitted apparent coefficients for all solution forms of MGO.",
+    "arg": {
+      "k1": 0.0085,
+      "d1": 0.0000044,
+      "k2": 0.00067,
+      "d2": 0.00019
+    },
+    "lys": {
+      "k1": 0.0068,
+      "d1": 0.0005,
+      "k2": 0.019,
+      "d2": 0.002
+    }
+  }
+}
