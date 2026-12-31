@@ -1,0 +1,107 @@
+{
+  "status": "PROPOSED_NOT_EXECUTED",
+  "construct": "human collagen IV NC1 α121 hexamer, sequence/register/other PTMs fixed; not fibrillar collagen",
+  "source_pdbs": [
+    {
+      "id": "1LI1",
+      "sha256": "51ac7b56aca4f2636f938e61da39152b9ff3b6fb3f3b73faed8ed27d690f079a",
+      "role": "native geometry; not causal 11"
+    },
+    {
+      "id": "6MPX",
+      "sha256": "9ac2d31dd8dcbe57116467ce64e026a4c3d83de3ea554ef5a9e8f66d8a34dd36",
+      "role": "recombinant comparator; not causal 00"
+    }
+  ],
+  "targets": [
+    {
+      "label": "A",
+      "candidate": "Met93 chain A / Lys(Hyl)211 chain E",
+      "SD_NZ_distance_angstrom": 3.12,
+      "verified": false
+    },
+    {
+      "label": "B",
+      "candidate": "Met93 chain D / Lys(Hyl)211 chain B",
+      "SD_NZ_distance_angstrom": 3.1,
+      "verified": false
+    }
+  ],
+  "chemical_gate": "Verify opposing trimer/link atom graph, stereochemistry, occupancy/MS, compatible force field and charge/protonation; no dummy spring substitution for validated sulfilimine chemistry. All non-target links and PTMs fixed.",
+  "factorial": [
+    {
+      "state": "00",
+      "A": false,
+      "B": false
+    },
+    {
+      "state": "10",
+      "A": true,
+      "B": false
+    },
+    {
+      "state": "01",
+      "A": false,
+      "B": true
+    },
+    {
+      "state": "11",
+      "A": true,
+      "B": true
+    }
+  ],
+  "protocol": {
+    "temperature_K": 310,
+    "pressure_bar": 1,
+    "salt_background_M": 0.15,
+    "forcefield": null,
+    "water_model": null,
+    "initial_conformer_solvent_blocks": {
+      "pilot": 3,
+      "proposed": 12
+    },
+    "production_length_ns": null,
+    "short_commission_ns": 0.2,
+    "matching": "Same chain assembly and register, validated linker-specific topology, fixed non-target PTMs, consistent atom mapping, independent state velocity seeds within matched starting conformer/solvent block, exact version/input/checkpoint hashes, no result overwrite.",
+    "sampling": "Stationarity and autocorrelation determine production; if low transitions/ESS unmet, qualify no equilibrium.",
+    "freeze_masks": "Native geometry predeclared before outcomes; near A/B <=14 Å and nearer by >=4 Å; overlap abs(dA−dB)<=6 Å and both <27 Å; remaining far/control; evaluate separate chain/interface membership."
+  },
+  "metrics": {
+    "circular_interaction": "wrap(theta11 − theta10 − theta01 + theta00) componentwise",
+    "additive_prediction": "wrap(wrap(theta10−theta00)+wrap(theta01−theta00))",
+    "signed_projection": "dot(I,p)/norm(p) in declared tangent branch; estimate p from training blocks or predeclare",
+    "magnitude_excess": "norm(c)−norm(p)",
+    "magnitude_deficit": "norm(c)−norm(a)−norm(b), not epistasis alone",
+    "low_resultant_cutoff_deg": 3,
+    "antipode_window_deg": 5,
+    "circular_R_min": 0.7,
+    "practical_threshold_deg": 3,
+    "uncertainty": "resample entire independent matched blocks; per-residue secondary multiplicity control; no residue/frame iid confidence intervals"
+  },
+  "controls": [
+    "same state duplicated/sham 00",
+    "alternative far-separated candidate sites",
+    "synthetic exact additive with directional cancellation and wrap crossing",
+    "source-only initial coordinate perturbation",
+    "alternative validated hydrated force field and independent conformers"
+  ],
+  "stop_gates": [
+    "No verified independent target link ownership or occupancy -> no causal chemical claim",
+    "No validated atom graph/parameters or numerical gate fails -> no production release",
+    "Low stationarity/concentration/support -> mark undefined or unresolved",
+    "No block-level uncertainty excluding zero plus practical effect and held-block agreement -> no resolved interaction"
+  ],
+  "toy": {
+    "status": "SYNTHETIC_ONLY",
+    "seed": 20261231,
+    "blocks": 12,
+    "bootstrap_draws": 1000,
+    "actual_coordinates_only": true,
+    "decay_angstrom": 15,
+    "field_A_peak_deg": 32,
+    "field_B_peak_deg": 30,
+    "interaction_local_peak_deg": 9,
+    "predeclared_truth": "positive near A, negative near B, zero overlap/control; A/B directions opposing in overlap",
+    "output": "collagen-torsion-proposal-sample.json"
+  }
+}
