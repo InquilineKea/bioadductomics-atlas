@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crosslink Network Architecture | Local bonds, global mechanics</title><meta name="description" content="An interactive, deterministic scalar spring network and bond removal explorer: compare equal crosslink counts, force paths, persistent and transient connectivity."><link rel="canonical" href="https://inquilinekea.github.io/bioadductomics-atlas/crosslink-network-mechanics.html"><style>
+:root{--ink:#172f2c;--green:#147d70;--orange:#c36d32;--muted:#526b66;--line:#c9ddd5;--bg:#eaf2ed;--card:#fbfdf9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}header{background:#113d37;color:#f2f9ef;padding:25px max(4vw,calc((100vw - 1320px)/2)) 32px}header a{color:#bcebd7}header p{max-width:910px}nav{display:flex;gap:14px;flex-wrap:wrap}h1,h2{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(2rem,5vw,4.4rem);letter-spacing:-.035em;margin:25px 0 10px}h2{font-size:clamp(1.4rem,3vw,2.1rem);margin:.3em 0 .6em}h3{margin:8px 0}a{color:var(--green)}main{max-width:1320px;margin:auto;padding:16px}.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(12px,2.2vw,25px);margin-bottom:15px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:13px}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px 16px;align-items:center}.controls label{font-size:.87rem;font-weight:650}input[type=range]{width:100%;accent-color:var(--green)}button,select,input[type=number]{font:inherit;color:inherit;background:#fff;border:1px solid #9fbab0;border-radius:5px;padding:6px 9px;max-width:100%}button{cursor:pointer;font-weight:650}button:hover{background:#def0e4}button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #e69d47;outline-offset:2px}select{width:100%}output{color:var(--green);font-weight:800;font-size:1.05em}.small{font-size:.84rem;color:var(--muted)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.chip{border-radius:5px;background:#e1ece5;padding:3px 7px;font-size:.8rem}.scene{border:1px solid var(--line);border-radius:7px;padding:10px;background:#fff;min-width:0}.scene svg{display:block;width:100%;height:auto}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.metric{background:#ebf5ee;padding:8px;border-radius:4px;font-size:.78rem}.metric b{display:block;font-size:1.45rem;line-height:1.2}.warning{border-left:4px solid #c08b51;background:#fff3e5;padding:10px}.eyebrow{font-weight:bold;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem}.swatch{width:20px;height:3px;display:inline-block;vertical-align:middle;margin-right:4px}#edgeInfo{min-height:85px}.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.source{background:#eff6ef;border:1px solid var(--line);padding:12px;border-radius:5px}.formula{font-family:ui-monospace,monospace;background:#edf3ee;padding:10px;overflow-wrap:anywhere}.chart{width:100%;height:auto}.tableWrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{padding:7px;border-bottom:1px solid var(--line);text-align:left}footer{font-size:.82rem;color:var(--muted)}@media(max-width:690px){.pair{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.metric b{font-size:1.2rem}main{padding:8px}header{padding:16px}}
+</style></head><body><header><nav><a href="crosslink-atlas.html">← Crosslink atlas</a><a href="dynamic-crosslinks.html">Reversible crosslinks</a><a href="crosslink-geometry.html">3D bond geometry</a><a href="research-console.html">Research console</a><a href="./">Atlas home</a></nav><h1>Where do the crosslinks carry the load?</h1><p>The same number of identical bonds can make a robust load path, or a dense network that cannot transmit load across a missing interface. Move from molecular connectivity to a network-level question: which links are redundant, which are load-bearing, and which disappear first?</p></header><main>
+<section class="panel"><p class="eyebrow">Controlled topology comparison · scalar spring model</p><h2>Hold the chemistry and count fixed; change where the links sit.</h2><p>Six horizontal backbones share eight discrete attachment sites. Every crosslink has identical stiffness; top and bottom rows are held at unit relative scalar displacement. This is a force-sharing analogue, not a vector elastic or molecular dynamics model of a collagen fibril.</p>
+<div class="controls"><label>Links at start: <output id="countV"></output><input id="count" type="range" min="0" max="40" value="33"></label><label>Persistent fraction: <output id="persistV"></output><input id="persist" type="range" min="0" max="100" value="35"></label><label>Time in transient half-lives: <output id="timeV"></output><input id="time" type="range" min="0" max="5" step=".1" value="0"></label><label>Backbone / crosslink stiffness: <output id="ratioV"></output><input id="ratio" type="range" min="-1" max="2" step=".1" value=".6"></label><label>Topology A<select id="kindA"><option value="balanced">Balanced interfaces</option><option value="bottleneck">Weak central seam</option><option value="cluster">Spatially clustered</option><option value="random">Uniform random</option></select></label><label>Topology B<select id="kindB"><option value="bottleneck">Weak central seam</option><option value="balanced">Balanced interfaces</option><option value="cluster">Spatially clustered</option><option value="random">Uniform random</option></select></label><label>Deterministic seed<input id="seed" type="number" min="1" max="999999" value="42"></label><label>View<select id="view"><option value="force">Force + displacement</option><option value="chem">Persistent vs transient</option><option value="impact">Loss of stiffness if cut</option></select></label></div>
+<div class="row" style="margin:14px 0"><button id="missing">Missing interface · 24 links</button><button id="weak">One link at seam · 33 links</button><button id="play">Play dissociation</button><button id="reset">Reset time</button><button id="csv">Download current edges CSV</button></div><div class="legend"><span><i class="swatch" style="background:#147d70"></i>persistent crosslink</span><span><i class="swatch" style="background:#c36d32"></i>transient crosslink</span><span><i class="swatch" style="background:#a0aaa3"></i>lost link (dashes)</span><span><i class="swatch" style="background:#627a83"></i>backbone</span><span>Line width = force (both panels same scale); node fill = displacement (0 dark, 1 light)</span></div>
+<div class="pair" id="compare"></div><div id="interpret" class="warning" aria-live="polite" style="margin-top:12px"></div></section>
+<section class="panel"><p class="eyebrow">Counterfactual deletion</p><h2>One link can matter more than ten others.</h2><p>Select a crosslink in either network or a row below. We remove only that particular bond and solve the entire network again. This tests load redistribution, not the activation energy of breaking a chemical bond.</p><div class="pair"><div id="edgeInfo" class="scene" aria-live="polite"></div><div class="scene"><h3>Highest single-link stiffness contribution</h3><div class="tableWrap"><table><thead><tr><th>Panel/site</th><th>Force</th><th>ΔK if cut</th><th>Fraction of K</th></tr></thead><tbody id="rank"></tbody></table></div></div></div></section>
+<section class="panel"><p class="eyebrow">No re-formation after pulse · same snapshot assumptions</p><h2>Bond count does not decay like stiffness.</h2><div class="pair"><div><svg class="chart" id="curve" viewBox="0 0 560 305" role="img" aria-label="Network stiffness versus time, normalized by each graph's initial stiffness"></svg><p class="small">Each path follows a single deterministic realization; identical seeds and parameters replay precisely. Step changes represent loss of individual bonds.</p></div><div><svg class="chart" id="occupancy" viewBox="0 0 560 305" role="img" aria-label="Remaining crosslink fractions versus time"></svg><p class="small">Dotted line = ensemble-expected survival, persistent fraction + transient fraction × 2⁻ᵗ. Curves for A and B may coincide because equal-count samples share lifetimes by rank; their network effects need not coincide.</p></div></div><p class="warning">These are equilibrated snapshots following irreversible removal of transient edges. A real reversible network can rebind, carry prestress, change geometry and relax without connectivity loss. This page does not calculate G′, G″, fracture stress, molecular bond strengths, or a human aging rate. For the separate transient stress-relaxation model, see <a href="dynamic-crosslinks.html">Dynamic Crosslinks</a>.</p></section>
+<section class="panel"><h2>What makes this model useful, and what it cannot infer</h2><div class="pair"><div><h3>Exact within the chosen abstraction</h3><div class="formula">E = ½ Σ kᵢⱼ(uᵢ−uⱼ)²<br>Σⱼ kᵢⱼ(uᵢ−uⱼ) = 0, free nodes<br>u(top)=0; u(bottom)=1<br>K = 2 E = reaction at bottom<br>ΔKᵢ = K(all) − K(without edge i)</div><p>Linear force equilibrium is solved on each connected component. Components with neither boundary have arbitrary rigid translation and zero energy. Scalar networks cannot have vector bending/floppy modes; graph connectivity here is sufficient for nonzero stiffness, unlike real 2D or 3D central-force networks. Units are normalized to one crosslink spring.</p></div><div><h3>Chemistry remains distinct</h3><p>A permanent bond in a protein molecule may never connect two load-bearing fibers. A reversible crosslink can be load-bearing momentarily. Native collagen or actin dynamics, nonspecific AGE bridges, and interstrand DNA crosslinks cannot be assigned the same time scale or spring constant. <a href="crosslink-geometry.html">The structural explorer</a> shows actual molecular coordinates; their bond distances are not enough to predict the macroscopic K above.</p><p>For a specimen, determine the partner identity, intra- versus intermolecular site, fiber orientation, coordination, persistence, boundary conditions, cooperative rupture and remodeling before using crosslink abundance to infer mechanics.</p></div></div><h3>Primary experimental anchors</h3><div class="sources"><article class="source"><b>Collagen architecture · 2018</b><p>Reconstituted collagen rheology and microscopy identified junction coordination as a major regulator of elasticity. Estimated coordination shifted from 3.5 to 3.0 with polymerization temperature, only weakly tracking concentration.</p><a href="https://pubmed.ncbi.nlm.nih.gov/29874616/">The Role of Network Architecture in Collagen Mechanics</a></article><article class="source"><b>Collagen fracture · 2020</b><p>Experiments and simulations associate lower connectivity with larger fracture strains; plasticity at fiber and network scale matters. More stiffness does not imply more toughness.</p><a href="https://pubmed.ncbi.nlm.nih.gov/32238564/">Connectivity and plasticity determine collagen network fracture</a></article><article class="source"><b>Actin binding dynamics · 2008</b><p>Experiments tuned transient crosslinker off-rate, density and solvent viscosity to measure energy dissipation and frequency-dependent response. The present graph does not reproduce those rheology measurements.</p><a href="https://doi.org/10.1103/PhysRevLett.101.108101">Transient Binding and Dissipation in Cross-Linked Actin Networks</a></article><article class="source"><b>Strain-dependent plasticity · 2018</b><p>Collagen reorganization can include stretch-dependent formation of weak crosslinks and permanent fiber extension, motivating models with rebinding and irreversibility beyond independent decay.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5984980/">Mechanisms of Plastic Deformation in Collagen Networks Induced by Cellular Forces</a></article></div></section><footer>Original teaching simulation. No experimental data are fabricated; all model outputs come from the stated deterministic graph solver. Measured source findings are labeled separately.</footer></main>
+<script>
+const C=8,R=6,N=C*R,idx=(r,c)=>r*C+c;
+const rng=(s)=>()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return(s+.5)/4294967296};
+const candidates=Array.from({length:(R-1)*C},(_,i)=>({id:i,gap:Math.floor(i/C),col:i%C,a:i,b:i+C}));
+function make(kind,count,seed,persistent){
+ const random=rng(seed),perm=candidates.map(e=>({...e,q:random()}));
+ let ordered;
+ if(kind==='balanced')perm.sort((a,b)=>a.q-b.q);
+ if(kind==='balanced'){
+  const groups=Array.from({length:R-1},(_,g)=>perm.filter(e=>e.gap===g));ordered=[];
+  for(let j=0;j<C;j++)for(let g=0;g<R-1;g++)ordered.push(groups[g][j]);
+ }
+ if(kind==='bottleneck')ordered=perm.sort((a,b)=>(a.gap===2?1:0)-(b.gap===2?1:0)||a.q-b.q);
+ if(kind==='cluster')ordered=perm.sort((a,b)=>Math.abs(a.col-3.5)-Math.abs(b.col-3.5)||a.q-b.q);
+ if(kind==='random')ordered=perm.sort((a,b)=>a.q-b.q);
+ const chosen=ordered.slice(0,count),q2=rng(seed^0x28ea13af);
+ const life=chosen.map(e=>({...e,rank:q2(),life:-Math.log2(q2())}));
+ life.sort((a,b)=>a.rank-b.rank);
+ return life.map((e,i)=>({...e,persistent:i<Math.round(count*persistent)}));
+}
+function snapshot(initial,t){return initial.filter(e=>e.persistent||e.life>t)}
+function solve(links,kx=4,ky=1){
+ const edges=[];
+ for(let r=0;r<R;r++)for(let c=0;c<C-1;c++)edges.push({a:idx(r,c),b:idx(r,c+1),k:kx,id:-1});
+ for(const e of links)edges.push({...e,k:ky});
+ const adj=Array.from({length:N},()=>[]);
+ edges.forEach(e=>{adj[e.a].push([e.b,e.k]);adj[e.b].push([e.a,e.k])});
+ // Find components; floating components choose arbitrary zero translation, no energy.
+ const comp=Array(N).fill(-1),components=[];
+ for(let i=0;i<N;i++)if(comp[i]<0){const group=[i],cn=components.length;comp[i]=cn;
+ for(const a of group)for(const [b] of adj[a])if(comp[b]<0){comp[b]=cn;group.push(b)}
+ components.push(group)}
+ const boundary=i=>i<C?0:i>=N-C?1:null;
+ const spans=components.some(g=>g.some(i=>i<C)&&g.some(i=>i>=N-C));
+ const u=Array(N).fill(0);
+ for(let i=N-C;i<N;i++)u[i]=1;
+ for(const group of components){
+  const anchored=group.filter(i=>boundary(i)!==null);
+  if(!anchored.length)continue;
+  if(anchored.every(i=>boundary(i)===boundary(anchored[0]))){group.forEach(i=>u[i]=boundary(anchored[0]));continue}
+  const v=group.filter(i=>boundary(i)===null),vmap=new Map(v.map((i,j)=>[i,j])),n=v.length;
+  const A=Array.from({length:n},()=>Array(n+1).fill(0));
+  v.forEach((i,j)=>{for(const [b,k] of adj[i]){A[j][j]+=k;if(vmap.has(b))A[j][vmap.get(b)]-=k;else A[j][n]+=k*u[b]}});
+  for(let i=0;i<n;i++){let p=i;for(let j=i+1;j<n;j++)if(Math.abs(A[j][i])>Math.abs(A[p][i]))p=j;[A[i],A[p]]=[A[p],A[i]];
+   if(Math.abs(A[i][i])<1e-12)throw Error('Singular anchored component');
+   for(let j=i+1;j<n;j++){const f=A[j][i]/A[i][i];for(let k=i;k<=n;k++)A[j][k]-=f*A[i][k]}}
+  for(let i=n-1;i>=0;i--){let b=A[i][n];for(let j=i+1;j<n;j++)b-=A[i][j]*u[v[j]];u[v[i]]=b/A[i][i]}
+ }
+ const flows=edges.map(e=>({...e,du:u[e.b]-u[e.a],f:e.k*(u[e.b]-u[e.a]),energy:.5*e.k*(u[e.b]-u[e.a])**2}));
+ const K=2*flows.reduce((s,e)=>s+e.energy,0);
+ const reaction=flows.reduce((s,e)=>s+(e.b>=N-C&&e.a<N-C?e.f:e.a>=N-C&&e.b<N-C?-e.f:0),0);
+ let residual=0;for(let i=C;i<N-C;i++)residual=Math.max(residual,Math.abs(adj[i].reduce((s,[j,k])=>s+k*(u[i]-u[j]),0)));
+ return {u,flows,K,reaction,residual,spans,components:components.length,maxf:Math.max(...flows.filter(e=>e.id>=0).map(e=>Math.abs(e.f)),0)};
+}
+
+const $=id=>document.getElementById(id),colors=['#147d70','#c36d32'],names={balanced:'Balanced interfaces',bottleneck:'Weak central seam',cluster:'Spatially clustered',random:'Uniform random'};
+let selection={side:1,id:null},state=[],timer=null;
+const read=()=>({count:+$('count').value,p:+$('persist').value/100,t:+$('time').value,k:10**(+$('ratio').value),seed:Math.max(1,Math.min(999999,parseInt($('seed').value)||42)),kinds:[$('kindA').value,$('kindB').value],view:$('view').value});
+const fmt=x=>Math.abs(x)<1e-10?'0':x.toFixed(3);
+function point(i){return [40+57*(i%C),35+58*Math.floor(i/C)]}
+function colorU(u){let v=Math.max(0,Math.min(1,u));return 'rgb('+Math.round(21+196*v)+','+Math.round(56+160*v)+','+Math.round(62+101*v)+')'}
+function lineSVG(e,stroke,width,more=''){let [x,y]=point(e.a),[X,Y]=point(e.b);return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linecap="round" '+more+'/>'}
+function scene(g,side,maxF,maxLoss,view){
+ const s=g.s,initial=g.initial,activeIds=new Set(g.links.map(e=>e.id));let art='<svg viewBox="0 0 480 370" role="img" aria-label="'+names[g.kind]+' scalar spring network">';
+ art+='<rect x="15" y="11" width="435" height="30" rx="5" fill="#dfe7e5"/><rect x="15" y="317" width="435" height="30" rx="5" fill="#dfe7e5"/>';
+ art+='<text x="20" y="22" font-size="10" fill="#244b49">fixed u = 0</text><text x="20" y="363" font-size="10" fill="#244b49">fixed u = 1</text>';
+ for(const e of s.flows.filter(e=>e.id<0))art+=lineSVG(e,'#627a83',1.8+4*Math.abs(e.f)/maxF,'opacity=".72"');
+ for(const e of initial.filter(e=>!activeIds.has(e.id)))art+=lineSVG(e,'#b8c6bd',1.6,'stroke-dasharray="4 5" opacity=".7"');
+ for(const e of s.flows.filter(e=>e.id>=0)){
+  const loss=g.impacts.get(e.id),stroke=e.persistent?colors[0]:colors[1];
+  const w=view==='chem'?4:view==='impact'?1.5+8*loss/maxLoss:1.5+8*Math.abs(e.f)/maxF;
+  const [x,y]=point(e.a),[X,Y]=point(e.b);
+  art+='<g role="button" tabindex="0" aria-label="Inspect interface '+(e.gap+1)+', site '+(e.col+1)+'" data-side="'+side+'" data-id="'+e.id+'" style="cursor:pointer"><title>Link '+(e.gap+1)+':'+(e.col+1)+'; '+(e.persistent?'persistent':'transient')+'; force '+fmt(Math.abs(e.f))+'; ΔK '+fmt(loss)+'</title>';
+  if(selection.side===side&&selection.id===e.id)art+=lineSVG(e,'#c1912e',w+8,'opacity=".42"');
+  art+=lineSVG(e,stroke,w)+lineSVG(e,'transparent',22)+'</g>';
+ }
+ for(let i=0;i<N;i++){const [x,y]=point(i);art+='<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="'+colorU(s.u[i])+'" stroke="#29454a" stroke-width="1.2"><title>Node '+(i+1)+': u='+fmt(s.u[i])+'</title></circle>'}
+ art+='</svg>';
+ const total=g.initial.length,pct=total?100*g.links.length/total:0;
+ return '<article class="scene"><div class="row"><span class="chip">Panel '+(side?'B':'A')+'</span><h3>'+names[g.kind]+'</h3></div>'+art+'<div class="metrics"><div class="metric"><b>'+fmt(s.K)+'</b>Effective K</div><div class="metric"><b>'+g.links.length+'/'+total+'</b>Links retained</div><div class="metric"><b>'+(s.spans?'YES':'NO')+'</b>Load path</div></div><p class="small">Connected components: '+s.components+' · retained '+pct.toFixed(0)+'% · force balance residual '+s.residual.toExponential(1)+'</p></article>'
+}
+function graphData(cfg,kind){
+ const initial=make(kind,cfg.count,cfg.seed,cfg.p),links=snapshot(initial,cfg.t),s=solve(links,cfg.k),impacts=new Map();
+ for(const e of links){let loss=Math.max(0,s.K-solve(links.filter(x=>x.id!==e.id),cfg.k).K);impacts.set(e.id,loss)}
+ return {kind,initial,links,s,impacts}
+}
+function detail(){
+ let g=state[selection.side];if(!g)return;let e=g.s.flows.find(x=>x.id===selection.id&&x.id>=0);
+ if(!e){$('edgeInfo').innerHTML='<h3>Select a link</h3><p>A disappearing link is not selectable. Click a remaining link or select a ranked row to calculate its network-level effect.</p>';return}
+ let loss=g.impacts.get(e.id),fraction=g.s.K>1e-10?100*loss/g.s.K:0;
+ let after=solve(g.links.filter(x=>x.id!==e.id),read().k);
+ $('edgeInfo').innerHTML='<span class="chip">Panel '+(selection.side?'B':'A')+' · interface '+(e.gap+1)+' · site '+(e.col+1)+'</span><h3>'+(e.persistent?'Persistent':'Transient')+' edge</h3><p>Local force: <b>'+fmt(Math.abs(e.f))+'</b> · local displacement difference: '+fmt(Math.abs(e.du))+'<br>Energy: '+fmt(e.energy)+' · loss in effective K: <b>'+fmt(loss)+' ('+fraction.toFixed(1)+'%)</b></p><p>After removal, K = '+fmt(after.K)+'. '+(after.spans?'A load path remains.':'No spanning load path remains.')+'</p>';
+}
+function chart(id,series,ylabel,expected){
+ let h=305,w=560,L=58,T=22,B=252,Rt=535,ys=v=>B-v*(B-T),xs=t=>L+(Rt-L)*t/5,art='<rect x="0" y="0" width="'+w+'" height="'+h+'" rx="6" fill="#fff"/>';
+ for(let i=0;i<=4;i++){let y=ys(i/4);art+='<line x1="'+L+'" x2="'+Rt+'" y1="'+y+'" y2="'+y+'" stroke="#dae5de"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="12" fill="#37594e">'+(i/4).toFixed(2)+'</text>'}
+ for(let t=0;t<=5;t++){let x=xs(t);art+='<text x="'+x+'" y="270" text-anchor="middle" font-size="12" fill="#37594e">'+t+'</text>'}
+ art+='<text x="295" y="292" text-anchor="middle" font-size="13">Transient half-lives</text><text x="14" y="140" transform="rotate(-90 14 140)" text-anchor="middle" font-size="12">'+ylabel+'</text>';
+ if(expected){art+='<polyline points="'+Array.from({length:51},(_,i)=>xs(i/10)+','+ys(expected(i/10))).join(' ')+'" fill="none" stroke="#687a70" stroke-width="2" stroke-dasharray="2 5"/>'}
+ series.forEach((d,i)=>{if(!d)return;let points=[];d.forEach(([t,v],j)=>{if(j)points.push(xs(t)+','+ys(d[j-1][1]));points.push(xs(t)+','+ys(v))});art+='<polyline points="'+points.join(' ')+'" fill="none" stroke="'+colors[i]+'" stroke-width="3" '+(i?'stroke-dasharray="8 3"':'')+'/>'});
+ art+='<line x1="'+xs(read().t)+'" x2="'+xs(read().t)+'" y1="'+T+'" y2="'+B+'" stroke="#263b49" stroke-dasharray="3 5"/><text x="430" y="15" font-size="12" fill="'+colors[0]+'">A</text><text x="468" y="15" font-size="12" fill="'+colors[1]+'">B</text>';
+ $(id).innerHTML=art
+}
+function render(){
+ const cfg=read();$('countV').textContent=cfg.count+'/40';$('persistV').textContent=Math.round(cfg.p*100)+'%';$('timeV').textContent=cfg.t.toFixed(1);$('ratioV').textContent=cfg.k.toFixed(2)+'×';
+ state=cfg.kinds.map(k=>graphData(cfg,k));const maxF=Math.max(1e-10,...state.map(g=>g.s.maxf)),maxLoss=Math.max(1e-10,...state.flatMap(g=>[...g.impacts.values()]));
+ $('compare').innerHTML=state.map((g,i)=>scene(g,i,maxF,maxLoss,cfg.view)).join('');
+ const [a,b]=state;const ratio=b.s.K>1e-10?(a.s.K/b.s.K).toFixed(2)+'×':a.s.K>1e-10?'A spans; B has no load path':'neither carries load';
+ $('interpret').textContent='Both started with '+cfg.count+' crosslinks of equal stiffness. Current K(A) = '+fmt(a.s.K)+', K(B) = '+fmt(b.s.K)+'. '+(b.s.K>1e-10?'A/B = '+ratio:ratio)+'. '+(cfg.t===0?'Count is matched exactly; placement is the controlled difference.':'Retention is stochastic but reproducible for this seed. Compare the retained counts as well as their placement.');
+ const ranked=state.flatMap((g,i)=>g.s.flows.filter(e=>e.id>=0).map(e=>({...e,side:i,loss:g.impacts.get(e.id),total:g.s.K}))).sort((a,b)=>b.loss-a.loss).slice(0,8);
+ $('rank').innerHTML=ranked.map(e=>'<tr><td><button data-side="'+e.side+'" data-id="'+e.id+'">'+(e.side?'B':'A')+' '+(e.gap+1)+':'+(e.col+1)+'</button></td><td>'+fmt(Math.abs(e.f))+'</td><td>'+fmt(e.loss)+'</td><td>'+(e.total>1e-10?(100*e.loss/e.total).toFixed(1)+'%':'—')+'</td></tr>').join('')||'<tr><td colspan="4">No active links</td></tr>';
+ const times=[...new Set([0,5,...state.flatMap(g=>g.initial.filter(e=>!e.persistent&&e.life<5).map(e=>e.life))])].sort((a,b)=>a-b);
+ const curves=state.map(g=>{const k0=solve(g.initial,cfg.k).K;return k0>1e-10?times.map(t=>[t,solve(snapshot(g.initial,t),cfg.k).K/k0]):null});
+ const counts=state.map(g=>g.initial.length?times.map(t=>[t,snapshot(g.initial,t).length/g.initial.length]):null);
+ chart('curve',curves,'K(t) / K(0)');let p=cfg.count?Math.round(cfg.count*cfg.p)/cfg.count:0;chart('occupancy',counts,'Retained fraction',cfg.count?t=>p+(1-p)*2**(-t):null);
+ detail()
+}
+function inspect(e){const t=e.target.closest('[data-side][data-id]');if(!t)return;selection={side:+t.dataset.side,id:+t.dataset.id};render()}
+$('compare').addEventListener('click',inspect);$('compare').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(e)}});$('rank').addEventListener('click',inspect);
+for(const id of ['count','persist','time','ratio','kindA','kindB','seed','view'])$(id).addEventListener('input',render);
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play dissociation'}
+$('play').onclick=()=>{if(timer){stop();return}if(read().t>=5)$('time').value=0;$('play').textContent='Pause';timer=setInterval(()=>{let t=Math.min(5,read().t+.1);$('time').value=t.toFixed(1);render();if(t>=5)stop()},200)};
+$('reset').onclick=()=>{stop();$('time').value=0;render()};
+function preset(count){stop();$('count').value=count;$('time').value=0;$('kindA').value='balanced';$('kindB').value='bottleneck';$('view').value='force';selection={side:1,id:null};render()}
+$('missing').onclick=()=>preset(24);$('weak').onclick=()=>preset(33);
+$('csv').onclick=()=>{const rows=['panel,topology,initial_link_id,interface,site,persistent,retained,force,energy,delta_K_if_cut'];state.forEach((g,i)=>g.initial.forEach(e=>{let f=g.s.flows.find(x=>x.id===e.id&&x.id>=0);rows.push([i?'B':'A',g.kind,e.id,e.gap+1,e.col+1,e.persistent,!!f,f?Math.abs(f.f):'',f?f.energy:'',f?g.impacts.get(e.id):''].join(','))}));const url=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download='crosslink-network-snapshot.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+render();
+</script></body></html>
