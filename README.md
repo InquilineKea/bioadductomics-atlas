@@ -61,6 +61,10 @@ select **Hear modes** to listen to the before model, the after model or both.
 Each side follows its own mode and rate. Click a molecule's name to open
 the selected mode in the full 3D lab.
 
+## Deleteriome metabolites
+
+[Open the small-molecule deleteriome catalogue](https://inquilinekea.github.io/bioadductomics-atlas/deleteriome-metabolites.html): 51 source-linked entries spanning metabolite repair, reactive precursors, covalent products, context-dependent metabolites and dark-metabolome leads. Includes calculation and experimental validation guidance, search/filter/JSON export and a hypothetical site-occupancy comparison. This is separate from the 355 original protein records; no normal-aging harm is inferred from rarity alone.
+
 ## Metabolite chemistry
 
 - [Protein methylation](https://inquilinekea.github.io/bioadductomics-atlas/#studio?tool=network&id=sam):

@@ -1,0 +1,747 @@
+[
+  {
+    "id": "s-nadhx",
+    "name": "S-NADHX",
+    "role": "Repair substrate",
+    "family": "Cofactor hydration",
+    "route": "NADH → S-hydrate; NAXD repairs the S epimer, with NAXE interconversion of epimers.",
+    "evidence": "Biochemical enzyme identification; repair-deficient human cells and patients.",
+    "caveat": "No age trend established by these deficiency studies.",
+    "calculation": "Protonation/stereochemistry and hydration/dehydration thermodynamics; active enzyme reaction requires validated QM/MM, not docking alone.",
+    "priority": "P1",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3308837/",
+      "https://pubmed.ncbi.nlm.nih.gov/30576410/",
+      "https://pubmed.ncbi.nlm.nih.gov/30098110/"
+    ]
+  },
+  {
+    "id": "r-nadhx",
+    "name": "R-NADHX",
+    "role": "Repair substrate",
+    "family": "Cofactor hydration",
+    "route": "NAXE epimerizes R/S NADHX, permitting NAXD-dependent restoration of NADH.",
+    "evidence": "Biochemical pathway and neurometabolic disease studies.",
+    "caveat": "Not an estimate of usual human aging burden.",
+    "calculation": "Compare epimers with measured standards and enzyme specificity; avoid treating conformers as stereoisomers.",
+    "priority": "P1",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3308837/",
+      "https://pubmed.ncbi.nlm.nih.gov/27616477/"
+    ]
+  },
+  {
+    "id": "s-nadphx",
+    "name": "S-NADPHX",
+    "role": "Repair substrate",
+    "family": "Cofactor hydration",
+    "route": "Hydrated NADPH; S form is a NAXD substrate.",
+    "evidence": "Biochemical repair system; cellular perturbation studies.",
+    "caveat": "NADPH damage must be distinguished from NADH damage and redox balance.",
+    "calculation": "Speciation and hydrate ensemble; phosphate/ion chemistry requires matched solvation.",
+    "priority": "P1",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3308837/",
+      "https://pubmed.ncbi.nlm.nih.gov/30098110/"
+    ]
+  },
+  {
+    "id": "r-nadphx",
+    "name": "R-NADPHX",
+    "role": "Repair substrate",
+    "family": "Cofactor hydration",
+    "route": "Epimer of hydrated NADPH, needs NAXE interconversion for NAXD repair.",
+    "evidence": "Biochemical repair system.",
+    "caveat": "Human aging trajectory unknown.",
+    "calculation": "Epimer-specific exact structures, standards and matched hydration models.",
+    "priority": "P2",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3308837/"
+    ]
+  },
+  {
+    "id": "cyclic-nadhx",
+    "name": "Cyclic NADHX",
+    "role": "Repair substrate",
+    "family": "Cofactor degradation",
+    "route": "Cyclization of hydrated nicotinamide nucleotide; not the reversible epimer repair substrate.",
+    "evidence": "Elevated in fibroblasts from NAXE-deficient patients.",
+    "caveat": "Strong disease context; not proof of accumulation in normal aging.",
+    "calculation": "Hydrate vs cyclic product energy, possible competing degradation paths and time-resolved LC–MS. Determine identity before calculating.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/27616477/",
+      "https://pubmed.ncbi.nlm.nih.gov/30098110/"
+    ]
+  },
+  {
+    "id": "dgsh",
+    "name": "Deaminated glutathione (dGSH)",
+    "role": "Repair substrate",
+    "family": "Glutathione proofreading",
+    "route": "Promiscuous transamination replaces the glutamyl amino group with a carbonyl; NIT1 hydrolyzes the product.",
+    "evidence": "NIT1-knockout human/yeast cells; urinary accumulation in knockout mice.",
+    "caveat": "Unwanted metabolite is established; baseline toxicity and normal aging burden are much less established.",
+    "calculation": "Keto/hydrate microstates, conformations, NIT1 substrate controls; paired isotope tracer and measured concentrations.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/28373563/"
+    ]
+  },
+  {
+    "id": "4pe",
+    "name": "4-Phosphoerythronate",
+    "role": "Repair substrate",
+    "family": "Glycolytic proofreading",
+    "route": "GAPDH side activity generates 4-PE; PGP dephosphorylates it; excess inhibits 6-phosphogluconate dehydrogenase.",
+    "evidence": "Mammalian and yeast enzyme and loss-of-function evidence.",
+    "caveat": "Metabolic inhibition in defined models, not a demonstrated universal age marker.",
+    "calculation": "Enzyme substrate/inhibitor comparison with phosphate protonation, metal ions and competitive kinetics; pKa then binding, not whole-cell DFT.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/27294321/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9652372/"
+    ]
+  },
+  {
+    "id": "2pl",
+    "name": "2-Phospho-L-lactate",
+    "role": "Repair substrate",
+    "family": "Glycolytic proofreading",
+    "route": "Pyruvate kinase side activity generates 2PL; PGP eliminates it.",
+    "evidence": "Mammalian/yeast experiments, glycolytic interference.",
+    "caveat": "Consequence depends on flux and clearance; aging not measured.",
+    "calculation": "Conformer/ionic state, phosphoryl transfer reference and enzymatic rate ratio; no generic FEP for repair reaction.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/27294321/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9652372/"
+    ]
+  },
+  {
+    "id": "2pg",
+    "name": "2-Phosphoglycolate",
+    "role": "Repair substrate",
+    "family": "Glycolytic proofreading",
+    "route": "Produced during some oxidative DNA repair reactions; PGP dephosphorylates it.",
+    "evidence": "Mammalian PGP functional studies.",
+    "caveat": "Free metabolite distinct from the precursor DNA end.",
+    "calculation": "Compare phosphatase substrate state and competing inhibition; track repair-derived origin separately.",
+    "priority": "P2",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9652372/"
+    ]
+  },
+  {
+    "id": "ag6p",
+    "name": "1,5-Anhydroglucitol-6-phosphate",
+    "role": "Repair substrate",
+    "family": "Sugar phosphate proofreading",
+    "route": "1,5-AG is erroneously phosphorylated; G6PT/G6PC3 eliminate the phosphate product; excess inhibits hexokinases.",
+    "evidence": "Human genetic disorder, cells and mouse experiments.",
+    "caveat": "Severe repair-deficiency context, not evidence of general aging or a reason for self-treatment.",
+    "calculation": "Compare G6P/AG6P substrate states, enzyme competition and experimental Ki; model transport and clearance independently.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/30626647/"
+    ]
+  },
+  {
+    "id": "ethylmalonyl",
+    "name": "Ethylmalonyl-CoA",
+    "role": "Repair substrate",
+    "family": "Acyl-CoA proofreading",
+    "route": "Side carboxylation of butyryl-CoA; ECHDC1 decarboxylates ethylmalonyl-CoA.",
+    "evidence": "Recombinant mammalian enzyme; knockdown in human cells.",
+    "caveat": "Potentially harmful side product; usual human age trend unknown.",
+    "calculation": "Epimer-specific CoA identity, large charged conformer handling, enzyme kinetics; no need for blanket full-molecule high-level DFT.",
+    "priority": "P2",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/22016388/"
+    ]
+  },
+  {
+    "id": "ethylmalonate",
+    "name": "Ethylmalonic acid",
+    "role": "Context-dependent metabolite",
+    "family": "Acyl-CoA proofreading",
+    "route": "Downstream marker of ethylmalonyl-CoA metabolism; increased after ECHDC1 knockdown.",
+    "evidence": "Human cell culture; model of proofreading.",
+    "caveat": "Marker is not interchangeable with reactive CoA thioester or direct toxicity.",
+    "calculation": "LC–MS and isotope flux first; pKa and solvation are secondary.",
+    "priority": "P3",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/22016388/"
+    ]
+  },
+  {
+    "id": "l2hg",
+    "name": "L-2-Hydroxyglutarate",
+    "role": "Context-dependent metabolite",
+    "family": "Oncometabolite / redox",
+    "route": "α-Ketoglutarate reduction during hypoxia via promiscuous enzymes; L2HGDH removes L-2HG.",
+    "evidence": "Mammalian cell experiments; effects on dioxygenase-linked regulation and redox.",
+    "caveat": "Can be adaptive under particular stresses; do not label all L-2HG as damage.",
+    "calculation": "Chiral standards, pH, competitive inhibition against αKG; measure concentration and compartment; metal-aware active-site modeling if needed.",
+    "priority": "P1",
+    "sources": [
+      "https://doi.org/10.1016/j.cmet.2015.06.023",
+      "https://doi.org/10.1016/j.cmet.2015.06.021"
+    ]
+  },
+  {
+    "id": "d2hg",
+    "name": "D-2-Hydroxyglutarate",
+    "role": "Context-dependent metabolite",
+    "family": "Oncometabolite / redox",
+    "route": "Distinct stereoisomer; mutant IDH-associated production in cancer, D2HGDH clearance.",
+    "evidence": "Cancer-linked biochemical evidence discussed in mechanistic comparator study.",
+    "caveat": "Pathological concentrations differ from physiological pool; not equivalent to L-2HG.",
+    "calculation": "Chiral LC–MS and competitive inhibition comparator; not mass-only identity.",
+    "priority": "P2",
+    "sources": [
+      "https://doi.org/10.1016/j.cmet.2015.06.023"
+    ]
+  },
+  {
+    "id": "rs-sam",
+    "name": "(R,S)-S-Adenosylmethionine",
+    "role": "Repair substrate",
+    "family": "Methyl-donor epimerization",
+    "route": "Spontaneous sulfur epimerization of active (S,S)-SAM; yeast Sam4/Mht1 consume the abnormal isomer.",
+    "evidence": "Yeast enzyme experiments, HPLC separation; activity not detected in tested mouse extracts.",
+    "caveat": "Yeast repair does not establish human aging accumulation.",
+    "calculation": "Separate epimers by chiral/validated chromatography; check solution epimerization and sample storage. No inferred human repair pathway.",
+    "priority": "P2",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/17264075/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4398633/"
+    ]
+  },
+  {
+    "id": "5fthf",
+    "name": "5-Formyltetrahydrofolate",
+    "role": "Context-dependent metabolite",
+    "family": "Folate side pool",
+    "route": "SHMT side reaction yields 5-formyl-THF; MTHFS returns it to methenyl-THF. Polyglutamates can inhibit folate enzymes.",
+    "evidence": "Plant physiology and mammalian enzyme chemistry; context-dependent storage pool.",
+    "caveat": "Folinic acid/5-formyl-THF is not intrinsically a toxic metabolite.",
+    "calculation": "Specify folate redox/chain length; match folate enzyme inhibition/turnover. Do not use pKa alone as harm.",
+    "priority": "P2",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/15888445/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC1850231/"
+    ]
+  },
+  {
+    "id": "8oxodgtp",
+    "name": "8-Oxo-dGTP",
+    "role": "Repair substrate",
+    "family": "Nucleotide pool sanitation",
+    "route": "Oxidized dGTP, MTH1/NUDT1 hydrolyzes it before DNA incorporation.",
+    "evidence": "Human sanitizing enzyme biochemical studies.",
+    "caveat": "Distinct from 8-oxoG already in DNA; do not infer tissue abundance from OGG1 lesions.",
+    "calculation": "Oxidation/hydrolysis state, metal-bound enzyme controls, validated nucleotide standards. LC–MS oxidation during extraction control.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/12717453/"
+    ]
+  },
+  {
+    "id": "8oxodgdp",
+    "name": "8-Oxo-dGDP",
+    "role": "Repair substrate",
+    "family": "Nucleotide pool sanitation",
+    "route": "Oxidized GDP analogue in deoxynucleotide pool; human NUDT5 studied for 8-oxo-dGDP hydrolysis.",
+    "evidence": "Recombinant human enzyme and biochemical assays.",
+    "caveat": "No inferred dominance in intact aging tissue.",
+    "calculation": "Compare oxidized vs parent nucleotide at matched ion states; distinguish in-vitro enzyme ability from flux.",
+    "priority": "P2",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/12717453/"
+    ]
+  },
+  {
+    "id": "hcytl",
+    "name": "Homocysteine thiolactone",
+    "role": "Reactive precursor",
+    "family": "Aminoacyl-tRNA proofreading",
+    "route": "MetRS editing creates a cyclic thioester which acylates Lys; serum thiolactonase/PON1 hydrolyzes it.",
+    "evidence": "Human endothelial cell studies and serum biochemistry.",
+    "caveat": "Mechanistic connection to protein damage; no general burden estimate.",
+    "calculation": "Thiolactone hydrolysis vs Lys acylation at relevant microstates; product chemistry and GSH/thiol fate; calibrate to measured competition.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/10884371/",
+      "https://pubmed.ncbi.nlm.nih.gov/10660550/",
+      "https://pubmed.ncbi.nlm.nih.gov/10593875/"
+    ]
+  },
+  {
+    "id": "nhcylys",
+    "name": "Nε-Homocysteinyllysine",
+    "role": "Covalent product",
+    "family": "Aminoacyl-tRNA proofreading",
+    "route": "Covalent Lys amide linkage from thiolactone; product free thiol can participate in oxidation.",
+    "evidence": "Human serum/model protein chemistry and endothelial-cell evidence.",
+    "caveat": "Distinct from disulfide-linked homocysteine and total plasma homocysteine.",
+    "calculation": "Matched adduct structures and product oxidation; site occupancy and protein-specific turnover.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/10884371/",
+      "https://pubmed.ncbi.nlm.nih.gov/10593875/"
+    ]
+  },
+  {
+    "id": "cyanate",
+    "name": "Cyanate / isocyanic acid",
+    "role": "Reactive precursor",
+    "family": "Carbamylation",
+    "route": "Urea equilibrium and MPO oxidation of thiocyanate produce carbamylating species; Lys → homocitrulline.",
+    "evidence": "Human studies and mechanistic lipoprotein work.",
+    "caveat": "Inflammation and uremia are disease-context anchors; not a universal normal-age effect.",
+    "calculation": "Compute aqueous speciation and competing nucleophiles with proton transfer; quantify protein-bound product independently.",
+    "priority": "P1",
+    "sources": [
+      "https://www.nature.com/articles/nm1637"
+    ]
+  },
+  {
+    "id": "homocitrulline",
+    "name": "Nε-Carbamyllysine (homocitrulline)",
+    "role": "Covalent product",
+    "family": "Carbamylation",
+    "route": "Stable Lys carbamylation product; multiple cyanate sources.",
+    "evidence": "Human cohort and lipoprotein function observations.",
+    "caveat": "Free homocitrulline vs protein-bound digest must be specified.",
+    "calculation": "Mass/retention standards, site identification, long-lived protein occupancy; not a peptide docking score.",
+    "priority": "P2",
+    "sources": [
+      "https://www.nature.com/articles/nm1637"
+    ]
+  },
+  {
+    "id": "mgo",
+    "name": "Methylglyoxal",
+    "role": "Reactive precursor",
+    "family": "Carbonyl stress",
+    "route": "Reactive α-dicarbonyl from metabolic and glycation-related routes; forms MG-derived adducts and crosslinks.",
+    "evidence": "Human material crosslink isotope dilution and glycation model chemistry.",
+    "caveat": "Concentration alone does not measure adduct burden.",
+    "calculation": "Hydrate/tautomer and pH ensemble, Cys/Arg/Lys competing reaction channels, GSH/glyoxalase containment.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/11978796/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC1220620/"
+    ]
+  },
+  {
+    "id": "glyoxal",
+    "name": "Glyoxal",
+    "role": "Reactive precursor",
+    "family": "Carbonyl stress",
+    "route": "Dicarbonyl generated in glycation/oxidation; GODIC crosslink characterized.",
+    "evidence": "Human lens/albumin crosslink measurements and model chemistry.",
+    "caveat": "Multiple sources; not unique oxidation biomarker.",
+    "calculation": "Hydration and oligomerization vs accessible nucleophiles; reference balanced reactions.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/11978796/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC1220620/"
+    ]
+  },
+  {
+    "id": "3dg",
+    "name": "3-Deoxyglucosone",
+    "role": "Reactive precursor",
+    "family": "Carbonyl stress",
+    "route": "Sugar-derived reactive α-dicarbonyl; DOGDIC crosslink.",
+    "evidence": "Human material isotope dilution and model chemistry.",
+    "caveat": "Source and free/total carbonyl levels vary.",
+    "calculation": "Conformer, cyclic/open and hydrated states, competing capture vs degradation; standard-matched LC–MS.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/11978796/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC1220620/"
+    ]
+  },
+  {
+    "id": "dogdic",
+    "name": "DOGDIC",
+    "role": "Covalent product",
+    "family": "Carbonyl stress",
+    "route": "Lys–Arg crosslink derived from 3-deoxyglucosone chemistry.",
+    "evidence": "Human lens/albumin detection with synthesized reference compounds.",
+    "caveat": "Observed crosslink, not free reactive metabolite; occupancy varies by matrix.",
+    "calculation": "Atom-mapped crosslink model, isomer alternatives, local structure and measured crosslink abundance.",
+    "priority": "P2",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/11978796/"
+    ]
+  },
+  {
+    "id": "modic",
+    "name": "MODIC",
+    "role": "Covalent product",
+    "family": "Carbonyl stress",
+    "route": "Methylglyoxal-derived Lys–Arg crosslink.",
+    "evidence": "Human lens/albumin isotope-dilution MS.",
+    "caveat": "Crosslink must not be counted as methylglyoxal concentration.",
+    "calculation": "Site-appropriate structural model and reference standard; reaction paths only if needed to distinguish mechanism.",
+    "priority": "P2",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/11978796/"
+    ]
+  },
+  {
+    "id": "godic",
+    "name": "GODIC",
+    "role": "Covalent product",
+    "family": "Carbonyl stress",
+    "route": "Glyoxal-derived Lys–Arg crosslink.",
+    "evidence": "Human material; elevated in brunescent lenses in source study.",
+    "caveat": "Lens condition-specific rather than general age proof.",
+    "calculation": "Compare with glucosepane and other crosslinks; use calibrated isotope dilution and mechanics separately.",
+    "priority": "P2",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/11978796/"
+    ]
+  },
+  {
+    "id": "kyn",
+    "name": "Kynurenine",
+    "role": "Context-dependent metabolite",
+    "family": "Lens UV-filter chemistry",
+    "route": "Physiological UV filter; spontaneous deamination creates a protein-reactive unsaturated ketone.",
+    "evidence": "Human lens authentic adduct standards; age-associated lens adduction.",
+    "caveat": "Beneficial free filter and damaged adduct can coexist; not intrinsically bad.",
+    "calculation": "Compare deamination, GSH interception and Cys/His/Lys attachment and reversal, matched pH.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/11726659/",
+      "https://pubmed.ncbi.nlm.nih.gov/17652742/",
+      "https://pubmed.ncbi.nlm.nih.gov/17389504/"
+    ]
+  },
+  {
+    "id": "3ohkyn",
+    "name": "3-Hydroxykynurenine",
+    "role": "Context-dependent metabolite",
+    "family": "Lens UV-filter chemistry",
+    "route": "Free UV-filter chemistry plus age-associated protein binding in lens.",
+    "evidence": "Human lens study, compared free and bound forms.",
+    "caveat": "Tissue-specific, not a global risk marker.",
+    "calculation": "Distinguish deamination and oxidation, reduced/oxidized species and light-dependent processes.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/17389504/"
+    ]
+  },
+  {
+    "id": "3ohkg",
+    "name": "3-Hydroxykynurenine O-β-D-glucoside",
+    "role": "Context-dependent metabolite",
+    "family": "Lens UV-filter chemistry",
+    "route": "Deamination yields reactive ketone; free filter normally photoprotective.",
+    "evidence": "Normal human lens evidence; bound UV filters much higher in old lens nucleus.",
+    "caveat": "Direct age-associated tissue evidence; free molecule not itself damage.",
+    "calculation": "Compare parent/deaminated forms, GSH capture, protein attachment and repair; excited-state photooxidation requires separate specialized model.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/10551806/",
+      "https://pubmed.ncbi.nlm.nih.gov/17389504/"
+    ]
+  },
+  {
+    "id": "kynlys",
+    "name": "Lysylkynurenine and histidylkynurenine",
+    "role": "Covalent product",
+    "family": "Lens UV-filter chemistry",
+    "route": "Protein-bound products of deaminated kynurenine; identified with authentic standards.",
+    "evidence": "Human lenses; increased in donors older than 30 in source study.",
+    "caveat": "Grouped adduct family, not exactly one structure or concentration.",
+    "calculation": "Specific product identity, reversibility, peptide context and measured regional lens concentration.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/11726659/",
+      "https://pubmed.ncbi.nlm.nih.gov/17652742/"
+    ]
+  },
+  {
+    "id": "4hne",
+    "name": "4-Hydroxy-2(E)-nonenal (4-HNE)",
+    "role": "Reactive precursor",
+    "family": "Lipid electrophiles",
+    "route": "Lipid peroxidation α,β-unsaturated aldehyde; Michael products and other routes.",
+    "evidence": "13C NMR protein model chemistry.",
+    "caveat": "Reactivity and signaling depend on concentration; no inference of diet risk.",
+    "calculation": "Hydration/cyclic hemiacetal, Cys/His/Lys competition, conjugate reversal and detoxification.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/9548802/"
+    ]
+  },
+  {
+    "id": "4hhe",
+    "name": "4-Hydroxy-2-hexenal (4-HHE)",
+    "role": "Reactive precursor",
+    "family": "Lipid electrophiles",
+    "route": "n-3 PUFA oxidation generates HHE; protein-bound HHE examined in lesions.",
+    "evidence": "Protein adduct characterization and human atherosclerotic lesion immunoreactivity.",
+    "caveat": "Not evidence that omega-3 intake is harmful; antibody and tissue context matter.",
+    "calculation": "Match HHE/HNE states, membrane/water partition and kinetics; compare isotope-specific product standards.",
+    "priority": "P1",
+    "sources": [
+      "https://www.jlr.org/article/S0022-2275%2820%2931846-0/fulltext"
+    ]
+  },
+  {
+    "id": "one",
+    "name": "4-Oxo-2-nonenal (ONE)",
+    "role": "Reactive precursor",
+    "family": "Lipid electrophiles",
+    "route": "Lipid-derived ketoaldehyde, yields multiple Lys/Cys products and crosslinks.",
+    "evidence": "Primary structural studies and probe-based cell chemoproteomics.",
+    "caveat": "Model and probe conditions differ from endogenous human exposures.",
+    "calculation": "Explicit product alternatives including Lys ketoamide vs nominal Michael product; compare sequential crosslink and termination routes.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/17305402/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5629264/",
+      "https://pubmed.ncbi.nlm.nih.gov/19480392/"
+    ]
+  },
+  {
+    "id": "one-ketoamide",
+    "name": "ONE–Lys 4-ketoamide",
+    "role": "Covalent product",
+    "family": "Lipid electrophiles",
+    "route": "Stable isomeric product of ONE attachment; same increment as proposed Michael adduct.",
+    "evidence": "Preparative structural studies distinguish product connectivity.",
+    "caveat": "Equal mass does not prove adduct assignment or age trend.",
+    "calculation": "Predict diagnostic fragmentation/spectra only with authentic controls; reaction network and peptide model.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/17305402/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5629264/"
+    ]
+  },
+  {
+    "id": "hpne",
+    "name": "4-Hydroperoxy-2-nonenal (HPNE)",
+    "role": "Reactive precursor",
+    "family": "Lipid electrophiles",
+    "route": "Reactive peroxide-containing lipid breakdown product; forms distinct oxidized Lys products.",
+    "evidence": "Primary protein model and chemical identification.",
+    "caveat": "Transient species, not stable universal biomarker.",
+    "calculation": "Hydroperoxide conformers, radical vs nonradical branches, decomposition/product identity; specialized electronic methods.",
+    "priority": "P1",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3190737/"
+    ]
+  },
+  {
+    "id": "isolg",
+    "name": "Isolevuglandins (isoLG family)",
+    "role": "Reactive precursor",
+    "family": "Lipid electrophiles",
+    "route": "Arachidonate peroxidation yields γ-ketoaldehyde isomers, rapidly adducting Lys.",
+    "evidence": "Model protein chemistry and human blood adduct evidence.",
+    "caveat": "Specific study did not establish general age dependence; free precursor can be very short-lived.",
+    "calculation": "Enumerate actual stereoisomer/constitutional alternatives, pyrrole/lactam paths, competition; no single SMILES for family.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/10224068/",
+      "https://pubmed.ncbi.nlm.nih.gov/10832102/"
+    ]
+  },
+  {
+    "id": "isolg-lys",
+    "name": "IsoLG–Lys lactam / hydroxylactam",
+    "role": "Covalent product",
+    "family": "Lipid electrophiles",
+    "route": "Oxidized pyrrole products of rapidly formed Lys conjugates.",
+    "evidence": "MS/MS structure characterization and human-blood adduct evidence.",
+    "caveat": "Grouped products, not separate quantified human age endpoints.",
+    "calculation": "Structure-specific standards and oxidation state; peptide or protein turnover and site occupancy.",
+    "priority": "P2",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/10224068/",
+      "https://pubmed.ncbi.nlm.nih.gov/10832102/"
+    ]
+  },
+  {
+    "id": "fumarate",
+    "name": "Fumarate",
+    "role": "Context-dependent metabolite",
+    "family": "Succination",
+    "route": "Canonical TCA intermediate becomes electrophilic at high local exposure; reacts with thiols.",
+    "evidence": "FH-deficient cancer cells and mouse models.",
+    "caveat": "Normal TCA function distinct from excessive fumarate.",
+    "calculation": "Speciation and microenvironment, cysteine attack and GSH competition; quantify local exposure before calculating adduct load.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/23747014/",
+      "https://pubmed.ncbi.nlm.nih.gov/25613188/"
+    ]
+  },
+  {
+    "id": "gsf",
+    "name": "Succinated glutathione (GSF / succinicGSH)",
+    "role": "Covalent product",
+    "family": "Succination",
+    "route": "Small-molecule covalent fumarate–GSH conjugate; alters GSH metabolism in FH loss models.",
+    "evidence": "Human FH-deficient cells and mouse experiments, senescence under specific conditions.",
+    "caveat": "Covalent product not protein succination or universal aging marker.",
+    "calculation": "Check exact conjugate and glutathione reductase substrate behavior; calibrated kinetic model, not only exothermicity.",
+    "priority": "P1",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/23747014/",
+      "https://pubmed.ncbi.nlm.nih.gov/25613188/"
+    ]
+  },
+  {
+    "id": "daq",
+    "name": "Dopamine o-quinone",
+    "role": "Reactive precursor",
+    "family": "Catecholamine oxidation",
+    "route": "Reactive intermediate with competing intramolecular closure and covalent addition.",
+    "evidence": "Source-linked user computational archive; literature comparisons within it.",
+    "caveat": "No established effect of candidate scavengers on human aging.",
+    "calculation": "Reuse matched CGA/thiol/amine reference series; resolve regioselectivity and product oxidation.",
+    "priority": "P1",
+    "sources": [
+      "https://github.com/InquilineKea/dopamine-quinone-detox-atlas",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5391736/"
+    ]
+  },
+  {
+    "id": "ac",
+    "name": "Aminochrome",
+    "role": "Reactive precursor",
+    "family": "Catecholamine oxidation",
+    "route": "Cyclized quinonoid product with separate trapping/redox paths.",
+    "evidence": "Source-linked computational archive and published background.",
+    "caveat": "Do not mix with dopamine o-quinone or assume a cellular benefit.",
+    "calculation": "Validate microstates and competing GSH/other adducts; distinguish radical handoff and chain termination.",
+    "priority": "P1",
+    "sources": [
+      "https://github.com/InquilineKea/dopamine-quinone-detox-atlas",
+      "https://github.com/InquilineKea/dopamine-redox-chemistry"
+    ]
+  },
+  {
+    "id": "dopal",
+    "name": "3,4-Dihydroxyphenylacetaldehyde (DOPAL)",
+    "role": "Reactive precursor",
+    "family": "Catecholamine oxidation",
+    "route": "Dopamine-derived aldehyde, distinct from aminochrome; separate carbonyl and catechol-oxidation routes.",
+    "evidence": "Literature-linked archive, preliminary computations.",
+    "caveat": "No inference from quinone capture alone.",
+    "calculation": "Hydration and imine/addition competition; compare enzymatic clearance and product identity.",
+    "priority": "P2",
+    "sources": [
+      "https://github.com/InquilineKea/dopamine-quinone-detox-atlas"
+    ]
+  },
+  {
+    "id": "smtma",
+    "name": "S-Methylthiomethyl mercapturic acid",
+    "role": "Dark-metabolome lead",
+    "family": "Dark metabolome",
+    "route": "Isotope-tracing study assigned this sulfur-containing metabolite; strong decline in mouse aging dataset.",
+    "evidence": "2026 preprint, isotope tracing and structure elucidation as reported.",
+    "caveat": "Declines, not accumulated damage; causal role unestablished.",
+    "calculation": "Retrieve compound-level identity evidence/standards; evaluate biosynthesis and clearance before reaction calculation.",
+    "priority": "P3",
+    "sources": [
+      "https://www.biorxiv.org/content/10.64898/2026.03.31.713900v1",
+      "https://pubmed.ncbi.nlm.nih.gov/41959330/"
+    ]
+  },
+  {
+    "id": "dhfa",
+    "name": "2,3-Dihydrofarnesoic acid",
+    "role": "Dark-metabolome lead",
+    "family": "Dark metabolome",
+    "route": "Mevalonate-derived metabolite reported depleted in mouse and human aging; authors link pathway to impaired CoA synthesis.",
+    "evidence": "2026 preprint; mouse isotope-tracing and human age association.",
+    "caveat": "Depletion does not establish benefit, toxicity or adduction.",
+    "calculation": "Confirm structure and species-specific levels, isotope flux/CoA availability; conformer/pKa only for an explicit hypothesis.",
+    "priority": "P3",
+    "sources": [
+      "https://www.biorxiv.org/content/10.64898/2026.03.31.713900v1",
+      "https://pubmed.ncbi.nlm.nih.gov/41959330/"
+    ]
+  },
+  {
+    "id": "alkylthiazolidines",
+    "name": "Cysteine-derived alkylthiazolidines",
+    "role": "Dark-metabolome lead",
+    "family": "Dark metabolome",
+    "route": "Newly described cysteine-derived metabolite family in isotope-tracing dataset.",
+    "evidence": "2026 preprint; family-level structure assignments.",
+    "caveat": "May reflect ordinary metabolism or containment; not assigned as damage.",
+    "calculation": "Resolve exact member, stereochemistry, standards and aldehyde precursor; quantify abundance and persistence.",
+    "priority": "P3",
+    "sources": [
+      "https://www.biorxiv.org/content/10.64898/2026.03.31.713900v1"
+    ]
+  },
+  {
+    "id": "dithioacetals",
+    "name": "Dithioacetal mercapturic acid derivatives",
+    "role": "Dark-metabolome lead",
+    "family": "Dark metabolome",
+    "route": "Sulfur-linked family reported by isotope-tracing and structure inference.",
+    "evidence": "2026 preprint; family-level records.",
+    "caveat": "Conjugate may be an elimination product rather than a damage species.",
+    "calculation": "Discriminate constitutional isomers; MS/MS/standard and isotope labels; product-fate tests only after identity.",
+    "priority": "P3",
+    "sources": [
+      "https://www.biorxiv.org/content/10.64898/2026.03.31.713900v1"
+    ]
+  },
+  {
+    "id": "nacyltaurines",
+    "name": "Short-chain N-acyltaurines",
+    "role": "Dark-metabolome lead",
+    "family": "Dark metabolome",
+    "route": "Reported metabolite family with acylated taurine structures.",
+    "evidence": "2026 preprint; family-level records.",
+    "caveat": "Do not label all taurine conjugates deleterious.",
+    "calculation": "Identity-specific LC-MS/MS and biosynthetic source; no blanket adduction claims.",
+    "priority": "P3",
+    "sources": [
+      "https://www.biorxiv.org/content/10.64898/2026.03.31.713900v1"
+    ]
+  },
+  {
+    "id": "acylglycyltaurines",
+    "name": "Acylglycyltaurines",
+    "role": "Dark-metabolome lead",
+    "family": "Dark metabolome",
+    "route": "Reported previously unrecognized taurine-related family.",
+    "evidence": "2026 preprint; family-level records.",
+    "caveat": "Unknown causal significance and normal-age trajectory.",
+    "calculation": "Confirm structure and distinguish conjugate clearance from reactive precursor exposure.",
+    "priority": "P3",
+    "sources": [
+      "https://www.biorxiv.org/content/10.64898/2026.03.31.713900v1"
+    ]
+  },
+  {
+    "id": "nox-taurines",
+    "name": "N-Oxidized taurines",
+    "role": "Dark-metabolome lead",
+    "family": "Dark metabolome",
+    "route": "Reported family containing N-oxidized metabolites.",
+    "evidence": "2026 preprint; family-level records.",
+    "caveat": "Oxidation label alone does not establish damage; members may differ.",
+    "calculation": "Assign exact oxidation state and connectivity, then only targeted QM for stability and reaction identity.",
+    "priority": "P3",
+    "sources": [
+      "https://www.biorxiv.org/content/10.64898/2026.03.31.713900v1"
+    ]
+  }
+]
