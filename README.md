@@ -29,6 +29,8 @@ use, open [the HTML file on GitHub](Protein%20Damage%20Atlas.html), choose
 That one file contains the visualization, coordinate data, calculations,
 audio controls and reference metadata. No separate document is needed.
 
+This atlas was built with AI assistance and has not been peer reviewed. [How this was built](#how-this-was-built) says what the commit history shows, and [Data sources and credits](#data-sources-and-credits) lists the external data it reuses and under what terms.
+
 ## Experimental Ramachandran shifts after adduction and crosslinking
 
 [Explore paired experimental protein backbone torsions](https://inquilinekea.github.io/bioadductomics-atlas/adduct-ramachandran.html): mouse FABP4 apo, noncovalent and covalent 4-HNE; human and E. coli thioredoxin redox disulfides; human collagen IV NC1 native–recombinant structural context. Twenty-one comparisons, true deposited coordinates, circular angular differences, matched controls and NMR model clouds, plus an individual/binned directional vector field. [Local peptide torsion-energy simulations](https://inquilinekea.github.io/bioadductomics-atlas/adduct-torsion-simulation.html) add eleven MMFF94s surfaces around documented modification sites. Not ab initio simulation or a causal damage score.
@@ -849,3 +851,53 @@ The [target-reactivity map](https://inquilinekea.github.io/bioadductomics-atlas/
 ## Deposited crosslink geometry
 
 [Crosslink 3D Geometry Explorer](https://inquilinekea.github.io/bioadductomics-atlas/crosslink-geometry.html) contains thirteen public deposited PDB coordinate subsets, 3,965 trace points and 514 site heavy atoms (alternate conformers retained). Seventy-nine distances are calculated from source coordinates, with explicit deposited LINK and SSBOND records separated from proximity-only comparisons, including distinct labels for metal coordination. `build-crosslink-geometry.py` downloads public original coordinate files and reproduces the JSON. No inferred covalent bond or whole-tissue kinetics are claimed.
+
+
+## How this was built
+
+This section is written from this repository's own commit log, so it can be checked against it.
+
+The repository holds 81 commits made between 27 and 31 December 2026. It was built with Claude
+(Anthropic) working in parallel workstreams, and the branches those workstreams ran on are kept
+rather than squashed: 16 `swarm/*` branches survive on the remote, and
+[SWARM-AUDIT.md](SWARM-AUDIT.md) links the source commit for each one. Three commits carry a
+`Co-Authored-By: Claude` trailer and two are authored "Claude"; one is from `github-actions[bot]`.
+The remaining commits carry the repository owner's name.
+
+**Those author lines do not separate hand-written work from generated work, and neither does
+anything else in the history.** The commit shape makes the scale of the machine contribution plain
+on its own: 30 December alone has 37 commits between 19:54 and 22:43, several of them a minute
+apart. Nobody should read a commit attributed to the owner as evidence that a human wrote those
+lines.
+
+What a reader can rely on: the record counts, the reference keys and the declared molecular
+formulas are all checked by `node build.mjs` and by the test suite, which fail loudly rather than
+drift. What a reader should not assume: that any individual record, number or conclusion has been
+reviewed by a domain expert. It has not.
+
+No commit in this repository was written by Devin, despite its use on some of this author's other
+repositories.
+
+## Data sources and credits
+
+External data is reused here, cached locally rather than hotlinked, and each record links back to
+the entry it came from. The terms below are the publishers' own; follow the links for the current
+text.
+
+- **PubChem** (NCBI / U.S. National Library of Medicine) — molecular depictions, SMILES and
+  compound identifiers behind the illustrated catalogue. PubChem's own data is in the public
+  domain; individual depositor contributions may carry their own terms. Every illustrated record
+  links its PubChem CID. See the [PubChem data usage policy](https://www.ncbi.nlm.nih.gov/home/about/policies/).
+- **RCSB Protein Data Bank** — deposited structural coordinates used by the Ramachandran, crosslink
+  geometry, ubiquitin topology and torsion pages. PDB coordinate data is released without
+  restriction under [CC0 1.0](https://www.rcsb.org/pages/usage-policy). Each data file records the
+  entry IDs it used, and the newer ones also record the SHA-256 of the file downloaded.
+- **UniProt** — protein sequence and residue annotation, released under
+  [CC BY 4.0](https://www.uniprot.org/help/license).
+- **AlphaFold Protein Structure Database** (EMBL-EBI and Google DeepMind) — predicted structures
+  where referenced, released under [CC BY 4.0](https://alphafold.ebi.ac.uk/about).
+- **PubMed** (NCBI) and **Europe PMC** — bibliographic metadata for the 490 cited sources. The
+  cited papers themselves remain under their publishers' terms; this repository stores only
+  metadata and links.
+
+Primary papers are credited individually on the record and page that uses them.
