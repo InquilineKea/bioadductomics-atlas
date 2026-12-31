@@ -31,7 +31,7 @@ audio controls and reference metadata. No separate document is needed.
 
 ## Experimental Ramachandran shifts after adduction and crosslinking
 
-[Explore paired experimental protein backbone torsions](https://inquilinekea.github.io/bioadductomics-atlas/adduct-ramachandran.html): mouse FABP4 apo, noncovalent and covalent 4-HNE; human and E. coli thioredoxin redox disulfides; human collagen IV NC1 native–recombinant structural context. Eleven comparisons, true deposited coordinates, circular angular differences, matched controls and NMR model clouds. Not ab initio simulation or a causal damage score.
+[Explore paired experimental protein backbone torsions](https://inquilinekea.github.io/bioadductomics-atlas/adduct-ramachandran.html): mouse FABP4 apo, noncovalent and covalent 4-HNE; human and E. coli thioredoxin redox disulfides; human collagen IV NC1 native–recombinant structural context. Twenty-one comparisons, true deposited coordinates, circular angular differences, matched controls and NMR model clouds, plus an individual/binned directional vector field. [Local peptide torsion-energy simulations](https://inquilinekea.github.io/bioadductomics-atlas/adduct-torsion-simulation.html) add eleven MMFF94s surfaces around documented modification sites. Not ab initio simulation or a causal damage score.
 
 ## Taurine conjugation and bile-acid chemistry
 
