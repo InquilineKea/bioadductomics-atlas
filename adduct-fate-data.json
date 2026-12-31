@@ -1,0 +1,686 @@
+{
+  "schemaVersion": 1,
+  "scope": "Curated paths; stage panels are related evidence, not a fully measured serial reaction sequence. Each original catalogue record retains its evidence label. Isolated reference/model structures are never intact polymers.",
+  "routes": [
+    {
+      "key": "mgo-protein",
+      "name": "Methylglyoxal → reversible and lasting protein modifications",
+      "family": "Carbonyls",
+      "agent": "Methylglyoxal (all solution forms)",
+      "stages": [
+        [
+          "Arg/Lys association",
+          "Reversible glycosylamine; first-step rate constants differ only modestly.",
+          "7798230"
+        ],
+        [
+          "Arg cyclization / Lys second addition",
+          "Separate reversible pathways. Cys capture uses a different free-MGO kinetic model.",
+          "7798230"
+        ],
+        [
+          "Stable products",
+          "Imidazolone and other glycation products; longer-term products not predicted by association alone.",
+          "7798230"
+        ]
+      ],
+      "alternative": "MGO + GSH → hemithioacetal → glyoxalase I/II → D-lactate; interception of precursor, not repair of existing protein AGE.",
+      "altRef": "24646266",
+      "readout": "NMR time courses + isotope-dilution product measurements; distinguish early and terminal species.",
+      "limits": "Apparent fitted model amino acids at pH 7.0, 37 C; not a whole-cell rate law.",
+      "records": [
+        {
+          "id": "p-cel",
+          "name": "Carboxyethyllysine · CEL",
+          "evidence": "Review",
+          "model": {
+            "path": "catalogue-structures/model-cel.svg",
+            "source": "https://pubmed.ncbi.nlm.nih.gov/38942948/",
+            "kind": "Motif-derived residue structure (not directly measured)",
+            "relationship": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope"
+          }
+        },
+        {
+          "id": "p-mgdh",
+          "name": "Methylglyoxal cyclic diol · MGH-DH",
+          "evidence": "Model",
+          "model": null
+        },
+        {
+          "id": "p-mgh1",
+          "name": "Hydroimidazolone · MG-H1",
+          "evidence": "Cells",
+          "model": {
+            "path": "catalogue-structures/audit-pubchem-135625302.svg",
+            "source": "https://pubchem.ncbi.nlm.nih.gov/compound/135625302",
+            "kind": "PubChem molecular reference",
+            "relationship": "Full isolated MG-H1 amino-acid product connectivity. Newly formed ring stereocenter is not assigned in the database; not intact protein."
+          }
+        },
+        {
+          "id": "p-mgh2",
+          "name": "Hydroimidazolone · MG-H2",
+          "evidence": "Review",
+          "model": null
+        },
+        {
+          "id": "p-mgh3",
+          "name": "Hydroimidazolone · MG-H3",
+          "evidence": "Model",
+          "model": null
+        }
+      ]
+    },
+    {
+      "key": "mgo-dpc",
+      "name": "Methylglyoxal → DNA–protein crosslinks",
+      "family": "DNA / protein",
+      "agent": "MGO exposure",
+      "stages": [
+        [
+          "DNA and protein nucleophiles",
+          "DNA and protein adducts can form in parallel; order is not inferred.",
+          "38752800"
+        ],
+        [
+          "dG–MGO–Lys crosslink",
+          "Standard-matched conjugate detected in treated human cells and 265 proteins enriched as potential DPCs.",
+          "38752800"
+        ],
+        [
+          "DPC processing",
+          "Isotope-dilution study implicates SPRTN as a major proteolytic contributor.",
+          "41995195"
+        ]
+      ],
+      "alternative": "GLO1 loss increases DPC burden under MGO exposure; detoxifying free MGO is not equivalent to unwinding a pre-existing crosslink.",
+      "altRef": "38752800",
+      "readout": "Matched crosslink standard plus proteomics and time-dependent repair. Proteolysis alone need not complete DNA repair.",
+      "limits": "Treated-cell evidence, not proof that all 265 proteins carry the exactly identified crosslink or a basal concentration in humans.",
+      "records": [
+        {
+          "id": "p-dgmgo",
+          "name": "Methylglyoxal · dG–Lys",
+          "evidence": "Cells",
+          "model": null
+        },
+        {
+          "id": "d-cmgdg",
+          "name": "Cyclic methylglyoxal–dG adduct",
+          "evidence": "Model",
+          "model": null
+        },
+        {
+          "id": "d-mg2",
+          "name": "Double methylglyoxal adduct · MG-CEdG",
+          "evidence": "Model",
+          "model": null
+        }
+      ]
+    },
+    {
+      "key": "hne-one",
+      "name": "Lipid aldehydes → protein capture or GSH conjugation",
+      "family": "Lipid aldehydes",
+      "agent": "4-HNE or 4-ONE (distinct electrophiles)",
+      "stages": [
+        [
+          "Nucleophilic capture",
+          "Cys, His, Lys: both aldehydes; Arg additionally responds to ONE in model assays.",
+          "12604193"
+        ],
+        [
+          "Product spectrum",
+          "Michael-type adducts observed by peptide MS; further carbonyl chemistry varies with identity.",
+          "12604193"
+        ],
+        [
+          "Product persistence",
+          "Need direct structural and kinetic measurements; don't assign one half-life to all products.",
+          "12604193"
+        ]
+      ],
+      "alternative": "4-HNE–GSH conjugation is supported by mGSTA4 knockout mouse studies; distinct subsequent conjugate metabolism characterized in rat fractions.",
+      "altRef": "14761685",
+      "readout": "Matched substrate disappearance and product channels, MS fragmentation, conjugates and clearance; measure which branch actually dominates.",
+      "limits": "Rat/mouse metabolism and in vitro peptide evidence not equal to human tissue flux; ONE and HNE are not interchangeable.",
+      "records": [
+        {
+          "id": "p-hne",
+          "name": "4-Hydroxynonenal · HNE",
+          "evidence": "Review",
+          "model": null
+        },
+        {
+          "id": "p-hneimine",
+          "name": "HNE imine",
+          "evidence": "Review",
+          "model": null
+        },
+        {
+          "id": "p-hnep",
+          "name": "HNE pentylpyrrole",
+          "evidence": "Model",
+          "model": null
+        },
+        {
+          "id": "p-hnex",
+          "name": "HNE Michael–imine bridge",
+          "evidence": "Caution",
+          "model": null
+        },
+        {
+          "id": "p-one",
+          "name": "4-Oxononenal · ONE",
+          "evidence": "Model",
+          "model": null
+        },
+        {
+          "id": "p-onex",
+          "name": "ONE pyrrole bridge",
+          "evidence": "Model",
+          "model": null
+        }
+      ]
+    },
+    {
+      "key": "dopamine",
+      "name": "Dopamine quinone → transient complex → cysteinyl dopamine",
+      "family": "Quinones",
+      "agent": "Dopamine-o-quinone",
+      "stages": [
+        [
+          "Reversible complex",
+          "Cys and mercaptoacetate both form initial complexes; equilibrium strength differs.",
+          "14985818"
+        ],
+        [
+          "Product-forming decomposition",
+          "Cys complex decomposes at 1830 ± 50 s⁻¹ vs 69.3 ± 0.02 s⁻¹ for the mercaptoacetate mono-complex.",
+          "14985818"
+        ],
+        [
+          "5-cysteinyl dopamine",
+          "Predominant Cys product; separate from intact protein adduction, cyclization and neuromelanin downstream.",
+          "14985818"
+        ]
+      ],
+      "alternative": "Reaction competes with intramolecular cyclization. Do not assume a Cys analogue reproduces charged cysteine or native protein sites.",
+      "altRef": "14985818",
+      "readout": "Resolve regioisomers and initial complexes; do not use decomposition constants as second-order capture rates.",
+      "limits": "In vitro kinetic fits with small-molecule thiols; no in vivo rate ranking.",
+      "records": [
+        {
+          "id": "p-dopamine",
+          "name": "Cysteinyl dopamine",
+          "evidence": "Tissue",
+          "model": null
+        }
+      ]
+    },
+    {
+      "key": "hcy",
+      "name": "Homocysteine thiolactone → N- or S-linked products",
+      "family": "Thiol / amide",
+      "agent": "Homocysteine thiolactone",
+      "stages": [
+        [
+          "Cyclic thioester",
+          "Aminoacyl-tRNA synthetase editing provides thiolactone.",
+          "10593875"
+        ],
+        [
+          "Amine capture",
+          "Acylation of protein Lys forms Nε-homocysteinyllysine; the new side-arm thiol remains.",
+          "10593875"
+        ],
+        [
+          "Distinct route after hydrolysis",
+          "Free homocysteine can participate in protein mixed disulfides.",
+          "30869815"
+        ]
+      ],
+      "alternative": "Thiolactone hydrolysis generates free Hcy; reducing mixed disulfide does not cleave a Lys isopeptide bond.",
+      "altRef": "30869815",
+      "readout": "Separate released mixed disulfides after reduction from N-linked homocysteinyllysine; measure intact thiolactone independently.",
+      "limits": "The alternate hydrolysis/S-linked route is not conversion of the N-acylated product into the S-linked product.",
+      "records": [
+        {
+          "id": "p-homocys",
+          "name": "N-Homocysteinylation",
+          "evidence": "Review",
+          "model": {
+            "path": "deleteriome-structures/nhcylys.svg",
+            "source": "deleteriome-metabolites.html#nhcylys",
+            "kind": "Literature-derived residue/link model from illustrated deleteriome",
+            "relationship": "Representative connectivity; do not assume stereochemistry or whole protein"
+          }
+        },
+        {
+          "id": "x-s-hcy",
+          "name": "S-Homocysteinylation",
+          "evidence": "Human blood",
+          "model": {
+            "path": "deleteriome-structures/hcy-mixed-disulfide.svg",
+            "source": "deleteriome-metabolites.html#hcy-mixed-disulfide",
+            "kind": "Literature-derived small-molecule model",
+            "relationship": "Representative mixed disulfide, not intact protein"
+          }
+        }
+      ]
+    },
+    {
+      "key": "glucosepane",
+      "name": "Glucose → long-lived extracellular matrix crosslinks",
+      "family": "Carbonyls",
+      "agent": "Reducing sugar / Amadori chemistry",
+      "stages": [
+        [
+          "Early glycation",
+          "Reducing sugar chemistry produces heterogeneous early products.",
+          "15677467"
+        ],
+        [
+          "Rearranged crosslink",
+          "Glucosepane covalently bridges Lys and Arg; other dicarbonyl bridges have different structures.",
+          "15677467"
+        ],
+        [
+          "Human matrix burden",
+          "Skin collagen and renal basement membrane were quantified by isotope dilution LC/MS.",
+          "15677467"
+        ]
+      ],
+      "alternative": "Turnover of modified matrix is distinct from chemically reversing a specific covalent bridge; no demonstrated universal crosslink breaker follows from these measurements.",
+      "altRef": "15677467",
+      "readout": "Quantify crosslink identities per collagen mass, plus turnover and mechanical phenotype separately.",
+      "limits": "Human cross-sectional concentration; not an individual time course or causal estimate of mechanics. Related crosslinks are products of parallel precursors.",
+      "records": [
+        {
+          "id": "p-glucosepane",
+          "name": "Glucosepane",
+          "evidence": "Human",
+          "model": {
+            "path": "catalogue-structures/glucosepane.svg",
+            "source": "https://pubchem.ncbi.nlm.nih.gov/compound/135565852",
+            "kind": "Database molecular structure (isolated model)",
+            "relationship": "Isolated modified amino acid / crosslink reference; not an intact protein"
+          }
+        },
+        {
+          "id": "p-modic",
+          "name": "MODIC",
+          "evidence": "Review",
+          "model": {
+            "path": "deleteriome-structures/modic.svg",
+            "source": "deleteriome-metabolites.html#modic",
+            "kind": "Literature-derived residue/link model from illustrated deleteriome",
+            "relationship": "Representative connectivity; do not assume stereochemistry or whole protein"
+          }
+        },
+        {
+          "id": "p-godic",
+          "name": "GODIC",
+          "evidence": "Review",
+          "model": {
+            "path": "deleteriome-structures/godic.svg",
+            "source": "deleteriome-metabolites.html#godic",
+            "kind": "Literature-derived residue/link model from illustrated deleteriome",
+            "relationship": "Representative connectivity; do not assume stereochemistry or whole protein"
+          }
+        },
+        {
+          "id": "p-dogdic",
+          "name": "DOGDIC",
+          "evidence": "Model",
+          "model": {
+            "path": "deleteriome-structures/dogdic.svg",
+            "source": "deleteriome-metabolites.html#dogdic",
+            "kind": "Literature-derived residue/link model from illustrated deleteriome",
+            "relationship": "Representative connectivity; do not assume stereochemistry or whole protein"
+          }
+        }
+      ]
+    },
+    {
+      "key": "carbamyl",
+      "name": "Cyanate → ε-carbamyllysine",
+      "family": "Carbonyls",
+      "agent": "Isocyanic acid/cyanate",
+      "stages": [
+        [
+          "Distinct precursor origins",
+          "Urea equilibrium and myeloperoxidase-driven thiocyanate oxidation provide cyanate.",
+          "17828273"
+        ],
+        [
+          "Amine carbamylation",
+          "Protein lysine ε-amine forms homocitrulline; not citrullination of arginine.",
+          "17828273"
+        ],
+        [
+          "Modified LDL and protein-bound marker",
+          "Experimental LDL carbamylation and human circulating homocitrulline associations are distinct results.",
+          "17828273"
+        ]
+      ],
+      "alternative": "Lower precursor formation and removal of modified proteins are different processes; neither demonstrates direct reversal of carbamyllysine.",
+      "altRef": "17828273",
+      "readout": "Protein-bound homocitrulline with precursor/source controls; distinguish carbamylation from arginine citrullination.",
+      "limits": "Human observational risk associations do not demonstrate benefit from a specific intervention.",
+      "records": [
+        {
+          "id": "p-carb",
+          "name": "Carbamylation",
+          "evidence": "Human",
+          "model": {
+            "path": "catalogue-structures/model-carb.svg",
+            "source": "https://pubmed.ncbi.nlm.nih.gov/29478512/",
+            "kind": "Motif-derived residue structure (not directly measured)",
+            "relationship": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope"
+          }
+        },
+        {
+          "id": "x-citrulline",
+          "name": "Arginine citrullination",
+          "evidence": "Regulated PTM",
+          "model": {
+            "path": "catalogue-structures/model-citrulline.svg",
+            "source": "https://pubmed.ncbi.nlm.nih.gov/29610271/",
+            "kind": "Motif-derived residue structure (not directly measured)",
+            "relationship": "Isolated modified residue example, not whole protein; source record determines scope"
+          }
+        }
+      ]
+    },
+    {
+      "key": "succination",
+      "name": "Fumarate → cysteine succination → altered KEAP1 signaling",
+      "family": "Thiol / amide",
+      "agent": "Fumarate (not succinyl-CoA)",
+      "stages": [
+        [
+          "Metabolic precursor",
+          "FH deficiency increases fumarate-related chemistry in experimental systems.",
+          "22014577"
+        ],
+        [
+          "Cys capture",
+          "Fumarate-derived S-(2-succino)cysteine modifies KEAP1 cysteines.",
+          "22014577"
+        ],
+        [
+          "Functional effect",
+          "Fh1-deficient mouse models implicated altered repression of NRF2 signaling.",
+          "22014577"
+        ]
+      ],
+      "alternative": "Succination is not lysine succinylation; distinguish nonenzymatic thiol adduction from regulated acylation.",
+      "altRef": "22014577",
+      "readout": "Site-resolved MS for 2SC and protein function; separate fumarate level from cysteine occupancy and NRF2 output.",
+      "limits": "Specific disease model, not a universal measure of fumarate burden or a general benefit of adduction.",
+      "records": [
+        {
+          "id": "p-succination",
+          "name": "Succination · 2SC",
+          "evidence": "Cells",
+          "model": {
+            "path": "catalogue-structures/succination.svg",
+            "source": "https://pubchem.ncbi.nlm.nih.gov/compound/25060473",
+            "kind": "Database molecular structure (isolated model)",
+            "relationship": "Isolated modified amino acid / crosslink reference; not an intact protein"
+          }
+        },
+        {
+          "id": "p-keap2sc",
+          "name": "KEAP1 succination",
+          "evidence": "Tissue",
+          "model": {
+            "path": "catalogue-structures/succination.svg",
+            "source": "https://pubchem.ncbi.nlm.nih.gov/compound/25060473",
+            "kind": "PubChem source structure",
+            "relationship": "Named shared product or linked reference; not site-resolved structure"
+          }
+        },
+        {
+          "id": "p-aco2sc",
+          "name": "Aconitase succination · ACO2",
+          "evidence": "Tissue",
+          "model": {
+            "path": "catalogue-structures/succination.svg",
+            "source": "https://pubchem.ncbi.nlm.nih.gov/compound/25060473",
+            "kind": "PubChem source structure",
+            "relationship": "Named shared product or linked reference; not site-resolved structure"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cysteine-oxidation",
+      "name": "Cysteine oxidation → reducible state or hyperoxidation",
+      "family": "Redox modification",
+      "agent": "Cys sulfur oxidation",
+      "stages": [
+        [
+          "Initial oxidation",
+          "Sulfenic state on cysteine is a redox intermediate; not an electrophile-addition adduct.",
+          "14586471"
+        ],
+        [
+          "Further oxidation",
+          "Cysteine sulfinic acid can be present in hyperoxidized peroxiredoxin.",
+          "14586471"
+        ],
+        [
+          "Selective repair",
+          "Sulfiredoxin reverses hyperoxidized typical 2-Cys peroxiredoxin in experimental systems.",
+          "15590625"
+        ]
+      ],
+      "alternative": "Disulfide reduction is a separate route; sulfiredoxin is not a general enzyme for arbitrary sulfinic or sulfonic acid lesions.",
+      "altRef": "15590625",
+      "readout": "Quantify states site-specifically and distinguish recovery of peroxiredoxin activity from bulk redox signals.",
+      "limits": "Substrate specificity is crucial: Prx VI and GAPDH did not respond to Srx in the cited experiments.",
+      "records": [
+        {
+          "id": "p-soh",
+          "name": "Sulfenic acid",
+          "evidence": "Review",
+          "model": {
+            "path": "catalogue-structures/model-soh.svg",
+            "source": "https://pubmed.ncbi.nlm.nih.gov/24916017/",
+            "kind": "Motif-derived residue structure (not directly measured)",
+            "relationship": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope"
+          }
+        },
+        {
+          "id": "p-so2",
+          "name": "Sulfinic acid",
+          "evidence": "Review",
+          "model": {
+            "path": "catalogue-structures/model-so2.svg",
+            "source": "https://pubmed.ncbi.nlm.nih.gov/24916017/",
+            "kind": "Motif-derived residue structure (not directly measured)",
+            "relationship": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope"
+          }
+        },
+        {
+          "id": "p-so3",
+          "name": "Sulfonic acid",
+          "evidence": "Review",
+          "model": {
+            "path": "catalogue-structures/model-so3.svg",
+            "source": "https://pubmed.ncbi.nlm.nih.gov/31672919/",
+            "kind": "Motif-derived residue structure (not directly measured)",
+            "relationship": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope"
+          }
+        },
+        {
+          "id": "p-ssg",
+          "name": "S-glutathionylation",
+          "evidence": "Review",
+          "model": {
+            "path": "catalogue-structures/audit2-pubchem-10455148.svg",
+            "source": "https://pubchem.ncbi.nlm.nih.gov/compound/10455148",
+            "kind": "PubChem molecular reference",
+            "relationship": "S-glutathionyl-L-cysteine isolated mixed-disulfide reference. Protein residue replaces the free cysteine, not an intact protein."
+          }
+        }
+      ]
+    },
+    {
+      "key": "og",
+      "name": "Guanine oxidation → lesion recognition → base excision",
+      "family": "DNA / protein",
+      "agent": "Oxidative guanine damage",
+      "stages": [
+        [
+          "8-oxoG",
+          "Oxidative modification of a DNA base, not direct electrophile capture.",
+          "9372850"
+        ],
+        [
+          "OGG1 substrate selection",
+          "Recombinant human OGG1 showed strong preference for lesions opposite C vs A/G in duplex context.",
+          "9372850"
+        ],
+        [
+          "Downstream repair",
+          "APE1 can coordinate processing following excision; DNA repair requires completion of subsequent steps.",
+          "PMC29662"
+        ]
+      ],
+      "alternative": "An 8-oxoG signal formed during extraction can mimic biological damage. Include isotope/artifact controls and assess DNA contextual specificity.",
+      "altRef": "9372850",
+      "readout": "Quantify lesion and abasic/cleavage intermediates plus strand repair; include extraction artifacts.",
+      "limits": "No rate extrapolation from purified enzyme to human tissues. The isolated base drawing is not a DNA substrate.",
+      "records": [
+        {
+          "id": "d-og",
+          "name": "8-Oxoguanine · 8-oxo-dG",
+          "evidence": "Review",
+          "model": {
+            "path": "catalogue-structures/og.svg",
+            "source": "https://pubchem.ncbi.nlm.nih.gov/compound/135420630",
+            "kind": "Database molecular structure (isolated model)",
+            "relationship": "Isolated base / compound reference, not DNA polymer or specific sequence"
+          }
+        },
+        {
+          "id": "d-ogprep",
+          "name": "8-Oxoguanine formed during analysis",
+          "evidence": "Artifact",
+          "model": {
+            "path": "catalogue-structures/og.svg",
+            "source": "https://pubchem.ncbi.nlm.nih.gov/compound/135420630",
+            "kind": "Database molecular structure (isolated model)",
+            "relationship": "Isolated base / compound reference, not DNA polymer or specific sequence"
+          }
+        },
+        {
+          "id": "d-poolg",
+          "name": "Incoming 8-oxo-dGTP",
+          "evidence": "Cells",
+          "model": {
+            "path": "catalogue-structures/audit-pubchem-135398564.svg",
+            "source": "https://pubchem.ncbi.nlm.nih.gov/compound/135398564",
+            "kind": "PubChem molecular reference",
+            "relationship": "Actual incoming 8-oxo-dGTP tetraanion reference before incorporation, not isolated guanine; not DNA polymer."
+          }
+        }
+      ]
+    },
+    {
+      "key": "acrolein",
+      "name": "Acrolein-derived DNA lesion → secondary peptide capture",
+      "family": "DNA / protein",
+      "agent": "Acrolein-derived guanine lesion",
+      "stages": [
+        [
+          "Primary DNA adduct",
+          "Cyclic deoxyguanosine adduct can open and expose an aldehyde in duplex context.",
+          "12502710"
+        ],
+        [
+          "Secondary capture",
+          "Peptide crosslinks identified in oligonucleotide models; Schiff-base linkage.",
+          "12502710"
+        ],
+        [
+          "DPC processing",
+          "SPRTN is implicated in DNA–protein crosslink proteolysis across separate studies, not specifically proven for every acrolein lesion.",
+          "27871365"
+        ]
+      ],
+      "alternative": "Direct acrolein protein adducts are a parallel route; a DNA crosslink may require further DNA repair after proteolysis.",
+      "altRef": "27871365",
+      "readout": "Measure DNA adduct, crosslinked peptides and residual DNA lesion separately.",
+      "limits": "Oligonucleotide/peptide chemistry, not quantitative endogenous human crosslink distribution.",
+      "records": [
+        {
+          "id": "d-acrg",
+          "name": "Acrolein · γ-hydroxypropano-dG",
+          "evidence": "Review",
+          "model": null
+        },
+        {
+          "id": "p-acrdna",
+          "name": "Acrolein–guanine capture",
+          "evidence": "Model",
+          "model": null
+        },
+        {
+          "id": "p-acrolein",
+          "name": "Acrolein thiol adduct",
+          "evidence": "Model",
+          "model": null
+        },
+        {
+          "id": "d-hneg",
+          "name": "4-Hydroxynonenal · propano-dG",
+          "evidence": "Review",
+          "model": null
+        }
+      ]
+    }
+  ],
+  "mgo": {
+    "source": "https://doi.org/10.1016/S0021-9258(18)31635-1",
+    "conditions": "Lo et al., Figs. 2/5; separate NMR fits at pH 7.0, 37 °C, 100 mM phosphate with 50% D2O, starting 80 mM MGO and 80 mM each model amino acid in their own runs. Mixed constant-target simulation is an extrapolated teaching model, not measured.",
+    "arg": {
+      "k1": 0.0085,
+      "d1": 0.0000044,
+      "k2": 0.00067,
+      "d2": 0.00019
+    },
+    "lys": {
+      "k1": 0.0068,
+      "d1": 0.0005,
+      "k2": 0.019,
+      "d2": 0.002
+    }
+  },
+  "collagen": {
+    "source": "https://pubmed.ncbi.nlm.nih.gov/15677467/",
+    "population": "Nondiabetic controls, human skin collagen, age 90 years (reported estimate, not longitudinal individual)",
+    "nStudySkin": 110,
+    "unit": "pmol/mg",
+    "values": [
+      {
+        "name": "Glucosepane",
+        "v": 2000,
+        "id": "p-glucosepane"
+      },
+      {
+        "name": "MODIC",
+        "v": 30,
+        "id": "p-modic"
+      },
+      {
+        "name": "GODIC",
+        "v": 15,
+        "id": "p-godic"
+      }
+    ]
+  }
+}

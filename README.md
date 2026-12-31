@@ -819,3 +819,7 @@ The structure comparison now includes exact matched-record discovery, graph-spec
 ## Target reactivity and calibration
 
 The [target-reactivity map](https://inquilinekea.github.io/bioadductomics-atlas/target-reactivity.html) connects 551 catalogue records to susceptible target groups, conditional selectivity evidence and 13 kinetic datasets. The [carbonyl hydration lab](https://inquilinekea.github.io/bioadductomics-atlas/carbonyl-hydration-kinetics.html) includes four completed matched calculations, downloadable atom-index data and a measured-rate model. Electronic indices are not experimental rate constants.
+
+## Reaction fate and time
+
+[Adduct fate atlas](https://inquilinekea.github.io/bioadductomics-atlas/adduct-fate-atlas.html): 11 source-linked routes, 37 catalogue IDs, and a five-state reversible methylglyoxal time model with exact small-state matrix propagation. Human collagen product abundance is shown separately from kinetic modeling. The stage cards are evidence-linked, not fully measured serial pathways.
