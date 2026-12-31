@@ -29,6 +29,10 @@ use, open [the HTML file on GitHub](Protein%20Damage%20Atlas.html), choose
 That one file contains the visualization, coordinate data, calculations,
 audio controls and reference metadata. No separate document is needed.
 
+## Experimental Ramachandran shifts after adduction and crosslinking
+
+[Explore paired experimental protein backbone torsions](https://inquilinekea.github.io/bioadductomics-atlas/adduct-ramachandran.html): mouse FABP4 apo, noncovalent and covalent 4-HNE; human and E. coli thioredoxin redox disulfides; human collagen IV NC1 native–recombinant structural context. Eleven comparisons, true deposited coordinates, circular angular differences, matched controls and NMR model clouds. Not ab initio simulation or a causal damage score.
+
 ## Taurine conjugation and bile-acid chemistry
 
 [Explore 14 illustrated structures](https://inquilinekea.github.io/bioadductomics-atlas/taurine-conjugation.html) covering BAAT bile acid amidation, microbial deconjugation, short/long-chain N-acyl taurines, chlorotaurine and mitochondrial tRNA modification. These are physiological and reactive-context comparators, not additions to counts of protein damage.
