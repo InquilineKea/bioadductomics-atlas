@@ -33,6 +33,8 @@ audio controls and reference metadata. No separate document is needed.
 
 [Explore paired experimental protein backbone torsions](https://inquilinekea.github.io/bioadductomics-atlas/adduct-ramachandran.html): mouse FABP4 apo, noncovalent and covalent 4-HNE; human and E. coli thioredoxin redox disulfides; human collagen IV NC1 native–recombinant structural context. Twenty-one comparisons, true deposited coordinates, circular angular differences, matched controls and NMR model clouds, plus an individual/binned directional vector field. [Local peptide torsion-energy simulations](https://inquilinekea.github.io/bioadductomics-atlas/adduct-torsion-simulation.html) add eleven MMFF94s surfaces around documented modification sites. Not ab initio simulation or a causal damage score.
 
+**[Rowan selective torsion benchmark proposal](https://inquilinekea.github.io/bioadductomics-atlas/rowan-torsion-benchmark.html):** seven native/adduct comparisons, 66 paired target coordinates, 114 unique chemical-state cells and 228 regenerated XYZ/SDF launch candidates. First 12 constrained xTB jobs proposed, with optional targeted DFT only after a gate; no Rowan computation has been submitted.
+
 ## Taurine conjugation and bile-acid chemistry
 
 [Explore 14 illustrated structures](https://inquilinekea.github.io/bioadductomics-atlas/taurine-conjugation.html) covering BAAT bile acid amidation, microbial deconjugation, short/long-chain N-acyl taurines, chlorotaurine and mitochondrial tRNA modification. These are physiological and reactive-context comparators, not additions to counts of protein damage.
