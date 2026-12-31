@@ -839,3 +839,7 @@ The [target-reactivity map](https://inquilinekea.github.io/bioadductomics-atlas/
 ## Dynamic crosslinks
 
 [Dynamic Crosslinks](https://inquilinekea.github.io/bioadductomics-atlas/dynamic-crosslinks.html) distinguishes direct chemical reversal/rebinding, redox switching, maturation, and carrier processing. Eight primary-study lifetime conditions are retained separately (including apparent disappearance and fitted relaxation, not universal k_off). The pulse-chase state model and transient-network mechanical illustration are hypothetical, not fits to tissue or individual outcomes.
+
+## Deposited crosslink geometry
+
+[Crosslink 3D Geometry Explorer](https://inquilinekea.github.io/bioadductomics-atlas/crosslink-geometry.html) contains seven public deposited PDB coordinate subsets, 3,144 trace points and 214 site heavy atoms (alternate conformers retained). Fifty-seven distances are calculated from source coordinates, with explicit deposited LINK records separated from proximity-only comparisons. `build-crosslink-geometry.py` downloads public original coordinate files and reproduces the JSON. No inferred covalent bond or whole-tissue kinetics are claimed.
