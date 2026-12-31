@@ -4,8 +4,8 @@
 <title>Adductome structure gallery — protein, DNA &amp; RNA</title>
 <meta name="description" content="Search and compare molecular structures, local chemical bonds and unresolved site references with the original adductome evidence.">
 <link rel="canonical" href="https://inquilinekea.github.io/bioadductomics-atlas/visual-catalogue.html">
-<link rel="stylesheet" href="visual-catalogue-plates.css?v=swarm-visual-3">
-<script src="visual-catalogue-plates.js?v=swarm-visual-3" defer></script>
+<link rel="stylesheet" href="visual-catalogue-plates.css?v=swarm-visual-4-diff">
+<script src="visual-catalogue-plates.js?v=swarm-visual-4-diff" defer></script>
 </head><body class="vc-page">
 <header class="vc-masthead"><div class="vc-shell">
 <nav aria-label="Atlas pages"><a href="./">← Adductome atlas</a><a href="expanded-chemistry.html">Expanded chemistry</a><a href="protein-lipidation.html">Lipidation</a><a href="deleteriome-metabolites.html">Deleteriome</a></nav>
@@ -29,9 +29,15 @@
 <button type="button" class="vc-preset" data-preset="sulfur">Cysteine oxidation ladder</button>
 <button type="button" class="vc-preset" data-preset="uv">UV dimers: TT · TC/CT · CC</button>
 <button type="button" class="vc-preset" data-preset="artifact">8-oxoG: lesion vs artifact</button>
+<button type="button" class="vc-preset" data-preset="dopa">2-S vs 5-S cysteinyl-DOPA</button>
+<button type="button" class="vc-preset" data-preset="hyl">3-, 4-, 5-hydroxylysine</button>
+<button type="button" class="vc-preset" data-preset="nitro">3-nitro vs 3,5-dinitrotyrosine</button>
 </div>
 <p id="vc-compare-context" class="vc-compare-context" aria-live="polite"></p>
+<div class="vc-compare-linkbar" id="vc-compare-linkbar" hidden><label for="vc-compare-share">Shareable comparison URL</label><div><input type="url" id="vc-compare-share" readonly><button type="button" class="vc-button vc-quiet" id="vc-compare-copy">Copy link</button><button type="button" class="vc-button vc-quiet" id="vc-compare-download">Download comparison JSON</button></div><small id="vc-compare-copy-status" aria-live="polite"></small></div>
+<details class="vc-contrast-box" id="vc-contrast-box" hidden open><summary><strong>Differences at a glance</strong><span>Exact catalogue matches, not a similarity score</span></summary><div class="vc-contrast-toolbar"><label><input type="checkbox" id="vc-only-diff" checked> Show differences and unknowns only</label><small>Same drawing/SMILES text does not establish identity, site assignment or biological equivalence.</small></div><div id="vc-contrast-grid" class="vc-compare-scroll" role="region" aria-label="Pairwise structure, target and evidence contrasts" tabindex="0"></div></details>
 <div id="vc-compare-table" class="vc-compare-scroll" role="region" aria-label="Side-by-side adduct comparison" tabindex="0"><p class="vc-compare-empty">No selected records. Use a curated contrast above or tap <strong>+ Compare</strong> on any card below.</p></div>
+<details class="vc-match-box" id="vc-match-box" hidden><summary><strong>Find a matched contrast</strong><span>Choose one exact axis and inspect candidates</span></summary><p>Find records that share the selected catalogue field. No fingerprint score, estimated binding energy, reaction rate or unvalidated structural distance is used.</p><div class="vc-match-controls"><label>Anchor record<select id="vc-match-anchor"></select></label><label>Match on<select id="vc-match-axis"><option value="target">Exact target code within domain</option><option value="group">Exact chemistry family and subgroup</option><option value="motif">Exact reported motif</option><option value="driver">Exact driver text</option><option value="drawing">Shared primary figure file / SMILES text</option><option value="source">Shared cited source key</option></select></label></div><p id="vc-match-count" aria-live="polite"></p><div class="vc-match-list" id="vc-match-list"></div><button type="button" class="vc-button vc-quiet" id="vc-match-more" hidden>Show more matches</button></details>
 </section>
 <section class="vc-browse" aria-labelledby="vc-browse-title" id="vc-browser">
 <div class="vc-sectionhead"><div><p class="vc-eyebrow">Catalogue</p><h2 id="vc-browse-title">Browse the drawings</h2></div><button id="vc-download" type="button" class="vc-button vc-quiet">Download results JSON</button></div>
