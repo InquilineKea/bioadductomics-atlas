@@ -29,6 +29,10 @@ use, open [the HTML file on GitHub](Protein%20Damage%20Atlas.html), choose
 That one file contains the visualization, coordinate data, calculations,
 audio controls and reference metadata. No separate document is needed.
 
+## Taurine conjugation and bile-acid chemistry
+
+[Explore 14 illustrated structures](https://inquilinekea.github.io/bioadductomics-atlas/taurine-conjugation.html) covering BAAT bile acid amidation, microbial deconjugation, short/long-chain N-acyl taurines, chlorotaurine and mitochondrial tRNA modification. These are physiological and reactive-context comparators, not additions to counts of protein damage.
+
 ## Measurement evidence audit
 
 [Open the measurement audit](https://inquilinekea.github.io/bioadductomics-atlas/#measurement-evidence) in the lightweight entrance. Selected human T3 feature rows reproduce the published same-charge neutral difference and thiolate mass convention, with guards for a 6+ dimer, a sodium-associated signal and a non-Cys34 feature whose reported mass already uses the neutral subtraction. A source-scoped comparison of three collagen crosslinks and an explicitly hypothetical response-factor slider distinguish abundance and occupancy from raw ion signal. The original standalone application and source data are preserved. Run `node --test evidence-lens.test.mjs` for arithmetic and domain-boundary checks.
