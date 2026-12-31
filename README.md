@@ -823,3 +823,7 @@ The [target-reactivity map](https://inquilinekea.github.io/bioadductomics-atlas/
 ## Reaction fate and time
 
 [Adduct fate atlas](https://inquilinekea.github.io/bioadductomics-atlas/adduct-fate-atlas.html): 11 source-linked routes, 37 catalogue IDs, and a five-state reversible methylglyoxal time model with exact small-state matrix propagation. Human collagen product abundance is shown separately from kinetic modeling. The stage cards are evidence-linked, not fully measured serial pathways.
+
+## Mass ambiguity
+
+[Mass ambiguity lab](https://inquilinekea.github.io/bioadductomics-atlas/mass-ambiguity-lab.html): exact-mass search of 161 neutral reference graph representations (187 linked records); 18 same-formula families, 17 separate peptide mass-delta candidates, synthetic resolving-power comparison and six source-linked cases. Charged graphs are excluded from simplified protonation matching; isomers, shareable reference structures and peptide deltas are not confused with confirmed biological products.

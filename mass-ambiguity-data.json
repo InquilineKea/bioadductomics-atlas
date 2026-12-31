@@ -1,0 +1,3900 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exact masses are inherited from the Atlas graph descriptor export. Neutral graph representations are grouped by identical SMILES string and formula, not a formal stereochemistry equivalence test; distinct strings may still encode same structure. Charged input graphs are excluded from simple protonation matching. Includes models/context records, not a confirmed metabolite library.",
+  "neutralGroups": [
+    {
+      "key": "p-fl",
+      "name": "Fructoselysine",
+      "mass": 308.158351,
+      "formula": "C12H24N2O7",
+      "scope": "Database-listed modified free amino acid, not an intact protein.",
+      "path": "catalogue-structures/reassessed-p-fl.svg",
+      "smiles": "C(CCNCC(=O)[C@H]([C@@H]([C@@H](CO)O)O)O)C[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-fl",
+          "name": "Fructoselysine",
+          "kind": "Protein",
+          "scope": "Database-listed modified free amino acid, not an intact protein.",
+          "target": "K",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-fl"
+        }
+      ]
+    },
+    {
+      "key": "p-cml",
+      "name": "Carboxymethyllysine · CML",
+      "mass": 204.111007,
+      "formula": "C8H16N2O4",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/cml.svg",
+      "smiles": "C(CCNCC(=O)O)C[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-cml",
+          "name": "Carboxymethyllysine · CML",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "K",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-cml"
+        },
+        {
+          "id": "p-cmlfl",
+          "name": "CML from fructoselysine",
+          "kind": "Protein",
+          "scope": "Named shared product or linked reference; not site-resolved structure",
+          "target": "K",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#p-cmlfl"
+        },
+        {
+          "id": "p-cmllipid",
+          "name": "CML from lipid oxidation",
+          "kind": "Protein",
+          "scope": "Named shared product or linked reference; not site-resolved structure",
+          "target": "K",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#p-cmllipid"
+        },
+        {
+          "id": "p-cmlmpo",
+          "name": "CML at an inflammatory site",
+          "kind": "Protein",
+          "scope": "Named shared product or linked reference; not site-resolved structure",
+          "target": "K",
+          "evidence": "Cells",
+          "source": "visual-catalogue-data.json#p-cmlmpo"
+        },
+        {
+          "id": "p-cmltub",
+          "name": "CML on tubulin",
+          "kind": "Protein",
+          "scope": "Named shared product or linked reference; not site-resolved structure",
+          "target": "K",
+          "evidence": "Cells",
+          "source": "visual-catalogue-data.json#p-cmltub"
+        },
+        {
+          "id": "p-cmlh4",
+          "name": "Histone H4 Lys92 · CML",
+          "kind": "Protein",
+          "scope": "Named shared product or linked reference; not site-resolved structure",
+          "target": "K",
+          "evidence": "Tissue",
+          "source": "visual-catalogue-data.json#p-cmlh4"
+        },
+        {
+          "id": "p-cmllens",
+          "name": "CML alongside lens crosslinks",
+          "kind": "Protein",
+          "scope": "Named shared product or linked reference; not site-resolved structure",
+          "target": "K",
+          "evidence": "Human",
+          "source": "visual-catalogue-data.json#p-cmllens"
+        },
+        {
+          "id": "p-cmlrage",
+          "name": "CML recognition by RAGE",
+          "kind": "Protein",
+          "scope": "Named shared product or linked reference; not site-resolved structure",
+          "target": "K",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#p-cmlrage"
+        }
+      ]
+    },
+    {
+      "key": "p-cel",
+      "name": "Carboxyethyllysine · CEL",
+      "mass": 218.126657,
+      "formula": "C9H18N2O4",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-cel.svg",
+      "smiles": "N[C@@H](CCCCNC(C)C(=O)O)C(=O)O",
+      "records": [
+        {
+          "id": "p-cel",
+          "name": "Carboxyethyllysine · CEL",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "K",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-cel"
+        }
+      ]
+    },
+    {
+      "key": "p-gala",
+      "name": "Glycolyllysine · GALA",
+      "mass": 204.111007,
+      "formula": "C8H16N2O4",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-gala.svg",
+      "smiles": "N[C@@H](CCCCNC(=O)CO)C(=O)O",
+      "records": [
+        {
+          "id": "p-gala",
+          "name": "Glycolyllysine · GALA",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "K",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#p-gala"
+        }
+      ]
+    },
+    {
+      "key": "p-pyrr",
+      "name": "Pyrraline",
+      "mass": 254.126657,
+      "formula": "C12H18N2O4",
+      "scope": "Database-listed modified free amino acid, not an intact protein.",
+      "path": "catalogue-structures/reassessed-p-pyrr.svg",
+      "smiles": "C1=C(N(C(=C1)C=O)CCCC[C@@H](C(=O)O)N)CO",
+      "records": [
+        {
+          "id": "p-pyrr",
+          "name": "Pyrraline",
+          "kind": "Protein",
+          "scope": "Database-listed modified free amino acid, not an intact protein.",
+          "target": "K",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-pyrr"
+        }
+      ]
+    },
+    {
+      "key": "p-cma",
+      "name": "Carboxymethylarginine · CMA",
+      "mass": 232.117155,
+      "formula": "C8H16N4O4",
+      "scope": "Nω-carboxymethylated guanidino group, not Nα-carboxymethylarginine or isobaric glyoxal cyclic diol.",
+      "path": "catalogue-structures/audit-pubchem-21133832.svg",
+      "smiles": "C(C[C@@H](C(=O)O)N)CNC(=NCC(=O)O)N",
+      "records": [
+        {
+          "id": "p-cma",
+          "name": "Carboxymethylarginine · CMA",
+          "kind": "Protein",
+          "scope": "Nω-carboxymethylated guanidino group, not Nα-carboxymethylarginine or isobaric glyoxal cyclic diol.",
+          "target": "R",
+          "evidence": "Caution",
+          "source": "visual-catalogue-data.json#p-cma"
+        }
+      ]
+    },
+    {
+      "key": "p-gh1",
+      "name": "Glyoxal hydroimidazolone · G-H1",
+      "mass": 214.10659,
+      "formula": "C8H14N4O3",
+      "scope": "Isolated G-H1 product, not glyoxal precursor or native protein; hydroimidazolone tautomer as database represented.",
+      "path": "catalogue-structures/audit-pubchem-101942492.svg",
+      "smiles": "C1C(=O)NC(=N1)NCCC[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-gh1",
+          "name": "Glyoxal hydroimidazolone · G-H1",
+          "kind": "Protein",
+          "scope": "Isolated G-H1 product, not glyoxal precursor or native protein; hydroimidazolone tautomer as database represented.",
+          "target": "R",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-gh1"
+        }
+      ]
+    },
+    {
+      "key": "p-mgh1",
+      "name": "Hydroimidazolone · MG-H1",
+      "mass": 228.12224,
+      "formula": "C9H16N4O3",
+      "scope": "Full isolated MG-H1 amino-acid product connectivity. Newly formed ring stereocenter is not assigned in the database; not intact protein.",
+      "path": "catalogue-structures/audit-pubchem-135625302.svg",
+      "smiles": "CC1C(=O)NC(=NCCC[C@@H](C(=O)O)N)N1",
+      "records": [
+        {
+          "id": "p-mgh1",
+          "name": "Hydroimidazolone · MG-H1",
+          "kind": "Protein",
+          "scope": "Full isolated MG-H1 amino-acid product connectivity. Newly formed ring stereocenter is not assigned in the database; not intact protein.",
+          "target": "R",
+          "evidence": "Cells",
+          "source": "visual-catalogue-data.json#p-mgh1"
+        }
+      ]
+    },
+    {
+      "key": "p-cea",
+      "name": "Carboxyethylarginine · CEA",
+      "mass": 246.132805,
+      "formula": "C9H18N4O4",
+      "scope": "Nω-carboxyethylated isolated residue. New carboxyethyl stereocenter unassigned; not intact protein.",
+      "path": "catalogue-structures/audit-pubchem-2724419.svg",
+      "smiles": "CC(C(=O)O)NC(=NCCC[C@@H](C(=O)O)N)N",
+      "records": [
+        {
+          "id": "p-cea",
+          "name": "Carboxyethylarginine · CEA",
+          "kind": "Protein",
+          "scope": "Nω-carboxyethylated isolated residue. New carboxyethyl stereocenter unassigned; not intact protein.",
+          "target": "R",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#p-cea"
+        }
+      ]
+    },
+    {
+      "key": "p-apy",
+      "name": "Argpyrimidine · APY",
+      "mass": 254.13789,
+      "formula": "C11H18N4O3",
+      "scope": "Database-listed modified free amino acid, not an intact protein.",
+      "path": "catalogue-structures/reassessed-p-apy.svg",
+      "smiles": "CC1=C(C(=NC(=N1)NCCC[C@@H](C(=O)O)N)C)O",
+      "records": [
+        {
+          "id": "p-apy",
+          "name": "Argpyrimidine · APY",
+          "kind": "Protein",
+          "scope": "Database-listed modified free amino acid, not an intact protein.",
+          "target": "R",
+          "evidence": "Cells",
+          "source": "visual-catalogue-data.json#p-apy"
+        }
+      ]
+    },
+    {
+      "key": "p-cmc",
+      "name": "CMC and CEC",
+      "mass": 179.025229,
+      "formula": "C5H9NO4S",
+      "scope": "S-carboxymethylcysteine member of CMC/CEC family; does not depict S-carboxyethylcysteine.",
+      "path": "catalogue-structures/reassessed-p-cmc.svg",
+      "smiles": "C([C@@H](C(=O)O)N)SCC(=O)O",
+      "records": [
+        {
+          "id": "p-cmc",
+          "name": "CMC and CEC",
+          "kind": "Protein",
+          "scope": "S-carboxymethylcysteine member of CMC/CEC family; does not depict S-carboxyethylcysteine.",
+          "target": "C",
+          "evidence": "Caution",
+          "source": "visual-catalogue-data.json#p-cmc"
+        }
+      ]
+    },
+    {
+      "key": "p-glucosepane",
+      "name": "Glucosepane",
+      "mass": 428.238333,
+      "formula": "C18H32N6O6",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/glucosepane.svg",
+      "smiles": "C1[C@@H]([C@@H](CN(C2=NC(=NCCC[C@@H](C(=O)O)N)NC21)CCCC[C@@H](C(=O)O)N)O)O",
+      "records": [
+        {
+          "id": "p-glucosepane",
+          "name": "Glucosepane",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "KR",
+          "evidence": "Human",
+          "source": "visual-catalogue-data.json#p-glucosepane"
+        }
+      ]
+    },
+    {
+      "key": "p-pentosidine",
+      "name": "Pentosidine",
+      "mass": 378.201553,
+      "formula": "C17H26N6O4",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/pentosidine.svg",
+      "smiles": "C1=CN(C2=NC(=NC2=C1)NCCC[C@@H](C(=O)O)N)CCCC[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-pentosidine",
+          "name": "Pentosidine",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "KR",
+          "evidence": "Human",
+          "source": "visual-catalogue-data.json#p-pentosidine"
+        }
+      ]
+    },
+    {
+      "key": "p-godic",
+      "name": "GODIC",
+      "mass": 342.201553,
+      "formula": "C14H26N6O4",
+      "scope": "Representative connectivity; do not assume stereochemistry or whole protein",
+      "path": "deleteriome-structures/godic.svg",
+      "smiles": "C1C(=NCCCCC(C(=O)O)N)NC(=N1)NCCCC(C(=O)O)N",
+      "records": [
+        {
+          "id": "p-godic",
+          "name": "GODIC",
+          "kind": "Protein",
+          "scope": "Representative connectivity; do not assume stereochemistry or whole protein",
+          "target": "KR",
+          "evidence": "Review",
+          "source": "deleteriome-metabolites.json#godic"
+        }
+      ]
+    },
+    {
+      "key": "p-modic",
+      "name": "MODIC",
+      "mass": 356.217203,
+      "formula": "C15H28N6O4",
+      "scope": "Representative connectivity; do not assume stereochemistry or whole protein",
+      "path": "deleteriome-structures/modic.svg",
+      "smiles": "CC1C(=NCCCCC(C(=O)O)N)NC(=N1)NCCCC(C(=O)O)N",
+      "records": [
+        {
+          "id": "p-modic",
+          "name": "MODIC",
+          "kind": "Protein",
+          "scope": "Representative connectivity; do not assume stereochemistry or whole protein",
+          "target": "KR",
+          "evidence": "Review",
+          "source": "deleteriome-metabolites.json#modic"
+        }
+      ]
+    },
+    {
+      "key": "p-dogdic",
+      "name": "DOGDIC",
+      "mass": 446.248897,
+      "formula": "C18H34N6O7",
+      "scope": "Representative connectivity; do not assume stereochemistry or whole protein",
+      "path": "deleteriome-structures/dogdic.svg",
+      "smiles": "OCC(O)C(O)CC1C(=NCCCCC(C(=O)O)N)NC(=N1)NCCCC(C(=O)O)N",
+      "records": [
+        {
+          "id": "p-dogdic",
+          "name": "DOGDIC",
+          "kind": "Protein",
+          "scope": "Representative connectivity; do not assume stereochemistry or whole protein",
+          "target": "KR",
+          "evidence": "Model",
+          "source": "deleteriome-metabolites.json#dogdic"
+        }
+      ]
+    },
+    {
+      "key": "p-ffi",
+      "name": "FFI · a preparation artifact",
+      "mass": 228.053492,
+      "formula": "C12H8N2O3",
+      "scope": "The isolated FFI preparation artifact, not a native physiological covalent crosslink. Primary chemistry traced its imidazole nitrogens to free ammonia in the workup (PMID 3392032).",
+      "path": "catalogue-structures/audit2-pubchem-130202.svg",
+      "smiles": "C1=COC(=C1)C2=CN=C(N2)C(=O)C3=CC=CO3",
+      "records": [
+        {
+          "id": "p-ffi",
+          "name": "FFI · a preparation artifact",
+          "kind": "Protein",
+          "scope": "The isolated FFI preparation artifact, not a native physiological covalent crosslink. Primary chemistry traced its imidazole nitrogens to free ammonia in the workup (PMID 3392032).",
+          "target": "K",
+          "evidence": "Artifact",
+          "source": "visual-catalogue-data.json#p-ffi"
+        }
+      ]
+    },
+    {
+      "key": "p-oxssg",
+      "name": "Glutathione capture after S–S oxidation",
+      "mass": 426.087906,
+      "formula": "C13H22N4O8S2",
+      "scope": "S-glutathionyl-L-cysteine product reference. The structure gives a mixed disulfide endpoint, not evidence for the route of its formation.",
+      "path": "catalogue-structures/audit2-pubchem-10455148.svg",
+      "smiles": "C(CC(=O)N[C@@H](CSSC[C@@H](C(=O)O)N)C(=O)NCC(=O)O)[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-oxssg",
+          "name": "Glutathione capture after S–S oxidation",
+          "kind": "Protein",
+          "scope": "S-glutathionyl-L-cysteine product reference. The structure gives a mixed disulfide endpoint, not evidence for the route of its formation.",
+          "target": "C",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#p-oxssg"
+        },
+        {
+          "id": "p-ssg",
+          "name": "S-glutathionylation",
+          "kind": "Protein",
+          "scope": "S-glutathionyl-L-cysteine isolated mixed-disulfide reference. Protein residue replaces the free cysteine, not an intact protein.",
+          "target": "C",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-ssg"
+        }
+      ]
+    },
+    {
+      "key": "p-dhmet",
+      "name": "Dehydromethionine",
+      "mass": 147.0354,
+      "formula": "C5H9NO2S",
+      "scope": "Database-listed modified free amino acid, not an intact protein. Stereochemistry not fully assigned in this database representation.",
+      "path": "catalogue-structures/reassessed-p-dhmet.svg",
+      "smiles": "C[S+]1CCC(N1)C(=O)[O-]",
+      "records": [
+        {
+          "id": "p-dhmet",
+          "name": "Dehydromethionine",
+          "kind": "Protein",
+          "scope": "Database-listed modified free amino acid, not an intact protein. Stereochemistry not fully assigned in this database representation.",
+          "target": "M^",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#p-dhmet"
+        }
+      ]
+    },
+    {
+      "key": "p-isodityr",
+      "name": "Isodityrosine",
+      "mass": 360.132136,
+      "formula": "C18H20N2O6",
+      "scope": "Isodityrosine aryl-ether crosslink reference, distinct from C–C dityrosine; one amino-acid stereocenter is unassigned in the deposited structure.",
+      "path": "catalogue-structures/audit2-pubchem-134162.svg",
+      "smiles": "C1=CC(=CC=C1C[C@@H](C(=O)O)N)OC2=C(C=CC(=C2)CC(C(=O)O)N)O",
+      "records": [
+        {
+          "id": "p-isodityr",
+          "name": "Isodityrosine",
+          "kind": "Protein",
+          "scope": "Isodityrosine aryl-ether crosslink reference, distinct from C–C dityrosine; one amino-acid stereocenter is unassigned in the deposited structure.",
+          "target": "YY",
+          "evidence": "Cells",
+          "source": "visual-catalogue-data.json#p-isodityr"
+        }
+      ]
+    },
+    {
+      "key": "p-soh",
+      "name": "Sulfenic acid",
+      "mass": 137.014664,
+      "formula": "C3H7NO3S",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-soh.svg",
+      "smiles": "N[C@@H](CSO)C(=O)O",
+      "records": [
+        {
+          "id": "p-soh",
+          "name": "Sulfenic acid",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "C",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-soh"
+        }
+      ]
+    },
+    {
+      "key": "p-so2",
+      "name": "Sulfinic acid",
+      "mass": 153.009579,
+      "formula": "C3H7NO4S",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-so2.svg",
+      "smiles": "N[C@@H](CS(=O)O)C(=O)O",
+      "records": [
+        {
+          "id": "p-so2",
+          "name": "Sulfinic acid",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "C",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-so2"
+        }
+      ]
+    },
+    {
+      "key": "p-so3",
+      "name": "Sulfonic acid",
+      "mass": 169.004493,
+      "formula": "C3H7NO5S",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-so3.svg",
+      "smiles": "N[C@@H](CS(=O)(=O)O)C(=O)O",
+      "records": [
+        {
+          "id": "p-so3",
+          "name": "Sulfonic acid",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "C",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-so3"
+        }
+      ]
+    },
+    {
+      "key": "p-ss",
+      "name": "Non-native disulfide",
+      "mass": 240.023849,
+      "formula": "C6H12N2O4S2",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/ss.svg",
+      "smiles": "C([C@@H](C(=O)O)N)SSC[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-ss",
+          "name": "Non-native disulfide",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "CC",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-ss"
+        }
+      ]
+    },
+    {
+      "key": "p-persulfide",
+      "name": "Persulfidation",
+      "mass": 152.99182,
+      "formula": "C3H7NO2S2",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-persulfide.svg",
+      "smiles": "N[C@@H](CSS)C(=O)O",
+      "records": [
+        {
+          "id": "p-persulfide",
+          "name": "Persulfidation",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "C",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-persulfide"
+        }
+      ]
+    },
+    {
+      "key": "p-meto",
+      "name": "Methionine sulfoxide",
+      "mass": 165.045964,
+      "formula": "C5H11NO3S",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/meto.svg",
+      "smiles": "CS(=O)CC[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-meto",
+          "name": "Methionine sulfoxide",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "M",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#p-meto"
+        }
+      ]
+    },
+    {
+      "key": "p-meto2",
+      "name": "Methionine sulfone",
+      "mass": 181.040879,
+      "formula": "C5H11NO4S",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-meto2.svg",
+      "smiles": "N[C@@H](CCS(=O)(=O)C)C(=O)O",
+      "records": [
+        {
+          "id": "p-meto2",
+          "name": "Methionine sulfone",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "M",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-meto2"
+        }
+      ]
+    },
+    {
+      "key": "p-dopa",
+      "name": "DOPA and DOPA quinone",
+      "mass": 197.068808,
+      "formula": "C9H11NO4",
+      "scope": "One representative member of the described product family; source record determines scope",
+      "path": "catalogue-structures/model-dopa.svg",
+      "smiles": "N[C@@H](Cc1cc(O)c(O)cc1)C(=O)O",
+      "records": [
+        {
+          "id": "p-dopa",
+          "name": "DOPA and DOPA quinone",
+          "kind": "Protein",
+          "scope": "One representative member of the described product family; source record determines scope",
+          "target": "Y",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-dopa"
+        }
+      ]
+    },
+    {
+      "key": "p-diTyr",
+      "name": "Dityrosine",
+      "mass": 360.132136,
+      "formula": "C18H20N2O6",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/diTyr.svg",
+      "smiles": "C1=CC(=C(C=C1CC(C(=O)O)N)C2=C(C=CC(=C2)CC(C(=O)O)N)O)O",
+      "records": [
+        {
+          "id": "p-diTyr",
+          "name": "Dityrosine",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "YY",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-diTyr"
+        }
+      ]
+    },
+    {
+      "key": "p-nfk",
+      "name": "N-formylkynurenine",
+      "mass": 236.079707,
+      "formula": "C11H12N2O4",
+      "scope": "N-formyl-L-kynurenine isolated product of Trp oxidative ring opening, not intact protein; not the downstream kynurenine metabolite.",
+      "path": "catalogue-structures/audit2-pubchem-439788.svg",
+      "smiles": "C1=CC=C(C(=C1)C(=O)C[C@@H](C(=O)O)N)NC=O",
+      "records": [
+        {
+          "id": "p-nfk",
+          "name": "N-formylkynurenine",
+          "kind": "Protein",
+          "scope": "N-formyl-L-kynurenine isolated product of Trp oxidative ring opening, not intact protein; not the downstream kynurenine metabolite.",
+          "target": "W",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-nfk"
+        }
+      ]
+    },
+    {
+      "key": "p-oxohis",
+      "name": "2-Oxohistidine",
+      "mass": 171.064391,
+      "formula": "C6H9N3O3",
+      "scope": "2-Oxohistidine isolated amino-acid product; α stereocenter unspecified in deposited structure, not a stereoisomer assignment in proteins.",
+      "path": "catalogue-structures/audit2-pubchem-127761.svg",
+      "smiles": "C1=C(NC(=O)N1)CC(C(=O)O)N",
+      "records": [
+        {
+          "id": "p-oxohis",
+          "name": "2-Oxohistidine",
+          "kind": "Protein",
+          "scope": "2-Oxohistidine isolated amino-acid product; α stereocenter unspecified in deposited structure, not a stereoisomer assignment in proteins.",
+          "target": "H",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-oxohis"
+        }
+      ]
+    },
+    {
+      "key": "p-dopa5",
+      "name": "5-S-Cysteinyldopa",
+      "mass": 316.072907,
+      "formula": "C12H16N2O6S",
+      "scope": "Full isolated 5-S-cysteinyl-L-DOPA reference, with C5 sulfur attachment and both amino-acid stereocenters; not intact protein.",
+      "path": "catalogue-structures/audit-pubchem-14178745.svg",
+      "smiles": "C1=C(C=C(C(=C1O)O)SC[C@@H](C(=O)O)N)C[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-dopa5",
+          "name": "5-S-Cysteinyldopa",
+          "kind": "Protein",
+          "scope": "Full isolated 5-S-cysteinyl-L-DOPA reference, with C5 sulfur attachment and both amino-acid stereocenters; not intact protein.",
+          "target": "YC",
+          "evidence": "Tissue",
+          "source": "visual-catalogue-data.json#p-dopa5"
+        }
+      ]
+    },
+    {
+      "key": "p-dopa2",
+      "name": "2-S-Cysteinyldopa",
+      "mass": 316.072907,
+      "formula": "C12H16N2O6S",
+      "scope": "Full isolated 2-S-cysteinyl-L-DOPA reference, with C2 sulfur attachment and both amino-acid stereocenters; not intact protein.",
+      "path": "catalogue-structures/audit-pubchem-160007.svg",
+      "smiles": "C1=CC(=C(C(=C1C[C@@H](C(=O)O)N)SC[C@@H](C(=O)O)N)O)O",
+      "records": [
+        {
+          "id": "p-dopa2",
+          "name": "2-S-Cysteinyldopa",
+          "kind": "Protein",
+          "scope": "Full isolated 2-S-cysteinyl-L-DOPA reference, with C2 sulfur attachment and both amino-acid stereocenters; not intact protein.",
+          "target": "YC",
+          "evidence": "Tissue",
+          "source": "visual-catalogue-data.json#p-dopa2"
+        }
+      ]
+    },
+    {
+      "key": "p-allysine",
+      "name": "Aminoadipic semialdehyde",
+      "mass": 159.089543,
+      "formula": "C7H13NO3",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-allysine.svg",
+      "smiles": "N[C@@H](CCCCC=O)C(=O)O",
+      "records": [
+        {
+          "id": "p-allysine",
+          "name": "Aminoadipic semialdehyde",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "K",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-allysine"
+        },
+        {
+          "id": "p-lox",
+          "name": "Lysyl oxidase · LOX",
+          "kind": "Protein",
+          "scope": "Named shared product or linked reference; not site-resolved structure; source record determines scope",
+          "target": "K",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-lox"
+        },
+        {
+          "id": "p-loxl1",
+          "name": "LOXL1 and elastic fibers",
+          "kind": "Protein",
+          "scope": "Named shared product or linked reference; not site-resolved structure; source record determines scope",
+          "target": "K",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-loxl1"
+        },
+        {
+          "id": "p-loxl2el",
+          "name": "LOXL2 on tropoelastin",
+          "kind": "Protein",
+          "scope": "Named shared product or linked reference; not site-resolved structure; source record determines scope",
+          "target": "K",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-loxl2el"
+        },
+        {
+          "id": "p-loxl3",
+          "name": "LOXL3 and splice variants",
+          "kind": "Protein",
+          "scope": "Named shared product or linked reference; not site-resolved structure; source record determines scope",
+          "target": "K",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-loxl3"
+        }
+      ]
+    },
+    {
+      "key": "p-gsa",
+      "name": "Glutamic semialdehyde",
+      "mass": 131.058243,
+      "formula": "C5H9NO3",
+      "scope": "Glutamate γ/5-semialdehyde amino-acid product (2S)-2-amino-5-oxopentanoic acid; not the distinct glutamate-1-semialdehyde.",
+      "path": "catalogue-structures/audit2-pubchem-193305.svg",
+      "smiles": "C(C[C@@H](C(=O)O)N)C=O",
+      "records": [
+        {
+          "id": "p-gsa",
+          "name": "Glutamic semialdehyde",
+          "kind": "Protein",
+          "scope": "Glutamate γ/5-semialdehyde amino-acid product (2S)-2-amino-5-oxopentanoic acid; not the distinct glutamate-1-semialdehyde.",
+          "target": "PR",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-gsa"
+        }
+      ]
+    },
+    {
+      "key": "p-hyleu",
+      "name": "5-Hydroxyleucine",
+      "mass": 147.089543,
+      "formula": "C6H13NO3",
+      "scope": "Database-listed modified free amino acid, not an intact protein.",
+      "path": "catalogue-structures/reassessed-p-hyleu.svg",
+      "smiles": "C[C@H](C[C@@H](C(=O)[O-])[NH3+])CO",
+      "records": [
+        {
+          "id": "p-hyleu",
+          "name": "5-Hydroxyleucine",
+          "kind": "Protein",
+          "scope": "Database-listed modified free amino acid, not an intact protein.",
+          "target": "L",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#p-hyleu"
+        }
+      ]
+    },
+    {
+      "key": "p-sno",
+      "name": "S-nitrosation",
+      "mass": 150.009913,
+      "formula": "C3H6N2O3S",
+      "scope": "Database-listed modified free amino acid, not an intact protein.",
+      "path": "catalogue-structures/reassessed-p-sno.svg",
+      "smiles": "C([C@@H](C(=O)O)N)SN=O",
+      "records": [
+        {
+          "id": "p-sno",
+          "name": "S-nitrosation",
+          "kind": "Protein",
+          "scope": "Database-listed modified free amino acid, not an intact protein.",
+          "target": "C",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-sno"
+        }
+      ]
+    },
+    {
+      "key": "p-nitro",
+      "name": "3-Nitrotyrosine",
+      "mass": 226.058971,
+      "formula": "C9H10N2O5",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-nitro.svg",
+      "smiles": "N[C@@H](Cc1cc([N+](=O)[O-])c(O)cc1)C(=O)O",
+      "records": [
+        {
+          "id": "p-nitro",
+          "name": "3-Nitrotyrosine",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "Y",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-nitro"
+        }
+      ]
+    },
+    {
+      "key": "p-nitro2",
+      "name": "3,5-Dinitrotyrosine",
+      "mass": 271.04405,
+      "formula": "C9H9N3O7",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-nitro2.svg",
+      "smiles": "N[C@@H](Cc1cc([N+](=O)[O-])c(O)c([N+](=O)[O-])c1)C(=O)O",
+      "records": [
+        {
+          "id": "p-nitro2",
+          "name": "3,5-Dinitrotyrosine",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "Y",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-nitro2"
+        }
+      ]
+    },
+    {
+      "key": "p-nitrow",
+      "name": "Nitrotryptophan",
+      "mass": 249.074956,
+      "formula": "C11H11N3O4",
+      "scope": "6-nitro-L-tryptophan regioisomer reference; nitration can yield multiple indole positions, and this image does not claim 6-nitro is universal.",
+      "path": "catalogue-structures/audit2-pubchem-3246256.svg",
+      "smiles": "C1=CC2=C(C=C1[N+](=O)[O-])NC=C2C[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-nitrow",
+          "name": "Nitrotryptophan",
+          "kind": "Protein",
+          "scope": "6-nitro-L-tryptophan regioisomer reference; nitration can yield multiple indole positions, and this image does not claim 6-nitro is universal.",
+          "target": "W",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-nitrow"
+        }
+      ]
+    },
+    {
+      "key": "p-chloro",
+      "name": "Chlorotyrosines",
+      "mass": 215.034921,
+      "formula": "C9H10ClNO3",
+      "scope": "One representative member of the described product family; source record determines scope",
+      "path": "catalogue-structures/model-chloro.svg",
+      "smiles": "N[C@@H](Cc1cc(Cl)c(O)cc1)C(=O)O",
+      "records": [
+        {
+          "id": "p-chloro",
+          "name": "Chlorotyrosines",
+          "kind": "Protein",
+          "scope": "One representative member of the described product family; source record determines scope",
+          "target": "Y",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-chloro"
+        }
+      ]
+    },
+    {
+      "key": "p-bromo",
+      "name": "Bromotyrosines",
+      "mass": 258.984405,
+      "formula": "C9H10BrNO3",
+      "scope": "One representative member of the described product family; source record determines scope",
+      "path": "catalogue-structures/model-bromo.svg",
+      "smiles": "N[C@@H](Cc1cc(Br)c(O)cc1)C(=O)O",
+      "records": [
+        {
+          "id": "p-bromo",
+          "name": "Bromotyrosines",
+          "kind": "Protein",
+          "scope": "One representative member of the described product family; source record determines scope",
+          "target": "Y",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-bromo"
+        }
+      ]
+    },
+    {
+      "key": "p-deam",
+      "name": "Asparagine deamidation",
+      "mass": 133.037508,
+      "formula": "C4H7NO4",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-deam.svg",
+      "smiles": "N[C@@H](CC(=O)O)C(=O)O",
+      "records": [
+        {
+          "id": "p-deam",
+          "name": "Asparagine deamidation",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "N",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-deam"
+        }
+      ]
+    },
+    {
+      "key": "p-rser",
+      "name": "D-Ser in aged proteins",
+      "mass": 105.042593,
+      "formula": "C3H7NO3",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-rser.svg",
+      "smiles": "N[C@H](CO)C(=O)O",
+      "records": [
+        {
+          "id": "p-rser",
+          "name": "D-Ser in aged proteins",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "S",
+          "evidence": "Human",
+          "source": "visual-catalogue-data.json#p-rser"
+        }
+      ]
+    },
+    {
+      "key": "p-gln",
+      "name": "Glutamine deamidation",
+      "mass": 147.053158,
+      "formula": "C5H9NO4",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-gln.svg",
+      "smiles": "N[C@@H](CCC(=O)O)C(=O)O",
+      "records": [
+        {
+          "id": "p-gln",
+          "name": "Glutamine deamidation",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "Q",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#p-gln"
+        }
+      ]
+    },
+    {
+      "key": "p-pyro",
+      "name": "Pyroglutamate",
+      "mass": 129.042593,
+      "formula": "C5H7NO3",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-pyro.svg",
+      "smiles": "O=C1CC[C@@H](C(=O)O)N1",
+      "records": [
+        {
+          "id": "p-pyro",
+          "name": "Pyroglutamate",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "QE^",
+          "evidence": "Human",
+          "source": "visual-catalogue-data.json#p-pyro"
+        }
+      ]
+    },
+    {
+      "key": "p-dha",
+      "name": "Dehydroalanine · DHA",
+      "mass": 87.032028,
+      "formula": "C3H5NO2",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-dha.svg",
+      "smiles": "NC(=C)C(=O)O",
+      "records": [
+        {
+          "id": "p-dha",
+          "name": "Dehydroalanine · DHA",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "SCU",
+          "evidence": "Human",
+          "source": "visual-catalogue-data.json#p-dha"
+        }
+      ]
+    },
+    {
+      "key": "p-dhb",
+      "name": "Dehydrobutyrine · DHB",
+      "mass": 101.047678,
+      "formula": "C4H7NO2",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-dhb.svg",
+      "smiles": "NC(=CC)C(=O)O",
+      "records": [
+        {
+          "id": "p-dhb",
+          "name": "Dehydrobutyrine · DHB",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "T",
+          "evidence": "Human",
+          "source": "visual-catalogue-data.json#p-dhb"
+        }
+      ]
+    },
+    {
+      "key": "p-pser",
+      "name": "Phosphoserine",
+      "mass": 185.008924,
+      "formula": "C3H8NO6P",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-pser.svg",
+      "smiles": "N[C@@H](COP(=O)(O)O)C(=O)O",
+      "records": [
+        {
+          "id": "p-pser",
+          "name": "Phosphoserine",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "S",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-pser"
+        }
+      ]
+    },
+    {
+      "key": "p-pthr",
+      "name": "Phosphothreonine",
+      "mass": 199.024574,
+      "formula": "C4H10NO6P",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-pthr.svg",
+      "smiles": "N[C@@H]([C@@H](C)OP(=O)(O)O)C(=O)O",
+      "records": [
+        {
+          "id": "p-pthr",
+          "name": "Phosphothreonine",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "T",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-pthr"
+        }
+      ]
+    },
+    {
+      "key": "p-lal",
+      "name": "Lysinoalanine",
+      "mass": 233.137556,
+      "formula": "C9H19N3O4",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/lal.svg",
+      "smiles": "C(CCNCC(C(=O)O)N)C[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-lal",
+          "name": "Lysinoalanine",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "SCK",
+          "evidence": "Human",
+          "source": "visual-catalogue-data.json#p-lal"
+        }
+      ]
+    },
+    {
+      "key": "p-lan",
+      "name": "Lanthionine",
+      "mass": 208.051778,
+      "formula": "C6H12N2O4S",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/lan.svg",
+      "smiles": "C([C@@H](C(=O)O)N)SC[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-lan",
+          "name": "Lanthionine",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "SCC",
+          "evidence": "Human",
+          "source": "visual-catalogue-data.json#p-lan"
+        }
+      ]
+    },
+    {
+      "key": "p-kme1",
+      "name": "Monomethyllysine · Kme1",
+      "mass": 160.121178,
+      "formula": "C7H16N2O2",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/kme1.svg",
+      "smiles": "CNCCCC[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-kme1",
+          "name": "Monomethyllysine · Kme1",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "K",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-kme1"
+        }
+      ]
+    },
+    {
+      "key": "p-kme2",
+      "name": "Dimethyllysine · Kme2",
+      "mass": 174.136828,
+      "formula": "C8H18N2O2",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/kme2.svg",
+      "smiles": "CN(C)CCCC[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-kme2",
+          "name": "Dimethyllysine · Kme2",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "K",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-kme2"
+        }
+      ]
+    },
+    {
+      "key": "p-kme3",
+      "name": "Trimethyllysine · Kme3",
+      "mass": 188.152478,
+      "formula": "C9H20N2O2",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/kme3.svg",
+      "smiles": "C[N+](C)(C)CCCC[C@@H](C(=O)[O-])N",
+      "records": [
+        {
+          "id": "p-kme3",
+          "name": "Trimethyllysine · Kme3",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "K",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-kme3"
+        }
+      ]
+    },
+    {
+      "key": "p-rme1",
+      "name": "Monomethylarginine · MMA",
+      "mass": 188.127326,
+      "formula": "C7H16N4O2",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/rme1.svg",
+      "smiles": "CN=C(N)NCCC[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-rme1",
+          "name": "Monomethylarginine · MMA",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "R",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-rme1"
+        }
+      ]
+    },
+    {
+      "key": "p-adma",
+      "name": "Asymmetric dimethylarginine · ADMA",
+      "mass": 202.142976,
+      "formula": "C8H18N4O2",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/adma.svg",
+      "smiles": "CN(C)C(=NCCC[C@@H](C(=O)O)N)N",
+      "records": [
+        {
+          "id": "p-adma",
+          "name": "Asymmetric dimethylarginine · ADMA",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "R",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-adma"
+        }
+      ]
+    },
+    {
+      "key": "p-sdma",
+      "name": "Symmetric dimethylarginine · SDMA",
+      "mass": 202.142976,
+      "formula": "C8H18N4O2",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/sdma.svg",
+      "smiles": "CNC(=NC)NCCC[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-sdma",
+          "name": "Symmetric dimethylarginine · SDMA",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "R",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-sdma"
+        }
+      ]
+    },
+    {
+      "key": "p-cysme",
+      "name": "S-Methylcysteine · lens crystallins",
+      "mass": 135.0354,
+      "formula": "C4H9NO2S",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/cysme.svg",
+      "smiles": "CSC[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-cysme",
+          "name": "S-Methylcysteine · lens crystallins",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "C",
+          "evidence": "Human",
+          "source": "visual-catalogue-data.json#p-cysme"
+        }
+      ]
+    },
+    {
+      "key": "p-lenshis",
+      "name": "Methylhistidine · lens crystallins",
+      "mass": 169.085127,
+      "formula": "C7H11N3O2",
+      "scope": "Named shared product or linked reference; not site-resolved structure",
+      "path": "catalogue-structures/his3me.svg",
+      "smiles": "CN1C=NC=C1C[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-lenshis",
+          "name": "Methylhistidine · lens crystallins",
+          "kind": "Protein",
+          "scope": "Named shared product or linked reference; not site-resolved structure",
+          "target": "H",
+          "evidence": "Human",
+          "source": "visual-catalogue-data.json#p-lenshis"
+        },
+        {
+          "id": "p-his3me",
+          "name": "Nπ-Methylhistidine · proximal",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "H",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-his3me"
+        }
+      ]
+    },
+    {
+      "key": "p-his1me",
+      "name": "Nτ-Methylhistidine · distal",
+      "mass": 169.085127,
+      "formula": "C7H11N3O2",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/his1me.svg",
+      "smiles": "CN1C=C(N=C1)C[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-his1me",
+          "name": "Nτ-Methylhistidine · distal",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "H",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-his1me"
+        }
+      ]
+    },
+    {
+      "key": "p-sacetyl",
+      "name": "Cysteine S-acetyl relay",
+      "mass": 163.030314,
+      "formula": "C5H9NO3S",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-sacetyl.svg",
+      "smiles": "N[C@@H](CSC(=O)C)C(=O)O",
+      "records": [
+        {
+          "id": "p-sacetyl",
+          "name": "Cysteine S-acetyl relay",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "C",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#p-sacetyl"
+        }
+      ]
+    },
+    {
+      "key": "p-acetyl",
+      "name": "Non-enzymatic acetylation",
+      "mass": 188.116092,
+      "formula": "C8H16N2O3",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/acetyl.svg",
+      "smiles": "CC(=O)NCCCC[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-acetyl",
+          "name": "Non-enzymatic acetylation",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "K",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-acetyl"
+        },
+        {
+          "id": "p-aspirin",
+          "name": "Aspirin acetyl transfer",
+          "kind": "Protein",
+          "scope": "Named shared product or linked reference; not site-resolved structure",
+          "target": "K",
+          "evidence": "Human",
+          "source": "visual-catalogue-data.json#p-aspirin"
+        }
+      ]
+    },
+    {
+      "key": "p-propionyl",
+      "name": "Lysine propionylation · Kpr",
+      "mass": 202.131742,
+      "formula": "C9H18N2O3",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/propionyl.svg",
+      "smiles": "CCC(=O)NCCCC[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-propionyl",
+          "name": "Lysine propionylation · Kpr",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "K",
+          "evidence": "Cells",
+          "source": "visual-catalogue-data.json#p-propionyl"
+        }
+      ]
+    },
+    {
+      "key": "p-butyryl",
+      "name": "Lysine n-butyrylation · Kbu",
+      "mass": 216.147392,
+      "formula": "C10H20N2O3",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/butyryl.svg",
+      "smiles": "CCCC(=O)NCCCC[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-butyryl",
+          "name": "Lysine n-butyrylation · Kbu",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "K",
+          "evidence": "Cells",
+          "source": "visual-catalogue-data.json#p-butyryl"
+        }
+      ]
+    },
+    {
+      "key": "p-isobutyryl",
+      "name": "Lysine isobutyrylation · Kibu",
+      "mass": 216.147392,
+      "formula": "C10H20N2O3",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/isobutyryl.svg",
+      "smiles": "CC(C)C(=O)NCCCC[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-isobutyryl",
+          "name": "Lysine isobutyrylation · Kibu",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "K",
+          "evidence": "Cells",
+          "source": "visual-catalogue-data.json#p-isobutyryl"
+        }
+      ]
+    },
+    {
+      "key": "p-crotonyl",
+      "name": "Lysine crotonylation · Kcr",
+      "mass": 214.131742,
+      "formula": "C10H18N2O3",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/crotonyl.svg",
+      "smiles": "C/C=C/C(=O)NCCCC[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-crotonyl",
+          "name": "Lysine crotonylation · Kcr",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "K",
+          "evidence": "Cells",
+          "source": "visual-catalogue-data.json#p-crotonyl"
+        }
+      ]
+    },
+    {
+      "key": "p-bhb",
+      "name": "β-Hydroxybutyrylation · Kbhb",
+      "mass": 232.142307,
+      "formula": "C10H20N2O4",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/bhb.svg",
+      "smiles": "C[C@H](CC(=O)NCCCC[C@@H](C(=O)O)N)O",
+      "records": [
+        {
+          "id": "p-bhb",
+          "name": "β-Hydroxybutyrylation · Kbhb",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "K",
+          "evidence": "Tissue",
+          "source": "visual-catalogue-data.json#p-bhb"
+        }
+      ]
+    },
+    {
+      "key": "p-succinyl",
+      "name": "Lysine succinylation · Ksucc",
+      "mass": 246.121572,
+      "formula": "C10H18N2O5",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/succinyl.svg",
+      "smiles": "C(CCNC(=O)CCC(=O)O)C[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-succinyl",
+          "name": "Lysine succinylation · Ksucc",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "K",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-succinyl"
+        },
+        {
+          "id": "p-h3succ",
+          "name": "Histone H3 Lys79 succinylation",
+          "kind": "Protein",
+          "scope": "Named shared product or linked reference; not site-resolved structure",
+          "target": "K",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-h3succ"
+        }
+      ]
+    },
+    {
+      "key": "p-succination",
+      "name": "Succination · 2SC",
+      "mass": 237.030708,
+      "formula": "C7H11NO6S",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/succination.svg",
+      "smiles": "C([C@@H](C(=O)O)N)SC(CC(=O)O)C(=O)O",
+      "records": [
+        {
+          "id": "p-succination",
+          "name": "Succination · 2SC",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "C",
+          "evidence": "Cells",
+          "source": "visual-catalogue-data.json#p-succination"
+        },
+        {
+          "id": "p-aco2sc",
+          "name": "Aconitase succination · ACO2",
+          "kind": "Protein",
+          "scope": "Named shared product or linked reference; not site-resolved structure",
+          "target": "C",
+          "evidence": "Tissue",
+          "source": "visual-catalogue-data.json#p-aco2sc"
+        },
+        {
+          "id": "p-keap2sc",
+          "name": "KEAP1 succination",
+          "kind": "Protein",
+          "scope": "Named shared product or linked reference; not site-resolved structure",
+          "target": "C",
+          "evidence": "Tissue",
+          "source": "visual-catalogue-data.json#p-keap2sc"
+        }
+      ]
+    },
+    {
+      "key": "p-methylmalonyl",
+      "name": "Lysine methylmalonylation",
+      "mass": 246.121572,
+      "formula": "C10H18N2O5",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-methylmalonyl.svg",
+      "smiles": "N[C@@H](CCCCNC(=O)C(C)C(=O)O)C(=O)O",
+      "records": [
+        {
+          "id": "p-methylmalonyl",
+          "name": "Lysine methylmalonylation",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "K",
+          "evidence": "Human",
+          "source": "visual-catalogue-data.json#p-methylmalonyl"
+        }
+      ]
+    },
+    {
+      "key": "p-hmg",
+      "name": "3-Hydroxy-3-methylglutarylation",
+      "mass": 290.147786,
+      "formula": "C12H22N2O6",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-hmg.svg",
+      "smiles": "N[C@@H](CCCCNC(=O)CC(O)(C)CC(=O)O)C(=O)O",
+      "records": [
+        {
+          "id": "p-hmg",
+          "name": "3-Hydroxy-3-methylglutarylation",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "K",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#p-hmg"
+        }
+      ]
+    },
+    {
+      "key": "p-mgl",
+      "name": "3-Methylglutaryllysine",
+      "mass": 274.152872,
+      "formula": "C12H22N2O5",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-mgl.svg",
+      "smiles": "N[C@@H](CCCCNC(=O)CC(C)CC(=O)O)C(=O)O",
+      "records": [
+        {
+          "id": "p-mgl",
+          "name": "3-Methylglutaryllysine",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "K",
+          "evidence": "Tissue",
+          "source": "visual-catalogue-data.json#p-mgl"
+        }
+      ]
+    },
+    {
+      "key": "p-glutaryl",
+      "name": "Glutarylation",
+      "mass": 260.137222,
+      "formula": "C11H20N2O5",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/glutaryl.svg",
+      "smiles": "C(CCNC(=O)CCCC(=O)O)C[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-glutaryl",
+          "name": "Glutarylation",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "K",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-glutaryl"
+        }
+      ]
+    },
+    {
+      "key": "p-malonyl",
+      "name": "Malonylation",
+      "mass": 232.105922,
+      "formula": "C9H16N2O5",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+      "path": "catalogue-structures/malonyl.svg",
+      "smiles": "C(CCNC(=O)CC(=O)O)C[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-malonyl",
+          "name": "Malonylation",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein",
+          "target": "K",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-malonyl"
+        }
+      ]
+    },
+    {
+      "key": "p-lactyl",
+      "name": "D-Lactoyllysine",
+      "mass": 218.126657,
+      "formula": "C9H18N2O4",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-lactyl.svg",
+      "smiles": "N[C@@H](CCCCNC(=O)[C@H](O)C)C(=O)O",
+      "records": [
+        {
+          "id": "p-lactyl",
+          "name": "D-Lactoyllysine",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "K",
+          "evidence": "Cells",
+          "source": "visual-catalogue-data.json#p-lactyl"
+        }
+      ]
+    },
+    {
+      "key": "p-formyl",
+      "name": "N⁶-Formyllysine",
+      "mass": 174.100442,
+      "formula": "C7H14N2O3",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-formyl.svg",
+      "smiles": "N[C@@H](CCCCNC=O)C(=O)O",
+      "records": [
+        {
+          "id": "p-formyl",
+          "name": "N⁶-Formyllysine",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "K",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#p-formyl"
+        }
+      ]
+    },
+    {
+      "key": "p-carb",
+      "name": "Carbamylation",
+      "mass": 189.111341,
+      "formula": "C7H15N3O3",
+      "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+      "path": "catalogue-structures/model-carb.svg",
+      "smiles": "N[C@@H](CCCCNC(=O)N)C(=O)O",
+      "records": [
+        {
+          "id": "p-carb",
+          "name": "Carbamylation",
+          "kind": "Protein",
+          "scope": "Isolated modified amino acid / crosslink reference; not an intact protein; source record determines scope",
+          "target": "K^",
+          "evidence": "Human",
+          "source": "visual-catalogue-data.json#p-carb"
+        }
+      ]
+    },
+    {
+      "key": "p-homocys",
+      "name": "N-Homocysteinylation",
+      "mass": 263.130363,
+      "formula": "C10H21N3O3S",
+      "scope": "Representative connectivity; do not assume stereochemistry or whole protein",
+      "path": "deleteriome-structures/nhcylys.svg",
+      "smiles": "N[C@@H](CCCCNC(=O)C(N)CCS)C(=O)O",
+      "records": [
+        {
+          "id": "p-homocys",
+          "name": "N-Homocysteinylation",
+          "kind": "Protein",
+          "scope": "Representative connectivity; do not assume stereochemistry or whole protein",
+          "target": "K",
+          "evidence": "Review",
+          "source": "deleteriome-metabolites.json#nhcylys"
+        }
+      ]
+    },
+    {
+      "key": "p-hbv",
+      "name": "Hydroxyethylvaline",
+      "mass": 161.105193,
+      "formula": "C7H15NO3",
+      "scope": "Database-listed modified free amino acid, not an intact protein.",
+      "path": "catalogue-structures/reassessed-p-hbv.svg",
+      "smiles": "CC(C)[C@@H](C(=O)O)NCCO",
+      "records": [
+        {
+          "id": "p-hbv",
+          "name": "Hydroxyethylvaline",
+          "kind": "Protein",
+          "scope": "Database-listed modified free amino acid, not an intact protein.",
+          "target": "V^",
+          "evidence": "Human",
+          "source": "visual-catalogue-data.json#p-hbv"
+        }
+      ]
+    },
+    {
+      "key": "p-hyp4",
+      "name": "4-Hydroxyproline · 4-Hyp",
+      "mass": 131.058243,
+      "formula": "C5H9NO3",
+      "scope": "Database-listed modified free amino acid, not an intact protein.",
+      "path": "catalogue-structures/reassessed-p-hyp4.svg",
+      "smiles": "C1[C@H](CN[C@@H]1C(=O)O)O",
+      "records": [
+        {
+          "id": "p-hyp4",
+          "name": "4-Hydroxyproline · 4-Hyp",
+          "kind": "Protein",
+          "scope": "Database-listed modified free amino acid, not an intact protein.",
+          "target": "P",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-hyp4"
+        }
+      ]
+    },
+    {
+      "key": "p-hyp3",
+      "name": "3-Hydroxyproline · 3-Hyp",
+      "mass": 131.058243,
+      "formula": "C5H9NO3",
+      "scope": "Database-listed modified free amino acid, not an intact protein. Stereochemistry not fully assigned in this database representation.",
+      "path": "catalogue-structures/reassessed-p-hyp3.svg",
+      "smiles": "C1CN[C@@H](C1O)C(=O)O",
+      "records": [
+        {
+          "id": "p-hyp3",
+          "name": "3-Hydroxyproline · 3-Hyp",
+          "kind": "Protein",
+          "scope": "Database-listed modified free amino acid, not an intact protein. Stereochemistry not fully assigned in this database representation.",
+          "target": "P",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-hyp3"
+        }
+      ]
+    },
+    {
+      "key": "p-hyl",
+      "name": "5-Hydroxylysine · Hyl",
+      "mass": 162.100442,
+      "formula": "C6H14N2O3",
+      "scope": "Database-listed modified free amino acid, not an intact protein.",
+      "path": "catalogue-structures/reassessed-p-hyl.svg",
+      "smiles": "C(C[C@@H](C(=O)O)N)[C@H](CN)O",
+      "records": [
+        {
+          "id": "p-hyl",
+          "name": "5-Hydroxylysine · Hyl",
+          "kind": "Protein",
+          "scope": "Database-listed modified free amino acid, not an intact protein.",
+          "target": "K",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-hyl"
+        }
+      ]
+    },
+    {
+      "key": "p-ngly",
+      "name": "N-linked glycan",
+      "mass": 335.132865,
+      "formula": "C12H21N3O8",
+      "scope": "GlcNAcβ1-Asn monosaccharide anchor shown as isolated N-glycosyl-asparagine, complete N-glycan not depicted.",
+      "path": "catalogue-structures/audit-pubchem-123826.svg",
+      "smiles": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1NC(=O)C[C@@H](C(=O)O)N)CO)O)O",
+      "records": [
+        {
+          "id": "p-ngly",
+          "name": "N-linked glycan",
+          "kind": "Protein",
+          "scope": "GlcNAcβ1-Asn monosaccharide anchor shown as isolated N-glycosyl-asparagine, complete N-glycan not depicted.",
+          "target": "N~",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-ngly"
+        }
+      ]
+    },
+    {
+      "key": "p-ogly",
+      "name": "Mucin-type O-glycan",
+      "mass": 308.121966,
+      "formula": "C11H20N2O8",
+      "scope": "GalNAcα1-O-Ser reference for mucin-type glycosylation; Ser example, not Thr or extended glycan.",
+      "path": "catalogue-structures/audit-pubchem-447272.svg",
+      "smiles": "CC(=O)N[C@@H]1[C@H]([C@H]([C@H](O[C@@H]1OC[C@@H](C(=O)O)N)CO)O)O",
+      "records": [
+        {
+          "id": "p-ogly",
+          "name": "Mucin-type O-glycan",
+          "kind": "Protein",
+          "scope": "GalNAcα1-O-Ser reference for mucin-type glycosylation; Ser example, not Thr or extended glycan.",
+          "target": "ST~",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-ogly"
+        }
+      ]
+    },
+    {
+      "key": "p-oglc",
+      "name": "O-GlcNAc cycling",
+      "mass": 308.121966,
+      "formula": "C11H20N2O8",
+      "scope": "GlcNAcβ1-O-Ser reference for O-GlcNAc; Ser example, not Thr or extended glycan.",
+      "path": "catalogue-structures/audit-pubchem-3082114.svg",
+      "smiles": "CC(=O)N[C@@H]1[C@H]([C@@H]([C@H](O[C@H]1OC[C@@H](C(=O)O)N)CO)O)O",
+      "records": [
+        {
+          "id": "p-oglc",
+          "name": "O-GlcNAc cycling",
+          "kind": "Protein",
+          "scope": "GlcNAcβ1-O-Ser reference for O-GlcNAc; Ser example, not Thr or extended glycan.",
+          "target": "ST~",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-oglc"
+        }
+      ]
+    },
+    {
+      "key": "p-cman",
+      "name": "C-mannosyltryptophan",
+      "mass": 366.142701,
+      "formula": "C17H22N2O7",
+      "scope": "α-D-mannosyl C2-indole–C1 bond in isolated C-mannosyl-L-tryptophan; not N-glycosylation or native protein.",
+      "path": "catalogue-structures/audit-pubchem-10981970.svg",
+      "smiles": "C1=CC=C2C(=C1)C(=C(N2)[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)CO)O)O)O)C[C@@H](C(=O)O)N",
+      "records": [
+        {
+          "id": "p-cman",
+          "name": "C-mannosyltryptophan",
+          "kind": "Protein",
+          "scope": "α-D-mannosyl C2-indole–C1 bond in isolated C-mannosyl-L-tryptophan; not N-glycosylation or native protein.",
+          "target": "W~",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-cman"
+        }
+      ]
+    },
+    {
+      "key": "p-hyl3",
+      "name": "3-Hydroxylysine",
+      "mass": 162.100442,
+      "formula": "C6H14N2O3",
+      "scope": "Database-listed modified free amino acid, not an intact protein. Stereochemistry not fully assigned in this database representation.",
+      "path": "catalogue-structures/reassessed-p-hyl3.svg",
+      "smiles": "C(CC(C(C(=O)O)N)O)CN",
+      "records": [
+        {
+          "id": "p-hyl3",
+          "name": "3-Hydroxylysine",
+          "kind": "Protein",
+          "scope": "Database-listed modified free amino acid, not an intact protein. Stereochemistry not fully assigned in this database representation.",
+          "target": "K",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-hyl3"
+        }
+      ]
+    },
+    {
+      "key": "p-hyl4",
+      "name": "4-Hydroxylysine",
+      "mass": 162.100442,
+      "formula": "C6H14N2O3",
+      "scope": "Database-listed modified free amino acid, not an intact protein. Stereochemistry not fully assigned in this database representation.",
+      "path": "catalogue-structures/reassessed-p-hyl4.svg",
+      "smiles": "C(CN)C(CC(C(=O)O)N)O",
+      "records": [
+        {
+          "id": "p-hyl4",
+          "name": "4-Hydroxylysine",
+          "kind": "Protein",
+          "scope": "Database-listed modified free amino acid, not an intact protein. Stereochemistry not fully assigned in this database representation.",
+          "target": "K",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-hyl4"
+        }
+      ]
+    },
+    {
+      "key": "p-hyasn",
+      "name": "3-Hydroxyasparagine",
+      "mass": 148.048407,
+      "formula": "C4H8N2O4",
+      "scope": "Database-listed modified free amino acid, not an intact protein. Stereochemistry not fully assigned in this database representation.",
+      "path": "catalogue-structures/reassessed-p-hyasn.svg",
+      "smiles": "C(C(C(=O)N)O)(C(=O)O)N",
+      "records": [
+        {
+          "id": "p-hyasn",
+          "name": "3-Hydroxyasparagine",
+          "kind": "Protein",
+          "scope": "Database-listed modified free amino acid, not an intact protein. Stereochemistry not fully assigned in this database representation.",
+          "target": "N",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#p-hyasn"
+        }
+      ]
+    },
+    {
+      "key": "d-og",
+      "name": "8-Oxoguanine · 8-oxo-dG",
+      "mass": 167.044324,
+      "formula": "C5H5N5O2",
+      "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+      "path": "catalogue-structures/og.svg",
+      "smiles": "C12=C(NC(=O)N1)N=C(NC2=O)N",
+      "records": [
+        {
+          "id": "d-og",
+          "name": "8-Oxoguanine · 8-oxo-dG",
+          "kind": "DNA",
+          "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+          "target": "G",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-og"
+        },
+        {
+          "id": "d-ogprep",
+          "name": "8-Oxoguanine formed during analysis",
+          "kind": "DNA",
+          "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+          "target": "G",
+          "evidence": "Artifact",
+          "source": "visual-catalogue-data.json#d-ogprep"
+        },
+        {
+          "id": "d-ogtg",
+          "name": "8-OxoG next to thymine glycol",
+          "kind": "DNA",
+          "scope": "8-oxoG base reference only. The adjacent thymine-glycol lesion and sequence context are not depicted; no inter-base covalent bond.",
+          "target": "G+T",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-ogtg"
+        },
+        {
+          "id": "r-ogmr",
+          "name": "Oxidized message",
+          "kind": "RNA",
+          "scope": "Free-base analogue from DNA catalogue, not the complete RNA nucleoside or transcript",
+          "target": "G",
+          "evidence": "Cells",
+          "source": "visual-catalogue-data.json#r-ogmr"
+        },
+        {
+          "id": "r-xrn",
+          "name": "A roadblock to RNA decay",
+          "kind": "RNA",
+          "scope": "Free-base analogue from DNA catalogue, not the complete RNA nucleoside or transcript",
+          "target": "G",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#r-xrn"
+        },
+        {
+          "id": "r-brainrna",
+          "name": "Neuronal RNA oxidation",
+          "kind": "RNA",
+          "scope": "Free-base analogue from DNA catalogue, not the complete RNA nucleoside or transcript",
+          "target": "G",
+          "evidence": "Human",
+          "source": "visual-catalogue-data.json#r-brainrna"
+        },
+        {
+          "id": "r-g2447",
+          "name": "23S · G2447",
+          "kind": "RNA",
+          "scope": "Free-base analogue from DNA catalogue, not the complete RNA nucleoside or transcript",
+          "target": "G",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#r-g2447"
+        }
+      ]
+    },
+    {
+      "key": "d-fapyg",
+      "name": "Ring-opened guanine · FapyG",
+      "mass": 169.059974,
+      "formula": "C5H7N5O2",
+      "scope": "Free FapyG base; ring-opened guanine product, not a nucleoside or DNA. The database-selected tautomer is shown; the glycosidic anomer/formamide rotamer is not assigned.",
+      "path": "catalogue-structures/audit2-pubchem-122328.svg",
+      "smiles": "C(=O)NC1C(=NC(=NC1=O)N)N",
+      "records": [
+        {
+          "id": "d-fapyg",
+          "name": "Ring-opened guanine · FapyG",
+          "kind": "DNA",
+          "scope": "Free FapyG base; ring-opened guanine product, not a nucleoside or DNA. The database-selected tautomer is shown; the glycosidic anomer/formamide rotamer is not assigned.",
+          "target": "G",
+          "evidence": "Cells",
+          "source": "visual-catalogue-data.json#d-fapyg"
+        }
+      ]
+    },
+    {
+      "key": "d-spiro",
+      "name": "Spiroiminodihydantoin · Sp",
+      "mass": 183.039239,
+      "formula": "C5H5N5O3",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA. Stereochemistry not fully assigned in this database representation.",
+      "path": "catalogue-structures/reassessed-d-spiro.svg",
+      "smiles": "C1(=O)C2(C(=O)NC(=O)N2)N=C(N1)N",
+      "records": [
+        {
+          "id": "d-spiro",
+          "name": "Spiroiminodihydantoin · Sp",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA. Stereochemistry not fully assigned in this database representation.",
+          "target": "G",
+          "evidence": "Cells",
+          "source": "visual-catalogue-data.json#d-spiro"
+        }
+      ]
+    },
+    {
+      "key": "d-gh",
+      "name": "Guanidinohydantoin · Gh",
+      "mass": 157.059974,
+      "formula": "C4H7N5O2",
+      "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+      "path": "catalogue-structures/gh.svg",
+      "smiles": "C1(C(=O)NC(=O)N1)N=C(N)N",
+      "records": [
+        {
+          "id": "d-gh",
+          "name": "Guanidinohydantoin · Gh",
+          "kind": "DNA",
+          "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+          "target": "G",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-gh"
+        }
+      ]
+    },
+    {
+      "key": "d-oz",
+      "name": "Oxazolone · Oz",
+      "mass": 130.049075,
+      "formula": "C3H6N4O2",
+      "scope": "Free 2,2,4-triamino-5(2H)-oxazolone product base; not glycoside or DNA polymer.",
+      "path": "catalogue-structures/audit2-pubchem-90880380.svg",
+      "smiles": "C1(=NC(OC1=O)(N)N)N",
+      "records": [
+        {
+          "id": "d-oz",
+          "name": "Oxazolone · Oz",
+          "kind": "DNA",
+          "scope": "Free 2,2,4-triamino-5(2H)-oxazolone product base; not glycoside or DNA polymer.",
+          "target": "G",
+          "evidence": "Tissue",
+          "source": "visual-catalogue-data.json#d-oz"
+        }
+      ]
+    },
+    {
+      "key": "d-oa",
+      "name": "8-Oxoadenine · 8-oxo-dA",
+      "mass": 151.04941,
+      "formula": "C5H5N5O",
+      "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+      "path": "catalogue-structures/oa.svg",
+      "smiles": "C1=NC(=C2C(=N1)NC(=O)N2)N",
+      "records": [
+        {
+          "id": "d-oa",
+          "name": "8-Oxoadenine · 8-oxo-dA",
+          "kind": "DNA",
+          "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+          "target": "A",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-oa"
+        },
+        {
+          "id": "r-a2451",
+          "name": "23S · A2451",
+          "kind": "RNA",
+          "scope": "Free-base analogue from DNA catalogue, not the complete RNA nucleoside or transcript",
+          "target": "A",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#r-a2451"
+        },
+        {
+          "id": "r-a2602",
+          "name": "23S · A2602",
+          "kind": "RNA",
+          "scope": "Free-base analogue from DNA catalogue, not the complete RNA nucleoside or transcript",
+          "target": "A",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#r-a2602"
+        }
+      ]
+    },
+    {
+      "key": "d-fapya",
+      "name": "Ring-opened adenine · FapyA",
+      "mass": 153.06506,
+      "formula": "C5H7N5O",
+      "scope": "Free ring-opened FapyA base, not a nucleoside or DNA. Glycosidic anomer and formamide rotamer not assigned.",
+      "path": "catalogue-structures/audit2-pubchem-114926.svg",
+      "smiles": "C1=NC(=C(C(=N1)N)NC=O)N",
+      "records": [
+        {
+          "id": "d-fapya",
+          "name": "Ring-opened adenine · FapyA",
+          "kind": "DNA",
+          "scope": "Free ring-opened FapyA base, not a nucleoside or DNA. Glycosidic anomer and formamide rotamer not assigned.",
+          "target": "A",
+          "evidence": "Cells",
+          "source": "visual-catalogue-data.json#d-fapya"
+        }
+      ]
+    },
+    {
+      "key": "d-isoG",
+      "name": "2-Hydroxyadenine · isoguanine",
+      "mass": 151.04941,
+      "formula": "C5H5N5O",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+      "path": "catalogue-structures/reassessed-d-isoG.svg",
+      "smiles": "C1=NC2=NC(=O)NC(=C2N1)N",
+      "records": [
+        {
+          "id": "d-isoG",
+          "name": "2-Hydroxyadenine · isoguanine",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+          "target": "A",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-isoG"
+        }
+      ]
+    },
+    {
+      "key": "d-cda",
+      "name": "5′,8-Cyclo-2′-deoxyadenosine",
+      "mass": 249.086189,
+      "formula": "C10H11N5O3",
+      "scope": "One database-listed cyclodeoxyadenosine stereoisomer; not all possible isomers.",
+      "path": "catalogue-structures/reassessed-d-cda.svg",
+      "smiles": "C1[C@@H]([C@H]2[C@H](C3=NC4=C(N=CN=C4N3[C@@H]1O2)N)O)O",
+      "records": [
+        {
+          "id": "d-cda",
+          "name": "5′,8-Cyclo-2′-deoxyadenosine",
+          "kind": "DNA",
+          "scope": "One database-listed cyclodeoxyadenosine stereoisomer; not all possible isomers.",
+          "target": "^A",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-cda"
+        }
+      ]
+    },
+    {
+      "key": "d-cdg",
+      "name": "5′,8-Cyclo-2′-deoxyguanosine",
+      "mass": 265.081104,
+      "formula": "C10H11N5O4",
+      "scope": "(5′R)-5′,8-cyclo-2′-deoxyguanosine; one explicit stereoisomer of the cyclic nucleoside. The 5′S isomer exists and is not represented.",
+      "path": "catalogue-structures/audit2-pubchem-135783053.svg",
+      "smiles": "C1[C@@H]([C@H]2[C@@H](C3=NC4=C(N3[C@@H]1O2)N=C(NC4=O)N)O)O",
+      "records": [
+        {
+          "id": "d-cdg",
+          "name": "5′,8-Cyclo-2′-deoxyguanosine",
+          "kind": "DNA",
+          "scope": "(5′R)-5′,8-cyclo-2′-deoxyguanosine; one explicit stereoisomer of the cyclic nucleoside. The 5′S isomer exists and is not represented.",
+          "target": "^G",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-cdg"
+        }
+      ]
+    },
+    {
+      "key": "d-tgly",
+      "name": "Thymine glycol · Tg",
+      "mass": 160.048407,
+      "formula": "C5H8N2O4",
+      "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+      "path": "catalogue-structures/tgly.svg",
+      "smiles": "CC1(C(NC(=O)NC1=O)O)O",
+      "records": [
+        {
+          "id": "d-tgly",
+          "name": "Thymine glycol · Tg",
+          "kind": "DNA",
+          "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+          "target": "T",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-tgly"
+        }
+      ]
+    },
+    {
+      "key": "d-hmu",
+      "name": "5-Hydroxymethyluracil",
+      "mass": 142.037842,
+      "formula": "C5H6N2O3",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+      "path": "catalogue-structures/reassessed-d-hmu.svg",
+      "smiles": "C1=C(C(=O)NC(=O)N1)CO",
+      "records": [
+        {
+          "id": "d-hmu",
+          "name": "5-Hydroxymethyluracil",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+          "target": "T",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-hmu"
+        }
+      ]
+    },
+    {
+      "key": "d-fu",
+      "name": "5-Formyluracil",
+      "mass": 140.022192,
+      "formula": "C5H4N2O3",
+      "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+      "path": "catalogue-structures/fu.svg",
+      "smiles": "C1=C(C(=O)NC(=O)N1)C=O",
+      "records": [
+        {
+          "id": "d-fu",
+          "name": "5-Formyluracil",
+          "kind": "DNA",
+          "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+          "target": "T",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-fu"
+        }
+      ]
+    },
+    {
+      "key": "d-cau",
+      "name": "5-Carboxyuracil",
+      "mass": 156.017107,
+      "formula": "C5H4N2O4",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+      "path": "catalogue-structures/reassessed-d-cau.svg",
+      "smiles": "C1=C(C(=O)NC(=O)N1)C(=O)O",
+      "records": [
+        {
+          "id": "d-cau",
+          "name": "5-Carboxyuracil",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+          "target": "T",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-cau"
+        }
+      ]
+    },
+    {
+      "key": "d-dht",
+      "name": "5,6-Dihydrothymine",
+      "mass": 128.058577,
+      "formula": "C5H8N2O2",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA. Stereochemistry not fully assigned in this database representation.",
+      "path": "catalogue-structures/reassessed-d-dht.svg",
+      "smiles": "CC1CNC(=O)NC1=O",
+      "records": [
+        {
+          "id": "d-dht",
+          "name": "5,6-Dihydrothymine",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA. Stereochemistry not fully assigned in this database representation.",
+          "target": "T",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-dht"
+        }
+      ]
+    },
+    {
+      "key": "d-urea",
+      "name": "Urea remnant",
+      "mass": 60.032363,
+      "formula": "CH4N2O",
+      "scope": "Free remnant reference; not a full polymer-linked lesion.",
+      "path": "catalogue-structures/reassessed-d-urea.svg",
+      "smiles": "C(=O)(N)N",
+      "records": [
+        {
+          "id": "d-urea",
+          "name": "Urea remnant",
+          "kind": "DNA",
+          "scope": "Free remnant reference; not a full polymer-linked lesion.",
+          "target": "T",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-urea"
+        }
+      ]
+    },
+    {
+      "key": "d-formamide",
+      "name": "Formamide remnant",
+      "mass": 45.021464,
+      "formula": "CH3NO",
+      "scope": "Free remnant reference; not a full polymer-linked lesion.",
+      "path": "catalogue-structures/reassessed-d-formamide.svg",
+      "smiles": "C(=O)N",
+      "records": [
+        {
+          "id": "d-formamide",
+          "name": "Formamide remnant",
+          "kind": "DNA",
+          "scope": "Free remnant reference; not a full polymer-linked lesion.",
+          "target": "T",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-formamide"
+        }
+      ]
+    },
+    {
+      "key": "d-ohc",
+      "name": "5-Hydroxycytosine",
+      "mass": 127.038176,
+      "formula": "C4H5N3O2",
+      "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+      "path": "catalogue-structures/ohc.svg",
+      "smiles": "C1=NC(=O)NC(=C1O)N",
+      "records": [
+        {
+          "id": "d-ohc",
+          "name": "5-Hydroxycytosine",
+          "kind": "DNA",
+          "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+          "target": "C",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-ohc"
+        },
+        {
+          "id": "r-c2063",
+          "name": "23S · C2063",
+          "kind": "RNA",
+          "scope": "Free-base analogue from DNA catalogue, not the complete RNA nucleoside or transcript",
+          "target": "C",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#r-c2063"
+        }
+      ]
+    },
+    {
+      "key": "d-ohu",
+      "name": "5-Hydroxyuracil",
+      "mass": 128.022192,
+      "formula": "C4H4N2O3",
+      "scope": "Database-listed keto tautomer of 5-hydroxyuracil; not a statement of preferred tautomer in DNA.",
+      "path": "catalogue-structures/reassessed-d-ohu.svg",
+      "smiles": "C1C(=O)C(=O)NC(=O)N1",
+      "records": [
+        {
+          "id": "d-ohu",
+          "name": "5-Hydroxyuracil",
+          "kind": "DNA",
+          "scope": "Database-listed keto tautomer of 5-hydroxyuracil; not a statement of preferred tautomer in DNA.",
+          "target": "C",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-ohu"
+        }
+      ]
+    },
+    {
+      "key": "d-dhu",
+      "name": "5,6-Dihydrouracil",
+      "mass": 114.042927,
+      "formula": "C4H6N2O2",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+      "path": "catalogue-structures/reassessed-d-dhu.svg",
+      "smiles": "C1CNC(=O)NC1=O",
+      "records": [
+        {
+          "id": "d-dhu",
+          "name": "5,6-Dihydrouracil",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+          "target": "C",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-dhu"
+        }
+      ]
+    },
+    {
+      "key": "d-cu",
+      "name": "Cytosine → uracil",
+      "mass": 112.027277,
+      "formula": "C4H4N2O2",
+      "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+      "path": "catalogue-structures/cu.svg",
+      "smiles": "C1=CNC(=O)NC1=O",
+      "records": [
+        {
+          "id": "d-cu",
+          "name": "Cytosine → uracil",
+          "kind": "DNA",
+          "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+          "target": "C",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-cu"
+        }
+      ]
+    },
+    {
+      "key": "d-mt",
+      "name": "5-Methylcytosine → thymine",
+      "mass": 126.042927,
+      "formula": "C5H6N2O2",
+      "scope": "Thymine product of 5-methylcytosine deamination (isolated base), not the 5-methylcytosine starting base.",
+      "path": "catalogue-structures/audit-pubchem-1135.svg",
+      "smiles": "CC1=CNC(=O)NC1=O",
+      "records": [
+        {
+          "id": "d-mt",
+          "name": "5-Methylcytosine → thymine",
+          "kind": "DNA",
+          "scope": "Thymine product of 5-methylcytosine deamination (isolated base), not the 5-methylcytosine starting base.",
+          "target": "M",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-mt"
+        }
+      ]
+    },
+    {
+      "key": "d-hx",
+      "name": "Hypoxanthine · deoxyinosine",
+      "mass": 136.038511,
+      "formula": "C5H4N4O",
+      "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+      "path": "catalogue-structures/hx.svg",
+      "smiles": "C1=NC2=C(N1)C(=O)NC=N2",
+      "records": [
+        {
+          "id": "d-hx",
+          "name": "Hypoxanthine · deoxyinosine",
+          "kind": "DNA",
+          "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+          "target": "A",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-hx"
+        }
+      ]
+    },
+    {
+      "key": "d-xan",
+      "name": "Xanthine · deoxyxanthosine",
+      "mass": 152.033425,
+      "formula": "C5H4N4O2",
+      "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+      "path": "catalogue-structures/xan.svg",
+      "smiles": "C1=NC2=C(N1)C(=O)NC(=O)N2",
+      "records": [
+        {
+          "id": "d-xan",
+          "name": "Xanthine · deoxyxanthosine",
+          "kind": "DNA",
+          "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+          "target": "G",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-xan"
+        }
+      ]
+    },
+    {
+      "key": "d-oxa",
+      "name": "Oxanine · deoxyoxanosine",
+      "mass": 268.080769,
+      "formula": "C10H12N4O5",
+      "scope": "2′-deoxyoxanosine ring-expanded nucleoside with deposited sugar stereochemistry; DNA polymer not depicted.",
+      "path": "catalogue-structures/audit2-pubchem-128909.svg",
+      "smiles": "C1[C@@H]([C@H](O[C@@H]1N2C=NC3=C2N=C(OC3=O)N)CO)O",
+      "records": [
+        {
+          "id": "d-oxa",
+          "name": "Oxanine · deoxyoxanosine",
+          "kind": "DNA",
+          "scope": "2′-deoxyoxanosine ring-expanded nucleoside with deposited sugar stereochemistry; DNA polymer not depicted.",
+          "target": "G",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-oxa"
+        }
+      ]
+    },
+    {
+      "key": "d-alpha",
+      "name": "α-Anomeric deoxyadenosine",
+      "mass": 251.101839,
+      "formula": "C10H13N5O3",
+      "scope": "α-2′-deoxyadenosine (anomeric carbon inverted relative to conventional β-dA); isolated nucleoside.",
+      "path": "catalogue-structures/audit2-pubchem-12800099.svg",
+      "smiles": "C1[C@@H]([C@H](O[C@@H]1N2C=NC3=C(N=CN=C32)N)CO)O",
+      "records": [
+        {
+          "id": "d-alpha",
+          "name": "α-Anomeric deoxyadenosine",
+          "kind": "DNA",
+          "scope": "α-2′-deoxyadenosine (anomeric carbon inverted relative to conventional β-dA); isolated nucleoside.",
+          "target": "A",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-alpha"
+        }
+      ]
+    },
+    {
+      "key": "d-hmcy",
+      "name": "5-Hydroxymethylcytosine",
+      "mass": 141.053826,
+      "formula": "C5H7N3O2",
+      "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+      "path": "catalogue-structures/hmcy.svg",
+      "smiles": "C1=NC(=O)NC(=C1CO)N",
+      "records": [
+        {
+          "id": "d-hmcy",
+          "name": "5-Hydroxymethylcytosine",
+          "kind": "DNA",
+          "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+          "target": "M",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#d-hmcy"
+        }
+      ]
+    },
+    {
+      "key": "d-fcy",
+      "name": "5-Formylcytosine",
+      "mass": 139.038176,
+      "formula": "C5H5N3O2",
+      "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+      "path": "catalogue-structures/fcy.svg",
+      "smiles": "C1=NC(=O)NC(=C1C=O)N",
+      "records": [
+        {
+          "id": "d-fcy",
+          "name": "5-Formylcytosine",
+          "kind": "DNA",
+          "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+          "target": "M",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#d-fcy"
+        }
+      ]
+    },
+    {
+      "key": "d-cacy",
+      "name": "5-Carboxylcytosine",
+      "mass": 155.033091,
+      "formula": "C5H5N3O3",
+      "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+      "path": "catalogue-structures/cacy.svg",
+      "smiles": "C1=NC(=O)NC(=C1C(=O)O)N",
+      "records": [
+        {
+          "id": "d-cacy",
+          "name": "5-Carboxylcytosine",
+          "kind": "DNA",
+          "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+          "target": "M",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#d-cacy"
+        }
+      ]
+    },
+    {
+      "key": "d-nitrog",
+      "name": "8-Nitroguanine",
+      "mass": 196.034488,
+      "formula": "C5H4N6O3",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+      "path": "catalogue-structures/reassessed-d-nitrog.svg",
+      "smiles": "C12=C(N=C(NC1=O)N)N=C(N2)[N+](=O)[O-]",
+      "records": [
+        {
+          "id": "d-nitrog",
+          "name": "8-Nitroguanine",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+          "target": "G",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-nitrog"
+        }
+      ]
+    },
+    {
+      "key": "d-nimi",
+      "name": "5-Guanidino-4-nitroimidazole",
+      "mass": 170.055223,
+      "formula": "C4H6N6O2",
+      "scope": "Free 5-guanidino-4-nitroimidazole base reference; nitro and guanidino groups explicit, not site-resolved DNA.",
+      "path": "catalogue-structures/audit2-pubchem-135742030.svg",
+      "smiles": "C1=NC(=C(N1)[N+](=O)[O-])N=C(N)N",
+      "records": [
+        {
+          "id": "d-nimi",
+          "name": "5-Guanidino-4-nitroimidazole",
+          "kind": "DNA",
+          "scope": "Free 5-guanidino-4-nitroimidazole base reference; nitro and guanidino groups explicit, not site-resolved DNA.",
+          "target": "G",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-nimi"
+        }
+      ]
+    },
+    {
+      "key": "d-clg",
+      "name": "8-Chloroguanine",
+      "mass": 185.010437,
+      "formula": "C5H4ClN5O",
+      "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+      "path": "catalogue-structures/clg.svg",
+      "smiles": "C12=C(N=C(NC1=O)N)N=C(N2)Cl",
+      "records": [
+        {
+          "id": "d-clg",
+          "name": "8-Chloroguanine",
+          "kind": "DNA",
+          "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+          "target": "G",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-clg"
+        }
+      ]
+    },
+    {
+      "key": "d-clc",
+      "name": "5-Chlorocytosine",
+      "mass": 145.004289,
+      "formula": "C4H4ClN3O",
+      "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+      "path": "catalogue-structures/clc.svg",
+      "smiles": "C1=NC(=O)NC(=C1Cl)N",
+      "records": [
+        {
+          "id": "d-clc",
+          "name": "5-Chlorocytosine",
+          "kind": "DNA",
+          "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+          "target": "C",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-clc"
+        }
+      ]
+    },
+    {
+      "key": "d-clu",
+      "name": "5-Chlorouracil from cytosine",
+      "mass": 145.988305,
+      "formula": "C4H3ClN2O2",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+      "path": "catalogue-structures/reassessed-d-clu.svg",
+      "smiles": "C1=C(C(=O)NC(=O)N1)Cl",
+      "records": [
+        {
+          "id": "d-clu",
+          "name": "5-Chlorouracil from cytosine",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+          "target": "C",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-clu"
+        }
+      ]
+    },
+    {
+      "key": "d-brg",
+      "name": "8-Bromoguanine",
+      "mass": 228.959922,
+      "formula": "C5H4BrN5O",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+      "path": "catalogue-structures/reassessed-d-brg.svg",
+      "smiles": "C12=C(N=C(NC1=O)N)N=C(N2)Br",
+      "records": [
+        {
+          "id": "d-brg",
+          "name": "8-Bromoguanine",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+          "target": "G",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-brg"
+        }
+      ]
+    },
+    {
+      "key": "d-bra",
+      "name": "8-Bromoadenine",
+      "mass": 212.965007,
+      "formula": "C5H4BrN5",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+      "path": "catalogue-structures/reassessed-d-bra.svg",
+      "smiles": "C1=NC(=C2C(=N1)N=C(N2)Br)N",
+      "records": [
+        {
+          "id": "d-bra",
+          "name": "8-Bromoadenine",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+          "target": "A",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-bra"
+        }
+      ]
+    },
+    {
+      "key": "d-brc",
+      "name": "5-Bromocytosine",
+      "mass": 188.953774,
+      "formula": "C4H4BrN3O",
+      "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+      "path": "catalogue-structures/brc.svg",
+      "smiles": "C1=NC(=O)NC(=C1Br)N",
+      "records": [
+        {
+          "id": "d-brc",
+          "name": "5-Bromocytosine",
+          "kind": "DNA",
+          "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+          "target": "C",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-brc"
+        }
+      ]
+    },
+    {
+      "key": "d-n7mg",
+      "name": "N7-Methylguanine",
+      "mass": 165.06506,
+      "formula": "C6H7N5O",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+      "path": "catalogue-structures/reassessed-d-n7mg.svg",
+      "smiles": "CN1C=NC2=C1C(=O)NC(=N2)N",
+      "records": [
+        {
+          "id": "d-n7mg",
+          "name": "N7-Methylguanine",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+          "target": "G",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-n7mg"
+        }
+      ]
+    },
+    {
+      "key": "d-mefapy",
+      "name": "N5-Methylformamidopyrimidine-dG",
+      "mass": 183.075625,
+      "formula": "C6H9N5O2",
+      "scope": "N-methylformamidopyrimidine lesion base; methyl is on the formamide nitrogen. Free base, not deoxyriboside or DNA.",
+      "path": "catalogue-structures/audit2-pubchem-135398708.svg",
+      "smiles": "CN(C=O)C1=C(N=C(NC1=O)N)N",
+      "records": [
+        {
+          "id": "d-mefapy",
+          "name": "N5-Methylformamidopyrimidine-dG",
+          "kind": "DNA",
+          "scope": "N-methylformamidopyrimidine lesion base; methyl is on the formamide nitrogen. Free base, not deoxyriboside or DNA.",
+          "target": "G",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-mefapy"
+        }
+      ]
+    },
+    {
+      "key": "d-o6mg",
+      "name": "O6-Methylguanine",
+      "mass": 165.06506,
+      "formula": "C6H7N5O",
+      "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+      "path": "catalogue-structures/o6mg.svg",
+      "smiles": "COC1=NC(=NC2=C1NC=N2)N",
+      "records": [
+        {
+          "id": "d-o6mg",
+          "name": "O6-Methylguanine",
+          "kind": "DNA",
+          "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+          "target": "G",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-o6mg"
+        }
+      ]
+    },
+    {
+      "key": "d-o6cm",
+      "name": "O6-Carboxymethylguanine",
+      "mass": 325.102233,
+      "formula": "C12H15N5O6",
+      "scope": "O6-carboxymethyl-2′-deoxyguanosine nucleoside; explicitly O6 rather than isobaric N² attachment, not polymer.",
+      "path": "catalogue-structures/audit2-pubchem-54047369.svg",
+      "smiles": "C1[C@@H]([C@H](O[C@H]1N2C=NC3=C2N=C(N=C3OCC(=O)O)N)CO)O",
+      "records": [
+        {
+          "id": "d-o6cm",
+          "name": "O6-Carboxymethylguanine",
+          "kind": "DNA",
+          "scope": "O6-carboxymethyl-2′-deoxyguanosine nucleoside; explicitly O6 rather than isobaric N² attachment, not polymer.",
+          "target": "G",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-o6cm"
+        }
+      ]
+    },
+    {
+      "key": "d-n1mg",
+      "name": "N1-Methylguanine",
+      "mass": 165.06506,
+      "formula": "C6H7N5O",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+      "path": "catalogue-structures/reassessed-d-n1mg.svg",
+      "smiles": "CN1C(=O)C2=C(N=CN2)N=C1N",
+      "records": [
+        {
+          "id": "d-n1mg",
+          "name": "N1-Methylguanine",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+          "target": "G",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-n1mg"
+        }
+      ]
+    },
+    {
+      "key": "d-n3ma",
+      "name": "N3-Methyladenine",
+      "mass": 149.070145,
+      "formula": "C6H7N5",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+      "path": "catalogue-structures/reassessed-d-n3ma.svg",
+      "smiles": "CN1C=NC(=N)C2=C1N=CN2",
+      "records": [
+        {
+          "id": "d-n3ma",
+          "name": "N3-Methyladenine",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+          "target": "A",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-n3ma"
+        }
+      ]
+    },
+    {
+      "key": "d-n1ma",
+      "name": "N1-Methyladenine",
+      "mass": 149.070145,
+      "formula": "C6H7N5",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+      "path": "catalogue-structures/reassessed-d-n1ma.svg",
+      "smiles": "CN1C=NC2=C(C1=N)NC=N2",
+      "records": [
+        {
+          "id": "d-n1ma",
+          "name": "N1-Methyladenine",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+          "target": "A",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-n1ma"
+        }
+      ]
+    },
+    {
+      "key": "d-n3mc",
+      "name": "N3-Methylcytosine",
+      "mass": 125.058912,
+      "formula": "C5H7N3O",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+      "path": "catalogue-structures/reassessed-d-n3mc.svg",
+      "smiles": "CN1C(=CC=NC1=O)N",
+      "records": [
+        {
+          "id": "d-n3mc",
+          "name": "N3-Methylcytosine",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+          "target": "C",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-n3mc"
+        }
+      ]
+    },
+    {
+      "key": "d-o4mt",
+      "name": "O4-Methylthymine",
+      "mass": 140.058577,
+      "formula": "C6H8N2O2",
+      "scope": "Free O4-methylthymine reference; explicitly O4 not O2 or N3 methylation.",
+      "path": "catalogue-structures/audit2-pubchem-65353.svg",
+      "smiles": "CC1=C(NC(=O)N=C1)OC",
+      "records": [
+        {
+          "id": "d-o4mt",
+          "name": "O4-Methylthymine",
+          "kind": "DNA",
+          "scope": "Free O4-methylthymine reference; explicitly O4 not O2 or N3 methylation.",
+          "target": "T",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-o4mt"
+        }
+      ]
+    },
+    {
+      "key": "d-n3mt",
+      "name": "N3-Methylthymine",
+      "mass": 140.058577,
+      "formula": "C6H8N2O2",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+      "path": "catalogue-structures/reassessed-d-n3mt.svg",
+      "smiles": "CC1=CNC(=O)N(C1=O)C",
+      "records": [
+        {
+          "id": "d-n3mt",
+          "name": "N3-Methylthymine",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+          "target": "T",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-n3mt"
+        }
+      ]
+    },
+    {
+      "key": "d-o2et",
+      "name": "O2-Ethylthymidine",
+      "mass": 270.121572,
+      "formula": "C12H18N2O5",
+      "scope": "2-O-ethylthymidine with deposited deoxyribose stereochemistry; O2 attachment is distinct from N3 or O4.",
+      "path": "catalogue-structures/audit2-pubchem-13845018.svg",
+      "smiles": "CCOC1=NC(=O)C(=CN1[C@H]2C[C@@H]([C@H](O2)CO)O)C",
+      "records": [
+        {
+          "id": "d-o2et",
+          "name": "O2-Ethylthymidine",
+          "kind": "DNA",
+          "scope": "2-O-ethylthymidine with deposited deoxyribose stereochemistry; O2 attachment is distinct from N3 or O4.",
+          "target": "T",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-o2et"
+        }
+      ]
+    },
+    {
+      "key": "d-n3et",
+      "name": "N3-Ethylthymidine",
+      "mass": 270.121572,
+      "formula": "C12H18N2O5",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+      "path": "catalogue-structures/reassessed-d-n3et.svg",
+      "smiles": "CCN1C(=O)C(=CN(C1=O)[C@H]2C[C@@H]([C@H](O2)CO)O)C",
+      "records": [
+        {
+          "id": "d-n3et",
+          "name": "N3-Ethylthymidine",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+          "target": "T",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#d-n3et"
+        }
+      ]
+    },
+    {
+      "key": "d-o4et",
+      "name": "O4-Ethylthymidine",
+      "mass": 270.121572,
+      "formula": "C12H18N2O5",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+      "path": "catalogue-structures/reassessed-d-o4et.svg",
+      "smiles": "CCOC1=NC(=O)N(C=C1C)[C@H]2C[C@@H]([C@H](O2)CO)O",
+      "records": [
+        {
+          "id": "d-o4et",
+          "name": "O4-Ethylthymidine",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+          "target": "T",
+          "evidence": "Cells",
+          "source": "visual-catalogue-data.json#d-o4et"
+        }
+      ]
+    },
+    {
+      "key": "d-cedg",
+      "name": "N²-Carboxyethyl-dG · CEdG",
+      "mass": 339.117883,
+      "formula": "C13H17N5O6",
+      "scope": "N²-carboxyethyl-dG nucleoside with standard deoxyribose stereochemistry; new carboxyethyl stereocenter deliberately unspecified (R and S adducts exist).",
+      "path": "catalogue-structures/audit2-pubchem-135970739.svg",
+      "smiles": "CC(C(=O)O)NC1=NC2=C(C(=O)N1)N=CN2[C@H]3C[C@@H]([C@H](O3)CO)O",
+      "records": [
+        {
+          "id": "d-cedg",
+          "name": "N²-Carboxyethyl-dG · CEdG",
+          "kind": "DNA",
+          "scope": "N²-carboxyethyl-dG nucleoside with standard deoxyribose stereochemistry; new carboxyethyl stereocenter deliberately unspecified (R and S adducts exist).",
+          "target": "G",
+          "evidence": "Cells",
+          "source": "visual-catalogue-data.json#d-cedg"
+        }
+      ]
+    },
+    {
+      "key": "d-m1",
+      "name": "Malondialdehyde adduct · M₁dG",
+      "mass": 303.096754,
+      "formula": "C13H13N5O4",
+      "scope": "M₁dG cyclic malondialdehyde product connectivity shown as nucleoside. The deposited sugar stereochemistry is unassigned; not a claim about natural deoxyribose stereochemistry or duplex conformation.",
+      "path": "catalogue-structures/audit2-pubchem-72746762.svg",
+      "smiles": "C1C(C(OC1N2C=NC3=C2N=C4N=CC=CN4C3=O)CO)O",
+      "records": [
+        {
+          "id": "d-m1",
+          "name": "Malondialdehyde adduct · M₁dG",
+          "kind": "DNA",
+          "scope": "M₁dG cyclic malondialdehyde product connectivity shown as nucleoside. The deposited sugar stereochemistry is unassigned; not a claim about natural deoxyribose stereochemistry or duplex conformation.",
+          "target": "G",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-m1"
+        }
+      ]
+    },
+    {
+      "key": "d-ea",
+      "name": "1,N⁶-Ethenoadenine",
+      "mass": 159.054495,
+      "formula": "C7H5N5",
+      "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+      "path": "catalogue-structures/ea.svg",
+      "smiles": "C1=CN2C=NC3=C(C2=N1)NC=N3",
+      "records": [
+        {
+          "id": "d-ea",
+          "name": "1,N⁶-Ethenoadenine",
+          "kind": "DNA",
+          "scope": "Isolated base / compound reference, not DNA polymer or specific sequence",
+          "target": "A",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-ea"
+        }
+      ]
+    },
+    {
+      "key": "d-ec",
+      "name": "3,N⁴-Ethenocytosine",
+      "mass": 135.043262,
+      "formula": "C6H5N3O",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+      "path": "catalogue-structures/reassessed-d-ec.svg",
+      "smiles": "C1=CNC(=O)N2C1=NC=C2",
+      "records": [
+        {
+          "id": "d-ec",
+          "name": "3,N⁴-Ethenocytosine",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+          "target": "C",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-ec"
+        }
+      ]
+    },
+    {
+      "key": "d-eg",
+      "name": "1,N²-Ethenoguanine",
+      "mass": 175.04941,
+      "formula": "C7H5N5O",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+      "path": "catalogue-structures/reassessed-d-eg.svg",
+      "smiles": "C1=CN2C(=O)C3=C(NC2=N1)N=CN3",
+      "records": [
+        {
+          "id": "d-eg",
+          "name": "1,N²-Ethenoguanine",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+          "target": "G",
+          "evidence": "Tissue",
+          "source": "visual-catalogue-data.json#d-eg"
+        }
+      ]
+    },
+    {
+      "key": "d-eg23",
+      "name": "N²,3-Ethenoguanine",
+      "mass": 175.04941,
+      "formula": "C7H5N5O",
+      "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+      "path": "catalogue-structures/reassessed-d-eg23.svg",
+      "smiles": "C1=CN2C3=C(C(=O)NC2=N1)NC=N3",
+      "records": [
+        {
+          "id": "d-eg23",
+          "name": "N²,3-Ethenoguanine",
+          "kind": "DNA",
+          "scope": "Database-listed lesion reference; not a mapped lesion in DNA.",
+          "target": "G",
+          "evidence": "Tissue",
+          "source": "visual-catalogue-data.json#d-eg23"
+        }
+      ]
+    },
+    {
+      "key": "d-lact",
+      "name": "2-Deoxyribonolactone",
+      "mass": 132.042259,
+      "formula": "C5H8O4",
+      "scope": "Free 2-deoxy-D-ribono-1,4-lactone molecular reference; the corresponding AP lesion in DNA has phosphodiester attachments not pictured.",
+      "path": "catalogue-structures/audit2-pubchem-161815.svg",
+      "smiles": "C1[C@@H]([C@H](OC1=O)CO)O",
+      "records": [
+        {
+          "id": "d-lact",
+          "name": "2-Deoxyribonolactone",
+          "kind": "DNA",
+          "scope": "Free 2-deoxy-D-ribono-1,4-lactone molecular reference; the corresponding AP lesion in DNA has phosphodiester attachments not pictured.",
+          "target": "S",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-lact"
+        }
+      ]
+    },
+    {
+      "key": "d-poolu",
+      "name": "Uracil from dUTP incorporation",
+      "mass": 467.973613,
+      "formula": "C9H15N2O14P3",
+      "scope": "Incoming dUTP triphosphoric acid reference before incorporation, not free uracil. Protonation varies in water.",
+      "path": "catalogue-structures/audit-pubchem-65070.svg",
+      "smiles": "C1[C@@H]([C@H](O[C@H]1N2C=CC(=O)NC2=O)COP(=O)(O)OP(=O)(O)OP(=O)(O)O)O",
+      "records": [
+        {
+          "id": "d-poolu",
+          "name": "Uracil from dUTP incorporation",
+          "kind": "DNA",
+          "scope": "Incoming dUTP triphosphoric acid reference before incorporation, not free uracil. Protonation varies in water.",
+          "target": "A:U",
+          "evidence": "Review",
+          "source": "visual-catalogue-data.json#d-poolu"
+        }
+      ]
+    },
+    {
+      "key": "d-poolfu",
+      "name": "5-Fluorouracil in DNA",
+      "mass": 246.0652,
+      "formula": "C9H11FN2O5",
+      "scope": "Floxuridine (5-fluoro-2′-deoxyuridine) molecular reference for incorporated 5-FU moiety; incoming triphosphate and polymer not depicted.",
+      "path": "catalogue-structures/audit2-pubchem-5790.svg",
+      "smiles": "C1[C@@H]([C@H](O[C@H]1N2C=C(C(=O)NC2=O)F)CO)O",
+      "records": [
+        {
+          "id": "d-poolfu",
+          "name": "5-Fluorouracil in DNA",
+          "kind": "DNA",
+          "scope": "Floxuridine (5-fluoro-2′-deoxyuridine) molecular reference for incorporated 5-FU moiety; incoming triphosphate and polymer not depicted.",
+          "target": "A:U",
+          "evidence": "Cells",
+          "source": "visual-catalogue-data.json#d-poolfu"
+        }
+      ]
+    },
+    {
+      "key": "r-brgr",
+      "name": "Bromoguanosine in decay",
+      "mass": 361.002181,
+      "formula": "C10H12BrN5O5",
+      "scope": "Database-listed modified nucleoside; not a mapped site in RNA.",
+      "path": "catalogue-structures/reassessed-r-brgr.svg",
+      "smiles": "C([C@@H]1[C@H]([C@H]([C@@H](O1)N2C3=C(C(=O)NC(=N3)N)N=C2Br)O)O)O",
+      "records": [
+        {
+          "id": "r-brgr",
+          "name": "Bromoguanosine in decay",
+          "kind": "RNA",
+          "scope": "Database-listed modified nucleoside; not a mapped site in RNA.",
+          "target": "G",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#r-brgr"
+        }
+      ]
+    },
+    {
+      "key": "r-m1ar",
+      "name": "N1-methyladenosine",
+      "mass": 281.112404,
+      "formula": "C11H15N5O4",
+      "scope": "Database-listed modified nucleoside; not a mapped site in RNA.",
+      "path": "catalogue-structures/reassessed-r-m1ar.svg",
+      "smiles": "CN1C=NC2=C(C1=N)N=CN2[C@H]3[C@@H]([C@@H]([C@H](O3)CO)O)O",
+      "records": [
+        {
+          "id": "r-m1ar",
+          "name": "N1-methyladenosine",
+          "kind": "RNA",
+          "scope": "Database-listed modified nucleoside; not a mapped site in RNA.",
+          "target": "A",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#r-m1ar"
+        }
+      ]
+    },
+    {
+      "key": "r-m1gr",
+      "name": "N1-methylguanosine",
+      "mass": 297.107319,
+      "formula": "C11H15N5O5",
+      "scope": "Database-listed modified nucleoside; not a mapped site in RNA.",
+      "path": "catalogue-structures/reassessed-r-m1gr.svg",
+      "smiles": "CN1C(=O)C2=C(N=C1N)N(C=N2)[C@H]3[C@@H]([C@@H]([C@H](O3)CO)O)O",
+      "records": [
+        {
+          "id": "r-m1gr",
+          "name": "N1-methylguanosine",
+          "kind": "RNA",
+          "scope": "Database-listed modified nucleoside; not a mapped site in RNA.",
+          "target": "G",
+          "evidence": "Model",
+          "source": "visual-catalogue-data.json#r-m1gr"
+        }
+      ]
+    },
+    {
+      "key": "r-s4u",
+      "name": "4-Thiouridine",
+      "mass": 260.046692,
+      "formula": "C9H12N2O5S",
+      "scope": "Database-listed modified nucleoside; not a mapped site in RNA.",
+      "path": "catalogue-structures/reassessed-r-s4u.svg",
+      "smiles": "C1=CN(C(=O)NC1=S)[C@H]2[C@@H]([C@@H]([C@H](O2)CO)O)O",
+      "records": [
+        {
+          "id": "r-s4u",
+          "name": "4-Thiouridine",
+          "kind": "RNA",
+          "scope": "Database-listed modified nucleoside; not a mapped site in RNA.",
+          "target": "U",
+          "evidence": "Enzyme",
+          "source": "visual-catalogue-data.json#r-s4u"
+        }
+      ]
+    },
+    {
+      "key": "x-ethyllysine",
+      "name": "Nε-Ethyllysine",
+      "mass": 174.136828,
+      "formula": "C8H18N2O2",
+      "scope": "Isolated modified residue example, not whole protein; source record determines scope",
+      "path": "catalogue-structures/model-ethyllysine.svg",
+      "smiles": "N[C@@H](CCCCNCC)C(=O)O",
+      "records": [
+        {
+          "id": "x-ethyllysine",
+          "name": "Nε-Ethyllysine",
+          "kind": "Expanded",
+          "scope": "Isolated modified residue example, not whole protein; source record determines scope",
+          "target": "Lys",
+          "evidence": "Human blood",
+          "source": "visual-catalogue-data.json#x-ethyllysine"
+        }
+      ]
+    },
+    {
+      "key": "x-s-hcy",
+      "name": "S-Homocysteinylation",
+      "mass": 254.039499,
+      "formula": "C7H14N2O4S2",
+      "scope": "Representative mixed disulfide, not intact protein",
+      "path": "deleteriome-structures/hcy-mixed-disulfide.svg",
+      "smiles": "NC(CSSCCC(N)C(=O)O)C(=O)O",
+      "records": [
+        {
+          "id": "x-s-hcy",
+          "name": "S-Homocysteinylation",
+          "kind": "Expanded",
+          "scope": "Representative mixed disulfide, not intact protein",
+          "target": "Cys",
+          "evidence": "Human blood",
+          "source": "deleteriome-metabolites.json#hcy-mixed-disulfide"
+        }
+      ]
+    },
+    {
+      "key": "x-s-palmitoyl",
+      "name": "S-Fatty acylation / palmitoylation",
+      "mass": 359.249415,
+      "formula": "C19H37NO3S",
+      "scope": "Illustrative residue structure",
+      "path": "lipidation-structures/s-palmitoyl.svg",
+      "smiles": "CCCCCCCCCCCCCCCC(=O)SC[C@H](N)C(=O)O",
+      "records": [
+        {
+          "id": "x-s-palmitoyl",
+          "name": "S-Fatty acylation / palmitoylation",
+          "kind": "Expanded",
+          "scope": "Illustrative residue structure",
+          "target": "Cys",
+          "evidence": "Regulated PTM",
+          "source": "lipidation-structures/manifest.json#s-palmitoyl"
+        }
+      ]
+    },
+    {
+      "key": "x-n-myristoyl",
+      "name": "N-Myristoylation",
+      "mass": 285.230394,
+      "formula": "C16H31NO3",
+      "scope": "Illustrative residue structure",
+      "path": "lipidation-structures/n-myristoyl.svg",
+      "smiles": "CCCCCCCCCCCCCC(=O)NCC(=O)O",
+      "records": [
+        {
+          "id": "x-n-myristoyl",
+          "name": "N-Myristoylation",
+          "kind": "Expanded",
+          "scope": "Illustrative residue structure",
+          "target": "N-terminus",
+          "evidence": "Regulated PTM",
+          "source": "lipidation-structures/manifest.json#n-myristoyl"
+        }
+      ]
+    },
+    {
+      "key": "x-farnesyl",
+      "name": "S-Farnesylation",
+      "mass": 325.20755,
+      "formula": "C18H31NO2S",
+      "scope": "Illustrative residue structure",
+      "path": "lipidation-structures/farnesyl.svg",
+      "smiles": "CC(C)=CCC/C(C)=C/CC/C(C)=C/CSC[C@H](N)C(=O)O",
+      "records": [
+        {
+          "id": "x-farnesyl",
+          "name": "S-Farnesylation",
+          "kind": "Expanded",
+          "scope": "Illustrative residue structure",
+          "target": "Cys",
+          "evidence": "Regulated PTM",
+          "source": "lipidation-structures/manifest.json#farnesyl"
+        }
+      ]
+    },
+    {
+      "key": "x-geranylgeranyl",
+      "name": "S-Geranylgeranylation",
+      "mass": 393.27015,
+      "formula": "C23H39NO2S",
+      "scope": "Illustrative residue structure",
+      "path": "lipidation-structures/geranylgeranyl.svg",
+      "smiles": "CC(C)=CCC/C(C)=C/CC/C(C)=C/CC/C(C)=C/CSC[C@H](N)C(=O)O",
+      "records": [
+        {
+          "id": "x-geranylgeranyl",
+          "name": "S-Geranylgeranylation",
+          "kind": "Expanded",
+          "scope": "Illustrative residue structure",
+          "target": "Cys",
+          "evidence": "Regulated PTM",
+          "source": "lipidation-structures/manifest.json#geranylgeranyl"
+        }
+      ]
+    },
+    {
+      "key": "x-citrulline",
+      "name": "Arginine citrullination",
+      "mass": 175.095691,
+      "formula": "C6H13N3O3",
+      "scope": "Isolated modified residue example, not whole protein; source record determines scope",
+      "path": "catalogue-structures/model-citrulline.svg",
+      "smiles": "N[C@@H](CCCNC(N)=O)C(=O)O",
+      "records": [
+        {
+          "id": "x-citrulline",
+          "name": "Arginine citrullination",
+          "kind": "Expanded",
+          "scope": "Isolated modified residue example, not whole protein; source record determines scope",
+          "target": "Arg",
+          "evidence": "Regulated PTM",
+          "source": "visual-catalogue-data.json#x-citrulline"
+        }
+      ]
+    },
+    {
+      "key": "x-sulfotyrosine",
+      "name": "Tyrosine O-sulfation",
+      "mass": 261.030708,
+      "formula": "C9H11NO6S",
+      "scope": "Isolated modified residue example, not whole protein; source record determines scope",
+      "path": "catalogue-structures/model-sulfotyrosine.svg",
+      "smiles": "N[C@@H](Cc1ccc(OS(=O)(=O)O)cc1)C(=O)O",
+      "records": [
+        {
+          "id": "x-sulfotyrosine",
+          "name": "Tyrosine O-sulfation",
+          "kind": "Expanded",
+          "scope": "Isolated modified residue example, not whole protein; source record determines scope",
+          "target": "Tyr",
+          "evidence": "Regulated PTM",
+          "source": "visual-catalogue-data.json#x-sulfotyrosine"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "id": "p-gold",
+      "name": "GOLD",
+      "kind": "Protein",
+      "target": "KK",
+      "evidence": "Review",
+      "path": "catalogue-structures/audit-pubchem-46878529.svg",
+      "formula": "C15H27N4O4+",
+      "mass": 327.202682,
+      "formalCharge": 1,
+      "scope": "Isolated 1,3-bis(lysyl)imidazolium crosslink reference. Charge state as deposited; not intact protein.",
+      "smiles": "C1=C[N+](=CN1CCCC[C@@H](C(=O)O)N)CCCC[C@@H](C(=O)O)N",
+      "graphSource": "visual-catalogue-data.json#p-gold"
+    },
+    {
+      "id": "p-mold",
+      "name": "MOLD",
+      "kind": "Protein",
+      "target": "KK",
+      "evidence": "Review",
+      "path": "catalogue-structures/audit-pubchem-46878528.svg",
+      "formula": "C16H29N4O4+",
+      "mass": 341.218332,
+      "formalCharge": 1,
+      "scope": "Isolated methylated 1,3-bis(lysyl)imidazolium crosslink reference, differentiating the ring methyl from GOLD.",
+      "smiles": "CC1=C[N+](=CN1CCCC[C@@H](C(=O)O)N)CCCC[C@@H](C(=O)O)N",
+      "graphSource": "visual-catalogue-data.json#p-mold"
+    },
+    {
+      "id": "p-hyasp",
+      "name": "3-Hydroxyaspartate",
+      "kind": "Protein",
+      "target": "D",
+      "evidence": "Enzyme",
+      "path": "catalogue-structures/reassessed-p-hyasp.svg",
+      "formula": "C4H6NO5-",
+      "mass": 148.025146,
+      "formalCharge": -1,
+      "scope": "Database-listed modified free amino acid, not an intact protein.",
+      "smiles": "C(C(C(=O)[O-])O)(C(=O)[O-])[NH3+]",
+      "graphSource": "visual-catalogue-data.json#p-hyasp"
+    },
+    {
+      "id": "d-poolg",
+      "name": "Incoming 8-oxo-dGTP",
+      "kind": "DNA",
+      "target": "A:G",
+      "evidence": "Cells",
+      "path": "catalogue-structures/audit-pubchem-135398564.svg",
+      "formula": "C10H12N5O14P3-4",
+      "mass": 518.961554,
+      "formalCharge": -4,
+      "scope": "Actual incoming 8-oxo-dGTP tetraanion reference before incorporation, not isolated guanine; not DNA polymer.",
+      "smiles": "C1[C@@H]([C@H](O[C@H]1N2C3=C(C(=O)NC(=N3)N)NC2=O)COP(=O)([O-])OP(=O)([O-])OP(=O)([O-])[O-])O",
+      "graphSource": "visual-catalogue-data.json#d-poolg"
+    },
+    {
+      "id": "d-poola",
+      "name": "Incoming 2-hydroxy-dATP",
+      "kind": "DNA",
+      "target": "C:A",
+      "evidence": "Model",
+      "path": "catalogue-structures/audit-pubchem-86289402.svg",
+      "formula": "C10H12N5O13P3-4",
+      "mass": 502.96664,
+      "formalCharge": -4,
+      "scope": "Actual incoming 2-hydroxy-dATP tetraanion reference before incorporation. 2-oxo tautomer, not 8-oxoadenine; not DNA polymer.",
+      "smiles": "C1[C@@H]([C@H](O[C@H]1N2C=NC3=C(NC(=O)N=C32)N)COP(=O)([O-])OP(=O)([O-])OP(=O)([O-])[O-])O",
+      "graphSource": "visual-catalogue-data.json#d-poola"
+    }
+  ],
+  "formulaClusters": [
+    {
+      "formula": "C8H16N2O4",
+      "keys": [
+        "p-cml",
+        "p-gala"
+      ]
+    },
+    {
+      "formula": "C9H18N2O4",
+      "keys": [
+        "p-cel",
+        "p-lactyl"
+      ]
+    },
+    {
+      "formula": "C18H20N2O6",
+      "keys": [
+        "p-isodityr",
+        "p-diTyr"
+      ]
+    },
+    {
+      "formula": "C12H16N2O6S",
+      "keys": [
+        "p-dopa5",
+        "p-dopa2"
+      ]
+    },
+    {
+      "formula": "C5H9NO3",
+      "keys": [
+        "p-gsa",
+        "p-hyp4",
+        "p-hyp3"
+      ]
+    },
+    {
+      "formula": "C8H18N2O2",
+      "keys": [
+        "p-kme2",
+        "x-ethyllysine"
+      ]
+    },
+    {
+      "formula": "C8H18N4O2",
+      "keys": [
+        "p-adma",
+        "p-sdma"
+      ]
+    },
+    {
+      "formula": "C7H11N3O2",
+      "keys": [
+        "p-lenshis",
+        "p-his1me"
+      ]
+    },
+    {
+      "formula": "C10H20N2O3",
+      "keys": [
+        "p-butyryl",
+        "p-isobutyryl"
+      ]
+    },
+    {
+      "formula": "C10H18N2O5",
+      "keys": [
+        "p-succinyl",
+        "p-methylmalonyl"
+      ]
+    },
+    {
+      "formula": "C6H14N2O3",
+      "keys": [
+        "p-hyl",
+        "p-hyl3",
+        "p-hyl4"
+      ]
+    },
+    {
+      "formula": "C11H20N2O8",
+      "keys": [
+        "p-ogly",
+        "p-oglc"
+      ]
+    },
+    {
+      "formula": "C5H5N5O",
+      "keys": [
+        "d-oa",
+        "d-isoG"
+      ]
+    },
+    {
+      "formula": "C6H7N5O",
+      "keys": [
+        "d-n7mg",
+        "d-o6mg",
+        "d-n1mg"
+      ]
+    },
+    {
+      "formula": "C6H7N5",
+      "keys": [
+        "d-n3ma",
+        "d-n1ma"
+      ]
+    },
+    {
+      "formula": "C6H8N2O2",
+      "keys": [
+        "d-o4mt",
+        "d-n3mt"
+      ]
+    },
+    {
+      "formula": "C12H18N2O5",
+      "keys": [
+        "d-o2et",
+        "d-n3et",
+        "d-o4et"
+      ]
+    },
+    {
+      "formula": "C7H5N5O",
+      "keys": [
+        "d-eg",
+        "d-eg23"
+      ]
+    }
+  ],
+  "delta": [
+    {
+      "key": "acetyl",
+      "name": "Acetylation",
+      "formula": "C2H2O",
+      "mass": 42.010565,
+      "site": "K / N terminus",
+      "source": "https://www.unimod.org/modifications_view.php?editid1=1",
+      "id": "p-acetyl",
+      "note": "UniMod mass-delta definition; database specificity is not proof of a site."
+    },
+    {
+      "key": "trimethyl",
+      "name": "Trimethylation",
+      "formula": "C3H6",
+      "mass": 42.04695,
+      "site": "K / others in UniMod",
+      "source": "https://www.unimod.org/modifications_view.php?editid1=37",
+      "id": "p-kme3",
+      "note": "UniMod mass-delta definition; database specificity is not proof of a site."
+    },
+    {
+      "key": "carbamyl",
+      "name": "Carbamylation",
+      "formula": "CHNO",
+      "mass": 43.005814,
+      "site": "K / N terminus",
+      "source": "https://www.unimod.org/modifications_view.php?editid1=5",
+      "id": "p-carb",
+      "note": "UniMod mass-delta definition; database specificity is not proof of a site."
+    },
+    {
+      "key": "deamidation",
+      "name": "Asn/Gln deamidation",
+      "formula": "H−1 N−1 O",
+      "mass": 0.984016,
+      "site": "N/Q",
+      "source": "https://www.unimod.org/modifications_view.php?editid1=7",
+      "id": null,
+      "note": "UniMod mass-delta definition; database specificity is not proof of a site."
+    },
+    {
+      "key": "citrullination",
+      "name": "Arg citrullination",
+      "formula": "H−1 N−1 O",
+      "mass": 0.984016,
+      "site": "R",
+      "source": "https://www.unimod.org/modifications_view.php?editid1=7",
+      "id": "x-citrulline",
+      "note": "UniMod mass-delta definition; database specificity is not proof of a site."
+    },
+    {
+      "key": "oxidation",
+      "name": "Oxidation/hydroxylation (one O)",
+      "formula": "O",
+      "mass": 15.994915,
+      "site": "Site chemistry varies",
+      "source": "https://www.unimod.org/modifications_view.php?editid1=35",
+      "id": "p-meto",
+      "note": "UniMod mass-delta definition; database specificity is not proof of a site."
+    },
+    {
+      "key": "formyl",
+      "name": "Formylation",
+      "formula": "CO",
+      "mass": 27.994915,
+      "site": "K / N terminus / other",
+      "source": "https://www.unimod.org/modifications_view.php?editid1=122",
+      "id": null,
+      "note": "UniMod mass-delta definition; database specificity is not proof of a site."
+    },
+    {
+      "key": "dimethyl",
+      "name": "Dimethylation",
+      "formula": "C2H4",
+      "mass": 28.0313,
+      "site": "K/R or labeling context",
+      "source": "https://www.unimod.org/modifications_view.php?editid1=36",
+      "id": "p-kme2",
+      "note": "UniMod mass-delta definition; database specificity is not proof of a site."
+    },
+    {
+      "key": "ethyl",
+      "name": "Ethylation",
+      "formula": "C2H4",
+      "mass": 28.0313,
+      "site": "Substrate dependent",
+      "source": "https://www.unimod.org/modifications_view.php?editid1=280",
+      "id": "x-ethyllysine",
+      "note": "UniMod mass-delta definition; database specificity is not proof of a site."
+    },
+    {
+      "key": "cml",
+      "name": "Carboxymethyllysine (CML)",
+      "formula": "C2H2O2",
+      "mass": 58.005479,
+      "site": "K",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/8626637/",
+      "id": "p-cml",
+      "note": "Formula difference of isolated free lysine and modified graph; not a measured peak."
+    },
+    {
+      "key": "cel",
+      "name": "Carboxyethyllysine (CEL)",
+      "formula": "C3H4O2",
+      "mass": 72.021129,
+      "site": "K",
+      "source": "https://doi.org/10.1021/acs.jproteome.5c00969",
+      "id": "p-cel",
+      "note": "Formula difference of isolated free lysine and modified graph; not a measured peak."
+    },
+    {
+      "key": "lactyl",
+      "name": "Lactyllysine (L/D not distinguished)",
+      "formula": "C3H4O2",
+      "mass": 72.021129,
+      "site": "K",
+      "source": "https://www.unimod.org/modifications_view.php?editid1=2114",
+      "id": "p-lactyl",
+      "note": "UniMod mass-delta definition; database specificity is not proof of a site."
+    },
+    {
+      "key": "malonyl",
+      "name": "Malonylation",
+      "formula": "C3H2O3",
+      "mass": 86.000394,
+      "site": "K / other evidence contexts",
+      "source": "https://www.unimod.org/modifications_view.php?editid1=747",
+      "id": null,
+      "note": "UniMod mass-delta definition; database specificity is not proof of a site."
+    },
+    {
+      "key": "succinyl",
+      "name": "Succinyl group addition",
+      "formula": "C4H4O3",
+      "mass": 100.016044,
+      "site": "K / N terminus",
+      "source": "https://www.unimod.org/modifications_view.php?editid1=64",
+      "id": "p-succinyl",
+      "note": "UniMod mass-delta definition; database specificity is not proof of a site."
+    },
+    {
+      "key": "methylmalonyl",
+      "name": "Methylmalonyl group addition",
+      "formula": "C4H4O3",
+      "mass": 100.016044,
+      "site": "Site context differs",
+      "source": "https://www.unimod.org/modifications_view.php?editid1=914",
+      "id": "p-methylmalonyl",
+      "note": "UniMod mass-delta definition; database specificity is not proof of a site."
+    },
+    {
+      "key": "myristoyl",
+      "name": "Myristoylation",
+      "formula": "C14H26O",
+      "mass": 210.198366,
+      "site": "G / other sites in UniMod",
+      "source": "https://www.unimod.org/modifications_view.php?editid1=45",
+      "id": null,
+      "note": "UniMod mass-delta definition; database specificity is not proof of a site."
+    },
+    {
+      "key": "palmitoyl",
+      "name": "Palmitoylation",
+      "formula": "C16H30O",
+      "mass": 238.229666,
+      "site": "C / context varies",
+      "source": "https://www.unimod.org/modifications_view.php?editid1=47",
+      "id": null,
+      "note": "UniMod mass-delta definition; database specificity is not proof of a site."
+    }
+  ],
+  "casePairs": [
+    {
+      "id": "cel-lac",
+      "title": "CEL vs lactyllysine",
+      "keys": [
+        "p-cel",
+        "p-lactyl"
+      ],
+      "evidence": "Same composition; L- and D-lactyllysine are further stereoisomers. A 2024 study used standards/chiral discrimination; a 2026 study observed immonium ions thought lactyl-specific also in CEL peptides and used chromatographic alignment plus EAD for a specific site.",
+      "source": "https://doi.org/10.1021/acs.jproteome.5c00969",
+      "additional": "https://doi.org/10.1038/s41589-024-01680-8"
+    },
+    {
+      "id": "adma-sdma",
+      "title": "ADMA vs SDMA",
+      "keys": [
+        "p-adma",
+        "p-sdma"
+      ],
+      "evidence": "Different methyl placement; identical precursor composition. Validated chromatography/fragmentation with authentic standards is more informative than precursor mass alone. The cited example's reported m/z includes derivatization and is not the free molecule m/z shown here.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4885064/"
+    },
+    {
+      "id": "acetyl-trimethyl",
+      "title": "Acetyllysine vs trimethyllysine",
+      "keys": [
+        "p-acetyl",
+        "p-kme3"
+      ],
+      "evidence": "Near-isobaric neutral graphs, but different elemental composition. Peptide Δ values differ by 36.385 mDa; the ion separation at charge z scales as 1/z. These are distinct from same-formula isomers.",
+      "source": "https://www.unimod.org/modifications_view.php?editid1=37"
+    },
+    {
+      "id": "dopa",
+      "title": "2-S vs 5-S cysteinyl-L-DOPA",
+      "keys": [
+        "p-dopa2",
+        "p-dopa5"
+      ],
+      "evidence": "Positional isomer reference structures; exact mass cannot identify where sulfur attached. L-DOPA conjugates, not dopamine quinone or intact protein products.",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/160007",
+      "additional": "https://pubchem.ncbi.nlm.nih.gov/compound/14178745"
+    },
+    {
+      "id": "pyr-apy",
+      "title": "Two different glycation product references",
+      "keys": [
+        "p-pyrr",
+        "p-apy"
+      ],
+      "evidence": "Distinct formula, close free-reference masses. A nominal peak could contain more than one candidate; the matched residue and product-specific fragments must be resolved independently.",
+      "source": "visual-catalogue.html#p-pyrr"
+    },
+    {
+      "id": "cml-origin",
+      "title": "CML and shared product provenance",
+      "keys": [
+        "p-cml",
+        "p-gala"
+      ],
+      "evidence": "CML graph and a distinct same-formula reference. Several CML mechanism records share the same reference model; observing CML cannot by itself identify glycoxidation versus lipid oxidation.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/8626637/"
+    }
+  ]
+}
