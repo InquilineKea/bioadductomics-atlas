@@ -17,7 +17,7 @@ for(const id of [...source('records.txt','p-'),...source('lesions.txt','d-'),...
  sourceIds.add(id);
 }
 const seen=new Set(); const categories={Protein:'p-',DNA:'d-',RNA:'r-',Expanded:'x-'};
-const counts={records:0,byKind:{},models:0,localPlates:0,startingOrUnassigned:0,precursorReferences:0,otherReferenceKeys:0};
+const counts={records:0,byKind:{},models:0,localPlates:0,startingOrUnassigned:0,contextOnlyModels:0,separatelyStoredPrecursors:0,otherReferenceKeys:0};
 function safeRelative(p){
  if(typeof p!=='string'||!p||p.startsWith('/')||p.includes('\\')||p.split('/').includes('..')||/^[a-z]+:/i.test(p)) return false;
  return true;
@@ -42,10 +42,10 @@ for(const r of data){
  if(r.model){
   counts.models++;
   if(!r.model.source||!r.model.relationship)fail(r.id+' lacks model provenance or relationship');
-  if(/precursor|starting material|related structure/i.test(r.model.relationship||''))counts.precursorReferences++;
+  if(/\bprecursor\b|related family|free[- ]base analogue|free remnant|representative family/i.test(r.model.kind||'')||/^(?:precursor\b|related family|free[- ]base analogue|free remnant|representative family)|\bprecursor (?:molecule|reference|structure|only)\b/i.test(r.model.relationship||''))counts.contextOnlyModels++;
   asset(r.model.path,r.id);
  }
- if(r.precursorModel){if(!r.precursorModel.source||!r.precursorModel.relationship)fail(r.id+' incomplete retained precursor provenance');asset(r.precursorModel.path,r.id+' precursor')}
+ if(r.precursorModel){counts.separatelyStoredPrecursors++;if(!r.precursorModel.source||!r.precursorModel.relationship)fail(r.id+' incomplete retained precursor provenance');asset(r.precursorModel.path,r.id+' precursor')}
  if(r.plate){
   counts.localPlates++;
   asset(r.plate.path,r.id);
@@ -68,6 +68,11 @@ const manifest='chemical-plates/manifest.json';
 if(fs.existsSync(path.join(root,manifest))){
  const m=jread(manifest);
  for(const v of Object.values(m))if(v.path)asset(v.path,'chemical plate manifest');
+}
+if(fs.existsSync(path.join(root,'coverage-audit-data.json'))){
+ const more=jread('coverage-audit-data.json').records;const ids=new Set(),pmids=new Set();
+ for(const r of more){if(ids.has(r.id))fail('Duplicate coverage ID '+r.id);ids.add(r.id);if(!seen.has(r.related))fail('Missing related catalogue record '+r.related);for(const p of r.pmids||[]){if(!/^\d+$/.test(p))fail('Invalid coverage PMID '+p);pmids.add(p)}for(const v of r.structures||[])if(v.asset)asset(v.asset,r.id)}
+ counts.coveragePriorities=ids.size;counts.coverageSourcePMIDs=pmids.size;
 }
 if(counts.otherReferenceKeys)warn('Non-PMID source keys retained: '+counts.otherReferenceKeys+'. These are not validated literature identifiers by this script.');
 console.log(JSON.stringify({ok:failures.length===0,...counts,uniqueCheckedAssets:assetPaths.size,failures,warnings},null,2));
