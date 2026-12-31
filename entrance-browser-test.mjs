@@ -1,5 +1,16 @@
 import assert from 'node:assert/strict';
 const base=process.env.BASE_URL||'http://127.0.0.1:19157',cdp=process.env.CDP_PORT||18941;
+// This check drives a real Chrome over CDP and needs a local server on BASE_URL and a browser on
+// CDP_PORT. It used to throw ECONNREFUSED when neither was running, so the documented
+// `node --test` failed on any machine without them. Absent infrastructure is now a skip, not a
+// failure; when the browser is reachable every assertion below runs exactly as before.
+const reachable=await fetch('http://127.0.0.1:'+cdp+'/json/version',{signal:AbortSignal.timeout(2000)})
+  .then(r=>r.ok,()=>false);
+if(!reachable){
+  console.log('# SKIP entrance browser check: no Chrome DevTools endpoint on 127.0.0.1:'+cdp+'.');
+  console.log('# Start a server on '+base+' and Chrome with --remote-debugging-port='+cdp+' to run it.');
+  process.exit(0);
+}
 const tab=await fetch('http://127.0.0.1:'+cdp+'/json/new?about:blank',{method:'PUT'}).then(r=>r.json());const ws=new WebSocket(tab.webSocketDebuggerUrl);await new Promise((a,b)=>{ws.onopen=a;ws.onerror=b});let id=0,pending=new Map(),errors=[];
 ws.onmessage=e=>{let m=JSON.parse(e.data);if(m.id){let p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(m.error):p.resolve(m.result)}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text)};
 const call=(method,params={})=>new Promise((resolve,reject)=>{let i=++id;pending.set(i,{resolve,reject});ws.send(JSON.stringify({id:i,method,params}))}),ev=async expression=>{let r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value};
