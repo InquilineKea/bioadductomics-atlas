@@ -835,3 +835,7 @@ The [target-reactivity map](https://inquilinekea.github.io/bioadductomics-atlas/
 ## Audited crosslink topology atlas
 
 [Crosslink Atlas](https://inquilinekea.github.io/bioadductomics-atlas/crosslink-atlas.html) includes 191 candidate and comparator entries (145 non-mark/change protein junction records plus 46 selected additional entries), with split partner scopes, uncertainty, and source evidence. This is not a count of verified crosslinks. The site retains legacy collagen navigation and distinguishes residue positions from chain count, true DPCs from protective/trapped intermediates and residual analytical artifacts. Two independent agent reviews formed the audit, with the 2026 MIDAL and COSMIc primary studies, a model half-life plot and illustrative pair-vs-spectrum aggregation exercise.
+
+## Dynamic crosslinks
+
+[Dynamic Crosslinks](https://inquilinekea.github.io/bioadductomics-atlas/dynamic-crosslinks.html) distinguishes direct chemical reversal/rebinding, redox switching, maturation, and carrier processing. Eight primary-study lifetime conditions are retained separately (including apparent disappearance and fitted relaxation, not universal k_off). The pulse-chase state model and transient-network mechanical illustration are hypothetical, not fits to tissue or individual outcomes.

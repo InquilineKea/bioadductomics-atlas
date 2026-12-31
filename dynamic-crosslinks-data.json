@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "scope": "Published times and contexts kept separate; normalized first-order profiles are illustrative. No shared in vivo rate or inferred personal biology.",
+  "lifetimes": [
+    {
+      "key": "midal",
+      "name": "MIDAL Arg–Arg model",
+      "h": 79.2,
+      "reported": "3.3 days",
+      "endpoint": "Model reversible crosslink decay",
+      "context": "After MGO removal in peptide model; 2026 paper estimates half-life, not native human tissue turnover.",
+      "source": "https://doi.org/10.1021/jacs.5c12902",
+      "id": "p-midal"
+    },
+    {
+      "key": "fa-hydrolysis",
+      "name": "Formaldehyde histone–DNA hydrolysis",
+      "h": 18.3,
+      "reported": "18.3 h",
+      "endpoint": "Hydrolytic disappearance in vitro",
+      "context": "37 °C, DNA–histone linkages; no ongoing precursor formation.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/10910961/",
+      "id": "p-dglys"
+    },
+    {
+      "key": "fa-rebind",
+      "name": "Formaldehyde histones retained near DNA",
+      "h": 26.3,
+      "reported": "26.3 h",
+      "endpoint": "Apparent disappearance with opportunity to reform",
+      "context": "Histones remained DNA-bound after bond breakage; authors estimated re-formation of ~30% of broken DPCs.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/10910961/",
+      "id": "p-dglys"
+    },
+    {
+      "key": "fa-cell",
+      "name": "FA DPC disappearance in three human cell lines",
+      "h": 12.5,
+      "reported": "12.5 h average (11.6–13.0 h)",
+      "endpoint": "Total apparent DPC loss",
+      "context": "Includes spontaneous hydrolysis and active removal; not intrinsic off-rate of a specific residue-pair bond.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/10910961/",
+      "id": "p-dglys"
+    },
+    {
+      "key": "fa-lymph",
+      "name": "FA DPC disappearance in human lymphocytes",
+      "h": 18.1,
+      "reported": "18.1 h",
+      "endpoint": "Total apparent DPC loss",
+      "context": "Peripheral lymphocytes; active removal estimated slower than cell lines. Distinct system.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/10910961/",
+      "id": "p-dglys"
+    },
+    {
+      "key": "fa-yeast-low",
+      "name": "Formaldehyde crosslink reversal, yeast lysate at 4 °C",
+      "h": 179,
+      "reported": "179 h",
+      "endpoint": "Apparent reversal",
+      "context": "FAIRE-based analysis of fixed yeast lysate, temperature and protocol specific.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/24848408/",
+      "id": "p-dglys"
+    },
+    {
+      "key": "fa-yeast-high",
+      "name": "Formaldehyde crosslink reversal, yeast lysate at 47 °C",
+      "h": 11.3,
+      "reported": "11.3 h",
+      "endpoint": "Apparent reversal",
+      "context": "Same study, different temperature. Not physiological kinetics.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/24848408/",
+      "id": "p-dglys"
+    },
+    {
+      "key": "acetald",
+      "name": "Acetaldehyde adjacent GG adduct",
+      "h": 0.36505751509490453,
+      "reported": "τ = 31.6 ± 2.3 min; t½ ≈ 21.9 min derived",
+      "endpoint": "Time constant of reversible component",
+      "context": "37 °C pH 7.0 after removal of acetaldehyde in oligonucleotide model. Normalized excursion from equilibrium, not necessarily total lesion loss.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6345987/",
+      "id": "d-acgg"
+    }
+  ],
+  "cases": [
+    [
+      "p-midal",
+      "Transient glycation bridge",
+      "MIDAL",
+      "Direct reversible glycation crosslink; measured model half-life. A nominal +144 species can also be two monoadducts. Reversal need not erase every related AGE.",
+      "https://doi.org/10.1021/jacs.5c12902"
+    ],
+    [
+      "p-crphsa",
+      "Disulfide exchange / reduction",
+      "CRP–HSA disulfide",
+      "Oxidant-exposed isolated proteins and fresh high-CRP plasma formed a reversible interprotein disulfide. Chemical reducibility is not proof of its normal lifetime.",
+      "https://pubmed.ncbi.nlm.nih.gov/33714740/"
+    ],
+    [
+      "p-nos",
+      "Redox-gated switching",
+      "Lys–NOS–Cys",
+      "Oxidized/reduced crystal structures and functional assays in bacterial transaldolase demonstrate a reversible intraprotein switch; not all putative NOS sites have validated switching or kinetics.",
+      "https://doi.org/10.1038/s41586-021-03513-3"
+    ],
+    [
+      "p-dglys",
+      "Hydrolysis and re-formation",
+      "Formaldehyde DNA–histone DPC",
+      "Measured hydrolytic instability. Retained histones lengthen the apparent lifetime by allowing re-formation; active processing can also remove links.",
+      "https://pubmed.ncbi.nlm.nih.gov/10910961/"
+    ],
+    [
+      "d-acgg",
+      "Spontaneous reversible DNA crosslink",
+      "Acetaldehyde GG intrastrand link",
+      "Original oligonucleotide reappears after precursor removal in model; a 31.6-minute time constant describes fitted relaxation, not identical to half-life.",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6345987/"
+    ],
+    [
+      "d-acricl",
+      "Reversible interstrand lesion",
+      "Acrolein-derived DNA ICL",
+      "Specific model duplex sequences show slow reversible linking to about 50%; sequence and geometry govern equilibrium, not a universal DNA ICL rate.",
+      "https://doi.org/10.1021/ja020778f"
+    ],
+    [
+      "p-hmces",
+      "Substrate-context-mediated reversal",
+      "HMCES thiazolidine DPC",
+      "HMCES-ssDNA link was stable but reversed on dsDNA formation in a 2023 study, possibly catalytically. Degradation may leave a short peptide adduct, and liberated AP sites still need repair.",
+      "https://pubmed.ncbi.nlm.nih.gov/37021581/"
+    ],
+    [
+      "p-dehlnl",
+      "Potential transient mechanical links",
+      "Immature collagen aldimine family",
+      "Mouse tail tendon stretching/reduction study supports a role for labile imines. The native structures were not directly observed in that study; reduced products are not automatically identities of native bonds.",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7397108/"
+    ],
+    [
+      "p-glucosepane",
+      "Persistent matrix comparator",
+      "Glucosepane",
+      "Human collagen isotope dilution establishes abundance. No demonstrated direct reversible equilibrium follows from this evidence; protein/matrix replacement is a separate fate.",
+      "https://pubmed.ncbi.nlm.nih.gov/15677467/"
+    ]
+  ]
+}
