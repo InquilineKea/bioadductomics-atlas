@@ -792,8 +792,10 @@
           "formula": "C8H17NO4",
           "caption": "Free DHP-Val reference connectivity; side-chain stereochemistry unspecified, not intact Hb.",
           "url": "https://pubchem.ncbi.nlm.nih.gov/compound/23088918",
-          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/23088918/PNG",
-          "kind": "PubChem 2D depiction"
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/23088918/PNG?image_size=large",
+          "kind": "PubChem 2D depiction",
+          "image": "coverage-structures/pubchem-23088918.png",
+          "sourceType": "PubChem 2D PNG; locally cached"
         }
       ],
       "pass": 2
@@ -842,16 +844,20 @@
           "formula": "C9H19NO5",
           "caption": "THB-Val free L-valine derivative; side-chain stereochemistry unspecified.",
           "url": "https://pubchem.ncbi.nlm.nih.gov/compound/53485386",
-          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/53485386/PNG",
-          "kind": "PubChem 2D depiction"
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/53485386/PNG?image_size=large",
+          "kind": "PubChem 2D depiction",
+          "image": "coverage-structures/pubchem-53485386.png",
+          "sourceType": "PubChem 2D PNG; locally cached"
         },
         {
           "cid": "135743962",
           "formula": "C9H13N5O4",
           "caption": "N7-THBG free modified guanine; not intact DNA.",
           "url": "https://pubchem.ncbi.nlm.nih.gov/compound/135743962",
-          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/135743962/PNG",
-          "kind": "PubChem 2D depiction"
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/135743962/PNG?image_size=large",
+          "kind": "PubChem 2D depiction",
+          "image": "coverage-structures/pubchem-135743962.png",
+          "sourceType": "PubChem 2D PNG; locally cached"
         }
       ],
       "pass": 2
@@ -900,8 +906,10 @@
           "formula": "C7H9N5O2",
           "caption": "Hydroxyethylguanine nucleobase released from DNA; not a whole nucleotide.",
           "url": "https://pubchem.ncbi.nlm.nih.gov/compound/135484986",
-          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/135484986/PNG",
-          "kind": "PubChem 2D depiction"
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/135484986/PNG?image_size=large",
+          "kind": "PubChem 2D depiction",
+          "image": "coverage-structures/pubchem-135484986.png",
+          "sourceType": "PubChem 2D PNG; locally cached"
         }
       ],
       "pass": 2
@@ -971,8 +979,10 @@
           "formula": "C9H11NO2",
           "caption": "HPB hydrolysis reporter; not the intact tobacco nitrosamine-derived lesion.",
           "url": "https://pubchem.ncbi.nlm.nih.gov/compound/107819",
-          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/107819/PNG",
-          "kind": "PubChem 2D depiction"
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/107819/PNG?image_size=large",
+          "kind": "PubChem 2D depiction",
+          "image": "coverage-structures/pubchem-107819.png",
+          "sourceType": "PubChem 2D PNG; locally cached"
         }
       ],
       "pass": 2
@@ -1023,16 +1033,20 @@
           "formula": "C8H15NO4S",
           "caption": "3-HPMA, N-acetyl-S-(3-hydroxypropyl)-L-cysteine.",
           "url": "https://pubchem.ncbi.nlm.nih.gov/compound/119083",
-          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/119083/PNG",
-          "kind": "PubChem 2D depiction"
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/119083/PNG?image_size=large",
+          "kind": "PubChem 2D depiction",
+          "image": "coverage-structures/pubchem-119083.png",
+          "sourceType": "PubChem 2D PNG; locally cached"
         },
         {
           "cid": "108073",
           "formula": "C8H13NO5S",
           "caption": "N-acetyl-S-(2-carboxyethyl)-L-cysteine; not cyanoethyl mercapturate.",
           "url": "https://pubchem.ncbi.nlm.nih.gov/compound/108073",
-          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/108073/PNG",
-          "kind": "PubChem 2D depiction"
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/108073/PNG?image_size=large",
+          "kind": "PubChem 2D depiction",
+          "image": "coverage-structures/pubchem-108073.png",
+          "sourceType": "PubChem 2D PNG; locally cached"
         }
       ],
       "pass": 2
@@ -1083,8 +1097,10 @@
           "formula": "C11H19N3O7S",
           "caption": "S-hydroxymethylglutathione; authentic γ-Glu-Cys-Gly peptide linkage, cysteine sulfur substituted.",
           "url": "https://pubchem.ncbi.nlm.nih.gov/compound/447123",
-          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/447123/PNG",
-          "kind": "PubChem 2D depiction"
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/447123/PNG?image_size=large",
+          "kind": "PubChem 2D depiction",
+          "image": "coverage-structures/pubchem-447123.png",
+          "sourceType": "PubChem 2D PNG; locally cached"
         }
       ],
       "pass": 2
@@ -1113,8 +1129,10 @@
           "formula": "C9H12ClN3O5",
           "caption": "5-chlorocytidine, base C5 chlorination; not 5′-chlorocytidine or DNA chlorocytosine.",
           "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14308791",
-          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/14308791/PNG",
-          "kind": "PubChem 2D depiction"
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/14308791/PNG?image_size=large",
+          "kind": "PubChem 2D depiction",
+          "image": "coverage-structures/pubchem-14308791.png",
+          "sourceType": "PubChem 2D PNG; locally cached"
         }
       ],
       "pass": 2
@@ -1143,8 +1161,10 @@
           "formula": "C10H12N6O7",
           "caption": "8-nitroguanosine ribonucleoside, not free 8-nitroguanine.",
           "url": "https://pubchem.ncbi.nlm.nih.gov/compound/135771852",
-          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/135771852/PNG",
-          "kind": "PubChem 2D depiction"
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/135771852/PNG?image_size=large",
+          "kind": "PubChem 2D depiction",
+          "image": "coverage-structures/pubchem-135771852.png",
+          "sourceType": "PubChem 2D PNG; locally cached"
         }
       ],
       "pass": 2
@@ -1174,8 +1194,10 @@
           "formula": "C10H11N6O9P",
           "caption": "8-nitro-cGMP electrophilic precursor; not protein-bound S-guanylation.",
           "url": "https://pubchem.ncbi.nlm.nih.gov/compound/135475930",
-          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/135475930/PNG",
-          "kind": "PubChem 2D depiction"
+          "imageSource": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/135475930/PNG?image_size=large",
+          "kind": "PubChem 2D depiction",
+          "image": "coverage-structures/pubchem-135475930.png",
+          "sourceType": "PubChem 2D PNG; locally cached"
         }
       ],
       "pass": 2
