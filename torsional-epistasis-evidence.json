@@ -1,0 +1,94 @@
+{
+  "amyk": {
+    "source": "https://journals.asm.org/doi/full/10.1128/aem.03045-13",
+    "description": "Published differences from wild type, 60°C half-life in minutes; melting temperature change in °C. Rounded point estimates from text, no independent uncertainty reconstruction.",
+    "sites": [
+      "P35C–G426C",
+      "G116C–Q120C",
+      "R436C–M480C"
+    ],
+    "rows": [
+      {
+        "key": "000",
+        "label": "None",
+        "t": 0,
+        "h": 0
+      },
+      {
+        "key": "100",
+        "label": "A",
+        "t": 1.8,
+        "h": 4.1
+      },
+      {
+        "key": "010",
+        "label": "B",
+        "t": 2.5,
+        "h": 7.4
+      },
+      {
+        "key": "001",
+        "label": "C",
+        "t": 0.9,
+        "h": 2.2
+      },
+      {
+        "key": "110",
+        "label": "A+B",
+        "t": 4,
+        "h": 13.6
+      },
+      {
+        "key": "101",
+        "label": "A+C",
+        "t": 3.1,
+        "h": 10.3
+      },
+      {
+        "key": "011",
+        "label": "B+C",
+        "t": 3.6,
+        "h": 13
+      },
+      {
+        "key": "111",
+        "label": "A+B+C",
+        "t": 5.2,
+        "h": 19.1
+      }
+    ]
+  },
+  "collagen": {
+    "source": "https://bif.wisc.edu/wp-content/uploads/sites/389/2017/11/Hodges2005.pdf",
+    "table3": [
+      {
+        "tmao": 2,
+        "ppg": 12,
+        "double": 24
+      },
+      {
+        "tmao": 2.5,
+        "ppg": 14,
+        "double": 28
+      },
+      {
+        "tmao": 3,
+        "ppg": 18,
+        "double": 32
+      }
+    ],
+    "extrapolated": {
+      "tmao": 0,
+      "ppg": -6,
+      "double": 8
+    },
+    "heterotrimer": {
+      "unmodified": 1,
+      "double": 2,
+      "tm": 28,
+      "solvent": "50 mM potassium phosphate at pH 2.9; total 0.2 mM"
+    },
+    "singleY": 45,
+    "movedX": 34
+  }
+}
