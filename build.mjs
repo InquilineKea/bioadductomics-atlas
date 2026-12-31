@@ -5,6 +5,7 @@ import {shifts,experiments,delta,mass as elementMass} from './measurements.mjs';
 import {rnaRecords,tissueStudies,pathways} from './field-data.mjs';
 import {studySources,surveySources,adductBench,scheckData} from './studies.mjs';
 import {residueSources,hydroxySources,landmarks,tissueClocks,siteStudies} from './residue-data.mjs';
+import {applyFigurePatches,HMCES_MARKER} from './figure-patches.mjs';
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const read = file => fs.readFileSync(file, 'utf8');
@@ -189,8 +190,22 @@ const html = read('layout.html').replace('/*STYLES*/',()=>['atlas.css','bonds.cs
   .replace('/*DATA*/',()=>`const {${Object.keys(embedded).join(',')}}=${data};`)
   .replace('/*ART*/',()=>scripts.map(name=>read(name+'.js')).join('\n')).replace('/*APP*/',()=>`const coverSrc='${coverSrc}';\n`+read('atlas.js'));
 // Preserve the full offline atlas; GitHub Pages serves the separate lightweight entrance.
-fs.writeFileSync('Protein Damage Atlas.html',html);
+// Figure patches that used to run outside the build now run inside it, so a clean build keeps them.
+fs.writeFileSync('Protein Damage Atlas.html',applyFigurePatches(html));
 await import('./build-entrance.mjs');
+
+// Declared outputs. A build that drops one of these used to finish silently with exit code 0;
+// it now throws, so the failure is visible. Each entry is a file and a string that must survive.
+export const DECLARED_OUTPUTS=[
+  ['Protein Damage Atlas.html',HMCES_MARKER,'experimental HMCES 6OE7 DNA-protein crosslink figure'],
+  ['index.html','adduct-ramachandran.html\">Ramachandran shifts','Ramachandran shifts entry in the main navigation'],
+  ['index.html','crosslink-atlas.html#research-bench','crosslink research bench link'],
+];
+for(const [file,marker,what] of DECLARED_OUTPUTS){
+  const body=read(file);
+  assert.equal(body.split(marker).length-1,1,`build dropped a declared output: ${what} is not in ${file}`);
+}
+console.log(`${DECLARED_OUTPUTS.length} declared outputs present`);
 console.log(`${rows.length} entries, ${ids.size} sources, ${lab.length} group publications`);
 console.log(`${lesions.length} DNA records, ${lesions.filter(l=>l.formula).length} neutral shifts, ${new Set(lesions.flatMap(l=>l.refs)).size} DNA references`);
 console.log(`${shifts.length} mass assignments, ${experiments.length} kinetic entries, ${experiments.filter(e=>e.equilibrium).length} free energies`);
