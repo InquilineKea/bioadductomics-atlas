@@ -436,12 +436,13 @@
       "tier": "C",
       "context": "Human enzymes and mammalian cell perturbations",
       "chemistry": "Deamination or off-path phosphorylation produces inosine triphosphates; ITPA hydrolyses them to monophosphates",
-      "observation": "Human ITPA hydrolysis and cell phenotypes following altered pool sanitation were reported; introduction of dITP perturbed mammalian DNA stability.",
+      "observation": "Human ITPA hydrolysis and challenged-cell phenotypes were reported; ITPA-deficient human and mouse cells exhibited DNA instability and growth arrest with MLH1/PMS2 dependence.",
       "boundary": "Normal inosine in RNA (e.g. editing) is not proof of nucleotide-pool misincorporation; ITP/dITP abundance and site-level lesion assignment are different quantities.",
       "measurement": "Individually quantify ITP/dITP and IMP/dIMP with nucleotide standards; track genomic insertion versus RNA editing and ITPA expression/function.",
       "pmids": [
         "20542141",
-        "22384212"
+        "22384212",
+        "27618981"
       ],
       "related": "d-hx",
       "structures": [
