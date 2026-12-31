@@ -1,0 +1,578 @@
+{
+  "baseCommit": "bacf17b6dbab56a47259b1993af793ebd25b3675",
+  "scope": "Visual depiction and structural identity, not a literature-wide activity, concentration or clinical claims audit.",
+  "date": "2026-12-31",
+  "stats": {
+    "records": 551,
+    "priorCount": 188,
+    "modelCount": 169,
+    "plateCount": 172,
+    "unresolvedCount": 210,
+    "precursorCount": 32,
+    "changed": 45,
+    "exactUpgrades": 16,
+    "localUpgrades": 16,
+    "newAssets": 31
+  },
+  "checks": {
+    "count": true,
+    "unique": true,
+    "idOrder": true,
+    "allReferencesPreserved": true,
+    "zeroUnverifiedPaths": true,
+    "missing": [],
+    "modelPlateOverlap": [],
+    "newAssetsInTree": true,
+    "precursorOnlyRecordsRemainingInModel": []
+  },
+  "provenance": "Exact named PubChem references from PUG property response, official PubChem image service PNG locally embedded in SVG to avoid remote load; connection-only plates manually drawn from source-supported motifs; no new measured structures. PubChem PNGs normalized/cropped for visibility. Formula and SMILES use deposited protonation/protomer; no implicit biological population of that microstate.",
+  "localPlateLimitations": [
+    "R and R₂ indicate unspecified moiety; for cyclic diol partial motif, R positions are remaining ring fragments, not additional assigned residues.",
+    "MG-H2 and MG-H3 ring positions are defined by the primary paper; their new stereocenters deliberately unassigned. MGO cyclic diol and GH-DH local diagrams only establish vicinal hydroxyl groups; complete ring attachment not modeled.",
+    "HNE Michael diagrams depict one open-chain representation, can equilibrate with hemiacetals; HNE Michael–imine bridge remains conditional.",
+    "MDA and imine double bond geometries unassigned; glycoanchor references distinguish GalNAc vs GlcNAc, α vs β and C vs N/O link."
+  ],
+  "scientificSources": [
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4038343/",
+      "supports": "MG-H1, MG-H2, MG-H3 and G-H1 constitutional isomers."
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11478788/",
+      "supports": "Nω-CMA, distinct from Nα-carboxymethylarginine."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3197809/",
+      "supports": "HNE Michael, Schiff-base and mature pyrrole connectivity classes."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2881773/",
+      "supports": "MDA N-propenal-Lys, Lys-1-amino-3-iminopropene-Lys bridge."
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK1917/",
+      "supports": "N-linked GlcNAcβ1-Asn."
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK1896/",
+      "supports": "Mucin O-GalNAcα-Ser/Thr vs other O-linked glycans."
+    }
+  ],
+  "changes": [
+    {
+      "id": "p-gap",
+      "name": "Glycolaldehyde pyridine",
+      "changes": [
+        "Ring-only core renamed to identify omitted 3-hydroxy, 4-hydroxymethyl GA-pyridine substituents."
+      ],
+      "priorModel": null,
+      "newModel": null,
+      "newPlate": "chemical-plates/pyridinium.svg",
+      "hasPrecursorModel": false
+    },
+    {
+      "id": "p-ghdh",
+      "name": "Glyoxal cyclic diol · GH-DH",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Draw explicit named local product chemistry instead of free precursor; preserve uncertainty."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/7860",
+      "newModel": null,
+      "newPlate": "chemical-plates/audit-ghdh.svg",
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-cma",
+      "name": "Carboxymethylarginine · CMA",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Replaced prior visualization with verified CID 21133832; Nω-carboxymethylated guanidino group, not Nα-carboxymethylarginine or isobaric glyoxal cyclic diol."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/7860",
+      "newModel": "https://pubchem.ncbi.nlm.nih.gov/compound/21133832",
+      "newPlate": null,
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-gh1",
+      "name": "Glyoxal hydroimidazolone · G-H1",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Replaced prior visualization with verified CID 101942492; Isolated G-H1 product, not glyoxal precursor or native protein; hydroimidazolone tautomer as database represented."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/7860",
+      "newModel": "https://pubchem.ncbi.nlm.nih.gov/compound/101942492",
+      "newPlate": null,
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-mgdh",
+      "name": "Methylglyoxal cyclic diol · MGH-DH",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Draw explicit named local product chemistry instead of free precursor; preserve uncertainty."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/880",
+      "newModel": null,
+      "newPlate": "chemical-plates/audit-mgdh.svg",
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-mgh1",
+      "name": "Hydroimidazolone · MG-H1",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Replaced prior visualization with verified CID 135625302; Full isolated MG-H1 amino-acid product connectivity. Newly formed ring stereocenter is not assigned in the database; not intact protein."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/880",
+      "newModel": "https://pubchem.ncbi.nlm.nih.gov/compound/135625302",
+      "newPlate": null,
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-mgh2",
+      "name": "Hydroimidazolone · MG-H2",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Draw explicit named local product chemistry instead of free precursor; preserve uncertainty."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/880",
+      "newModel": null,
+      "newPlate": "chemical-plates/audit-mgh2.svg",
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-mgh3",
+      "name": "Hydroimidazolone · MG-H3",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Draw explicit named local product chemistry instead of free precursor; preserve uncertainty."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/880",
+      "newModel": null,
+      "newPlate": "chemical-plates/audit-mgh3.svg",
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-cea",
+      "name": "Carboxyethylarginine · CEA",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Replaced prior visualization with verified CID 2724419; Nω-carboxyethylated isolated residue. New carboxyethyl stereocenter unassigned; not intact protein."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/880",
+      "newModel": "https://pubchem.ncbi.nlm.nih.gov/compound/2724419",
+      "newPlate": null,
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-hemithio",
+      "name": "Hemithioacetal",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Draw explicit named local product chemistry instead of free precursor; preserve uncertainty."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/880",
+      "newModel": null,
+      "newPlate": "chemical-plates/audit-hemithio.svg",
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-gold",
+      "name": "GOLD",
+      "changes": [
+        "Replaced prior visualization with verified CID 46878529; Isolated 1,3-bis(lysyl)imidazolium crosslink reference. Charge state as deposited; not intact protein."
+      ],
+      "priorModel": null,
+      "newModel": "https://pubchem.ncbi.nlm.nih.gov/compound/46878529",
+      "newPlate": null,
+      "hasPrecursorModel": false
+    },
+    {
+      "id": "p-mold",
+      "name": "MOLD",
+      "changes": [
+        "Replaced prior visualization with verified CID 46878528; Isolated methylated 1,3-bis(lysyl)imidazolium crosslink reference, differentiating the ring methyl from GOLD."
+      ],
+      "priorModel": null,
+      "newModel": "https://pubchem.ncbi.nlm.nih.gov/compound/46878528",
+      "newPlate": null,
+      "hasPrecursorModel": false
+    },
+    {
+      "id": "p-kyncka",
+      "name": "Kynurenine-derived cysteine capture",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field."
+      ],
+      "priorModel": "deleteriome-metabolites.html#kyn",
+      "newModel": null,
+      "newPlate": null,
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-dopa5",
+      "name": "5-S-Cysteinyldopa",
+      "changes": [
+        "Replaced prior visualization with verified CID 14178745; Full isolated 5-S-cysteinyl-L-DOPA reference, with C5 sulfur attachment and both amino-acid stereocenters; not intact protein."
+      ],
+      "priorModel": null,
+      "newModel": "https://pubchem.ncbi.nlm.nih.gov/compound/14178745",
+      "newPlate": null,
+      "hasPrecursorModel": false
+    },
+    {
+      "id": "p-dopa2",
+      "name": "2-S-Cysteinyldopa",
+      "changes": [
+        "Replaced prior visualization with verified CID 160007; Full isolated 2-S-cysteinyl-L-DOPA reference, with C2 sulfur attachment and both amino-acid stereocenters; not intact protein."
+      ],
+      "priorModel": null,
+      "newModel": "https://pubchem.ncbi.nlm.nih.gov/compound/160007",
+      "newPlate": null,
+      "hasPrecursorModel": false
+    },
+    {
+      "id": "p-hne",
+      "name": "4-Hydroxynonenal · HNE",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Draw explicit named local product chemistry instead of free precursor; preserve uncertainty."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/5283344",
+      "newModel": null,
+      "newPlate": "chemical-plates/audit-hne-ma.svg",
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-hneimine",
+      "name": "HNE imine",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Draw explicit named local product chemistry instead of free precursor; preserve uncertainty."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/5283344",
+      "newModel": null,
+      "newPlate": "chemical-plates/audit-hne-imine.svg",
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-hnep",
+      "name": "HNE pentylpyrrole",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Draw explicit named local product chemistry instead of free precursor; preserve uncertainty."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/5283344",
+      "newModel": null,
+      "newPlate": "chemical-plates/audit-hne-pyrrole.svg",
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-hnex",
+      "name": "HNE Michael–imine bridge",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Draw explicit named local product chemistry instead of free precursor; preserve uncertainty."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/5283344",
+      "newModel": null,
+      "newPlate": "chemical-plates/audit-hne-bridge.svg",
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-one",
+      "name": "4-Oxononenal · ONE",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field."
+      ],
+      "priorModel": "deleteriome-metabolites.html#one",
+      "newModel": null,
+      "newPlate": null,
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-onex",
+      "name": "ONE pyrrole bridge",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field."
+      ],
+      "priorModel": "deleteriome-metabolites.html#one",
+      "newModel": null,
+      "newPlate": null,
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-acrolein",
+      "name": "Acrolein thiol adduct",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Draw explicit named local product chemistry instead of free precursor; preserve uncertainty."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/7847",
+      "newModel": null,
+      "newPlate": "chemical-plates/audit-acrolein-s.svg",
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-mda",
+      "name": "Malondialdehyde adducts",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Draw explicit named local product chemistry instead of free precursor; preserve uncertainty."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/10964",
+      "newModel": null,
+      "newPlate": "chemical-plates/audit-mda-propenal.svg",
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-mdax",
+      "name": "Malondialdehyde bridge",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Draw explicit named local product chemistry instead of free precursor; preserve uncertainty."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/10964",
+      "newModel": null,
+      "newPlate": "chemical-plates/audit-mda-bridge.svg",
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-hhe",
+      "name": "4-Hydroxyhexenal · HHE",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field."
+      ],
+      "priorModel": "deleteriome-metabolites.html#4hhe",
+      "newModel": null,
+      "newPlate": null,
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-isolg",
+      "name": "Isolevuglandin adducts",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field."
+      ],
+      "priorModel": "deleteriome-metabolites.html#isolg",
+      "newModel": null,
+      "newPlate": null,
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-hnec",
+      "name": "HNE · albumin Cys34",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Draw explicit named local product chemistry instead of free precursor; preserve uncertainty."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/5283344",
+      "newModel": null,
+      "newPlate": "chemical-plates/audit-hne-cys.svg",
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-hneh",
+      "name": "HNE · albumin histidines",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Draw explicit named local product chemistry instead of free precursor; preserve uncertainty."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/5283344",
+      "newModel": null,
+      "newPlate": "chemical-plates/audit-hne-ma.svg",
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-hnek",
+      "name": "HNE · albumin Lys199 and Lys525",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Draw explicit named local product chemistry instead of free precursor; preserve uncertainty."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/5283344",
+      "newModel": null,
+      "newPlate": "chemical-plates/audit-hne-lys.svg",
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-acrma",
+      "name": "Acrolein nitrogen adducts",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field.",
+        "Draw explicit named local product chemistry instead of free precursor; preserve uncertainty."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/7847",
+      "newModel": null,
+      "newPlate": "chemical-plates/audit-acrolein-n.svg",
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-isoam",
+      "name": "IsoLG aminal",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field."
+      ],
+      "priorModel": "deleteriome-metabolites.html#isolg",
+      "newModel": null,
+      "newPlate": null,
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-isobi",
+      "name": "IsoLG bispyrrole",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field."
+      ],
+      "priorModel": "deleteriome-metabolites.html#isolg",
+      "newModel": null,
+      "newPlate": null,
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-isotri",
+      "name": "IsoLG trispyrrole",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field."
+      ],
+      "priorModel": "deleteriome-metabolites.html#isolg",
+      "newModel": null,
+      "newPlate": null,
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-onegsh",
+      "name": "Glutathione–ONE–protein",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field."
+      ],
+      "priorModel": "deleteriome-metabolites.html#one",
+      "newModel": null,
+      "newPlate": null,
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-onecar",
+      "name": "Carnosine–ONE–protein",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field."
+      ],
+      "priorModel": "deleteriome-metabolites.html#one",
+      "newModel": null,
+      "newPlate": null,
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-kyn",
+      "name": "Lens UV-filter adducts",
+      "changes": [
+        "Precursor/related-only drawing moved out of product-model field."
+      ],
+      "priorModel": "deleteriome-metabolites.html#kyn",
+      "newModel": null,
+      "newPlate": null,
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "p-ngly",
+      "name": "N-linked glycan",
+      "changes": [
+        "Replaced prior visualization with verified CID 123826; GlcNAcβ1-Asn monosaccharide anchor shown as isolated N-glycosyl-asparagine, complete N-glycan not depicted."
+      ],
+      "priorModel": null,
+      "newModel": "https://pubchem.ncbi.nlm.nih.gov/compound/123826",
+      "newPlate": null,
+      "hasPrecursorModel": false
+    },
+    {
+      "id": "p-ogly",
+      "name": "Mucin-type O-glycan",
+      "changes": [
+        "Replaced prior visualization with verified CID 447272; GalNAcα1-O-Ser reference for mucin-type glycosylation; Ser example, not Thr or extended glycan."
+      ],
+      "priorModel": null,
+      "newModel": "https://pubchem.ncbi.nlm.nih.gov/compound/447272",
+      "newPlate": null,
+      "hasPrecursorModel": false
+    },
+    {
+      "id": "p-oglc",
+      "name": "O-GlcNAc cycling",
+      "changes": [
+        "Replaced prior visualization with verified CID 3082114; GlcNAcβ1-O-Ser reference for O-GlcNAc; Ser example, not Thr or extended glycan."
+      ],
+      "priorModel": null,
+      "newModel": "https://pubchem.ncbi.nlm.nih.gov/compound/3082114",
+      "newPlate": null,
+      "hasPrecursorModel": false
+    },
+    {
+      "id": "p-cman",
+      "name": "C-mannosyltryptophan",
+      "changes": [
+        "Replaced prior visualization with verified CID 10981970; α-D-mannosyl C2-indole–C1 bond in isolated C-mannosyl-L-tryptophan; not N-glycosylation or native protein."
+      ],
+      "priorModel": null,
+      "newModel": "https://pubchem.ncbi.nlm.nih.gov/compound/10981970",
+      "newPlate": null,
+      "hasPrecursorModel": false
+    },
+    {
+      "id": "d-mt",
+      "name": "5-Methylcytosine → thymine",
+      "changes": [
+        "Replaced prior visualization with verified CID 1135; Thymine product of 5-methylcytosine deamination (isolated base), not the 5-methylcytosine starting base."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/65040",
+      "newModel": "https://pubchem.ncbi.nlm.nih.gov/compound/1135",
+      "newPlate": null,
+      "hasPrecursorModel": true
+    },
+    {
+      "id": "d-ogtg",
+      "name": "8-OxoG next to thymine glycol",
+      "changes": [
+        "Clarified omission of the second lesion and no new bond."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/135420630",
+      "newModel": "https://pubchem.ncbi.nlm.nih.gov/compound/135420630",
+      "newPlate": null,
+      "hasPrecursorModel": false
+    },
+    {
+      "id": "d-poolg",
+      "name": "Incoming 8-oxo-dGTP",
+      "changes": [
+        "Replaced prior visualization with verified CID 135398564; Actual incoming 8-oxo-dGTP tetraanion reference before incorporation, not isolated guanine; not DNA polymer."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/135420630",
+      "newModel": "https://pubchem.ncbi.nlm.nih.gov/compound/135398564",
+      "newPlate": null,
+      "hasPrecursorModel": false
+    },
+    {
+      "id": "d-poola",
+      "name": "Incoming 2-hydroxy-dATP",
+      "changes": [
+        "Replaced prior visualization with verified CID 86289402; Actual incoming 2-hydroxy-dATP tetraanion reference before incorporation. 2-oxo tautomer, not 8-oxoadenine; not DNA polymer."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/5355054",
+      "newModel": "https://pubchem.ncbi.nlm.nih.gov/compound/86289402",
+      "newPlate": null,
+      "hasPrecursorModel": false
+    },
+    {
+      "id": "d-poolu",
+      "name": "Uracil from dUTP incorporation",
+      "changes": [
+        "Replaced prior visualization with verified CID 65070; Incoming dUTP triphosphoric acid reference before incorporation, not free uracil. Protonation varies in water."
+      ],
+      "priorModel": "https://pubchem.ncbi.nlm.nih.gov/compound/1174",
+      "newModel": "https://pubchem.ncbi.nlm.nih.gov/compound/65070",
+      "newPlate": null,
+      "hasPrecursorModel": false
+    }
+  ]
+}
