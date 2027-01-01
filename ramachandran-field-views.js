@@ -145,6 +145,8 @@
   function drawAll() { if (!st) return; document.querySelectorAll('.field-case').forEach(s => { if (!s.options.length) s.replaceChildren(...st.cases.map((c, i) => new Option(c.label, i))); s.value = String(st.cases.indexOf(st.current)); }); drawVector(); drawChain(); drawDistance(); }
   window.RamaField = { update(s) { st = s; drawAll(); } };
 
+  // Long explanations start folded on a phone and open on a wide screen.
+  if (matchMedia('(max-width:620px)').matches) document.querySelectorAll('details.fold').forEach(d => { d.open = false; });
   drawKey();
   document.querySelectorAll('.field-case').forEach(s => s.addEventListener('change', () => setCase(s.value)));
   ['vector-mode', 'vector-bin', 'vector-scale', 'vector-min', 'vector-place', 'vector-colour', 'vector-swap'].forEach(id => $(id).addEventListener('change', () => st && drawVector()));
