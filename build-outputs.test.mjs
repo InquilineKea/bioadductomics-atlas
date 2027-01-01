@@ -1,4 +1,4 @@
-// Guards against two silent regressions.
+// Guards against four silent regressions.
 //
 // 1. Figures and links that reach the published files only through the build. Both of these were
 //    once applied by hand or by a one-off script after the build, so a clean `node build.mjs`
@@ -92,4 +92,29 @@ test('the collagen IV Met93 comparison still clears its within-crystal control',
   assert.ok(Math.min(...against) > 8.6, `recombinant-vs-native Met93 shift fell to ${Math.min(...against).toFixed(2)}`);
   assert.ok(Math.min(...against) > Math.max(...within) * 2.5,
     'the Met93 shift no longer clearly clears its within-crystal control; the page text needs revisiting');
+});
+
+test('every residue column that has a drawing on disk shows it in the matrix', () => {
+  const page = read('index.html');
+  const letters = [...page.matchAll(/<th scope="col">(?:<img class="residue-art" src="site-reference\/([A-Z])\.svg"[^>]*>)?<abbr title="([^"]+)">([^<]+)<\/abbr>/g)];
+  assert.ok(letters.length >= 20, `expected the residue matrix header, found ${letters.length} columns`);
+  for (const [, drawn, name, letter] of letters) {
+    const onDisk = fs.existsSync('site-reference/' + letter + '.svg');
+    assert.equal(
+      Boolean(drawn), onDisk,
+      onDisk
+        ? `site-reference/${letter}.svg exists but column ${letter} (${name}) does not show it`
+        : `column ${letter} (${name}) shows a drawing, but site-reference/${letter}.svg is not on disk`
+    );
+    if (drawn) assert.equal(drawn, letter, `column ${letter} shows ${drawn}.svg`);
+  }
+  const shown = letters.filter(m => m[1]).length;
+  assert.equal(shown, 21, `expected 21 residue drawings wired into the matrix, found ${shown}`);
+});
+
+test('every published page asks for the site icon, so none falls back to a 404 favicon request', () => {
+  const pages = fs.readdirSync('.').filter(f => f.endsWith('.html'));
+  assert.ok(pages.length > 30, `expected the full page set, found ${pages.length}`);
+  const missing = pages.filter(f => !/rel="(?:shortcut )?icon"/.test(read(f)));
+  assert.deepEqual(missing, [], `these pages declare no icon and will request /favicon.ico: ${missing.join(', ')}`);
 });

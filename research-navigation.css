@@ -71,3 +71,22 @@
 }
 @media(max-width:380px){.workbench-row{display:block}.workbench-output,.workbench-limit{border-left:0;padding:0;margin-top:10px}.tool-row ul{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* The network-search pill is position:fixed with its own inline styles. On a phone the full
+   label is wide enough to sit on top of the record-comparison card, so below 600px it keeps
+   its place and its accessible name but shrinks to the search glyph alone. The !important
+   flags are there only to win against those inline styles. */
+@media (max-width:600px){
+  #alex-network-search-button{
+    padding:0!important;
+    width:42px;height:42px;
+    border-radius:50%!important;
+    font-size:0!important;
+    display:grid;place-items:center;
+  }
+  #alex-network-search-button::before{
+    content:"\2315";
+    font:600 19px/1 system-ui,sans-serif;
+  }
+  body{padding-bottom:62px}
+}
