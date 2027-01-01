@@ -1,0 +1,1842 @@
+{
+ "method": {
+  "draws": 20000,
+  "seed": 20261231,
+  "binDegrees": 30,
+  "runLength": 8,
+  "placement": "midpoint",
+  "wholeMapMinimum": 3,
+  "singleBinMinimum": 6,
+  "siteWindow": 3,
+  "turnShareCap": 60,
+  "multiple": "Benjamini-Hochberg across the 20 comparisons that are not the crystal-copy control, separately for the map test and the site test. Rows that share a structure are not independent."
+ },
+ "comparisons": [
+  {
+   "label": "FABP4: noncovalent HNE → covalent HNE (chain A)",
+   "isControl": false,
+   "sites": [
+    117
+   ],
+   "controls": [
+    "3JS1:A-B"
+   ],
+   "residues": 129,
+   "median": 8.857,
+   "map": {
+    "coherence": 0.3699,
+    "chance": 0.3354,
+    "p": 0.235,
+    "occupied": 26,
+    "single": 6,
+    "testable": 7,
+    "hits": 0,
+    "q": 0.3133
+   },
+   "mapFromStart": {
+    "coherence": 0.4466,
+    "chance": 0.3401,
+    "p": 0.0178,
+    "occupied": 29,
+    "single": 10,
+    "testable": 9,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.7872,
+    "pairs": 128,
+    "flips": []
+   },
+   "site": {
+    "near": 7.2936,
+    "rest": 8.8971,
+    "residues": 7,
+    "windows": 125,
+    "atLeast": 87,
+    "p": 0.696,
+    "q": 0.928
+   }
+  },
+  {
+   "label": "FABP4: noncovalent HNE → covalent HNE (chain B)",
+   "isControl": false,
+   "sites": [
+    117
+   ],
+   "controls": [
+    "3JS1:A-B"
+   ],
+   "residues": 129,
+   "median": 8.6002,
+   "map": {
+    "coherence": 0.4294,
+    "chance": 0.3862,
+    "p": 0.1702,
+    "occupied": 28,
+    "single": 10,
+    "testable": 8,
+    "hits": 0,
+    "q": 0.2618
+   },
+   "mapFromStart": {
+    "coherence": 0.3731,
+    "chance": 0.3561,
+    "p": 0.3633,
+    "occupied": 29,
+    "single": 10,
+    "testable": 9,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.7881,
+    "pairs": 128,
+    "flips": []
+   },
+   "site": {
+    "near": 7.919,
+    "rest": 8.6254,
+    "residues": 7,
+    "windows": 125,
+    "atLeast": 78,
+    "p": 0.624,
+    "q": 0.928
+   }
+  },
+  {
+   "label": "FABP4: apo → noncovalent HNE",
+   "isControl": false,
+   "sites": [
+    117
+   ],
+   "controls": [
+    "3JS1:A-B"
+   ],
+   "residues": 129,
+   "median": 8.9016,
+   "map": {
+    "coherence": 0.4419,
+    "chance": 0.3744,
+    "p": 0.0968,
+    "occupied": 29,
+    "single": 12,
+    "testable": 6,
+    "hits": 1,
+    "q": 0.1613
+   },
+   "mapFromStart": {
+    "coherence": 0.4484,
+    "chance": 0.4048,
+    "p": 0.1498,
+    "occupied": 26,
+    "single": 9,
+    "testable": 5,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.7759,
+    "pairs": 128,
+    "flips": [
+     36
+    ]
+   },
+   "site": {
+    "near": 12.7847,
+    "rest": 8.7083,
+    "residues": 7,
+    "windows": 125,
+    "atLeast": 29,
+    "p": 0.232,
+    "q": 0.58
+   }
+  },
+  {
+   "label": "FABP4: apo → covalent HNE (chain A)",
+   "isControl": false,
+   "sites": [
+    117
+   ],
+   "controls": [
+    "3JS1:A-B"
+   ],
+   "residues": 129,
+   "median": 6.8483,
+   "map": {
+    "coherence": 0.4555,
+    "chance": 0.3563,
+    "p": 0.0326,
+    "occupied": 27,
+    "single": 10,
+    "testable": 6,
+    "hits": 1,
+    "q": 0.0784
+   },
+   "mapFromStart": {
+    "coherence": 0.5462,
+    "chance": 0.433,
+    "p": 0.0119,
+    "occupied": 26,
+    "single": 9,
+    "testable": 5,
+    "hits": 1
+   },
+   "chain": {
+    "turnShare": 0.7705,
+    "pairs": 128,
+    "flips": [
+     36
+    ]
+   },
+   "site": {
+    "near": 7.3578,
+    "rest": 6.7131,
+    "residues": 7,
+    "windows": 125,
+    "atLeast": 39,
+    "p": 0.312,
+    "q": 0.6618
+   }
+  },
+  {
+   "label": "FABP4: covalent chain A → covalent chain B (crystal-copy control)",
+   "isControl": true,
+   "sites": [
+    117
+   ],
+   "controls": [],
+   "residues": 129,
+   "median": 4.0056,
+   "map": {
+    "coherence": 0.3708,
+    "chance": 0.3731,
+    "p": 0.5133,
+    "occupied": 25,
+    "single": 6,
+    "testable": 8,
+    "hits": 0
+   },
+   "mapFromStart": {
+    "coherence": 0.3818,
+    "chance": 0.3583,
+    "p": 0.32,
+    "occupied": 26,
+    "single": 7,
+    "testable": 9,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.7788,
+    "pairs": 128,
+    "flips": []
+   },
+   "site": {
+    "near": 6.4924,
+    "rest": 3.7669,
+    "residues": 7,
+    "windows": 125,
+    "atLeast": 17,
+    "p": 0.136
+   }
+  },
+  {
+   "label": "Human thioredoxin: reduced → oxidized disulfide",
+   "isControl": false,
+   "sites": [
+    32,
+    35
+   ],
+   "controls": [],
+   "residues": 103,
+   "median": 8.0083,
+   "map": {
+    "coherence": 0.2633,
+    "chance": 0.2999,
+    "p": 0.7658,
+    "occupied": 25,
+    "single": 11,
+    "testable": 4,
+    "hits": 0,
+    "q": 0.8061
+   },
+   "mapFromStart": {
+    "coherence": 0.2855,
+    "chance": 0.3138,
+    "p": 0.6587,
+    "occupied": 24,
+    "single": 10,
+    "testable": 5,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.7195,
+    "pairs": 102,
+    "flips": []
+   },
+   "site": {
+    "near": 13.4642,
+    "rest": 7.8165,
+    "residues": 10,
+    "windows": 98,
+    "atLeast": 1,
+    "p": 0.0102,
+    "q": 0.198
+   }
+  },
+  {
+   "label": "Collagen IV NC1: recombinant α1 → native α1 chain A",
+   "isControl": false,
+   "sites": [
+    93,
+    211
+   ],
+   "controls": [
+    "1LI1:A-B",
+    "1LI1:A-E",
+    "1LI1:A-D"
+   ],
+   "residues": 221,
+   "median": 5.6376,
+   "map": {
+    "coherence": 0.3666,
+    "chance": 0.2803,
+    "p": 0.0168,
+    "occupied": 38,
+    "single": 14,
+    "testable": 9,
+    "hits": 1,
+    "q": 0.056
+   },
+   "mapFromStart": {
+    "coherence": 0.3466,
+    "chance": 0.2844,
+    "p": 0.0507,
+    "occupied": 37,
+    "single": 12,
+    "testable": 10,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.7528,
+    "pairs": 220,
+    "flips": []
+   },
+   "site": {
+    "near": 7.8784,
+    "rest": 5.4563,
+    "residues": 14,
+    "windows": 101,
+    "atLeast": 3,
+    "p": 0.0297,
+    "q": 0.198
+   }
+  },
+  {
+   "label": "Collagen IV NC1: recombinant α1 → native α1 chain B",
+   "isControl": false,
+   "sites": [
+    93,
+    211
+   ],
+   "controls": [
+    "1LI1:B-A",
+    "1LI1:B-D",
+    "1LI1:B-E"
+   ],
+   "residues": 221,
+   "median": 6.6275,
+   "map": {
+    "coherence": 0.3894,
+    "chance": 0.3657,
+    "p": 0.2616,
+    "occupied": 37,
+    "single": 15,
+    "testable": 9,
+    "hits": 0,
+    "q": 0.327
+   },
+   "mapFromStart": {
+    "coherence": 0.322,
+    "chance": 0.2862,
+    "p": 0.1799,
+    "occupied": 37,
+    "single": 12,
+    "testable": 10,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.7489,
+    "pairs": 220,
+    "flips": []
+   },
+   "site": {
+    "near": 6.5081,
+    "rest": 6.6275,
+    "residues": 14,
+    "windows": 101,
+    "atLeast": 51,
+    "p": 0.505,
+    "q": 0.8417
+   }
+  },
+  {
+   "label": "Collagen IV NC1: recombinant α1 → native α1 chain D",
+   "isControl": false,
+   "sites": [
+    93,
+    211
+   ],
+   "controls": [
+    "1LI1:D-E",
+    "1LI1:D-B",
+    "1LI1:D-A"
+   ],
+   "residues": 221,
+   "median": 5.5904,
+   "map": {
+    "coherence": 0.3571,
+    "chance": 0.2809,
+    "p": 0.0279,
+    "occupied": 37,
+    "single": 13,
+    "testable": 9,
+    "hits": 0,
+    "q": 0.0784
+   },
+   "mapFromStart": {
+    "coherence": 0.3397,
+    "chance": 0.2847,
+    "p": 0.072,
+    "occupied": 37,
+    "single": 12,
+    "testable": 10,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.7511,
+    "pairs": 220,
+    "flips": []
+   },
+   "site": {
+    "near": 8.5376,
+    "rest": 5.5309,
+    "residues": 14,
+    "windows": 101,
+    "atLeast": 2,
+    "p": 0.0198,
+    "q": 0.198
+   }
+  },
+  {
+   "label": "Collagen IV NC1: recombinant α1 → native α1 chain E",
+   "isControl": false,
+   "sites": [
+    93,
+    211
+   ],
+   "controls": [
+    "1LI1:E-D",
+    "1LI1:E-A",
+    "1LI1:E-B"
+   ],
+   "residues": 221,
+   "median": 6.2944,
+   "map": {
+    "coherence": 0.4003,
+    "chance": 0.3727,
+    "p": 0.2209,
+    "occupied": 36,
+    "single": 14,
+    "testable": 10,
+    "hits": 1,
+    "q": 0.3133
+   },
+   "mapFromStart": {
+    "coherence": 0.3387,
+    "chance": 0.2935,
+    "p": 0.1384,
+    "occupied": 37,
+    "single": 12,
+    "testable": 10,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.7329,
+    "pairs": 220,
+    "flips": []
+   },
+   "site": {
+    "near": 6.9344,
+    "rest": 6.2944,
+    "residues": 14,
+    "windows": 101,
+    "atLeast": 37,
+    "p": 0.3663,
+    "q": 0.666
+   }
+  },
+  {
+   "label": "E. coli thioredoxin: reduced → oxidized, 20-model NMR ensembles",
+   "isControl": false,
+   "sites": [
+    32,
+    35
+   ],
+   "controls": [
+    "1XOB:halves",
+    "1XOA:halves"
+   ],
+   "residues": 106,
+   "median": 5.1767,
+   "map": {
+    "coherence": 0.4351,
+    "chance": 0.4622,
+    "p": 0.6909,
+    "occupied": 25,
+    "single": 9,
+    "testable": 6,
+    "hits": 0,
+    "q": 0.7677
+   },
+   "mapFromStart": {
+    "coherence": 0.4487,
+    "chance": 0.4549,
+    "p": 0.5499,
+    "occupied": 27,
+    "single": 10,
+    "testable": 4,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.8055,
+    "pairs": 105,
+    "flips": []
+   },
+   "site": {
+    "near": 12.2313,
+    "rest": 4.6212,
+    "residues": 10,
+    "windows": 101,
+    "atLeast": 9,
+    "p": 0.0891,
+    "q": 0.4455
+   }
+  },
+  {
+   "label": "Myoglobin: unmodified → S-nitrosylated Cys10 (alt A)",
+   "isControl": false,
+   "sites": [
+    10
+   ],
+   "controls": [],
+   "residues": 143,
+   "median": 2.6254,
+   "map": {
+    "coherence": 0.3769,
+    "chance": 0.2368,
+    "p": 0.0065,
+    "occupied": 21,
+    "single": 10,
+    "testable": 3,
+    "hits": 1,
+    "q": 0.05
+   },
+   "mapFromStart": {
+    "coherence": 0.3818,
+    "chance": 0.2623,
+    "p": 0.0178,
+    "occupied": 22,
+    "single": 11,
+    "testable": 3,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.7591,
+    "pairs": 142,
+    "flips": []
+   },
+   "site": {
+    "near": 3.6916,
+    "rest": 2.5182,
+    "residues": 7,
+    "windows": 139,
+    "atLeast": 26,
+    "p": 0.1871,
+    "q": 0.5346
+   }
+  },
+  {
+   "label": "Myoglobin: unmodified → S-nitrosylated Cys10 (alt B)",
+   "isControl": false,
+   "sites": [
+    10
+   ],
+   "controls": [],
+   "residues": 143,
+   "median": 2.6295,
+   "map": {
+    "coherence": 0.3801,
+    "chance": 0.2354,
+    "p": 0.0056,
+    "occupied": 21,
+    "single": 10,
+    "testable": 3,
+    "hits": 1,
+    "q": 0.05
+   },
+   "mapFromStart": {
+    "coherence": 0.3843,
+    "chance": 0.2609,
+    "p": 0.0156,
+    "occupied": 22,
+    "single": 11,
+    "testable": 3,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.7528,
+    "pairs": 142,
+    "flips": []
+   },
+   "site": {
+    "near": 3.6916,
+    "rest": 2.5182,
+    "residues": 7,
+    "windows": 139,
+    "atLeast": 26,
+    "p": 0.1871,
+    "q": 0.5346
+   }
+  },
+  {
+   "label": "Myoglobin: unmodified → S-nitrosylated Cys10 (alt C)",
+   "isControl": false,
+   "sites": [
+    10
+   ],
+   "controls": [],
+   "residues": 143,
+   "median": 2.5249,
+   "map": {
+    "coherence": 0.3751,
+    "chance": 0.2374,
+    "p": 0.0075,
+    "occupied": 21,
+    "single": 10,
+    "testable": 3,
+    "hits": 1,
+    "q": 0.05
+   },
+   "mapFromStart": {
+    "coherence": 0.3822,
+    "chance": 0.263,
+    "p": 0.0179,
+    "occupied": 22,
+    "single": 11,
+    "testable": 3,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.7604,
+    "pairs": 142,
+    "flips": []
+   },
+   "site": {
+    "near": 3.0429,
+    "rest": 2.5182,
+    "residues": 7,
+    "windows": 139,
+    "atLeast": 46,
+    "p": 0.3309,
+    "q": 0.6618
+   }
+  },
+  {
+   "label": "AtGAPC1: reduced → glutathionylated Cys149 (chain O)",
+   "isControl": false,
+   "sites": [
+    149
+   ],
+   "controls": [
+    "4Z0H:O-R",
+    "6QUQ:O-R"
+   ],
+   "residues": 327,
+   "median": 12.1114,
+   "map": {
+    "coherence": 0.2963,
+    "chance": 0.294,
+    "p": 0.4596,
+    "occupied": 47,
+    "single": 16,
+    "testable": 12,
+    "hits": 0,
+    "q": 0.5407
+   },
+   "mapFromStart": {
+    "coherence": 0.4105,
+    "chance": 0.3144,
+    "p": 0.0048,
+    "occupied": 53,
+    "single": 21,
+    "testable": 12,
+    "hits": 2
+   },
+   "chain": {
+    "turnShare": 0.7706,
+    "pairs": 325,
+    "flips": [
+     70,
+     88,
+     111
+    ]
+   },
+   "site": {
+    "near": 10.7173,
+    "rest": 12.1116,
+    "residues": 7,
+    "windows": 319,
+    "atLeast": 210,
+    "p": 0.6583,
+    "q": 0.928
+   }
+  },
+  {
+   "label": "AtGAPC1: reduced → Cys149 sulfinate (chain O)",
+   "isControl": false,
+   "sites": [
+    149
+   ],
+   "controls": [
+    "4Z0H:O-R",
+    "6QUN:O-R"
+   ],
+   "residues": 327,
+   "median": 13.8144,
+   "map": {
+    "coherence": 0.374,
+    "chance": 0.3221,
+    "p": 0.0694,
+    "occupied": 52,
+    "single": 21,
+    "testable": 14,
+    "hits": 1,
+    "q": 0.1275
+   },
+   "mapFromStart": {
+    "coherence": 0.4388,
+    "chance": 0.3617,
+    "p": 0.0096,
+    "occupied": 53,
+    "single": 21,
+    "testable": 12,
+    "hits": 1
+   },
+   "chain": {
+    "turnShare": 0.8675,
+    "pairs": 325,
+    "flips": [
+     60,
+     61,
+     67,
+     80,
+     88,
+     111
+    ]
+   },
+   "site": {
+    "near": 7.3383,
+    "rest": 14.1032,
+    "residues": 7,
+    "windows": 319,
+    "atLeast": 280,
+    "p": 0.8777,
+    "q": 0.9625
+   }
+  },
+  {
+   "label": "AtGAPC1: sulfinate → glutathionylated (chain O)",
+   "isControl": false,
+   "sites": [
+    149
+   ],
+   "controls": [
+    "6QUN:O-R",
+    "6QUQ:O-R"
+   ],
+   "residues": 327,
+   "median": 13.0094,
+   "map": {
+    "coherence": 0.4026,
+    "chance": 0.3182,
+    "p": 0.0112,
+    "occupied": 53,
+    "single": 21,
+    "testable": 12,
+    "hits": 1,
+    "q": 0.056
+   },
+   "mapFromStart": {
+    "coherence": 0.5171,
+    "chance": 0.3587,
+    "p": 0,
+    "occupied": 58,
+    "single": 27,
+    "testable": 16,
+    "hits": 1
+   },
+   "chain": {
+    "turnShare": 0.8225,
+    "pairs": 325,
+    "flips": [
+     60,
+     61,
+     67,
+     70,
+     80
+    ]
+   },
+   "site": {
+    "near": 7.4205,
+    "rest": 13.0232,
+    "residues": 7,
+    "windows": 319,
+    "atLeast": 296,
+    "p": 0.9279,
+    "q": 0.9625
+   }
+  },
+  {
+   "label": "AtGAPC1: reduced → glutathionylated Cys149 (chain R)",
+   "isControl": false,
+   "sites": [
+    149
+   ],
+   "controls": [
+    "4Z0H:O-R",
+    "6QUQ:O-R"
+   ],
+   "residues": 328,
+   "median": 12.0881,
+   "map": {
+    "coherence": 0.2667,
+    "chance": 0.3276,
+    "p": 0.9722,
+    "occupied": 46,
+    "single": 14,
+    "testable": 13,
+    "hits": 0,
+    "q": 0.9722
+   },
+   "mapFromStart": {
+    "coherence": 0.4913,
+    "chance": 0.319,
+    "p": 0,
+    "occupied": 51,
+    "single": 23,
+    "testable": 14,
+    "hits": 1
+   },
+   "chain": {
+    "turnShare": 0.8019,
+    "pairs": 326,
+    "flips": []
+   },
+   "site": {
+    "near": 9.3784,
+    "rest": 12.1289,
+    "residues": 7,
+    "windows": 320,
+    "atLeast": 254,
+    "p": 0.7937,
+    "q": 0.9338
+   }
+  },
+  {
+   "label": "AtGAPC1: reduced → Cys149 sulfinate (chain R)",
+   "isControl": false,
+   "sites": [
+    149
+   ],
+   "controls": [
+    "4Z0H:O-R",
+    "6QUN:O-R"
+   ],
+   "residues": 328,
+   "median": 13.0827,
+   "map": {
+    "coherence": 0.3745,
+    "chance": 0.321,
+    "p": 0.0701,
+    "occupied": 51,
+    "single": 19,
+    "testable": 15,
+    "hits": 1,
+    "q": 0.1275
+   },
+   "mapFromStart": {
+    "coherence": 0.4201,
+    "chance": 0.3348,
+    "p": 0.0069,
+    "occupied": 51,
+    "single": 23,
+    "testable": 14,
+    "hits": 1
+   },
+   "chain": {
+    "turnShare": 0.8656,
+    "pairs": 326,
+    "flips": [
+     84
+    ]
+   },
+   "site": {
+    "near": 10.067,
+    "rest": 13.1045,
+    "residues": 7,
+    "windows": 320,
+    "atLeast": 247,
+    "p": 0.7719,
+    "q": 0.9338
+   }
+  },
+  {
+   "label": "AtGAPC1: sulfinate → glutathionylated (chain R)",
+   "isControl": false,
+   "sites": [
+    149
+   ],
+   "controls": [
+    "6QUN:O-R",
+    "6QUQ:O-R"
+   ],
+   "residues": 328,
+   "median": 14.0919,
+   "map": {
+    "coherence": 0.3929,
+    "chance": 0.3144,
+    "p": 0.014,
+    "occupied": 51,
+    "single": 23,
+    "testable": 13,
+    "hits": 0,
+    "q": 0.056
+   },
+   "mapFromStart": {
+    "coherence": 0.5666,
+    "chance": 0.3402,
+    "p": 0,
+    "occupied": 52,
+    "single": 18,
+    "testable": 14,
+    "hits": 1
+   },
+   "chain": {
+    "turnShare": 0.8067,
+    "pairs": 326,
+    "flips": [
+     84,
+     119
+    ]
+   },
+   "site": {
+    "near": 5.3967,
+    "rest": 14.249,
+    "residues": 7,
+    "windows": 320,
+    "atLeast": 308,
+    "p": 0.9625,
+    "q": 0.9625
+   }
+  },
+  {
+   "label": "Human lysozyme: native → glutathionylated C77A folding mimic",
+   "isControl": false,
+   "sites": [
+    95,
+    77
+   ],
+   "controls": [],
+   "residues": 127,
+   "median": 6.1148,
+   "map": {
+    "coherence": 0.5338,
+    "chance": 0.4361,
+    "p": 0.0353,
+    "occupied": 31,
+    "single": 12,
+    "testable": 7,
+    "hits": 1,
+    "q": 0.0784
+   },
+   "mapFromStart": {
+    "coherence": 0.6347,
+    "chance": 0.551,
+    "p": 0.1089,
+    "occupied": 25,
+    "single": 7,
+    "testable": 6,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.7409,
+    "pairs": 125,
+    "flips": [
+     73
+    ]
+   },
+   "site": {
+    "near": 9.2989,
+    "rest": 5.6747,
+    "residues": 13,
+    "windows": 110,
+    "atLeast": 16,
+    "p": 0.1455,
+    "q": 0.5346
+   }
+  }
+ ],
+ "controls": {
+  "3JS1:A-B": {
+   "label": "3JS1 chain A → chain B, both with HNE bound",
+   "residues": 129,
+   "median": 4.0056,
+   "map": {
+    "coherence": 0.3708,
+    "chance": 0.3731,
+    "p": 0.5133,
+    "occupied": 25,
+    "single": 6,
+    "testable": 8,
+    "hits": 0
+   },
+   "mapFromStart": {
+    "coherence": 0.3818,
+    "chance": 0.3583,
+    "p": 0.32,
+    "occupied": 26,
+    "single": 7,
+    "testable": 9,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.7788,
+    "pairs": 128,
+    "flips": []
+   },
+   "site": {
+    "near": 6.4924,
+    "rest": 3.7669,
+    "residues": 7,
+    "windows": 125,
+    "atLeast": 17,
+    "p": 0.136
+   }
+  },
+  "1LI1:A-B": {
+   "label": "1LI1 chain A → chain B, both native",
+   "residues": 221,
+   "median": 5.8832,
+   "map": {
+    "coherence": 0.3927,
+    "chance": 0.3409,
+    "p": 0.0787,
+    "occupied": 36,
+    "single": 11,
+    "testable": 10,
+    "hits": 1
+   },
+   "mapFromStart": {
+    "coherence": 0.3943,
+    "chance": 0.3251,
+    "p": 0.034,
+    "occupied": 36,
+    "single": 13,
+    "testable": 11,
+    "hits": 1
+   },
+   "chain": {
+    "turnShare": 0.7629,
+    "pairs": 220,
+    "flips": []
+   },
+   "site": {
+    "near": 4.1049,
+    "rest": 5.9173,
+    "residues": 14,
+    "windows": 101,
+    "atLeast": 96,
+    "p": 0.9505
+   }
+  },
+  "1LI1:A-E": {
+   "label": "1LI1 chain A → chain E, both native",
+   "residues": 221,
+   "median": 5.8018,
+   "map": {
+    "coherence": 0.423,
+    "chance": 0.344,
+    "p": 0.0206,
+    "occupied": 36,
+    "single": 11,
+    "testable": 10,
+    "hits": 1
+   },
+   "mapFromStart": {
+    "coherence": 0.378,
+    "chance": 0.3334,
+    "p": 0.1141,
+    "occupied": 36,
+    "single": 13,
+    "testable": 11,
+    "hits": 1
+   },
+   "chain": {
+    "turnShare": 0.7401,
+    "pairs": 220,
+    "flips": []
+   },
+   "site": {
+    "near": 4.3238,
+    "rest": 5.8148,
+    "residues": 14,
+    "windows": 101,
+    "atLeast": 88,
+    "p": 0.8713
+   }
+  },
+  "1LI1:A-D": {
+   "label": "1LI1 chain A → chain D, both native",
+   "residues": 221,
+   "median": 1.1145,
+   "map": {
+    "coherence": 0.2431,
+    "chance": 0.2936,
+    "p": 0.9218,
+    "occupied": 35,
+    "single": 10,
+    "testable": 10,
+    "hits": 0
+   },
+   "mapFromStart": {
+    "coherence": 0.2175,
+    "chance": 0.2871,
+    "p": 0.9757,
+    "occupied": 36,
+    "single": 13,
+    "testable": 11,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.8819,
+    "pairs": 220,
+    "flips": []
+   },
+   "site": {
+    "near": 0.9972,
+    "rest": 1.1179,
+    "residues": 14,
+    "windows": 101,
+    "atLeast": 69,
+    "p": 0.6832
+   }
+  },
+  "1LI1:B-A": {
+   "label": "1LI1 chain B → chain A, both native",
+   "residues": 221,
+   "median": 5.8832,
+   "map": {
+    "coherence": 0.3927,
+    "chance": 0.3409,
+    "p": 0.0787,
+    "occupied": 36,
+    "single": 11,
+    "testable": 10,
+    "hits": 1
+   },
+   "mapFromStart": {
+    "coherence": 0.4268,
+    "chance": 0.3621,
+    "p": 0.0665,
+    "occupied": 37,
+    "single": 13,
+    "testable": 11,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.7629,
+    "pairs": 220,
+    "flips": []
+   },
+   "site": {
+    "near": 4.1049,
+    "rest": 5.9173,
+    "residues": 14,
+    "windows": 101,
+    "atLeast": 96,
+    "p": 0.9505
+   }
+  },
+  "1LI1:B-D": {
+   "label": "1LI1 chain B → chain D, both native",
+   "residues": 221,
+   "median": 5.7746,
+   "map": {
+    "coherence": 0.3879,
+    "chance": 0.3391,
+    "p": 0.0885,
+    "occupied": 36,
+    "single": 10,
+    "testable": 9,
+    "hits": 0
+   },
+   "mapFromStart": {
+    "coherence": 0.4141,
+    "chance": 0.3592,
+    "p": 0.0944,
+    "occupied": 37,
+    "single": 13,
+    "testable": 11,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.7639,
+    "pairs": 220,
+    "flips": []
+   },
+   "site": {
+    "near": 4.099,
+    "rest": 5.8251,
+    "residues": 14,
+    "windows": 101,
+    "atLeast": 85,
+    "p": 0.8416
+   }
+  },
+  "1LI1:B-E": {
+   "label": "1LI1 chain B → chain E, both native",
+   "residues": 221,
+   "median": 0.9916,
+   "map": {
+    "coherence": 0.3967,
+    "chance": 0.3626,
+    "p": 0.168,
+    "occupied": 38,
+    "single": 14,
+    "testable": 11,
+    "hits": 0
+   },
+   "mapFromStart": {
+    "coherence": 0.4003,
+    "chance": 0.4132,
+    "p": 0.6356,
+    "occupied": 37,
+    "single": 13,
+    "testable": 11,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.4119,
+    "pairs": 220,
+    "flips": []
+   },
+   "site": {
+    "near": 0.8216,
+    "rest": 1.0239,
+    "residues": 14,
+    "windows": 101,
+    "atLeast": 86,
+    "p": 0.8515
+   }
+  },
+  "1LI1:D-E": {
+   "label": "1LI1 chain D → chain E, both native",
+   "residues": 221,
+   "median": 5.9166,
+   "map": {
+    "coherence": 0.4153,
+    "chance": 0.3407,
+    "p": 0.0261,
+    "occupied": 36,
+    "single": 11,
+    "testable": 10,
+    "hits": 0
+   },
+   "mapFromStart": {
+    "coherence": 0.3916,
+    "chance": 0.3313,
+    "p": 0.0522,
+    "occupied": 36,
+    "single": 12,
+    "testable": 8,
+    "hits": 1
+   },
+   "chain": {
+    "turnShare": 0.7403,
+    "pairs": 220,
+    "flips": []
+   },
+   "site": {
+    "near": 4.1888,
+    "rest": 5.9752,
+    "residues": 14,
+    "windows": 101,
+    "atLeast": 84,
+    "p": 0.8317
+   }
+  },
+  "1LI1:D-B": {
+   "label": "1LI1 chain D → chain B, both native",
+   "residues": 221,
+   "median": 5.7746,
+   "map": {
+    "coherence": 0.3879,
+    "chance": 0.3391,
+    "p": 0.0885,
+    "occupied": 36,
+    "single": 10,
+    "testable": 9,
+    "hits": 0
+   },
+   "mapFromStart": {
+    "coherence": 0.4087,
+    "chance": 0.3241,
+    "p": 0.0118,
+    "occupied": 36,
+    "single": 12,
+    "testable": 8,
+    "hits": 1
+   },
+   "chain": {
+    "turnShare": 0.7639,
+    "pairs": 220,
+    "flips": []
+   },
+   "site": {
+    "near": 4.099,
+    "rest": 5.8251,
+    "residues": 14,
+    "windows": 101,
+    "atLeast": 85,
+    "p": 0.8416
+   }
+  },
+  "1LI1:D-A": {
+   "label": "1LI1 chain D → chain A, both native",
+   "residues": 221,
+   "median": 1.1145,
+   "map": {
+    "coherence": 0.2431,
+    "chance": 0.2936,
+    "p": 0.9218,
+    "occupied": 35,
+    "single": 10,
+    "testable": 10,
+    "hits": 0
+   },
+   "mapFromStart": {
+    "coherence": 0.2277,
+    "chance": 0.2877,
+    "p": 0.9601,
+    "occupied": 36,
+    "single": 12,
+    "testable": 8,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.8819,
+    "pairs": 220,
+    "flips": []
+   },
+   "site": {
+    "near": 0.9972,
+    "rest": 1.1179,
+    "residues": 14,
+    "windows": 101,
+    "atLeast": 69,
+    "p": 0.6832
+   }
+  },
+  "1LI1:E-D": {
+   "label": "1LI1 chain E → chain D, both native",
+   "residues": 221,
+   "median": 5.9166,
+   "map": {
+    "coherence": 0.4153,
+    "chance": 0.3407,
+    "p": 0.0261,
+    "occupied": 36,
+    "single": 11,
+    "testable": 10,
+    "hits": 0
+   },
+   "mapFromStart": {
+    "coherence": 0.4493,
+    "chance": 0.4168,
+    "p": 0.1992,
+    "occupied": 36,
+    "single": 13,
+    "testable": 12,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.7403,
+    "pairs": 220,
+    "flips": []
+   },
+   "site": {
+    "near": 4.1888,
+    "rest": 5.9752,
+    "residues": 14,
+    "windows": 101,
+    "atLeast": 84,
+    "p": 0.8317
+   }
+  },
+  "1LI1:E-A": {
+   "label": "1LI1 chain E → chain A, both native",
+   "residues": 221,
+   "median": 5.8018,
+   "map": {
+    "coherence": 0.423,
+    "chance": 0.344,
+    "p": 0.0206,
+    "occupied": 36,
+    "single": 11,
+    "testable": 10,
+    "hits": 1
+   },
+   "mapFromStart": {
+    "coherence": 0.4618,
+    "chance": 0.4213,
+    "p": 0.151,
+    "occupied": 36,
+    "single": 13,
+    "testable": 12,
+    "hits": 1
+   },
+   "chain": {
+    "turnShare": 0.7401,
+    "pairs": 220,
+    "flips": []
+   },
+   "site": {
+    "near": 4.3238,
+    "rest": 5.8148,
+    "residues": 14,
+    "windows": 101,
+    "atLeast": 88,
+    "p": 0.8713
+   }
+  },
+  "1LI1:E-B": {
+   "label": "1LI1 chain E → chain B, both native",
+   "residues": 221,
+   "median": 0.9916,
+   "map": {
+    "coherence": 0.3967,
+    "chance": 0.3626,
+    "p": 0.168,
+    "occupied": 38,
+    "single": 14,
+    "testable": 11,
+    "hits": 0
+   },
+   "mapFromStart": {
+    "coherence": 0.5574,
+    "chance": 0.5994,
+    "p": 0.9508,
+    "occupied": 36,
+    "single": 13,
+    "testable": 12,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.4119,
+    "pairs": 220,
+    "flips": []
+   },
+   "site": {
+    "near": 0.8216,
+    "rest": 1.0239,
+    "residues": 14,
+    "windows": 101,
+    "atLeast": 86,
+    "p": 0.8515
+   }
+  },
+  "1XOB:halves": {
+   "label": "1XOB odd models → even models, both reduced",
+   "residues": 106,
+   "median": 2.3494,
+   "map": {
+    "coherence": 0.4568,
+    "chance": 0.4531,
+    "p": 0.4775,
+    "occupied": 27,
+    "single": 10,
+    "testable": 4,
+    "hits": 0
+   },
+   "mapFromStart": {
+    "coherence": 0.5056,
+    "chance": 0.4842,
+    "p": 0.3792,
+    "occupied": 27,
+    "single": 12,
+    "testable": 3,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.7193,
+    "pairs": 105,
+    "flips": []
+   },
+   "site": {
+    "near": 2.7027,
+    "rest": 2.338,
+    "residues": 10,
+    "windows": 101,
+    "atLeast": 54,
+    "p": 0.5347
+   }
+  },
+  "1XOA:halves": {
+   "label": "1XOA odd models → even models, both oxidized",
+   "residues": 106,
+   "median": 2.3275,
+   "map": {
+    "coherence": 0.3914,
+    "chance": 0.4152,
+    "p": 0.6516,
+    "occupied": 26,
+    "single": 11,
+    "testable": 4,
+    "hits": 0
+   },
+   "mapFromStart": {
+    "coherence": 0.4752,
+    "chance": 0.4989,
+    "p": 0.6645,
+    "occupied": 24,
+    "single": 7,
+    "testable": 5,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.8204,
+    "pairs": 105,
+    "flips": []
+   },
+   "site": {
+    "near": 1.9859,
+    "rest": 2.4802,
+    "residues": 10,
+    "windows": 101,
+    "atLeast": 80,
+    "p": 0.7921
+   }
+  },
+  "4Z0H:O-R": {
+   "label": "4Z0H chain O → chain R, both reduced",
+   "residues": 327,
+   "median": 11.7376,
+   "map": {
+    "coherence": 0.3457,
+    "chance": 0.3234,
+    "p": 0.2401,
+    "occupied": 49,
+    "single": 19,
+    "testable": 12,
+    "hits": 0
+   },
+   "mapFromStart": {
+    "coherence": 0.3926,
+    "chance": 0.3298,
+    "p": 0.0336,
+    "occupied": 53,
+    "single": 21,
+    "testable": 12,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.796,
+    "pairs": 325,
+    "flips": [
+     88,
+     111,
+     124
+    ]
+   },
+   "site": {
+    "near": 6.1545,
+    "rest": 12.1211,
+    "residues": 7,
+    "windows": 319,
+    "atLeast": 296,
+    "p": 0.9279
+   }
+  },
+  "6QUQ:O-R": {
+   "label": "6QUQ chain O → chain R, both glutathionylated",
+   "residues": 327,
+   "median": 3.3886,
+   "map": {
+    "coherence": 0.4209,
+    "chance": 0.4996,
+    "p": 0.9573,
+    "occupied": 50,
+    "single": 21,
+    "testable": 12,
+    "hits": 0
+   },
+   "mapFromStart": {
+    "coherence": 0.4493,
+    "chance": 0.4749,
+    "p": 0.6605,
+    "occupied": 49,
+    "single": 20,
+    "testable": 13,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.5395,
+    "pairs": 325,
+    "flips": [
+     70,
+     87,
+     119
+    ]
+   },
+   "site": {
+    "near": 1.677,
+    "rest": 3.4434,
+    "residues": 7,
+    "windows": 319,
+    "atLeast": 294,
+    "p": 0.9216
+   }
+  },
+  "6QUN:O-R": {
+   "label": "6QUN chain O → chain R, both sulfinate",
+   "residues": 327,
+   "median": 1.6698,
+   "map": {
+    "coherence": 0.6005,
+    "chance": 0.498,
+    "p": 0.2406,
+    "occupied": 57,
+    "single": 22,
+    "testable": 15,
+    "hits": 0
+   },
+   "mapFromStart": {
+    "coherence": 0.6308,
+    "chance": 0.6148,
+    "p": 0.2924,
+    "occupied": 58,
+    "single": 27,
+    "testable": 16,
+    "hits": 0
+   },
+   "chain": {
+    "turnShare": 0.7257,
+    "pairs": 325,
+    "flips": [
+     60,
+     61,
+     67,
+     80,
+     84,
+     86,
+     87
+    ]
+   },
+   "site": {
+    "near": 2.4811,
+    "rest": 1.6467,
+    "residues": 7,
+    "windows": 319,
+    "atLeast": 81,
+    "p": 0.2539
+   }
+  }
+ },
+ "sensitivity": [
+  {
+   "label": "FABP4: noncovalent HNE → covalent HNE (chain A)",
+   "block1": 0.3141,
+   "block15": 0.2515,
+   "step45": 0.6631,
+   "step60": 0.6747
+  },
+  {
+   "label": "FABP4: noncovalent HNE → covalent HNE (chain B)",
+   "block1": 0.1476,
+   "block15": 0.2385,
+   "step45": 0.3908,
+   "step60": 0.1014
+  },
+  {
+   "label": "FABP4: apo → noncovalent HNE",
+   "block1": 0.0747,
+   "block15": 0.1094,
+   "step45": 0.0848,
+   "step60": 0.122
+  },
+  {
+   "label": "FABP4: apo → covalent HNE (chain A)",
+   "block1": 0.0089,
+   "block15": 0.0586,
+   "step45": 0.0145,
+   "step60": 0.0567
+  },
+  {
+   "label": "Human thioredoxin: reduced → oxidized disulfide",
+   "block1": 0.8756,
+   "block15": 0.7572,
+   "step45": 0.5492,
+   "step60": 0.8214
+  },
+  {
+   "label": "Collagen IV NC1: recombinant α1 → native α1 chain A",
+   "block1": 0.0185,
+   "block15": 0.0082,
+   "step45": 0.1109,
+   "step60": 0.0045
+  },
+  {
+   "label": "Collagen IV NC1: recombinant α1 → native α1 chain B",
+   "block1": 0.1773,
+   "block15": 0.2997,
+   "step45": 0.3285,
+   "step60": 0.0642
+  },
+  {
+   "label": "Collagen IV NC1: recombinant α1 → native α1 chain D",
+   "block1": 0.0331,
+   "block15": 0.0148,
+   "step45": 0.0926,
+   "step60": 0.0053
+  },
+  {
+   "label": "Collagen IV NC1: recombinant α1 → native α1 chain E",
+   "block1": 0.1631,
+   "block15": 0.2512,
+   "step45": 0.175,
+   "step60": 0.0282
+  },
+  {
+   "label": "E. coli thioredoxin: reduced → oxidized, 20-model NMR ensembles",
+   "block1": 0.4457,
+   "block15": 0.7321,
+   "step45": 0.7378,
+   "step60": 0.7676
+  },
+  {
+   "label": "Myoglobin: unmodified → S-nitrosylated Cys10 (alt A)",
+   "block1": 0.0074,
+   "block15": 0.016,
+   "step45": 0.0192,
+   "step60": 0.0937
+  },
+  {
+   "label": "Myoglobin: unmodified → S-nitrosylated Cys10 (alt B)",
+   "block1": 0.0067,
+   "block15": 0.0126,
+   "step45": 0.001,
+   "step60": 0.0851
+  },
+  {
+   "label": "Myoglobin: unmodified → S-nitrosylated Cys10 (alt C)",
+   "block1": 0.0082,
+   "block15": 0.0178,
+   "step45": 0.0054,
+   "step60": 0.1116
+  },
+  {
+   "label": "AtGAPC1: reduced → glutathionylated Cys149 (chain O)",
+   "block1": 0.4737,
+   "block15": 0.4272,
+   "step45": 0.0942,
+   "step60": 0.0743
+  },
+  {
+   "label": "AtGAPC1: reduced → Cys149 sulfinate (chain O)",
+   "block1": 0.0721,
+   "block15": 0.051,
+   "step45": 0.0032,
+   "step60": 0.0087
+  },
+  {
+   "label": "AtGAPC1: sulfinate → glutathionylated (chain O)",
+   "block1": 0.0101,
+   "block15": 0.018,
+   "step45": 0.0023,
+   "step60": 0.0018
+  },
+  {
+   "label": "AtGAPC1: reduced → glutathionylated Cys149 (chain R)",
+   "block1": 0.9691,
+   "block15": 0.977,
+   "step45": 0.5419,
+   "step60": 0.6213
+  },
+  {
+   "label": "AtGAPC1: reduced → Cys149 sulfinate (chain R)",
+   "block1": 0.0404,
+   "block15": 0.0723,
+   "step45": 0.0075,
+   "step60": 0.087
+  },
+  {
+   "label": "AtGAPC1: sulfinate → glutathionylated (chain R)",
+   "block1": 0.0133,
+   "block15": 0.0136,
+   "step45": 0.0071,
+   "step60": 0.0075
+  },
+  {
+   "label": "Human lysozyme: native → glutathionylated C77A folding mimic",
+   "block1": 0.0574,
+   "block15": 0.0435,
+   "step45": 0.2155,
+   "step60": 0.123
+  }
+ ],
+ "agreement": [
+  {
+   "name": "Glutathionylated, chain O against chain R",
+   "shared": "same two crystals",
+   "value": 0.3149,
+   "n": 327,
+   "p": 0.0032
+  },
+  {
+   "name": "Sulfinate, chain O against chain R",
+   "shared": "same two crystals",
+   "value": 0.5031,
+   "n": 327,
+   "p": 0.0032
+  },
+  {
+   "name": "Sulfinate to glutathionylated, chain O against chain R",
+   "shared": "same two crystals",
+   "value": 0.759,
+   "n": 327,
+   "p": 0.0032
+  },
+  {
+   "name": "Glutathionylated chain O against sulfinate chain R",
+   "shared": "no shared coordinates",
+   "value": 0.0512,
+   "n": 327,
+   "p": 0.1494
+  },
+  {
+   "name": "Glutathionylated chain R against sulfinate chain O",
+   "shared": "no shared coordinates",
+   "value": -0.0193,
+   "n": 327,
+   "p": 0.6006
+  }
+ ]
+}
