@@ -1,0 +1,26 @@
+{
+ "structure": "4Z0H chain O",
+ "runs": 300,
+ "draws": 200,
+ "threshold": 0.05,
+ "levels": [
+  {
+   "medianChange": 5.6,
+   "turnShare": 0.9,
+   "falseAlarmsMidpoint": 0.05,
+   "falseAlarmsStart": 0.197
+  },
+  {
+   "medianChange": 10.3,
+   "turnShare": 0.9,
+   "falseAlarmsMidpoint": 0.05,
+   "falseAlarmsStart": 0.7
+  },
+  {
+   "medianChange": 14.9,
+   "turnShare": 0.9,
+   "falseAlarmsMidpoint": 0.05,
+   "falseAlarmsStart": 0.933
+  }
+ ]
+}
